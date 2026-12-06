@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>属性消歧问卷 · 实验一</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="属性消歧问卷首页">
+        <span class="brand-mark" aria-hidden="true">ISC</span>
+        <span>属性消歧问卷</span>
+      </a>
+      <nav class="header-actions" aria-label="主导航">
+        <a id="agreement-link" class="nav-link" href="#agreement">一致性计算</a>
+        <button id="reviewer" class="reviewer" type="button" title="切换或新建审核员"></button>
+      </nav>
+    </div>
+  </header>
+  <div id="notice" class="global-notice wrap" role="status" hidden></div>
+  <main id="main" class="wrap" tabindex="-1" aria-busy="true">
+    <p class="loading" role="status">正在打开问卷…</p>
+    <noscript>请启用 JavaScript 后打开问卷。</noscript>
+  </main>
+  <dialog id="modal"></dialog>
+</body>
+</html>
