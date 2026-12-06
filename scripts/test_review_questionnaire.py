@@ -36,19 +36,32 @@ def check_pages(page, questionnaire, dataset):
         assert page.locator(".match-box .conflict").count() == sum(len(g["conflicts"]) for g in pairs)
         if not masked or index != 1:
             assert page.locator(".candidate-grid input:checked").count() == 0
-        assert page.locator(".candidate-pair .source-card:nth-child(2) .suggested, .candidate-column:nth-child(2) .suggested").count() == 0
-        for select in page.locator(".match-box .decision-editor select").all():
-            if not select.input_value():
-                select.select_option(index=1)
+        assert page.locator(".source-card .score-chip").count() == 2 * page.locator(".source-card").count()
+        assert page.locator(".candidate-grid .score-agreed, .candidate-grid .score-disputed").count() == 0
+        for group in pairs:
+            card = page.locator(f'[data-item-id="{group["id"]}"]')
+            fields = {"evidence_level": "证据等级", "sensitivity": "敏感度"}
+            for field, label in fields.items():
+                disputed = field in group["conflicts"]
+                grade_class = ".score-disputed" if disputed else ".score-agreed"
+                expected = [group[side][field] for side in ("left", "right")]
+                chips = card.locator(f'{grade_class}[title^="{label}"]')
+                assert chips.all_text_contents() == expected
+                select = card.get_by_label(label)
+                expect(select).to_have_value("" if disputed else expected[0])
+                if disputed:
+                    select.select_option(index=1)
         approve(page)
     expect(page.get_by_role("heading", name="100 页审核完成")).to_be_visible()
 
 
 def edit_first_page(page):
     card = page.locator(".candidate-column:nth-child(2) .candidate-box").first
+    original_level, original_sensitivity = card.locator(".score-chip").all_text_contents()
     card.get_by_role("checkbox").check()
-    expect(card.get_by_label("证据等级")).to_have_value("")
-    expect(card.get_by_label("敏感度")).to_have_value("")
+    expect(card.get_by_label("证据等级")).to_have_value(original_level)
+    expect(card.get_by_label("敏感度")).to_have_value(original_sensitivity)
+    card.get_by_label("证据等级").select_option("")
     approve(page)
     expect(card.get_by_text("请选择证据等级。", exact=True)).to_be_visible()
     card.get_by_label("最终属性").fill("B had a sandwich for lunch.")
@@ -75,6 +88,8 @@ def edit_first_page(page):
     page.reload()
     expect(card.get_by_role("checkbox")).to_be_checked()
     expect(card.get_by_label("最终属性")).to_have_value("B had a sandwich for lunch.")
+    expect(card.get_by_label("证据等级")).to_have_value("E2")
+    expect(card.get_by_label("敏感度")).to_have_value("Low")
     expect(manual.get_by_label("补录属性")).to_have_value("B ate lunch.")
 
 

@@ -8,7 +8,9 @@ export function decisionFor(group, changes = {}) {
   const source = right && !left ? group.right : (group.left ?? group.right);
 
   function initialGrade(field) {
-    return left && (!right || !group.conflicts.includes(field)) ? group.left[field] : "";
+    if (!left && !right) return "";
+    if (left && right && group.conflicts.includes(field)) return "";
+    return source[field];
   }
 
   return {

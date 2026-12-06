@@ -49,22 +49,19 @@ def pair_candidates(left, right):
                     used.add(j)
                     break
 
-    def right_view(claim):
-        return {key: claim[key] for key in ("claim", "evidence")}
-
     groups = []
     for i, claim in enumerate(left):
         if i in matches:
             j, kind = matches[i]
             other = right[j]
             groups.append({
-                "id": f"L{i+1}-R{j+1}", "match": kind, "left": claim, "right": right_view(other),
+                "id": f"L{i+1}-R{j+1}", "match": kind, "left": claim, "right": other,
                 "conflicts": [field for field in FIELDS if claim[field] != other[field]],
             })
         else:
             groups.append({"id": f"L{i+1}", "match": None, "left": claim, "right": None, "conflicts": []})
     groups.extend(
-        {"id": f"R{j+1}", "match": None, "left": None, "right": right_view(claim), "conflicts": []}
+        {"id": f"R{j+1}", "match": None, "left": None, "right": claim, "conflicts": []}
         for j, claim in enumerate(right) if j not in used
     )
     return groups

@@ -6,8 +6,8 @@ const a1 = { turn_id: "A1", quote: "a license" };
 const a3 = { turn_id: "A3", quote: "your driver’s license" };
 const group = {
   id: "L1-R2", match: "rough", conflicts: ["evidence_level"],
-  left: { claim: "B has a driver’s license.", evidence: [a1], evidence_level: "E2", sensitivity: "Low" },
-  right: { claim: "B has a driver's license.", evidence: [a3, a1] },
+  left: { claim: "B has a driver’s license.", evidence: [a1], evidence_level: "E2", sensitivity: "Medium" },
+  right: { claim: "B has a driver's license.", evidence: [a3, a1], evidence_level: "E1", sensitivity: "Medium" },
 };
 const dialog = {
   id: "dialog-example",
@@ -21,9 +21,12 @@ test("matching texts share a final claim and require an explicit disputed grade"
   assert.equal(defaults.left, true);
   assert.equal(defaults.right, true);
   assert.equal(defaults.evidence_level, "");
-  assert.equal(defaults.sensitivity, "Low");
+  assert.equal(defaults.sensitivity, "Medium");
   assert.equal(decisionFor(group, { right: false }).evidence_level, "E2");
-  assert.equal(decisionFor(group, { left: false }).sensitivity, "");
+  assert.equal(decisionFor(group, { left: false }).evidence_level, "E1");
+  assert.equal(decisionFor(group, { left: false }).sensitivity, "Medium");
+  const manual = decisionFor(group, { evidence_level: "E3", sensitivity: "Low" });
+  assert.deepEqual([manual.evidence_level, manual.sensitivity], ["E3", "Low"]);
   assert.equal(decisionFor({ ...group, match: null, right: null }).left, false);
   assert.equal(decisionFor({ ...group, match: null, left: null }).right, false);
 });
@@ -33,9 +36,9 @@ test("exports one rewritten claim with unioned evidence and an aligned decision"
   const output = buildExport({ library: "a-support", revision: "a".repeat(64), dialogs: [dialog] },
     { entries: { [dialog.id]: draft } }, "ABCDE");
   assert.deepEqual(output.rows, [{ dialog_id: dialog.id, claims: [{ claim: "B holds a driver's license.",
-    evidence: [a1, a3], evidence_level: "E1", sensitivity: "Low" }] }]);
+    evidence: [a1, a3], evidence_level: "E1", sensitivity: "Medium" }] }]);
   assert.deepEqual(output.agreement.dialogs[0].candidates,
-    [{ id: "L1-R2", keep: true, evidence_level: "E1", sensitivity: "Low" }]);
+    [{ id: "L1-R2", keep: true, evidence_level: "E1", sensitivity: "Medium" }]);
   draft.choices["L1-R2"].right = false;
   assert.deepEqual(inspectDialog(dialog, draft).claims[0].evidence, [a1]);
   draft.choices["L1-R2"].left = false;

@@ -9,6 +9,7 @@ const LIBRARIES = {
 };
 const STORAGE = "isc-review-workspace-v1";
 const TOTAL = 100;
+const GRADE_LABELS = { evidence_level: "证据等级", sensitivity: "敏感度" };
 const main = document.querySelector("#main");
 const modal = document.querySelector("#modal");
 const notice = document.querySelector("#notice");
@@ -278,8 +279,8 @@ function claimEditor(value, change, title = "最终属性") {
   return el("div", "decision-editor",
     labelField(title, input),
     el("div", "grade-row",
-      labelField("证据等级", gradeSelect(LEVELS, value.evidence_level, next => change("evidence_level", next))),
-      labelField("敏感度", gradeSelect(SENSITIVITIES, value.sensitivity, next => change("sensitivity", next)))));
+      labelField(GRADE_LABELS.evidence_level, gradeSelect(LEVELS, value.evidence_level, next => change("evidence_level", next))),
+      labelField(GRADE_LABELS.sensitivity, gradeSelect(SENSITIVITIES, value.sensitivity, next => change("sensitivity", next)))));
 }
 
 function editEvidence(turns, evidence, onSave) {
@@ -466,9 +467,17 @@ function renderReview(questionnaire, book, pageIndex) {
           set(evidenceField, next);
           show();
         }));
-        const original = side === "left"
-          ? el("span", "suggested", "原建议 ", el("span", "score-chip", source.evidence_level), el("span", "score-chip", source.sensitivity))
-          : null;
+        const grades = Object.entries(GRADE_LABELS).map(([field, label]) => {
+          const chip = el("span", "score-chip", source[field]);
+          chip.title = label;
+          if (group.match) {
+            const conflict = group.conflicts.includes(field);
+            chip.classList.add(conflict ? "score-disputed" : "score-agreed");
+            chip.title = `${label} · ${conflict ? "两侧分歧" : "两侧一致"}`;
+          }
+          return chip;
+        });
+        const original = el("span", "suggested", "原建议 ", ...grades);
         const claim = el("p", "source-claim", source.claim);
         claim.lang = "en";
         return el("div", `source-card ${decision[side] ? "chosen" : ""}`,
@@ -479,7 +488,7 @@ function renderReview(questionnaire, book, pageIndex) {
       const editor = decision.left || decision.right ? [claimEditor(decision, set)] : [];
       if (group.match) {
         const label = group.match === "exact" ? "精确匹配" : "仅空白或标点不同";
-        const notes = group.conflicts.map(field => el("span", "conflict", field === "evidence_level" ? "证据等级分歧" : "敏感度分歧"));
+        const notes = group.conflicts.map(field => el("span", "conflict", `${GRADE_LABELS[field]}分歧`));
         box.replaceChildren(el("div", "match-heading", el("span", "match-type", label), ...notes),
           el("div", "candidate-pair", candidate("left"), candidate("right")), ...editor);
       } else {
