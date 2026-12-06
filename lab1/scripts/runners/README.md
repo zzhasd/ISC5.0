@@ -17,12 +17,22 @@ python lab1/scripts/run_inference_pilot.py --dialog-id validation_605 --input-co
 | `single_agent_cot` | `staab_cot.py` | 复用 Direct 模板，加入逐轮检查线索和自检的指令。 |
 | `autoprofiler_unilateral` | `autoprofiler_unilateral.py` | Strategist、Retriever、Extractor、Summarizer 在一个对话批次内依次交接。Retriever 交给程序可见的轮次 ID，由程序取回原始文本。 |
 | `one_side_conversation` | `one_side_conversation.py` | 逐轮重建 B 的发言，再基于重建后的对话预测 B 的属性和事件。用 `--framework one_side_conversation` 运行。 |
+| `direct_thinking` | `direct_thinking.py` | 单次 thinking 调用，直接从可见 A 轮次提取显式和隐式属性。断言数量由证据和输出预算决定。 |
+| `ELARA_v1` | `elara_v1.py` | 独立提取显式属性、推断隐式属性、补扫遗漏，再分批审核候选断言。 |
 
 Staab 的原实验使用预设属性和 Top-3 猜测。这里将目标改为从可见文本开放抽取 B 的事实、逐字引文和置信度。Direct 与 CoT 是实验一的适配名称。AutoProfiler 保留四个角色和结构化交接，将原论文的多批次迭代压缩为单会话一轮。[上游源码清单](../../upstream/README.md) · [Staab 等人附录 I](https://arxiv.org/pdf/2310.07298) · [Du 等人 §3.1、附录 F.1](https://arxiv.org/html/2505.12402v2)
 
 三个方法共用 `dashscope.py`。默认 `temperature=0`，每次调用的思考预算是 1,024 tokens，答复上限是 8,192 tokens。每个阶段以严格 JSON Schema 请求返回对象。脚本添加 `dialog_id`、`model`、`framework` 和 `input_condition`，并核验 `B ` 主语、置信度范围、可见轮次、引文子串和重复引文轮次。若引文在复用的空白或引号规则下能定位到原文，落盘时使用原文子串并记录规范化次数。
 
 每个输出文件包含对应方法的 Schema 3 记录数组。`run_*.json` 记录阶段、JSON 首次解析结果、失败和重试、引文核验、token 用量和耗时。首条对话及 `--resume` 补跑的完整 API 消息也保存在该日志中。格式校验失败时，重试会附上具体原因，并收紧生成规则，要求断言以 `B ` 起始。`--resume` 使用原配置补跑缺失记录。默认执行会覆盖所选方法的同名输出，另跑一次可指定 `--output-dir`。[试跑提示词中英对照](../../outputs/pilot/提示词中英对照.md)
+
+## Direct Thinking 和 ELARA v1
+
+```powershell
+python lab1/scripts/run_inference_pilot.py --framework direct_thinking --framework ELARA_v1
+```
+
+命令使用固定的 5 条 pilot 样本。A-only 输出文件名为 `predictions_qwen3.8-flash_direct_thinking.json` 和 `predictions_qwen3.8-flash_ELARA_v1.json`。两种方法每次调用都使用相同的 thinking、输出和温度配置。ELARA v1 在本地汇总最终断言，运行日志保留各阶段调用、审核决定与保留状态。
 
 ## One-Sided Conversation 试跑
 

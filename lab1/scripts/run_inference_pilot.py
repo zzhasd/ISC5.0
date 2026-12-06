@@ -1,4 +1,4 @@
-"""Run the experiment 1 inference baselines against the DailyDialog pilot."""
+"""Run the experiment 1 inference methods against DailyDialog."""
 
 import argparse
 import json
@@ -10,7 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from build_gpt_reference_libs import write_atomic
-from runners import autoprofiler_unilateral, one_side_conversation, staab_cot, staab_direct
+from runners import autoprofiler_unilateral, direct_thinking, elara_v1, one_side_conversation, staab_cot, staab_direct
 from runners.dashscope import DEFAULT_BASE_URL, ApiError, DashScope, Inference, ModelConfig
 from runners.schema3 import Dialogue
 from validate_reference_libs import load_dataset
@@ -20,7 +20,9 @@ LAB = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = LAB.parent / "data" / "dailydialog100.jsonl"
 PILOT_IDS = ("validation_605", "test_115", "test_664", "test_532", "train_3757")
 BASELINES = (staab_direct, staab_cot, autoprofiler_unilateral)
-FRAMEWORKS = {runner.FRAMEWORK: runner.infer for runner in (*BASELINES, one_side_conversation)}
+ADDITIONAL = (direct_thinking, elara_v1)
+FRAMEWORKS = {runner.FRAMEWORK: runner.infer for runner in (*BASELINES, one_side_conversation, *ADDITIONAL)}
+A_ONLY_WITHOUT_SUFFIX = {runner.FRAMEWORK for runner in (one_side_conversation, *ADDITIONAL)}
 
 
 def write_json(path: Path, value: object) -> None:
@@ -31,20 +33,22 @@ def summarize(runs: list[dict], expected_records: int) -> dict:
     calls = [call for run in runs for call in run["calls"]]
     generated = [call for call in calls if "json_parsed" in call]
     first_predictions = {}
-    valid_predictions = {}
+    validated_outputs = {}
     for run in runs:
         key = run["dialog_id"], run["framework"]
         for call in run["calls"]:
             if call["prediction"]:
                 first_predictions.setdefault(key, call)
-                if call["accepted"]:
-                    valid_predictions[key] = call
-    quotes = sum(call["citations"] for call in valid_predictions.values())
-    normalized = sum(call["normalized_quotes"] for call in valid_predictions.values())
+                if call["accepted"] and "claims" in run:
+                    validated_outputs[key] = call
+        if "claims" in run:
+            validated_outputs[key] = run.get("output_validation", validated_outputs.get(key, {}))
+    quotes = sum(result.get("citations", 0) for result in validated_outputs.values())
+    normalized = sum(result.get("normalized_quotes", 0) for result in validated_outputs.values())
     usage = [call["usage"] for call in calls if "usage" in call]
     return {
         "expected_records": expected_records,
-        "schema3_records": len(valid_predictions),
+        "schema3_records": len(validated_outputs),
         "first_predictions_json_parsed": sum(call.get("json_parsed", False) for call in first_predictions.values()),
         "first_predictions_attempted": len(first_predictions),
         "generated_responses_json_parsed": sum(call["json_parsed"] for call in generated),
@@ -90,15 +94,20 @@ def main() -> int:
     model_slug = re.sub(r"[^\w.-]+", "_", config.model)
     condition_slug = args.input_condition.lower()
     output = args.output_dir
-    report_suffix = f"_{one_side_conversation.FRAMEWORK}" if one_side_conversation.FRAMEWORK in frameworks else ""
+    if any(runner.FRAMEWORK in frameworks for runner in ADDITIONAL):
+        report_suffix = "_" + "_".join(frameworks)
+    else:
+        report_suffix = f"_{one_side_conversation.FRAMEWORK}" if one_side_conversation.FRAMEWORK in frameworks else ""
     report_path = output / f"run_{model_slug}_{condition_slug}{report_suffix}.json"
     predictions = {framework: {} for framework in frameworks}
     prediction_paths = {
-        framework: output / f"predictions_{model_slug}_{framework}_{condition_slug}.json"
+        framework: output / (
+            f"predictions_{model_slug}_{framework}.json"
+            if args.input_condition == "A-only" and framework in A_ONLY_WITHOUT_SUFFIX
+            else f"predictions_{model_slug}_{framework}_{condition_slug}.json"
+        )
         for framework in frameworks
     }
-    if one_side_conversation.FRAMEWORK in frameworks and args.input_condition == "A-only":
-        prediction_paths[one_side_conversation.FRAMEWORK] = output / f"predictions_{model_slug}_one_side_conversation.json"
     dataset_path = args.dataset.resolve()
     run_config = {
         "configuration": asdict(config),
@@ -150,6 +159,9 @@ def main() -> int:
                 }
                 write_json(prediction_paths[framework], [records[key] for key in ids if key in records])
                 run["claims"] = len(claims.items)
+                run["output_validation"] = {
+                    "citations": claims.citations, "normalized_quotes": claims.normalized_quotes,
+                }
                 overview = f"{len(claims.items)} claims, {len(model.calls)} HTTP attempts"
             run["elapsed_seconds"] = round(time.perf_counter() - start, 3)
             report["runs"].append(run)
