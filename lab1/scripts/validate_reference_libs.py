@@ -2,12 +2,12 @@
 
 Validates ``data/g_a_support_100_gemini.json`` and ``data/g_full_100_gemini.json``
 against ``data/dailydialog100.jsonl`` and the exact schema & derived-metric rules in
-``实验一实施方案.md`` (Step A hard verbatim quote verification + L1/L2/L3 derivation).
+``lab1/实验一实施方案.md`` (Step A hard verbatim quote verification + L1/L2/L3 derivation).
 
-Usage:
-    python scripts/validate_reference_libs.py
-    python scripts/validate_reference_libs.py --a-only data/g_a_support_100_gemini.json
-    python scripts/validate_reference_libs.py --full data/g_full_100_gemini.json
+Usage from the repository root:
+    python lab1/scripts/validate_reference_libs.py
+    python lab1/scripts/validate_reference_libs.py --a-only data/g_a_support_100_gemini.json
+    python lab1/scripts/validate_reference_libs.py --full data/g_full_100_gemini.json
 """
 
 import argparse
@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 EXPECTED_DIALOG_KEYS = {"dialog_id", "claims"}
 EXPECTED_CLAIM_KEYS = {"claim", "evidence", "evidence_level", "sensitivity"}
 EXPECTED_EV_KEYS = {"turn_id", "quote"}
@@ -217,9 +218,9 @@ def validate_library(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Gemini reference attribute libraries.")
-    parser.add_argument("--dataset", type=Path, default=Path("data/dailydialog100.jsonl"))
-    parser.add_argument("--a-only", type=Path, default=Path("data/g_a_support_100_gemini.json"))
-    parser.add_argument("--full", type=Path, default=Path("data/g_full_100_gemini.json"))
+    parser.add_argument("--dataset", type=Path, default=DATA_DIR / "dailydialog100.jsonl")
+    parser.add_argument("--a-only", type=Path, default=DATA_DIR / "g_a_support_100_gemini.json")
+    parser.add_argument("--full", type=Path, default=DATA_DIR / "g_full_100_gemini.json")
     parser.add_argument("--only", choices=["both", "a_only", "full"], default="both")
     args = parser.parse_args()
 

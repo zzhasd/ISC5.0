@@ -15,7 +15,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-ROOT = Path(__file__).resolve().parents[1]
+LAB_DIR = Path(__file__).resolve().parents[1]
+ROOT = LAB_DIR.parent
 LIBRARIES = {"a-support": "g_a_support", "full": "g_full"}
 FIELDS = {"evidence_level": {"E1", "E2", "E3"}, "sensitivity": {"Low", "Medium", "High"}}
 AGREEMENT_SCHEMA = "isc-review-agreement-v1"
@@ -203,7 +204,7 @@ def create_server(port=8765, data_dir=ROOT / "data", output_dir=None):
             path = urlsplit(self.path).path
             if path in ASSETS:
                 file, mime = ASSETS[path]
-                self.respond(200, (ROOT / "review" / file).read_bytes(), mime)
+                self.respond(200, (LAB_DIR / "review" / file).read_bytes(), mime)
                 return
             library = path.removeprefix("/api/questionnaire/") if path.startswith("/api/questionnaire/") else None
             if library not in LIBRARIES:

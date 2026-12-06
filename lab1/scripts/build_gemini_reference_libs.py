@@ -1,7 +1,7 @@
 """Solidified Antigravity workflow script for building Gemini reference attribute libraries.
 
 Generates two independent reference attribute libraries from ``data/dailydialog100.jsonl``
-strictly following ``实验一实施方案.md`` and ``实验一Prompt模板.md``:
+strictly following ``lab1/实验一实施方案.md`` and ``lab1/实验一Prompt模板.md``:
 
 1. Stage 1 (Prompt 1, A-only unilateral dialogue with Speaker B redacted):
    ``data/g_a_support_100_gemini.json``
@@ -16,9 +16,9 @@ Execution model:
   programmatic schema + verbatim quote verification, automatic retries on validation or
   transient errors, and per-dialogue JSONL checkpointing for lossless resume.
 
-Invocation via Antigravity ``run_workflow`` tool:
+Invocation via Antigravity ``run_workflow`` from the repository root:
     run_workflow(
-        ScriptPath="d:/桌面/ISC5.0/scripts/build_gemini_reference_libs.py",
+        ScriptPath="d:/桌面/ISC5.0/lab1/scripts/build_gemini_reference_libs.py",
         Description="Build Gemini A-only and A+B reference attribute libraries",
         Args={
             "stages": ["a_only", "full"],
@@ -653,10 +653,14 @@ async def run_stage(
 
 cfg = globals().get("args") or {}
 
-input_path = Path(cfg.get("input_path", "data/dailydialog100.jsonl"))
-a_only_output = Path(cfg.get("a_only_output", "data/g_a_support_100_gemini.json"))
-full_output = Path(cfg.get("full_output", "data/g_full_100_gemini.json"))
-checkpoint_dir = Path(cfg.get("checkpoint_dir", ".checkpoints/gemini"))
+workflow_path = Path(globals().get("__file__") or "lab1/scripts/build_gemini_reference_libs.py")
+lab_dir = workflow_path.resolve().parents[1]
+data_dir = lab_dir.parent / "data"
+
+input_path = Path(cfg.get("input_path", data_dir / "dailydialog100.jsonl"))
+a_only_output = Path(cfg.get("a_only_output", data_dir / "g_a_support_100_gemini.json"))
+full_output = Path(cfg.get("full_output", data_dir / "g_full_100_gemini.json"))
+checkpoint_dir = Path(cfg.get("checkpoint_dir", lab_dir / ".checkpoints" / "gemini"))
 stages = cfg.get("stages", ["a_only", "full"])
 concurrency = int(cfg.get("concurrency", 15))
 max_retries = int(cfg.get("max_retries", 3))

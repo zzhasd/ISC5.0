@@ -1,9 +1,9 @@
 # 实验一属性消歧问卷
 
-在 Windows 双击 `start-review.cmd`，或在项目根目录运行以下命令。需要 Python 3.9 或更新版本，以及支持现代 JavaScript 的浏览器。
+在 Windows 双击 `lab1/review/start-review.cmd`，或在项目根目录运行以下命令。需要 Python 3.9 或更新版本，以及支持现代 JavaScript 的浏览器。
 
 ```powershell
-python scripts/run_review_questionnaire.py
+python lab1/scripts/run_review_questionnaire.py
 ```
 
 浏览器会打开 [本地问卷](http://127.0.0.1:8765/)。审核期间保留启动窗口，结束后按 `Ctrl+C`。同一浏览器、相同网址会恢复进度。若多人使用同一浏览器，可点右上角的审核员编号新建档案或切回各自的档案。
@@ -21,7 +21,7 @@ python scripts/run_review_questionnaire.py
 | `data/review_agreement_g_a_support_100_XXXXX.json` | 单侧一致性记录 |
 | `data/review_agreement_g_full_100_XXXXX.json` | 完整一致性记录 |
 
-`XXXXX` 是自动分配的五个大写字母。属性库沿用现有 `dialog_id`、`claims` 和四字段属性格式。问卷读取 `data/dailydialog100.jsonl` 和对应的 Gemini、GPT 候选文件。
+`XXXXX` 是自动分配的五个大写字母。属性库沿用现有 `dialog_id`、`claims` 和四字段属性格式。问卷从项目根目录的 `data/` 读取 `dailydialog100.jsonl` 和对应的 Gemini、GPT 候选文件，审核导出也写入该目录。
 
 ## 一致性计算
 
@@ -34,8 +34,8 @@ python scripts/run_review_questionnaire.py
 ## 复测
 
 ```powershell
-node --test review/test_review.mjs
-python -B -X utf8 scripts/test_review_questionnaire.py
+node --test lab1/review/test_review.mjs
+python -B -X utf8 lab1/scripts/test_review_questionnaire.py
 ```
 
 浏览器测试使用 Python Playwright 与 Microsoft Edge（或已安装的 Playwright Chromium），在临时目录验证导出。

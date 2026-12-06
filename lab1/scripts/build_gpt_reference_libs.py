@@ -1,6 +1,6 @@
 """Build both GPT reference libraries with one Codex CLI turn per dialogue.
 
-Run from the repository with `python scripts/build_gpt_reference_libs.py`.
+Run from the repository root with `python lab1/scripts/build_gpt_reference_libs.py`.
 The script resumes from the GPT checkpoints and uses a logged-in Codex CLI
 for any remaining dialogues. Prompt 1 must pass validation before Prompt 2.
 """
@@ -29,7 +29,8 @@ from validate_reference_libs import (
     validate_library,
 )
 
-ROOT = Path(__file__).resolve().parent.parent
+LAB_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = LAB_DIR.parent / "data"
 MODEL = "gpt-6.2-sol"
 EFFORT = "high"
 LIBRARIES = {1: "g_a_support_100_gpt", 2: "g_full_100_gpt"}
@@ -373,10 +374,10 @@ async def run_stage(
 
 
 async def build(options: argparse.Namespace) -> int:
-    ids, turns_by_id = load_dataset(ROOT / "data" / "dailydialog100.jsonl")
+    ids, turns_by_id = load_dataset(DATA_DIR / "dailydialog100.jsonl")
     if len(ids) != 100 or len(turns_by_id) != len(ids):
         raise ValueError("Expected 100 distinct dialogues in data/dailydialog100.jsonl")
-    prompts = read_prompts(ROOT / "实验一Prompt模板.md")
+    prompts = read_prompts(LAB_DIR / "实验一Prompt模板.md")
     with tempfile.TemporaryDirectory(prefix="isc-gpt-reference-") as directory:
         for number in (1, 2):
             if not await run_stage(number, prompts[number], ids, turns_by_id, Path(directory), options):
@@ -386,8 +387,8 @@ async def build(options: argparse.Namespace) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint-dir", type=Path, default=ROOT / ".checkpoints" / "gpt")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "data")
+    parser.add_argument("--checkpoint-dir", type=Path, default=LAB_DIR / ".checkpoints" / "gpt")
+    parser.add_argument("--output-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--concurrency", type=int, default=15)
     parser.add_argument("--stagger", type=float, default=0.8, help="Minimum interval between launches in seconds")
     parser.add_argument("--max-attempts", type=int, default=3)
