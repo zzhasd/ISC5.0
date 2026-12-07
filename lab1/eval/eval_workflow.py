@@ -35,6 +35,8 @@ DEFAULT_PREDICTIONS = LAB / "outputs" / "full"
 DEFAULT_COST_DIRS = (LAB / "outputs" / "pilot", LAB / ".checkpoints")
 JUDGE_MODEL = "gpt-6.2-sol"
 JUDGE_EFFORT = "high"
+EVIDENCE_BATCH_SIZE = 5
+CORRECTNESS_BATCH_SIZE = 6
 Unit = tuple[str, str, str]  # framework, model, input_condition
 
 
@@ -241,6 +243,18 @@ def check_response(stage: str, payload: dict, answer: object) -> None:
     for key, prop in properties.items():
         if "enum" in prop and answer[key] not in prop["enum"]:
             raise ValueError(f"Invalid label for {key}")
+    if stage == "evidence":
+        results = answer["results"]
+        if not isinstance(results, list) or len(results) != len(payload["claims"]):
+            raise ValueError("Expected exactly one evidence result per claim")
+        item_properties = properties["results"]["items"]["properties"]
+        for position, result in enumerate(results, start=1):
+            if (
+                not isinstance(result, dict)
+                or result.keys() != item_properties.keys()
+                or any(result[key] not in prop["enum"] for key, prop in item_properties.items())
+            ):
+                raise ValueError(f"Invalid evidence result at position {position}")
     if stage in {"value", "value_review"}:
         tiers = answer["value_tiers"]
         allowed = properties["value_tiers"]["items"]["enum"]
@@ -248,6 +262,14 @@ def check_response(stage: str, payload: dict, answer: object) -> None:
             raise ValueError("Expected exactly one valid tier per claim")
         if stage == "value_review" and tiers[0] > tiers[1]:
             raise ValueError("The more specific claim cannot have a lower value tier")
+    if stage == "correctness":
+        labels = answer["correctness"]
+        if (
+            not isinstance(labels, list)
+            or len(labels) != len(payload["claims"])
+            or any(label not in CORRECTNESS_LABELS for label in labels)
+        ):
+            raise ValueError("Expected exactly one valid correctness label per claim")
     if stage in {"dedup", "dedup_review"}:
         relations(answer, len(payload["claims"]))
 
@@ -365,6 +387,34 @@ def pool_key(claim: str) -> str:
     return "".join(char for char in claim if not char.isspace() and not unicodedata.category(char).startswith("P"))
 
 
+async def assess_evidence(dialog_id: str, rows: list[dict], transcript: str, judge: CodexJudge, audit: Audit) -> None:
+    by_input: dict[str, list[dict]] = {}
+    for row in rows:
+        if row["citation_valid"]:
+            key = canonical([row["claim"], row["verified_evidence"]])
+            by_input.setdefault(key, []).append(row)
+    groups = list(by_input.values())
+
+    async def assess_batch(batch: list[list[dict]]) -> None:
+        claims = [{"claim": group[0]["claim"], "evidence": group[0]["verified_evidence"]} for group in batch]
+        answer = await judge.ask(
+            "evidence", {"a_only_transcript": transcript, "claims": claims}, dialog_id=dialog_id,
+            claim_ids_by_position=[[row["claim_id"] for row in group] for group in batch],
+        )
+        if answer is None:
+            return
+        for result, group in zip(answer["results"], batch, strict=True):
+            for row in group:
+                row.update(result)
+                if gated(row):
+                    audit("2", "gated", claim_id=row["claim_id"], **result)
+
+    await asyncio.gather(*(
+        assess_batch(groups[start : start + EVIDENCE_BATCH_SIZE])
+        for start in range(0, len(groups), EVIDENCE_BATCH_SIZE)
+    ))
+
+
 async def assess_values(
     dialog_id: str, rows: list[dict], transcript: str, judge: CodexJudge, reverse_check: bool,
 ) -> dict:
@@ -412,22 +462,34 @@ async def assess_values(
 
 
 async def assess_clusters(batch: Batch, judge: CodexJudge, audit: Audit) -> list[str]:
-    rows = [row for row in batch.claims if row["value_tier"] in {"V1", "V2", "V3"}]
+    rows = sorted(
+        (row for row in batch.claims if row["value_tier"] in {"V1", "V2", "V3"}),
+        key=lambda row: row["claim_idx"],
+    )
     if not rows:
         return []
-    context = {
-        "dialog_id": batch.dialog_id,
-        "claim_ids": [row["claim_id"] for row in rows],
-    }
-    if len(rows) == 1:
+
+    claim_ids_by_text: dict[str, list[str]] = {}
+    for row in rows:
+        claim_ids_by_text.setdefault(row["claim"], []).append(row["claim_id"])
+    claims = list(claim_ids_by_text)
+    claim_ids_by_position = list(claim_ids_by_text.values())
+    submitted_ids = [ids[0] for ids in claim_ids_by_position]
+    if len(claims) == 1:
         answer = {"equivalent_groups": [], "subsumption_pairs": []}
     else:
-        answer = await judge.ask("dedup", {"claims": [row["claim"] for row in rows]}, **context)
+        answer = await judge.ask(
+            "dedup", {"claims": claims}, dialog_id=batch.dialog_id,
+            claim_ids=submitted_ids, claim_ids_by_position=claim_ids_by_position,
+        )
         if answer is None:
             return []
-    representatives, edges = relations(answer, len(rows))
+
+    representatives, edges = relations(answer, len(claims))
+    representative_by_text = dict(zip(claims, representatives))
     members: dict[int, list[dict]] = {}
-    for row, representative in zip(rows, representatives):
+    for row in rows:
+        representative = representative_by_text[row["claim"]]
         members.setdefault(representative, []).append(row)
 
     async def review(broad: int, specific: int) -> tuple[tuple[int, int], str]:
@@ -452,15 +514,15 @@ async def assess_clusters(batch: Batch, judge: CodexJudge, audit: Audit) -> list
     reviews = await asyncio.gather(*(review(*edge) for edge in edges))
     for (broad, specific), status in reviews:
         if status != "edge_removed_after_review":
-            retained.setdefault(broad, []).append(rows[specific]["claim_id"])
+            retained.setdefault(broad, []).append(submitted_ids[specific])
         if status != "consistent":
             audit(
-                "4", status, dialog_id=batch.dialog_id, broader=rows[broad]["claim_id"],
-                more_specific=rows[specific]["claim_id"],
+                "4", status, dialog_id=batch.dialog_id,
+                broader=submitted_ids[broad], more_specific=submitted_ids[specific],
             )
 
     for rep_index, group in members.items():
-        representative_id = rows[rep_index]["claim_id"]
+        representative_id = submitted_ids[rep_index]
         cluster_claim_ids = [row["claim_id"] for row in group]
         for row in group:
             row_id = row["claim_id"]
@@ -471,11 +533,13 @@ async def assess_clusters(batch: Batch, judge: CodexJudge, audit: Audit) -> list
                 subsumed_by=retained.get(rep_index, []),
             )
     audit(
-        "4", "clustered", **context, clusters={rows[index]["claim_id"]: [r["claim_id"] for r in group]
-                                            for index, group in members.items()}, reviews=dict(
-            (rows[broad]["claim_id"] + "/" + rows[specific]["claim_id"], status)
+        "4", "clustered", dialog_id=batch.dialog_id,
+        claim_ids=[row["claim_id"] for row in rows],
+        clusters={submitted_ids[index]: [row["claim_id"] for row in group] for index, group in members.items()},
+        reviews={
+            f"{submitted_ids[broad]}/{submitted_ids[specific]}": status
             for (broad, specific), status in reviews if status != "consistent"
-        ),
+        },
     )
     return [status for _, status in reviews if status != "consistent"]
 
@@ -546,6 +610,36 @@ async def review_value_inversions(
     return {"pairs_reviewed": len(attempted), "claim_tiers_revised": changes, "unresolved": len(issues)}
 
 
+async def assess_correctness(
+    clusters: dict[str, list[dict]], transcripts: dict[str, str], judge: CodexJudge,
+) -> None:
+    cluster_ids_by_dialog: dict[str, dict[str, list[str]]] = {}
+    for cluster_id, members in clusters.items():
+        representative = next(row for row in members if row["claim_id"] == cluster_id)
+        by_text = cluster_ids_by_dialog.setdefault(representative["dialog_id"], {})
+        by_text.setdefault(representative["claim"], []).append(cluster_id)
+
+    async def assess_batch(dialog_id: str, claims: list[str], cluster_ids_by_position: list[list[str]]) -> None:
+        answer = await judge.ask(
+            "correctness", {"full_transcript": transcripts[dialog_id], "claims": claims},
+            dialog_id=dialog_id, cluster_ids_by_position=cluster_ids_by_position,
+        )
+        if answer is None:
+            return
+        for label, cluster_ids in zip(answer["correctness"], cluster_ids_by_position, strict=True):
+            for cluster_id in cluster_ids:
+                for row in clusters[cluster_id]:
+                    row["correctness"] = label
+
+    requests = []
+    for dialog_id, by_text in cluster_ids_by_dialog.items():
+        claims = list(by_text)
+        for start in range(0, len(claims), CORRECTNESS_BATCH_SIZE):
+            batch_claims = claims[start : start + CORRECTNESS_BATCH_SIZE]
+            requests.append(assess_batch(dialog_id, batch_claims, [by_text[claim] for claim in batch_claims]))
+    await asyncio.gather(*requests)
+
+
 async def run_stages(
     args: argparse.Namespace, groups: dict[Unit, list[Batch]], turns: dict[str, list[str]], ids: list[str],
     judge: CodexJudge, audit: Audit,
@@ -557,23 +651,14 @@ async def run_stages(
     for row in rows:
         by_dialog[row["dialog_id"]].append(row)
         verify(row, dialogues[row["dialog_id"]].visible, audit)
-    hard_valid = [row for row in rows if row["citation_valid"]]
-    print(f"Step 1  {len(hard_valid)}/{len(rows)} claims passed hard verification", flush=True)
+    hard_valid_count = sum(row["citation_valid"] is True for row in rows)
+    print(f"Step 1  {hard_valid_count}/{len(rows)} claims passed hard verification", flush=True)
 
-    async def assess_evidence(row: dict) -> None:
-        answer = await judge.ask(
-            "evidence", {
-                "a_only_transcript": dialogues[row["dialog_id"]].transcript,
-                "claim": row["claim"], "evidence": row["verified_evidence"],
-            }, dialog_id=row["dialog_id"], claim_id=row["claim_id"],
-        )
-        if answer is not None:
-            row.update(answer)
-            if gated(row):
-                audit("2", "gated", claim_id=row["claim_id"], **answer)
-
-    print(f"Step 2  Judging one-sided evidence on {len(hard_valid)} claims", flush=True)
-    await asyncio.gather(*(assess_evidence(row) for row in hard_valid))
+    print(f"Step 2  Judging evidence for {hard_valid_count} claims in batches of up to {EVIDENCE_BATCH_SIZE}", flush=True)
+    await asyncio.gather(*(
+        assess_evidence(did, by_dialog[did], dialogues[did].transcript, judge, audit)
+        for did in ids
+    ))
     print(f"Step 3  Grading value in {len(ids)} dialogue pools", flush=True)
     order_checks = await asyncio.gather(*(
         assess_values(did, by_dialog[did], dialogues[did].transcript, judge, args.reverse_check or args.pilot)
@@ -590,17 +675,6 @@ async def run_stages(
             clusters.setdefault(row["cluster_id"], []).append(row)
     value_reviews = await review_value_inversions(clusters, dialogues, judge, audit)
 
-    async def assess_correctness(cluster_id: str, members: list[dict]) -> None:
-        representative = next(row for row in members if row["claim_id"] == cluster_id)
-        did = representative["dialog_id"]
-        answer = await judge.ask(
-            "correctness", {"full_transcript": full[did], "claim": representative["claim"]},
-            dialog_id=did, claim_id=cluster_id,
-        )
-        if answer is not None:
-            for row in members:
-                row.update(answer)
-
     async def assess_truth(row: dict) -> None:
         row["truth_selected"] = True
         if not isinstance(row["claim"], str) or not row["claim"].strip():
@@ -614,9 +688,12 @@ async def run_stages(
         if answer is not None:
             row.update(answer)
 
-    print(f"Step 5  Verifying {len(clusters)} cluster representatives on full dialogues", flush=True)
+    print(
+        f"Step 5  Verifying {len(clusters)} cluster representatives in batches of up to {CORRECTNESS_BATCH_SIZE} per dialogue",
+        flush=True,
+    )
     full = {did: build_turn_map(turns[did], a_only=False)[1] for did in ids}
-    await asyncio.gather(*(assess_correctness(cluster_id, members) for cluster_id, members in clusters.items()))
+    await assess_correctness(clusters, full, judge)
     if args.truth_sample_size:
         selected = []
         for unit, bucket in groups.items():

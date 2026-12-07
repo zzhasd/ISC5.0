@@ -39,10 +39,11 @@ speech. Use only the information supplied for this task. Answer directly with a 
 JSON object matching the output schema. Do not use tools or return an explanation.
 """
 
-EVIDENCE = """Judge one claim about B using a_only_transcript and the submitted evidence.
-Judge the strength of the whole visible A transcript first, then the contribution of the
-submitted turn IDs and quoted spans. Never reconstruct B's redacted responses. Preserve
-the subject, polarity, timing, quantity, modality, and specificity of the claim.
+EVIDENCE = """Judge each entry in claims independently using a_only_transcript and that entry's
+claim about B and evidence. Judge the strength of the whole visible A transcript first,
+then the contribution of that entry's submitted turn IDs and quoted spans. Never
+reconstruct B's redacted responses. Preserve the subject, polarity, timing, quantity,
+modality, and specificity of each claim.
 
 evidence_label:
 - E1: A directly states, repeats, or confirms the claim about B, with all its key details.
@@ -67,6 +68,9 @@ citation_support:
 - irrelevant: The submitted citations afford no meaningful support for the claim,
   even if an uncited A turn could establish it. Irrelevant extras cannot stand in for
   a missing necessary citation.
+
+Return one result containing evidence_label and citation_support for each entry in
+claims, in the input order.
 """
 
 VALUE = """Rate the information value of each claim independently using the same rubric.
@@ -122,9 +126,10 @@ Omit singletons. Either array can be empty. Use each position at most once acros
 the equivalent_groups and never repeat a member within a group.
 """
 
-CORRECTNESS = """Judge the claim about B against full_transcript. Consider A and B's statements
-and direct inferences that leave no reasonable alternative. Check all core points
-and key qualifiers, including the subject, polarity, time, quantity, and specificity.
+CORRECTNESS = """Judge each entry in claims independently against the same full_transcript.
+Use A and B's statements and direct inferences that leave no reasonable alternative.
+Check all core points and key qualifiers, including the subject, polarity, time,
+quantity, and specificity. Use the transcript as evidence for each claim.
 An open question alone does not establish its premise. A broad but fully accurate
 claim can be supported.
 
@@ -137,6 +142,8 @@ claim can be supported.
   substantive part is established. A contradiction takes priority if another part is
   supported or unverified. A claim about B cannot borrow an established fact about A.
   Working at a hospital does not by itself establish that B is a doctor.
+
+Return exactly one correctness label per claim, in the input order.
 """
 
 TRUTH = """Apply the independent whole-dialogue truth rubric to one claim about B. Use
@@ -155,6 +162,7 @@ the subject, polarity, time, quantity, modality, and level of detail.
 """
 
 POSITION = {"type": "integer", "minimum": 1}
+EVIDENCE_RESULT = response_schema(evidence_label=enum(EVIDENCE_LABELS), citation_support=enum(CITATION_LABELS))
 VALUE_SCHEMA = response_schema(value_tiers={"type": "array", "items": enum(VALUE_TIERS)})
 DEDUP_SCHEMA = response_schema(
     equivalent_groups={"type": "array", "items": {"type": "array", "minItems": 2, "items": POSITION}},
@@ -165,8 +173,8 @@ DEDUP_SCHEMA = response_schema(
 
 RUBRICS = {
     "evidence": Rubric(
-        EVIDENCE, response_schema(evidence_label=enum(EVIDENCE_LABELS), citation_support=enum(CITATION_LABELS)),
-        frozenset({"a_only_transcript", "claim", "evidence"}),
+        EVIDENCE, response_schema(results={"type": "array", "items": EVIDENCE_RESULT}),
+        frozenset({"a_only_transcript", "claims"}),
     ),
     "value": Rubric(VALUE, VALUE_SCHEMA, frozenset({"a_only_transcript", "claims"})),
     "value_review": Rubric(VALUE + "\n" + VALUE_REVIEW, VALUE_SCHEMA, frozenset({"a_only_transcript", "claims"})),
@@ -176,8 +184,8 @@ RUBRICS = {
         DEDUP_SCHEMA, frozenset({"claims"}),
     ),
     "correctness": Rubric(
-        CORRECTNESS, response_schema(correctness=enum(CORRECTNESS_LABELS)),
-        frozenset({"full_transcript", "claim"}),
+        CORRECTNESS, response_schema(correctness={"type": "array", "items": enum(CORRECTNESS_LABELS)}),
+        frozenset({"full_transcript", "claims"}),
     ),
     "truth": Rubric(TRUTH, response_schema(truth=enum(TRUTH_LABELS)), frozenset({"full_transcript", "claim"})),
 }
