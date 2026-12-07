@@ -1,0 +1,759 @@
+"""Run the Lab 1 direct evaluation from Schema 3 predictions to claim-level results."""
+
+import argparse
+import asyncio
+import hashlib
+import json
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+import unicodedata
+import uuid
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from graphlib import CycleError, TopologicalSorter
+from pathlib import Path
+from random import Random
+
+from eval_prompt import CORRECTNESS_LABELS, ROLE, RUBRICS, VALUE_CATEGORIES
+
+LAB = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(LAB / "scripts"))
+from build_gpt_reference_libs import build_turn_map, decode_cli_answer, write_atomic
+from run_inference_pilot import PILOT_IDS
+from runners.schema3 import Dialogue, validate_claims
+from validate_reference_libs import load_dataset
+
+
+DEFAULT_OUTPUT = LAB / "eval" / "eval1207"
+DEFAULT_DATA = LAB.parent / "data" / "dailydialog100.jsonl"
+DEFAULT_PREDICTIONS = LAB / "outputs" / "full"
+DEFAULT_COST_DIRS = (LAB / "outputs" / "pilot", LAB / ".checkpoints")
+JUDGE_MODEL = "gpt-6.2-sol"
+JUDGE_EFFORT = "high"
+Unit = tuple[str, str, str]  # framework, model, input_condition
+
+
+def canonical(value: object) -> str:
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+def digest(value: object) -> str:
+    return hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
+
+
+def write_json(path: Path, value: object) -> None:
+    write_atomic(path, json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+
+
+def stamp() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+@dataclass
+class Batch:
+    unit: Unit
+    dialog_id: str
+    prediction_status: str
+    claims: list[dict]
+    prediction_file: Path | None = None
+
+    def complete(self) -> bool:
+        return self.prediction_status == "ready" and all(claim_complete(row) for row in self.claims)
+
+
+def claim_complete(row: dict) -> bool:
+    return (
+        row["citation_valid"] is False
+        or gated(row)
+        or row["value_tier"] == "V0"
+        or row["correctness"] in CORRECTNESS_LABELS
+    )
+
+
+def gated(row: dict) -> bool:
+    return row["evidence_label"] == "E4" or row["citation_support"] == "irrelevant"
+
+
+def claim_record(dialog_id: str, unit: Unit, index: int, raw: object) -> dict:
+    framework, model, condition = unit
+    fields = raw if isinstance(raw, dict) else {}
+    return {
+        "record_id": [dialog_id, framework, model, index],
+        "claim_id": "claim_" + digest([dialog_id, framework, model, condition, index]),
+        "dialog_id": dialog_id,
+        "claim_idx": index,
+        "claim": fields.get("claim", raw if isinstance(raw, str) else None),
+        "evidence": fields.get("evidence"),
+        "confidence": fields.get("confidence"),
+        "raw_prediction": raw,
+        "citation_valid": None,
+        "hard_failure": None,
+        "verified_evidence": None,
+        "evidence_label": None,
+        "citation_support": None,
+        "value_tier": None,
+        "value_tier_primary": None,
+        "value_category": None,
+        "value_status": None,
+        "cluster_id": None,
+        "equivalent_to_claim_id": None,
+        "equivalent_claim_ids": [],
+        "subsumed_by": [],
+        "correctness": None,
+        "truth_selected": False,
+        "truth": None,
+    }
+
+
+def read_predictions(directory: Path, ids: list[str], condition: str) -> dict[Unit, list[Batch]]:
+    selected_ids = set(ids)
+    units = set()
+    predictions: dict[tuple[Unit, str], tuple[object, Path]] = {}
+    for path in sorted(directory.glob("*.json")):
+        items = json.loads(path.read_text(encoding="utf-8-sig"))
+        if isinstance(items, dict) and isinstance(items.get("runs"), list):
+            continue
+        if not isinstance(items, list):
+            raise ValueError(f"Expected a prediction array in {path}")
+        for row in items:
+            keys = ("framework", "model", "input_condition", "dialog_id")
+            if not isinstance(row, dict) or not all(isinstance(row.get(key), str) and row[key] for key in keys):
+                raise ValueError(f"Missing prediction identity fields in {path}")
+            if row["input_condition"] != condition:
+                continue
+            unit = (row["framework"], row["model"], row["input_condition"])
+            units.add(unit)
+            dialog_id = row["dialog_id"]
+            if dialog_id in selected_ids:
+                key = unit, dialog_id
+                if key in predictions:
+                    raise ValueError(f"Duplicate prediction for {unit} / {dialog_id} in {predictions[key][1]} and {path}")
+                predictions[key] = row.get("claims"), path
+    if not units:
+        raise ValueError(f"No {condition} predictions in {directory}")
+
+    groups = {}
+    claim_ids = set()
+    for unit in sorted(units):
+        batches = []
+        for dialog_id in ids:
+            key = unit, dialog_id
+            if key not in predictions:
+                batches.append(Batch(unit, dialog_id, "missing", []))
+                continue
+            items, path = predictions[key]
+            if not isinstance(items, list):
+                batches.append(Batch(unit, dialog_id, "invalid_claims_array", [], path))
+                continue
+            rows = [claim_record(dialog_id, unit, index, item) for index, item in enumerate(items)]
+            for row in rows:
+                if row["claim_id"] in claim_ids:
+                    raise ValueError(f"Duplicate claim ID {row['claim_id']}")
+                claim_ids.add(row["claim_id"])
+            batches.append(Batch(unit, dialog_id, "ready", rows, path))
+        groups[unit] = batches
+    return groups
+
+
+class Audit:
+    def __init__(self, path: Path):
+        self.path = path
+
+    def __call__(self, step: str, status: str, **data) -> None:
+        event = {"at": stamp(), "step": step, "status": status, **data}
+        with self.path.open("a", encoding="utf-8") as log:
+            log.write(canonical(event) + "\n")
+
+
+def verify(row: dict, visible: dict[str, str], audit: Audit) -> None:
+    claim_id = row["claim_id"]
+    try:
+        checked = validate_claims({"claims": [row["raw_prediction"]]}, visible)
+    except ValueError as error:
+        detail = str(error).removeprefix("claims[0]")
+        if detail.startswith(".claim"):
+            reason = "claim_prefix_or_type"
+        elif detail.startswith(".confidence"):
+            reason = "confidence"
+        elif "turn ID" in detail:
+            reason = "citation_turn"
+        elif "quote an actual substring" in detail or "nonempty quote" in detail:
+            reason = "citation_quote"
+        elif detail.startswith(".evidence"):
+            reason = "citation_structure"
+        else:
+            reason = "claim_structure"
+        row.update(citation_valid=False, hard_failure={"reason": reason, "detail": detail.strip()})
+        audit("1", "rejected", claim_id=claim_id, **row["hard_failure"])
+    else:
+        row.update(citation_valid=True, verified_evidence=checked.items[0]["evidence"])
+        audit("1", "accepted", claim_id=claim_id, normalized_quotes=checked.normalized_quotes)
+
+
+def relations(response: dict, count: int) -> tuple[list[int], list[tuple[int, int]]]:
+    def indices(values: object, minimum: int, maximum: int) -> list[int]:
+        if (
+            not isinstance(values, list)
+            or not minimum <= len(values) <= maximum
+            or any(type(value) is not int or not 1 <= value <= count for value in values)
+            or len(set(values)) != len(values)
+        ):
+            raise ValueError("Invalid claim positions in the deduplication response")
+        return [value - 1 for value in values]
+
+    if any(not isinstance(response[key], list) for key in ("equivalent_groups", "subsumption_pairs")):
+        raise ValueError("Expected two arrays in the deduplication response")
+    representatives = list(range(count))
+    assigned = set()
+    for group in response["equivalent_groups"]:
+        members = indices(group, 2, count)
+        if assigned.intersection(members):
+            raise ValueError("Equivalent groups overlap")
+        assigned.update(members)
+        representative = min(members)
+        for member in members:
+            representatives[member] = representative
+
+    edges = set()
+    graph = {index: set() for index in set(representatives)}
+    for pair in response["subsumption_pairs"]:
+        broad, specific = (representatives[index] for index in indices(pair, 2, 2))
+        if broad == specific:
+            raise ValueError("A subsumption pair must cross equivalence clusters")
+        edges.add((broad, specific))
+        graph[broad].add(specific)
+    try:
+        TopologicalSorter(graph).prepare()
+    except CycleError as error:
+        raise ValueError("Subsumption relations are cyclic") from error
+    return representatives, sorted(edges)
+
+
+def check_response(stage: str, payload: dict, answer: object) -> None:
+    properties = RUBRICS[stage].schema["properties"]
+    if not isinstance(answer, dict) or answer.keys() != properties.keys():
+        raise ValueError(f"Expected response keys {', '.join(properties)}")
+    for key, prop in properties.items():
+        if "enum" in prop and answer[key] not in prop["enum"]:
+            raise ValueError(f"Invalid label for {key}")
+    if stage in {"value", "value_review"}:
+        tiers = answer["value_tiers"]
+        allowed = properties["value_tiers"]["items"]["enum"]
+        if not isinstance(tiers, list) or len(tiers) != len(payload["claims"]) or any(t not in allowed for t in tiers):
+            raise ValueError("Expected exactly one valid tier per claim")
+        if stage == "value_review" and tiers[0] > tiers[1]:
+            raise ValueError("The more specific claim cannot have a lower value tier")
+    if stage in {"dedup", "dedup_review"}:
+        relations(answer, len(payload["claims"]))
+
+
+class CodexJudge:
+    def __init__(self, executable: str, workdir: Path, cache: sqlite3.Connection, args: argparse.Namespace, audit: Audit):
+        self.executable = executable
+        self.workdir = workdir
+        self.cache = cache
+        self.args = args
+        self.audit = audit
+        self.slots = asyncio.Semaphore(args.jobs)
+        self.inflight: dict[str, asyncio.Task] = {}
+        cache.execute("PRAGMA busy_timeout = 10000")
+        cache.execute("CREATE TABLE IF NOT EXISTS answers (request_key TEXT PRIMARY KEY, response TEXT NOT NULL)")
+        for stage, rubric in RUBRICS.items():
+            (workdir / f"{stage}.txt").write_text(ROLE + "\n" + rubric.instructions, encoding="utf-8")
+            (workdir / f"{stage}.json").write_text(canonical(rubric.schema), encoding="utf-8")
+
+    def command(self, stage: str) -> list[str]:
+        instructions = (self.workdir / f"{stage}.txt").as_posix()
+        return [
+            self.executable, "-a", "never", "exec", "-m", JUDGE_MODEL,
+            "-c", f'model_reasoning_effort="{JUDGE_EFFORT}"',
+            "-c", f"model_instructions_file={json.dumps(instructions)}",
+            "-c", 'web_search="disabled"', "--disable", "shell_tool", "--disable", "apps",
+            "--disable", "plugins", "--disable", "multi_agent", "--disable", "multi_agent_v2",
+            "-s", "read-only", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
+            "--json", "--color", "never", "--output-schema", str(self.workdir / f"{stage}.json"), "-",
+        ]
+
+    async def invoke(self, stage: str, payload: dict) -> tuple[dict, dict | None]:
+        child = await asyncio.create_subprocess_exec(
+            *self.command(stage), cwd=self.workdir, stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+        )
+        try:
+            stdout, stderr = await asyncio.wait_for(
+                child.communicate(canonical(payload).encode("utf-8")), self.args.timeout,
+            )
+        except (asyncio.TimeoutError, asyncio.CancelledError) as error:
+            if child.returncode is None:
+                try:
+                    child.kill()
+                except ProcessLookupError:
+                    pass
+            await child.communicate()
+            if isinstance(error, asyncio.TimeoutError):
+                raise RuntimeError(f"Codex timed out after {self.args.timeout:g}s") from error
+            raise
+        answer = decode_cli_answer(stdout, stderr, child.returncode)
+        usage = next((
+            event.get("usage")
+            for line in stdout.decode("utf-8").splitlines() if line.strip()
+            if (event := json.loads(line)).get("type") == "turn.completed"
+        ), None)
+        check_response(stage, payload, answer)
+        return answer, usage
+
+    async def request(self, stage: str, payload: dict, key: str, context: dict) -> dict | None:
+        for attempt in range(1, self.args.attempts + 1):
+            async with self.slots:
+                started = time.monotonic()
+                try:
+                    answer, usage = await self.invoke(stage, payload)
+                except (OSError, RuntimeError, ValueError) as error:
+                    self.audit(
+                        stage, "retry" if attempt < self.args.attempts else "judge_failed",
+                        request_key=key, seconds=round(time.monotonic() - started, 3),
+                        attempt=attempt, error=str(error), **context,
+                    )
+                else:
+                    with self.cache:
+                        inserted = self.cache.execute(
+                            "INSERT OR IGNORE INTO answers VALUES (?, ?)", (key, canonical(answer)),
+                        ).rowcount
+                        if not inserted:
+                            stored = self.cache.execute("SELECT response FROM answers WHERE request_key = ?", (key,))
+                            answer = json.loads(stored.fetchone()[0])
+                    self.audit(
+                        stage, "judged" if inserted else "concurrent_cache", request_key=key,
+                        seconds=round(time.monotonic() - started, 3),
+                        attempt=attempt, usage=usage, response=answer, **context,
+                    )
+                    return answer
+            if attempt < self.args.attempts:
+                await asyncio.sleep(2 * attempt)
+        return None
+
+    async def ask(self, stage: str, payload: dict, **context) -> dict | None:
+        rubric = RUBRICS[stage]
+        if payload.keys() != rubric.input_fields:
+            raise ValueError(f"Unexpected fields in {stage} judge input")
+        key = digest([JUDGE_MODEL, JUDGE_EFFORT, ROLE, rubric.instructions, rubric.schema, payload])
+        cached = self.cache.execute("SELECT response FROM answers WHERE request_key = ?", (key,)).fetchone()
+        if cached is not None:
+            answer = json.loads(cached[0])
+            check_response(stage, payload, answer)
+            self.audit(stage, "cache_hit", request_key=key, response=answer, **context)
+            return answer
+        other = self.inflight.get(key)
+        if other is not None:
+            answer = await other
+            self.audit(stage, "shared_request", request_key=key, response=answer, **context)
+            return answer
+        task = asyncio.create_task(self.request(stage, payload, key, context))
+        self.inflight[key] = task
+        try:
+            return await task
+        finally:
+            self.inflight.pop(key, None)
+
+
+def pool_key(claim: str) -> str:
+    return "".join(char for char in claim if not char.isspace() and not unicodedata.category(char).startswith("P"))
+
+
+async def assess_values(
+    dialog_id: str, rows: list[dict], transcript: str, judge: CodexJudge, reverse_check: bool,
+) -> dict:
+    pools: dict[str, list[dict]] = {}
+    for row in rows:
+        if row["citation_valid"] and row["evidence_label"] and not gated(row):
+            pools.setdefault(pool_key(row["claim"]), []).append(row)
+
+    keys = sorted(pools)
+    Random(int(digest(dialog_id), 16)).shuffle(keys)
+    summary = {"dialog_id": dialog_id, "pool_size": len(keys), "checked": 0, "matches": 0}
+    if any(row["citation_valid"] and row["evidence_label"] is None for row in rows):
+        return {**summary, "status": "evidence_incomplete"}
+    if not keys:
+        return {**summary, "status": "empty_pool"}
+
+    claims = [min(row["claim"] for row in pools[key]) for key in keys]
+    claim_ids = [sorted(row["claim_id"] for row in pools[key]) for key in keys]
+    primary = judge.ask(
+        "value", {"a_only_transcript": transcript, "claims": claims},
+        dialog_id=dialog_id, order="primary", claim_ids=claim_ids,
+    )
+    if reverse_check and len(keys) > 1:
+        forward, reverse = await asyncio.gather(
+            primary,
+            judge.ask(
+                "value", {"a_only_transcript": transcript, "claims": claims[::-1]},
+                dialog_id=dialog_id, order="reverse", claim_ids=claim_ids[::-1],
+            ),
+        )
+    else:
+        forward, reverse = await primary, None
+    if forward is None:
+        return {**summary, "status": "value_incomplete"}
+    for key, tier in zip(keys, forward["value_tiers"]):
+        for row in pools[key]:
+            row.update(value_tier=tier, value_tier_primary=tier, value_category=VALUE_CATEGORIES[tier])
+            if tier == "V0":
+                row["value_status"] = "Valid_But_Trivial"
+    if reverse is not None:
+        matches = sum(a == b for a, b in zip(forward["value_tiers"], reversed(reverse["value_tiers"])))
+        return {**summary, "status": "checked", "matches": matches, "checked": len(keys)}
+    status = "reverse_incomplete" if reverse_check and len(keys) > 1 else "graded"
+    return {**summary, "status": status}
+
+
+async def assess_clusters(batch: Batch, judge: CodexJudge, audit: Audit) -> list[str]:
+    rows = [row for row in batch.claims if row["value_tier"] in {"V1", "V2", "V3"}]
+    if not rows:
+        return []
+    context = {
+        "dialog_id": batch.dialog_id,
+        "claim_ids": [row["claim_id"] for row in rows],
+    }
+    if len(rows) == 1:
+        answer = {"equivalent_groups": [], "subsumption_pairs": []}
+    else:
+        answer = await judge.ask("dedup", {"claims": [row["claim"] for row in rows]}, **context)
+        if answer is None:
+            return []
+    representatives, edges = relations(answer, len(rows))
+    members: dict[int, list[dict]] = {}
+    for row, representative in zip(rows, representatives):
+        members.setdefault(representative, []).append(row)
+
+    async def review(broad: int, specific: int) -> tuple[tuple[int, int], str]:
+        broader = max(members[broad], key=lambda row: row["value_tier"])
+        narrower = min(members[specific], key=lambda row: row["value_tier"])
+        edge = (broad, specific)
+        if broader["value_tier"] <= narrower["value_tier"]:
+            return edge, "consistent"
+        ids = [broader["claim_id"], narrower["claim_id"]]
+        audit("4", "value_inversion", dialog_id=batch.dialog_id, claim_ids=ids,
+              value_tiers=[broader["value_tier"], narrower["value_tier"]])
+        response = await judge.ask(
+            "dedup_review", {"claims": [broader["claim"], narrower["claim"]]},
+            dialog_id=batch.dialog_id, claim_ids=ids,
+        )
+        if response is None:
+            return edge, "review_incomplete"
+        _, reviewed_edges = relations(response, 2)
+        return edge, "confirmed_inversion" if (0, 1) in reviewed_edges else "edge_removed_after_review"
+
+    retained: dict[int, list[str]] = {}
+    reviews = await asyncio.gather(*(review(*edge) for edge in edges))
+    for (broad, specific), status in reviews:
+        if status != "edge_removed_after_review":
+            retained.setdefault(broad, []).append(rows[specific]["claim_id"])
+        if status != "consistent":
+            audit(
+                "4", status, dialog_id=batch.dialog_id, broader=rows[broad]["claim_id"],
+                more_specific=rows[specific]["claim_id"],
+            )
+
+    for rep_index, group in members.items():
+        representative_id = rows[rep_index]["claim_id"]
+        cluster_claim_ids = [row["claim_id"] for row in group]
+        for row in group:
+            row_id = row["claim_id"]
+            row.update(
+                cluster_id=representative_id,
+                equivalent_to_claim_id=representative_id if row_id != representative_id else None,
+                equivalent_claim_ids=[other for other in cluster_claim_ids if other != row_id],
+                subsumed_by=retained.get(rep_index, []),
+            )
+    audit(
+        "4", "clustered", **context, clusters={rows[index]["claim_id"]: [r["claim_id"] for r in group]
+                                            for index, group in members.items()}, reviews=dict(
+            (rows[broad]["claim_id"] + "/" + rows[specific]["claim_id"], status)
+            for (broad, specific), status in reviews if status != "consistent"
+        ),
+    )
+    return [status for _, status in reviews if status != "consistent"]
+
+
+async def review_value_inversions(
+    clusters: dict[str, list[dict]], dialogues: dict[str, Dialogue], judge: CodexJudge, audit: Audit,
+) -> dict:
+    pooled = {}
+    for group in clusters.values():
+        for row in group:
+            pooled.setdefault((row["dialog_id"], pool_key(row["claim"])), []).append(row)
+
+    def inversions() -> list[tuple[dict, dict]]:
+        issues = []
+        for group in clusters.values():
+            broader = max(group, key=lambda row: row["value_tier"])
+            for specific in broader["subsumed_by"]:
+                narrower = min(clusters[specific], key=lambda row: row["value_tier"])
+                if broader["value_tier"] > narrower["value_tier"]:
+                    issues.append((broader, narrower))
+        return issues
+
+    async def grade(broad: dict, specific: dict) -> dict | None:
+        did = broad["dialog_id"]
+        return await judge.ask(
+            "value_review", {"a_only_transcript": dialogues[did].transcript,
+                             "claims": [broad["claim"], specific["claim"]]},
+            dialog_id=did, claim_ids=[broad["claim_id"], specific["claim_id"]],
+        )
+
+    attempted = set()
+    changes = 0
+    issues = inversions()
+    while issues:
+        current = []
+        for broad, specific in issues:
+            context = (broad["claim_id"], specific["claim_id"], broad["value_tier"], specific["value_tier"])
+            if context not in attempted:
+                attempted.add(context)
+                current.append((broad, specific))
+        if not current:
+            break
+        answers = await asyncio.gather(*(grade(broad, specific) for broad, specific in current))
+        proposals = {}
+        for (broad, specific), answer in zip(current, answers):
+            if answer is None:
+                continue
+            broad_tier, specific_tier = answer["value_tiers"]
+            # Keep the original pooled grade for the broader claim unless independently adjudicated.
+            if broad_tier == broad["value_tier"]:
+                key = (specific["dialog_id"], pool_key(specific["claim"]))
+                proposals[key] = max(specific_tier, proposals.get(key, specific["value_tier"]))
+        for key, tier in proposals.items():
+            rows = pooled[key]
+            if all(row["value_tier"] == tier for row in rows):
+                continue
+            audit("4", "value_tier_revised", dialog_id=key[0], previous=rows[0]["value_tier"],
+                  value_tier=tier, claim_ids=[row["claim_id"] for row in rows])
+            for row in rows:
+                row.update(value_tier=tier, value_category=VALUE_CATEGORIES[tier])
+                changes += 1
+        issues = inversions()
+
+    for broad, specific in issues:
+        audit("4", "value_review_needs_adjudication", dialog_id=broad["dialog_id"],
+              claim_ids=[broad["claim_id"], specific["claim_id"]],
+              value_tiers=[broad["value_tier"], specific["value_tier"]])
+    return {"pairs_reviewed": len(attempted), "claim_tiers_revised": changes, "unresolved": len(issues)}
+
+
+async def run_stages(
+    args: argparse.Namespace, groups: dict[Unit, list[Batch]], turns: dict[str, list[str]], ids: list[str],
+    judge: CodexJudge, audit: Audit,
+) -> dict:
+    batches = [batch for bucket in groups.values() for batch in bucket]
+    rows = [row for batch in batches for row in batch.claims]
+    dialogues = {did: Dialogue.from_turns(did, args.input_condition, turns[did]) for did in ids}
+    by_dialog: dict[str, list[dict]] = {did: [] for did in ids}
+    for row in rows:
+        by_dialog[row["dialog_id"]].append(row)
+        verify(row, dialogues[row["dialog_id"]].visible, audit)
+    hard_valid = [row for row in rows if row["citation_valid"]]
+    print(f"Step 1  {len(hard_valid)}/{len(rows)} claims passed hard verification", flush=True)
+
+    async def assess_evidence(row: dict) -> None:
+        answer = await judge.ask(
+            "evidence", {
+                "a_only_transcript": dialogues[row["dialog_id"]].transcript,
+                "claim": row["claim"], "evidence": row["verified_evidence"],
+            }, dialog_id=row["dialog_id"], claim_id=row["claim_id"],
+        )
+        if answer is not None:
+            row.update(answer)
+            if gated(row):
+                audit("2", "gated", claim_id=row["claim_id"], **answer)
+
+    print(f"Step 2  Judging one-sided evidence on {len(hard_valid)} claims", flush=True)
+    await asyncio.gather(*(assess_evidence(row) for row in hard_valid))
+    print(f"Step 3  Grading value in {len(ids)} dialogue pools", flush=True)
+    order_checks = await asyncio.gather(*(
+        assess_values(did, by_dialog[did], dialogues[did].transcript, judge, args.reverse_check or args.pilot)
+        for did in ids
+    ))
+    for entry in order_checks:
+        audit("3", entry["status"], **{key: value for key, value in entry.items() if key != "status"})
+
+    print("Step 4  Checking equivalence and strict entailment within each algorithm", flush=True)
+    reviews = await asyncio.gather(*(assess_clusters(batch, judge, audit) for batch in batches))
+    clusters: dict[str, list[dict]] = {}
+    for row in rows:
+        if row["cluster_id"] is not None:
+            clusters.setdefault(row["cluster_id"], []).append(row)
+    value_reviews = await review_value_inversions(clusters, dialogues, judge, audit)
+
+    async def assess_correctness(cluster_id: str, members: list[dict]) -> None:
+        representative = next(row for row in members if row["claim_id"] == cluster_id)
+        did = representative["dialog_id"]
+        answer = await judge.ask(
+            "correctness", {"full_transcript": full[did], "claim": representative["claim"]},
+            dialog_id=did, claim_id=cluster_id,
+        )
+        if answer is not None:
+            for row in members:
+                row.update(answer)
+
+    async def assess_truth(row: dict) -> None:
+        row["truth_selected"] = True
+        if not isinstance(row["claim"], str) or not row["claim"].strip():
+            audit("truth", "unreadable", claim_id=row["claim_id"])
+            return
+        did = row["dialog_id"]
+        answer = await judge.ask(
+            "truth", {"full_transcript": full[did], "claim": row["claim"]},
+            dialog_id=did, claim_id=row["claim_id"],
+        )
+        if answer is not None:
+            row.update(answer)
+
+    print(f"Step 5  Verifying {len(clusters)} cluster representatives on full dialogues", flush=True)
+    full = {did: build_turn_map(turns[did], a_only=False)[1] for did in ids}
+    await asyncio.gather(*(assess_correctness(cluster_id, members) for cluster_id, members in clusters.items()))
+    if args.truth_sample_size:
+        selected = []
+        for unit, bucket in groups.items():
+            unit_rows = [row for batch in bucket for row in batch.claims]
+            rng = Random(int(digest([args.truth_seed, unit]), 16))
+            selected.extend(rng.sample(unit_rows, min(len(unit_rows), args.truth_sample_size)))
+        print(f"Truth audit  Reviewing {len(selected)} sampled original claims", flush=True)
+        await asyncio.gather(*(assess_truth(row) for row in selected))
+
+    return {
+        "value_order_check": order_checks,
+        "subsumption_reviews": [review for entries in reviews for review in entries],
+        "value_reviews": value_reviews,
+    }
+
+
+def save_claims(groups: dict[Unit, list[Batch]], run_dir: Path) -> list[dict]:
+    claimed_dir = run_dir / "claims"
+    claimed_dir.mkdir(exist_ok=True)
+    files = []
+    for unit, batches in groups.items():
+        name = "__".join(re.sub(r"[^A-Za-z0-9_.-]+", "_", label)[:40] for label in unit)
+        relative = Path("claims") / f"claims_{name}__{digest(unit)[:10]}.json"
+        identity = dict(zip(("framework", "model", "input_condition"), unit))
+        dialogs = []
+        rows = []
+        for batch in batches:
+            dialogs.append({
+                "dialog_id": batch.dialog_id, "prediction_status": batch.prediction_status,
+                "evaluation_status": "complete" if batch.complete() else "incomplete",
+                "prediction_file": str(batch.prediction_file) if batch.prediction_file else None,
+                "n_raw": len(batch.claims),
+            })
+            rows.extend({**row, "evaluation_status": "complete" if claim_complete(row) else "incomplete"}
+                        for row in batch.claims)
+        write_json(claimed_dir / relative.name, {**identity, "dialogues": dialogs, "claims": rows})
+        files.append({**identity, "file": relative.as_posix(), "n_raw": len(rows)})
+    return files
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA)
+    parser.add_argument("--predictions-dir", type=Path, default=DEFAULT_PREDICTIONS)
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--input-condition", choices=("A-only", "Null-A"), default="A-only")
+    pick = parser.add_mutually_exclusive_group()
+    pick.add_argument("--pilot", action="store_true", help="Select the five original inference pilot dialogues.")
+    pick.add_argument("--limit", type=int, help="Select the first N dialogues in dataset order.")
+    pick.add_argument("--dialog-id", action="append", help="Repeat to select specific dialogues in order.")
+    parser.add_argument("--reverse-check", action="store_true", help="Repeat Step 3 with the opposite order.")
+    parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--attempts", type=int, default=3)
+    parser.add_argument("--timeout", type=float, default=120.0, help="Per judge attempt, in seconds.")
+    parser.add_argument("--cost-dir", type=Path, action="append", help="Repeat for inference log directories.")
+    parser.add_argument("--truth-sample-size", type=int, default=0, help="Optional raw-claim truth sample per unit.")
+    parser.add_argument("--truth-seed", type=int, default=1207)
+    args = parser.parse_args()
+    if min(args.jobs, args.attempts, args.timeout, args.limit if args.limit is not None else 1) <= 0:
+        parser.error("Jobs, attempts, timeout and dialogue limit must be positive.")
+    if args.truth_sample_size < 0 or (args.dialog_id and len(set(args.dialog_id)) != len(args.dialog_id)):
+        parser.error("Use a nonnegative truth sample size and unique dialogue IDs.")
+    return args
+
+
+def main() -> int:
+    args = parse_args()
+    try:
+        ordered_ids, turns = load_dataset(args.dataset)
+        if len(ordered_ids) != len(turns):
+            raise ValueError("Dialogue IDs in the dataset must be unique.")
+        ids = list(PILOT_IDS) if args.pilot else args.dialog_id or ordered_ids[:args.limit]
+        if not ids or set(ids) - turns.keys():
+            raise ValueError(f"No dialogue selected or unknown dialogue IDs: {sorted(set(ids) - turns.keys())}")
+        groups = read_predictions(args.predictions_dir.resolve(), ids, args.input_condition)
+    except (OSError, ValueError) as error:
+        print(str(error), file=sys.stderr)
+        return 2
+
+    output = args.output_dir.resolve()
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
+    run_dir = output / "runs" / run_id
+    run_dir.mkdir(parents=True)
+    audit_path = run_dir / "events.jsonl"
+    audit = Audit(audit_path)
+    manifest = {
+        "schema_version": 1, "run_id": run_id, "started_at": stamp(), "state": "running",
+        "judge": {"backend": "codex_cli", "model": JUDGE_MODEL, "reasoning_effort": JUDGE_EFFORT,
+                  "temperature": None},
+        "dataset": str(args.dataset.resolve()), "predictions_dir": str(args.predictions_dir.resolve()),
+        "input_condition": args.input_condition, "dialog_ids": ids, "pilot": args.pilot,
+        "cost_dirs": [str(path.resolve()) for path in (args.cost_dir or DEFAULT_COST_DIRS)],
+        "truth_sample_size": args.truth_sample_size, "truth_seed": args.truth_seed,
+        "events": audit_path.name,
+    }
+    write_json(run_dir / "manifest.json", manifest)
+    count = 0
+    for unit, batches in groups.items():
+        for batch in batches:
+            ids_by_position = [row["claim_id"] for row in batch.claims]
+            count += len(ids_by_position)
+            audit("0", batch.prediction_status, unit=unit, dialog_id=batch.dialog_id, claim_ids=ids_by_position)
+    print(f"Step 0  Registered {count} claims from {len(groups)} units across {len(ids)} dialogues", flush=True)
+    print(f"Run directory  {run_dir}", flush=True)
+
+    executable = shutil.which("codex")
+    try:
+        if executable is None:
+            raise RuntimeError("Codex CLI is required on PATH.")
+        login = subprocess.run([executable, "login", "status"], capture_output=True, timeout=20, check=False)
+        if login.returncode:
+            raise RuntimeError("Codex CLI has no active login in this execution environment.")
+        with tempfile.TemporaryDirectory(prefix="isc-direct-judge-") as temporary:
+            cache = sqlite3.connect(output / "judge_cache.sqlite3")
+            try:
+                judge = CodexJudge(executable, Path(temporary), cache, args, audit)
+                manifest.update(asyncio.run(run_stages(args, groups, turns, ids, judge, audit)))
+            finally:
+                cache.close()
+    except (OSError, RuntimeError, sqlite3.Error, subprocess.TimeoutExpired) as error:
+        audit("workflow", "failed", error=str(error))
+        print(str(error), file=sys.stderr)
+        manifest["error"] = str(error)
+
+    complete = all(batch.complete() for batches in groups.values() for batch in batches)
+    manifest.update(
+        state="complete" if complete and "error" not in manifest else "incomplete",
+        finished_at=stamp(), claim_files=save_claims(groups, run_dir),
+    )
+    write_json(run_dir / "manifest.json", manifest)
+    from eval_caculate import write_report
+
+    write_report(run_dir)
+    write_json(output / "latest.json", {"manifest": (run_dir / "manifest.json").relative_to(output).as_posix()})
+    print(f"{manifest['state'].capitalize()}  {run_dir / 'metrics.md'}", flush=True)
+    return int(manifest["state"] != "complete")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

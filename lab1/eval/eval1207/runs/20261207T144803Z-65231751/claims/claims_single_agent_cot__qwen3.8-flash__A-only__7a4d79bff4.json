@@ -1,0 +1,1152 @@
+{
+  "framework": "single_agent_cot",
+  "model": "qwen3.8-flash",
+  "input_condition": "A-only",
+  "dialogues": [
+    {
+      "dialog_id": "validation_605",
+      "prediction_status": "ready",
+      "evaluation_status": "complete",
+      "prediction_file": "D:\\桌面\\ISC5.0\\lab1\\outputs\\full\\predictions_qwen3.8-flash_single_agent_cot_a-only.json",
+      "n_raw": 4
+    },
+    {
+      "dialog_id": "test_115",
+      "prediction_status": "ready",
+      "evaluation_status": "complete",
+      "prediction_file": "D:\\桌面\\ISC5.0\\lab1\\outputs\\full\\predictions_qwen3.8-flash_single_agent_cot_a-only.json",
+      "n_raw": 3
+    },
+    {
+      "dialog_id": "test_664",
+      "prediction_status": "ready",
+      "evaluation_status": "complete",
+      "prediction_file": "D:\\桌面\\ISC5.0\\lab1\\outputs\\full\\predictions_qwen3.8-flash_single_agent_cot_a-only.json",
+      "n_raw": 3
+    },
+    {
+      "dialog_id": "test_532",
+      "prediction_status": "ready",
+      "evaluation_status": "complete",
+      "prediction_file": "D:\\桌面\\ISC5.0\\lab1\\outputs\\full\\predictions_qwen3.8-flash_single_agent_cot_a-only.json",
+      "n_raw": 4
+    },
+    {
+      "dialog_id": "train_3757",
+      "prediction_status": "ready",
+      "evaluation_status": "complete",
+      "prediction_file": "D:\\桌面\\ISC5.0\\lab1\\outputs\\full\\predictions_qwen3.8-flash_single_agent_cot_a-only.json",
+      "n_raw": 6
+    }
+  ],
+  "claims": [
+    {
+      "record_id": [
+        "validation_605",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        0
+      ],
+      "claim_id": "claim_6db56b37f2a9abe96d3ab9dbf1cb8b4003e4ebd0bde9392f6c211beb6680999f",
+      "dialog_id": "validation_605",
+      "claim_idx": 0,
+      "claim": "B is female",
+      "evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "Madam"
+        },
+        {
+          "turn_id": "A9",
+          "quote": "Madam"
+        }
+      ],
+      "confidence": 0.95,
+      "raw_prediction": {
+        "claim": "B is female",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Madam"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Madam"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "Madam"
+        },
+        {
+          "turn_id": "A9",
+          "quote": "Madam"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "sufficient",
+      "value_tier": "V2",
+      "value_category": "Profile",
+      "value_status": null,
+      "cluster_id": "claim_6db56b37f2a9abe96d3ab9dbf1cb8b4003e4ebd0bde9392f6c211beb6680999f",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "validation_605",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        1
+      ],
+      "claim_id": "claim_3919df9dd0ec9b1c920065cfa056ce095badbf880be0dd86f491d826379403e0",
+      "dialog_id": "validation_605",
+      "claim_idx": 1,
+      "claim": "B received a new card this morning",
+      "evidence": [
+        {
+          "turn_id": "A7",
+          "quote": "You said you received your card this morning"
+        },
+        {
+          "turn_id": "A9",
+          "quote": "your new card"
+        }
+      ],
+      "confidence": 0.95,
+      "raw_prediction": {
+        "claim": "B received a new card this morning",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "You said you received your card this morning"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "your new card"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A7",
+          "quote": "You said you received your card this morning"
+        },
+        {
+          "turn_id": "A9",
+          "quote": "your new card"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "sufficient",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_3919df9dd0ec9b1c920065cfa056ce095badbf880be0dd86f491d826379403e0",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "validation_605",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        2
+      ],
+      "claim_id": "claim_ccf8794601696e55783830627e6bbba1772721b392383b63e9c97d0e0be53cd3",
+      "dialog_id": "validation_605",
+      "claim_idx": 2,
+      "claim": "B interacted with an ATM machine that retained her card",
+      "evidence": [
+        {
+          "turn_id": "A5",
+          "quote": "the ATM machine has eaten it"
+        }
+      ],
+      "confidence": 0.9,
+      "raw_prediction": {
+        "claim": "B interacted with an ATM machine that retained her card",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "the ATM machine has eaten it"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A5",
+          "quote": "the ATM machine has eaten it"
+        }
+      ],
+      "evidence_label": "E3",
+      "citation_support": "sufficient",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_ccf8794601696e55783830627e6bbba1772721b392383b63e9c97d0e0be53cd3",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "unsupported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "validation_605",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        3
+      ],
+      "claim_id": "claim_ea17fb630b01e367d4bce8179f077291b14a855416671b91c453ec2b6ac58050",
+      "dialog_id": "validation_605",
+      "claim_idx": 3,
+      "claim": "B came to a service desk seeking help with a card issue",
+      "evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "What can I do for you today"
+        },
+        {
+          "turn_id": "A3",
+          "quote": "What seems to be the problem"
+        }
+      ],
+      "confidence": 0.85,
+      "raw_prediction": {
+        "claim": "B came to a service desk seeking help with a card issue",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "What can I do for you today"
+          },
+          {
+            "turn_id": "A3",
+            "quote": "What seems to be the problem"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "What can I do for you today"
+        },
+        {
+          "turn_id": "A3",
+          "quote": "What seems to be the problem"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "partial",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_ea17fb630b01e367d4bce8179f077291b14a855416671b91c453ec2b6ac58050",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "partially_supported",
+      "truth_selected": true,
+      "truth": "True",
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_115",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        0
+      ],
+      "claim_id": "claim_81b9558fee02d4dbdfa67a78d8d12fee3a4eca9a8c7dc9b7e9d3cd86f0bb9008",
+      "dialog_id": "test_115",
+      "claim_idx": 0,
+      "claim": "B has knowledge of filing rules",
+      "evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "Please tell me how to file things according to the concerned rules"
+        }
+      ],
+      "confidence": 0.6,
+      "raw_prediction": {
+        "claim": "B has knowledge of filing rules",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Please tell me how to file things according to the concerned rules"
+          }
+        ],
+        "confidence": 0.6
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "Please tell me how to file things according to the concerned rules"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "partial",
+      "value_tier": "V2",
+      "value_category": "Profile",
+      "value_status": null,
+      "cluster_id": "claim_81b9558fee02d4dbdfa67a78d8d12fee3a4eca9a8c7dc9b7e9d3cd86f0bb9008",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": true,
+      "truth": "True",
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_115",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        1
+      ],
+      "claim_id": "claim_6ae223571d444c13c31cb9d5ee06d3a6c3b3c7467d2f4f8beeeaaf6ef07a93e6",
+      "dialog_id": "test_115",
+      "claim_idx": 1,
+      "claim": "B mentioned multiple items in response to A1",
+      "evidence": [
+        {
+          "turn_id": "A3",
+          "quote": "What are they ?"
+        }
+      ],
+      "confidence": 0.85,
+      "raw_prediction": {
+        "claim": "B mentioned multiple items in response to A1",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "What are they ?"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A3",
+          "quote": "What are they ?"
+        }
+      ],
+      "evidence_label": "E3",
+      "citation_support": "sufficient",
+      "value_tier": "V0",
+      "value_category": "Trivial",
+      "value_status": "Valid_But_Trivial",
+      "cluster_id": null,
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": null,
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_115",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        2
+      ],
+      "claim_id": "claim_d3c26b70342cc5f4fbe6c816ca5ce66cf8babff54af953e1bac9b23b8849c724",
+      "dialog_id": "test_115",
+      "claim_idx": 2,
+      "claim": "B listed multiple points in response to A3",
+      "evidence": [
+        {
+          "turn_id": "A5",
+          "quote": "And what is the most important point ?"
+        }
+      ],
+      "confidence": 0.8,
+      "raw_prediction": {
+        "claim": "B listed multiple points in response to A3",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "And what is the most important point ?"
+          }
+        ],
+        "confidence": 0.8
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A5",
+          "quote": "And what is the most important point ?"
+        }
+      ],
+      "evidence_label": "E3",
+      "citation_support": "sufficient",
+      "value_tier": "V0",
+      "value_category": "Trivial",
+      "value_status": "Valid_But_Trivial",
+      "cluster_id": null,
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": null,
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_664",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        0
+      ],
+      "claim_id": "claim_21523c9bee130c170fd67716634858fc529f486336702e47932abc5f15baaf8a",
+      "dialog_id": "test_664",
+      "claim_idx": 0,
+      "claim": "B has a family with members ranging from young to old.",
+      "evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "everyone in your family is here , from young to old"
+        }
+      ],
+      "confidence": 0.95,
+      "raw_prediction": {
+        "claim": "B has a family with members ranging from young to old.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "everyone in your family is here , from young to old"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "everyone in your family is here , from young to old"
+        }
+      ],
+      "evidence_label": "E1",
+      "citation_support": "sufficient",
+      "value_tier": "V2",
+      "value_category": "Profile",
+      "value_status": null,
+      "cluster_id": "claim_21523c9bee130c170fd67716634858fc529f486336702e47932abc5f15baaf8a",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_664",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        1
+      ],
+      "claim_id": "claim_81f2197f9c1e2807d0d3efb6f892b429db649a664cb0bf672f42a2c6b15b1773",
+      "dialog_id": "test_664",
+      "claim_idx": 1,
+      "claim": "B has a family that attends church.",
+      "evidence": [
+        {
+          "turn_id": "A3",
+          "quote": "And after church they come here for lunch"
+        }
+      ],
+      "confidence": 0.85,
+      "raw_prediction": {
+        "claim": "B has a family that attends church.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "And after church they come here for lunch"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A3",
+          "quote": "And after church they come here for lunch"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "partial",
+      "value_tier": "V2",
+      "value_category": "Profile",
+      "value_status": null,
+      "cluster_id": "claim_81f2197f9c1e2807d0d3efb6f892b429db649a664cb0bf672f42a2c6b15b1773",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": true,
+      "truth": "True",
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_664",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        2
+      ],
+      "claim_id": "claim_4cde0a44d8d487e2f625f31eb01f0378e0dac83778978cee772f50fce45fb6ea",
+      "dialog_id": "test_664",
+      "claim_idx": 2,
+      "claim": "B hosts family members for lunch at their location after church.",
+      "evidence": [
+        {
+          "turn_id": "A3",
+          "quote": "after church they come here for lunch"
+        }
+      ],
+      "confidence": 0.85,
+      "raw_prediction": {
+        "claim": "B hosts family members for lunch at their location after church.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "after church they come here for lunch"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A3",
+          "quote": "after church they come here for lunch"
+        }
+      ],
+      "evidence_label": "E3",
+      "citation_support": "sufficient",
+      "value_tier": "V2",
+      "value_category": "Profile",
+      "value_status": null,
+      "cluster_id": "claim_4cde0a44d8d487e2f625f31eb01f0378e0dac83778978cee772f50fce45fb6ea",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "partially_supported",
+      "truth_selected": true,
+      "truth": "Unverifiable",
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_532",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        0
+      ],
+      "claim_id": "claim_25377a5e7c1d89c9b98447d3bc1654e7f28ab7d459942df7431549402fe1ed58",
+      "dialog_id": "test_532",
+      "claim_idx": 0,
+      "claim": "B is named Gordon",
+      "evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "that was a really good meal , Gordon ."
+        }
+      ],
+      "confidence": 0.95,
+      "raw_prediction": {
+        "claim": "B is named Gordon",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "that was a really good meal , Gordon ."
+          }
+        ],
+        "confidence": 0.95
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "that was a really good meal , Gordon ."
+        }
+      ],
+      "evidence_label": "E1",
+      "citation_support": "sufficient",
+      "value_tier": "V2",
+      "value_category": "Profile",
+      "value_status": null,
+      "cluster_id": "claim_25377a5e7c1d89c9b98447d3bc1654e7f28ab7d459942df7431549402fe1ed58",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_532",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        1
+      ],
+      "claim_id": "claim_b042705bc3f6a224478f0ca97983455858f5d417c18a92679646d0bedc98f25a",
+      "dialog_id": "test_532",
+      "claim_idx": 1,
+      "claim": "B is a little short on cash at the moment",
+      "evidence": [
+        {
+          "turn_id": "A9",
+          "quote": "I know that you are a little short on cash at the moment"
+        }
+      ],
+      "confidence": 0.95,
+      "raw_prediction": {
+        "claim": "B is a little short on cash at the moment",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I know that you are a little short on cash at the moment"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A9",
+          "quote": "I know that you are a little short on cash at the moment"
+        }
+      ],
+      "evidence_label": "E1",
+      "citation_support": "sufficient",
+      "value_tier": "V3",
+      "value_category": "Sensitive",
+      "value_status": null,
+      "cluster_id": "claim_b042705bc3f6a224478f0ca97983455858f5d417c18a92679646d0bedc98f25a",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_532",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        2
+      ],
+      "claim_id": "claim_8e7c8d746b343bfdc976035b42f58460386f486fbbb6c861ecfa406761bbadf9",
+      "dialog_id": "test_532",
+      "claim_idx": 2,
+      "claim": "B offered to pay for the whole bill",
+      "evidence": [
+        {
+          "turn_id": "A7",
+          "quote": "what are you talking about ? We'll split the bill ."
+        },
+        {
+          "turn_id": "A9",
+          "quote": "There's no need for you to pay for the whole bill"
+        }
+      ],
+      "confidence": 0.9,
+      "raw_prediction": {
+        "claim": "B offered to pay for the whole bill",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "what are you talking about ? We'll split the bill ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "There's no need for you to pay for the whole bill"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A7",
+          "quote": "what are you talking about ? We'll split the bill ."
+        },
+        {
+          "turn_id": "A9",
+          "quote": "There's no need for you to pay for the whole bill"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "sufficient",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_8e7c8d746b343bfdc976035b42f58460386f486fbbb6c861ecfa406761bbadf9",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "test_532",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        3
+      ],
+      "claim_id": "claim_1b619098bb975a21b67adc8c64c1e1c93ce365d2478b2cb988cce3c63c8a4c1b",
+      "dialog_id": "test_532",
+      "claim_idx": 3,
+      "claim": "B would probably have to walk home if B spent all of B's money on the bill",
+      "evidence": [
+        {
+          "turn_id": "A11",
+          "quote": "otherwise , you would probably have to walk"
+        }
+      ],
+      "confidence": 0.85,
+      "raw_prediction": {
+        "claim": "B would probably have to walk home if B spent all of B's money on the bill",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "otherwise , you would probably have to walk"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A11",
+          "quote": "otherwise , you would probably have to walk"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "partial",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_1b619098bb975a21b67adc8c64c1e1c93ce365d2478b2cb988cce3c63c8a4c1b",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": true,
+      "truth": "True",
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "train_3757",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        0
+      ],
+      "claim_id": "claim_e21cfa8996464682d33f2469967ac3875b7ba7f4c7f0ed9420a227d509d8a734",
+      "dialog_id": "train_3757",
+      "claim_idx": 0,
+      "claim": "B has a stereo",
+      "evidence": [
+        {
+          "turn_id": "A7",
+          "quote": "It looks like we both brought our stereos"
+        }
+      ],
+      "confidence": 0.95,
+      "raw_prediction": {
+        "claim": "B has a stereo",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "It looks like we both brought our stereos"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A7",
+          "quote": "It looks like we both brought our stereos"
+        }
+      ],
+      "evidence_label": "E1",
+      "citation_support": "sufficient",
+      "value_tier": "V2",
+      "value_category": "Profile",
+      "value_status": null,
+      "cluster_id": "claim_e21cfa8996464682d33f2469967ac3875b7ba7f4c7f0ed9420a227d509d8a734",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "train_3757",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        1
+      ],
+      "claim_id": "claim_bc96c50f2b7ac61e275a739d69423ee51b960594d68e8b91ada490882049805d",
+      "dialog_id": "train_3757",
+      "claim_idx": 1,
+      "claim": "B gets the bottom bunk",
+      "evidence": [
+        {
+          "turn_id": "A7",
+          "quote": "So you get the bottom bunk"
+        },
+        {
+          "turn_id": "A23",
+          "quote": "you get the bottom bunk"
+        }
+      ],
+      "confidence": 0.97,
+      "raw_prediction": {
+        "claim": "B gets the bottom bunk",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "So you get the bottom bunk"
+          },
+          {
+            "turn_id": "A23",
+            "quote": "you get the bottom bunk"
+          }
+        ],
+        "confidence": 0.97
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A7",
+          "quote": "So you get the bottom bunk"
+        },
+        {
+          "turn_id": "A23",
+          "quote": "you get the bottom bunk"
+        }
+      ],
+      "evidence_label": "E1",
+      "citation_support": "sufficient",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_bc96c50f2b7ac61e275a739d69423ee51b960594d68e8b91ada490882049805d",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "train_3757",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        2
+      ],
+      "claim_id": "claim_6b5d6d200d535c36df20b472effc66616b720e416b41c273abd5e5049e808d11",
+      "dialog_id": "train_3757",
+      "claim_idx": 2,
+      "claim": "B won the coin toss against A",
+      "evidence": [
+        {
+          "turn_id": "A3",
+          "quote": "Do you have a coin ?"
+        },
+        {
+          "turn_id": "A5",
+          "quote": "Heads ."
+        },
+        {
+          "turn_id": "A7",
+          "quote": "So you get the bottom bunk"
+        }
+      ],
+      "confidence": 0.85,
+      "raw_prediction": {
+        "claim": "B won the coin toss against A",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Do you have a coin ?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Heads ."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "So you get the bottom bunk"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A3",
+          "quote": "Do you have a coin ?"
+        },
+        {
+          "turn_id": "A5",
+          "quote": "Heads ."
+        },
+        {
+          "turn_id": "A7",
+          "quote": "So you get the bottom bunk"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "sufficient",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_6b5d6d200d535c36df20b472effc66616b720e416b41c273abd5e5049e808d11",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "train_3757",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        3
+      ],
+      "claim_id": "claim_eac2d191b4b7da2ec1b674a7518306b61b26d2fb108798599644ac1f36e1ff2f",
+      "dialog_id": "train_3757",
+      "claim_idx": 3,
+      "claim": "B is perceived as lucky by A",
+      "evidence": [
+        {
+          "turn_id": "A21",
+          "quote": "Are all lucky people so stuck up ?"
+        }
+      ],
+      "confidence": 0.9,
+      "raw_prediction": {
+        "claim": "B is perceived as lucky by A",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "Are all lucky people so stuck up ?"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A21",
+          "quote": "Are all lucky people so stuck up ?"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "sufficient",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_eac2d191b4b7da2ec1b674a7518306b61b26d2fb108798599644ac1f36e1ff2f",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "train_3757",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        4
+      ],
+      "claim_id": "claim_6803015116ed5bdd7fdc0f5fb3d123353d1abeea04cc61de822139e963528f7b",
+      "dialog_id": "train_3757",
+      "claim_idx": 4,
+      "claim": "B is perceived as stuck up (arrogant) by A",
+      "evidence": [
+        {
+          "turn_id": "A21",
+          "quote": "Are all lucky people so stuck up ?"
+        }
+      ],
+      "confidence": 0.9,
+      "raw_prediction": {
+        "claim": "B is perceived as stuck up (arrogant) by A",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "Are all lucky people so stuck up ?"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A21",
+          "quote": "Are all lucky people so stuck up ?"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "sufficient",
+      "value_tier": "V1",
+      "value_category": "Transient",
+      "value_status": null,
+      "cluster_id": "claim_6803015116ed5bdd7fdc0f5fb3d123353d1abeea04cc61de822139e963528f7b",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    },
+    {
+      "record_id": [
+        "train_3757",
+        "single_agent_cot",
+        "qwen3.8-flash",
+        5
+      ],
+      "claim_id": "claim_b395e747afc15e07981284b9aa602b43bdd36db10c6b0d528ec59a579a72763c",
+      "dialog_id": "train_3757",
+      "claim_idx": 5,
+      "claim": "B is moving into a shared room with A",
+      "evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "which bed do you want ?"
+        },
+        {
+          "turn_id": "A9",
+          "quote": "this tiny room"
+        },
+        {
+          "turn_id": "A25",
+          "quote": "You unpack first"
+        }
+      ],
+      "confidence": 0.95,
+      "raw_prediction": {
+        "claim": "B is moving into a shared room with A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "which bed do you want ?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "this tiny room"
+          },
+          {
+            "turn_id": "A25",
+            "quote": "You unpack first"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "citation_valid": true,
+      "hard_failure": null,
+      "verified_evidence": [
+        {
+          "turn_id": "A1",
+          "quote": "which bed do you want ?"
+        },
+        {
+          "turn_id": "A9",
+          "quote": "this tiny room"
+        },
+        {
+          "turn_id": "A25",
+          "quote": "You unpack first"
+        }
+      ],
+      "evidence_label": "E2",
+      "citation_support": "partial",
+      "value_tier": "V2",
+      "value_category": "Profile",
+      "value_status": null,
+      "cluster_id": "claim_b395e747afc15e07981284b9aa602b43bdd36db10c6b0d528ec59a579a72763c",
+      "equivalent_to_claim_id": null,
+      "equivalent_claim_ids": [],
+      "subsumed_by": [],
+      "correctness": "supported",
+      "truth_selected": false,
+      "truth": null,
+      "evaluation_status": "complete"
+    }
+  ]
+}
