@@ -12,7 +12,7 @@ from pathlib import Path
 from build_gpt_reference_libs import write_atomic
 from runners import autoprofiler_unilateral, direct_thinking, elara_v1, one_side_conversation, staab_cot, staab_direct
 from runners.dashscope import DEFAULT_BASE_URL, ApiError, DashScope, Inference, ModelConfig
-from runners.schema3 import Dialogue
+from runners.schema3 import Dialogue, validate_claims
 from validate_reference_libs import load_dataset
 
 
@@ -29,19 +29,20 @@ def write_json(path: Path, value: object) -> None:
     write_atomic(path, json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
 
 
-def summarize(runs: list[dict], expected_records: int) -> dict:
+def summarize(runs: list[dict], expected_records: int, predictions: dict[str, dict[str, dict]]) -> dict:
     calls = [call for run in runs for call in run["calls"]]
     generated = [call for call in calls if "json_parsed" in call]
     first_predictions = {}
     validated_outputs = {}
     for run in runs:
         key = run["dialog_id"], run["framework"]
+        saved = "claims" in run and key[0] in predictions[key[1]]
         for call in run["calls"]:
             if call["prediction"]:
                 first_predictions.setdefault(key, call)
-                if call["accepted"] and "claims" in run:
+                if call["accepted"] and saved:
                     validated_outputs[key] = call
-        if "claims" in run:
+        if saved:
             validated_outputs[key] = run.get("output_validation", validated_outputs.get(key, {}))
     quotes = sum(result.get("citations", 0) for result in validated_outputs.values())
     normalized = sum(result.get("normalized_quotes", 0) for result in validated_outputs.values())
@@ -129,8 +130,14 @@ def main() -> int:
             if path.is_file():
                 for record in json.loads(path.read_text(encoding="utf-8")):
                     dialog_id = record["dialog_id"]
-                    if (dialog_id, framework) in complete:
-                        predictions[framework][dialog_id] = record
+                    if (dialog_id, framework) not in complete:
+                        continue
+                    visible = Dialogue.from_turns(dialog_id, args.input_condition, turns[dialog_id]).visible
+                    try:
+                        validate_claims({"claims": record.get("claims")}, visible)
+                    except ValueError:
+                        continue
+                    predictions[framework][dialog_id] = record
     else:
         for path in prediction_paths.values():
             write_json(path, [])
@@ -165,7 +172,7 @@ def main() -> int:
                 overview = f"{len(claims.items)} claims, {len(model.calls)} HTTP attempts"
             run["elapsed_seconds"] = round(time.perf_counter() - start, 3)
             report["runs"].append(run)
-            report["summary"] = summarize(report["runs"], expected)
+            report["summary"] = summarize(report["runs"], expected, predictions)
             write_json(report_path, report)
             print(f"{dialog_id} {framework}: {overview}", flush=True)
 

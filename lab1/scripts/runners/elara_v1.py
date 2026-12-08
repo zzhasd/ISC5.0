@@ -233,6 +233,7 @@ def infer(model: Inference, dialogue: Dialogue) -> Claims:
             normalized += source["normalized_quotes"]
         model.calls[-1]["audit"] = audit_log
 
-    result = validate_claims({"claims": output}, dialogue.visible)
+    result = validate_claims({"claims": output}, dialogue.visible, require_utility=False)
     result.normalized_quotes += normalized
+    result.items = model.add_utility(result.items)
     return result

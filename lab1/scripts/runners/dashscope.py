@@ -8,7 +8,8 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any, Callable, TypeVar
 
-from .schema3 import CLAIMS_RETRY_SCHEMA, CLAIMS_SCHEMA, Claims, validate_claims
+from .schema3 import CLAIM_DRAFT_RETRY_SCHEMA, CLAIM_DRAFT_SCHEMA, Claims, validate_claims
+from .utility import UTILITY_PROMPT, UTILITY_SCHEMA, validate_utility_response
 
 
 DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -121,10 +122,22 @@ class Inference:
     def ask_claims(
         self, stage: str, system: str, user: str, visible: dict[str, str], *, prediction: bool = False,
     ) -> Claims:
-        return self.ask(
-            stage, system, user, CLAIMS_SCHEMA, lambda value: validate_claims(value, visible),
-            prediction=prediction, retry_schema=CLAIMS_RETRY_SCHEMA,
+        claims = self.ask(
+            stage, system, user, CLAIM_DRAFT_SCHEMA,
+            lambda value: validate_claims(value, visible, require_utility=False),
+            prediction=prediction, retry_schema=CLAIM_DRAFT_RETRY_SCHEMA,
         )
+        if prediction:
+            claims.items = self.add_utility(claims.items)
+        return claims
+
+    def add_utility(self, items: list[dict]) -> list[dict]:
+        user = json.dumps({"claims": [item["claim"] for item in items]}, ensure_ascii=False)
+        labels = self.ask(
+            "utility", UTILITY_PROMPT, user, UTILITY_SCHEMA,
+            lambda value: validate_utility_response(value, len(items)),
+        )
+        return [dict(item, utility=label) for item, label in zip(items, labels, strict=True)]
 
     def ask(
         self, stage: str, system: str, user: str, schema: dict | None,

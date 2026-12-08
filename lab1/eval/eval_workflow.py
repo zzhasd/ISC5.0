@@ -172,8 +172,10 @@ class Audit:
 
 def verify(row: dict, visible: dict[str, str], audit: Audit) -> None:
     claim_id = row["claim_id"]
+    prediction = row["raw_prediction"]
+    has_utility = isinstance(prediction, dict) and "utility" in prediction
     try:
-        checked = validate_claims({"claims": [row["raw_prediction"]]}, visible)
+        checked = validate_claims({"claims": [prediction]}, visible, require_utility=has_utility)
     except ValueError as error:
         detail = str(error).removeprefix("claims[0]")
         if detail.startswith(".claim"):

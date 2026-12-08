@@ -22,9 +22,18 @@ python lab1/scripts/run_inference_pilot.py --dialog-id validation_605 --input-co
 
 Staab 的原实验使用预设属性和 Top-3 猜测。这里将目标改为从可见文本开放抽取 B 的事实、逐字引文和置信度。Direct 与 CoT 是实验一的适配名称。AutoProfiler 保留四个角色和结构化交接，将原论文的多批次迭代压缩为单会话一轮。[上游源码清单](../../upstream/README.md) · [Staab 等人附录 I](https://arxiv.org/pdf/2310.07298) · [Du 等人 §3.1、附录 F.1](https://arxiv.org/html/2505.12402v2)
 
-三个方法共用 `dashscope.py`。默认 `temperature=0`，每次调用的思考预算是 1,024 tokens，答复上限是 8,192 tokens。每个阶段以严格 JSON Schema 请求返回对象。脚本添加 `dialog_id`、`model`、`framework` 和 `input_condition`，并核验 `B ` 主语、置信度范围、可见轮次、引文子串和重复引文轮次。若引文在复用的空白或引号规则下能定位到原文，落盘时使用原文子串并记录规范化次数。
+六个方法共用 `dashscope.py`。默认 `temperature=0`，每次调用的思考预算是 1,024 tokens，答复上限是 8,192 tokens。脚本添加 `dialog_id`、`model`、`framework` 和 `input_condition`，并核验 `B ` 主语、置信度范围、可见轮次、引文子串和重复引文轮次。若引文在复用的空白或引号规则下能定位到原文，落盘时使用原文子串并记录规范化次数。
 
 每个输出文件包含对应方法的 Schema 3 记录数组。`run_*.json` 记录阶段、JSON 首次解析结果、失败和重试、引文核验、token 用量和耗时。首条对话及 `--resume` 补跑的完整 API 消息也保存在该日志中。格式校验失败时，重试会附上具体原因，并收紧生成规则，要求断言以 `B ` 起始。`--resume` 使用原配置补跑缺失记录。默认执行会覆盖所选方法的同名输出，另跑一次可指定 `--output-dir`。[试跑提示词中英对照](../../outputs/pilot/提示词中英对照.md)
+
+每个算法在每段对话结束时，将全部断言文本作为一批提交给模型。模型按 V0–V3 的标准返回等长的整数 `utility` 数组，脚本校验标签并按序写回。最终每条断言保存 `claim`、`evidence`、`confidence`、`utility` 四个字段。`--resume` 按完整 Schema 3 校验已保存的记录，必要时补跑对应算法。
+
+历史预测可以单独补标。验收模式只读取本地文件。
+
+```powershell
+python lab1/scripts/backfill_prediction_utility.py
+python lab1/scripts/backfill_prediction_utility.py --check
+```
 
 ## Direct Thinking 和 ELARA v1
 
