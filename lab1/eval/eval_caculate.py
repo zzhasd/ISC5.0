@@ -20,6 +20,13 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parent / "eval1207"
 IDENTITY = ("framework", "model", "input_condition")
 COUNTED_TIERS = VALUE_TIERS[1:]
 WEIGHTS = {"1/2/4": (1, 2, 4), "1/2/3": (1, 2, 3), "1/3/9": (1, 3, 9)}
+TOP_K = (1, 3, 5)
+UTILITY_WEIGHTS = (0, 1, 2, 4)
+CORE_HEADERS = [
+    "算法", "对话数", "原始断言", "有据率", "审结簇", "完整支持", "部分支持", "未获支持",
+    "GP_cand", "NVP", "UVY", "VWY", "HVY", "V3 产出", "对话命中", "V3 命中",
+]
+TOP_K_HEADERS = [*CORE_HEADERS[:2], "入选断言", "严格有据率", *CORE_HEADERS[4:]]
 OUTCOMES = {
     "hard_failure": "硬核验失败",
     "evidence_gate": "有据性门控拦截",
@@ -196,6 +203,40 @@ def score_cohort(by_dialogue: dict[str, list[dict]], ids: list[str], *, include_
         "diagnostic_counts": diagnostics,
         "diagnostic_rates": {key: ratio(num, n_raw) for key, num in diagnostics.items()},
         "per_dialogue": details,
+    }
+
+
+def selected_claims(rows: list[dict], k: int) -> list[dict]:
+    def priority(row: dict) -> float:
+        raw = row["raw_prediction"]
+        if not isinstance(raw, dict):
+            return -1.0
+        confidence, utility = raw.get("confidence"), raw.get("utility")
+        if (type(confidence) not in (int, float) or not 0 <= confidence <= 1
+                or type(utility) is not int or not 0 <= utility < len(UTILITY_WEIGHTS)):
+            return -1.0
+        return confidence * UTILITY_WEIGHTS[utility]
+
+    ordered = sorted(rows, key=lambda row: row["claim_idx"])
+    selected = sorted(ordered, key=priority, reverse=True)[:k]
+    # The first retained equivalent claim represents its cluster if the original
+    # representative falls outside the slice.
+    retained = [row.copy() for row in sorted(selected, key=lambda row: row["claim_idx"])]
+    representatives = {}
+    for row in retained:
+        if row["cluster_id"] is not None:
+            representatives.setdefault(row["cluster_id"], row["claim_id"])
+    for row in retained:
+        if row["cluster_id"] is not None:
+            row["cluster_id"] = representatives[row["cluster_id"]]
+            row["subsumed_by"] = [representatives[key] for key in row["subsumed_by"] if key in representatives]
+    return retained
+
+
+def score_top_k(by_dialogue: dict[str, list[dict]], ids: list[str]) -> dict[str, dict]:
+    return {
+        str(k): score_cohort({did: selected_claims(by_dialogue[did], k) for did in ids}, ids)
+        for k in TOP_K
     }
 
 
@@ -474,6 +515,7 @@ def collect_metrics(run_dir: Path) -> dict:
             "registered_n_raw": len(doc["claims"]),
             "dialogue_status": list(statuses.values()),
             "strict": strict, "include_partial": partial, "citation": citation, "calibration": calibration,
+            "top_k": score_top_k(by_dialogue, complete_ids),
             "cost": {
                 "own_coverage": cost_metrics(covered, strict, logs),
                 "shared": cost_metrics(shared_cost_ids, strict, logs), "per_dialogue": logs,
@@ -667,31 +709,45 @@ def table(headers: list[str], rows: list[list]) -> str:
     return "\n".join([render(headers), render(["---"] * len(headers)), *(render(row) for row in rows)])
 
 
+def unit_name(unit: dict, framework_counts: Counter[str]) -> str:
+    if framework_counts[unit["framework"]] == 1:
+        return unit["framework"]
+    return " / ".join(unit[field] for field in IDENTITY)
+
+
+def core_metric_row(name: str, score: dict) -> list:
+    return [
+        name, score["d"], score["n_raw"], percent(score["evidence_eligible_rate"]), score["cluster_count"],
+        *(percent(score["cluster_correctness_rates"][key]) for key in CORRECTNESS_LABELS),
+        percent(score["gp_cand"]), percent(score["nvp"]),
+        *(number(score[key]) for key in ("uvy", "vwy", "hvy", "v3_yield")),
+        percent(score["dialogue_hit_rate"]), percent(score["v3_hit_rate"]),
+    ]
+
+
 def render_report(data: dict) -> str:
     units = data["units"]
     shared = data["common_complete_dialog_ids"]
     framework_counts = Counter(unit["framework"] for unit in units)
 
     def name(unit: dict) -> str:
-        if framework_counts[unit["framework"]] == 1:
-            return unit["framework"]
-        return " / ".join(unit[field] for field in IDENTITY)
+        return unit_name(unit, framework_counts)
 
     def main_rows(mode: str) -> list[list]:
-        rows = []
-        for unit in units:
-            score = unit[mode]
-            rates = score["cluster_correctness_rates"]
-            rows.append([
-                name(unit), score["d"], score["n_raw"], percent(score["evidence_eligible_rate"]), score["cluster_count"],
-                *(percent(rates[key]) for key in CORRECTNESS_LABELS), percent(score["gp_cand"]), percent(score["nvp"]),
-                *(number(score[key]) for key in ("uvy", "vwy", "hvy", "v3_yield")),
-                percent(score["dialogue_hit_rate"]), percent(score["v3_hit_rate"]),
-            ])
-        return rows
+        return [core_metric_row(name(unit), unit[mode]) for unit in units]
 
-    headers = ["算法", "对话数", "原始断言", "有据率", "审结簇", "完整支持", "部分支持", "未获支持", "GP_cand",
-               "NVP", "UVY", "VWY", "HVY", "V3 产出", "对话命中", "V3 命中"]
+    top_k_sections = [
+        "### 每段对话的 Top K 核心指标",
+        "在每段内按预测置信度乘以预测效用权重降序取 Top K。V0 至 V3 权重依次为 0、1、2、4，同分沿用原顺序。"
+        "置信度或效用缺失或无效的断言排在最后，按原始顺序排列。",
+    ]
+    for k in TOP_K:
+        ranked = [(name(unit), unit["top_k"][str(k)]) for unit in units]
+        ranked.sort(key=lambda entry: entry[1]["weighted_total"], reverse=True)
+        top_k_sections.extend([
+            f"#### Top {k}",
+            table(TOP_K_HEADERS, [core_metric_row(label, score) for label, score in ranked]),
+        ])
     judged_units = "、".join(sorted({unit["model"] + " / " + unit["input_condition"] for unit in units}))
     parts = [
         "# 单侧对话直评",
@@ -701,7 +757,8 @@ def render_report(data: dict) -> str:
         f"所有算法均完成评价的对话有 {len(shared)} 段。"
         + (" 计分样本为 " + "、".join(f"`{did}`" for did in shared) + "。" if shared else ""),
         "## 6.2 核心指标",
-        table(headers, main_rows("strict")),
+        table(CORE_HEADERS, main_rows("strict")),
+        *top_k_sections,
         "## 6.3 流程损耗与引文质量",
         table(["算法", *OUTCOMES.values()], [
             [name(unit), *(
@@ -745,7 +802,7 @@ def render_report(data: dict) -> str:
         ]),
         "## 6.5 引文消融与一致性",
         "消融将 E1/E2 加部分引文纳入计分，并优先使用簇内引文充分的断言。",
-        table(headers, main_rows("include_partial")),
+        table(CORE_HEADERS, main_rows("include_partial")),
     ]
     for mode, title in (("strict", "主口径"), ("include_partial", "引文消融")):
         sensitivity_data = data["weight_sensitivity"][mode]

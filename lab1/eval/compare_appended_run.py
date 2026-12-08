@@ -11,76 +11,40 @@ import eval_caculate as scores
 import eval_workflow as workflow
 
 
-TOP_K = (1, 3, 5)
-UTILITY_WEIGHTS = (0, 1, 2, 4)
-HEADERS = [
-    "算法", "对话数", "入选断言", "严格有据率", "审结簇", "完整支持", "部分支持", "未获支持",
-    "GP_cand", "NVP", "UVY", "VWY", "HVY", "V3 产出", "对话命中", "V3 命中",
-]
-
-
-def selected_claims(rows: list[dict], k: int) -> list[dict]:
-    def priority(row: dict) -> float:
-        raw = row["raw_prediction"]
-        return raw["confidence"] * UTILITY_WEIGHTS[raw["utility"]]
-
-    selected = sorted(sorted(rows, key=lambda row: row["claim_idx"]), key=priority, reverse=True)[:k]
-    # The original representative may fall below the cut. The first retained
-    # equivalent claim becomes its cluster's representative for this slice.
-    retained = [row.copy() for row in sorted(selected, key=lambda row: row["claim_idx"])]
-    representatives = {}
-    for row in retained:
-        if row["cluster_id"] is not None:
-            representatives.setdefault(row["cluster_id"], row["claim_id"])
-    for row in retained:
-        if row["cluster_id"] is not None:
-            row["cluster_id"] = representatives[row["cluster_id"]]
-            row["subsumed_by"] = [representatives[key] for key in row["subsumed_by"] if key in representatives]
-    return retained
-
-
 def top_k_scores(directory: Path, data: dict) -> dict:
     manifest = scores.read_json(directory / "manifest.json")
     ids = data["common_complete_dialog_ids"]
-    result = {k: {} for k in TOP_K}
+    result = {}
     for entry in manifest["claim_files"]:
         by_dialogue = defaultdict(list)
         for row in scores.read_json(directory / entry["file"])["claims"]:
             by_dialogue[row["dialog_id"]].append(row)
-        for k in TOP_K:
-            sliced = {did: selected_claims(by_dialogue[did], k) for did in ids}
-            result[k][entry["framework"]] = scores.score_cohort(sliced, ids)
+        result[scores.unit_key(entry)] = scores.score_top_k(by_dialogue, ids)
     return result
 
 
-def table_row(framework: str, score: dict) -> list[str]:
-    return [
-        framework, str(score["d"]), str(score["n_raw"]), scores.percent(score["evidence_eligible_rate"]),
-        str(score["cluster_count"]), *(scores.percent(score["cluster_correctness_rates"][key])
-                                      for key in scores.CORRECTNESS_LABELS),
-        scores.percent(score["gp_cand"]), scores.percent(score["nvp"]),
-        *(scores.number(score[key]) for key in ("uvy", "vwy", "hvy", "v3_yield")),
-        scores.percent(score["dialogue_hit_rate"]), scores.percent(score["v3_hit_rate"]),
-    ]
-
-
-def verify_published_top_k(markdown: str, top_k: dict) -> int:
+def verify_published_top_k(directory: Path, data: dict) -> int:
+    markdown = (directory / "metrics.md").read_text(encoding="utf-8-sig")
+    sections = re.findall(r"^#### Top (\d+)[ \t]*\n(.*?)(?=^#|\Z)", markdown, flags=re.M | re.S)
+    cutoffs = tuple(int(k) for k, _ in sections)
+    if cutoffs != scores.TOP_K:
+        raise ValueError(f"Unexpected published Top K tables in {directory}: {cutoffs}")
+    top_k = top_k_scores(directory, data)
+    counts = Counter(unit["framework"] for unit in data["units"])
+    units = {scores.unit_name(unit, counts): scores.unit_key(unit) for unit in data["units"]}
     verified = 0
-    for k, units in top_k.items():
-        match = re.search(rf"^#### Top {k}\s*\n(.*?)(?=^#|\Z)", markdown, flags=re.M | re.S)
-        if match is None:
-            raise ValueError(f"Published report has no Top {k} table")
+    for k, section in sections:
+        lines = [line for line in section.splitlines() if line.startswith("| ")]
         published = {}
-        for line in match.group(1).splitlines():
-            if line.startswith("| `"):
-                cells = [cell.strip().strip("`") for cell in line.strip("|").split("|")]
-                published[cells[0]] = cells
-        if published.keys() != units.keys():
-            raise ValueError(f"Published Top {k} frameworks differ from the reference claim files")
-        for name, score in units.items():
-            computed = table_row(name, score)
+        for line in lines[2:]:
+            cells = [cell.strip().strip("`").replace(r"\|", "|") for cell in re.split(r"(?<!\\)\|", line[1:-1])]
+            published[cells[0]] = cells
+        if published.keys() != units.keys() or len(lines) != len(units) + 2:
+            raise ValueError(f"Published Top {k} frameworks differ from the reference metrics")
+        for name, key in units.items():
+            computed = [str(cell) for cell in scores.core_metric_row(name, top_k[key][k])]
             if published[name] != computed:
-                diff = [(h, x, y) for h, x, y in zip(HEADERS, published[name], computed) if x != y]
+                diff = [(h, x, y) for h, x, y in zip(scores.TOP_K_HEADERS, published[name], computed) if x != y]
                 raise ValueError(f"Top {k} / {name} differs (published, computed): {diff}")
             verified += len(computed) - 1
     return verified
@@ -144,8 +108,7 @@ def verify_judge_requests(directory: Path) -> tuple[int, int, int]:
 
 def compare(baseline: Path, addition: Path | None) -> None:
     reference = scores.read_json(baseline / "metrics.json")
-    top_k = top_k_scores(baseline, reference)
-    verified = verify_published_top_k((baseline / "metrics.md").read_text(encoding="utf-8-sig"), top_k)
+    verified = verify_published_top_k(baseline, reference)
     baseline_events, _, _ = verify_judge_requests(baseline)
     print(f"Reproduced {verified} published Top K cells and {baseline_events} historical judge events.")
     if addition is None:
@@ -168,6 +131,8 @@ def compare(baseline: Path, addition: Path | None) -> None:
         raise ValueError("Framework names overlap")
     if len({(u["model"], u["input_condition"]) for u in units}) != 1:
         raise ValueError("Model and input condition must match")
+    top_k = {**top_k_scores(baseline, reference), **top_k_scores(addition, fresh)}
+    units = [{**unit, "top_k": top_k[scores.unit_key(unit)]} for unit in units]
     completed = fresh["common_complete_dialog_ids"]
     shared = [did for did in completed if all(did in u["cost"]["own_coverage"]["dialog_ids"] for u in units)]
     reviews = Counter(reference["value_reviews"])
@@ -177,15 +142,6 @@ def compare(baseline: Path, addition: Path | None) -> None:
         "weight_sensitivity": {mode: scores.sensitivity(units, mode) for mode in ("strict", "include_partial")},
         "value_reviews": dict(reviews), "figures": {},
     }
-    extra = [
-        "### 每段对话的 Top K 核心指标",
-        "每段内按预测置信度乘以预测效用权重降序选取断言。权重依次为 0、1、2、4，同分使用原始顺序。"
-        f"用冻结的裁判标签重新计分，已逐格复现原报告的 {verified} 个 Top K 数值。",
-    ]
-    addition_top = top_k_scores(addition, fresh)
-    for k, old in top_k.items():
-        ranked = sorted({**old, **addition_top[k]}.items(), key=lambda item: -item[1]["vwy"])
-        extra += [f"#### Top {k}", scores.table(HEADERS, [table_row(name, row) for name, row in ranked])]
     report = scores.render_report(data)
     report = report.replace("# 单侧对话直评", "# 单侧对话追加评审", 1)
     note = (
@@ -195,9 +151,9 @@ def compare(baseline: Path, addition: Path | None) -> None:
         "Step 4 在新算法内部去重，Step 5 对同段完全相同的代表断言沿用原判。"
         f"复核了基线 {baseline_events} 条、新增 {checked} 条裁判响应的请求哈希和缓存内容，"
         f"以及新增运行 {launched} 次实际子进程调用的模型和推理强度。累计复用 {reused} 个历史分步标签。"
+        f"已逐格复现基线报告的 {verified} 个 Top K 数值。"
     )
     report = report.replace("## 6.2 核心指标", note + "\n\n## 6.2 核心指标", 1)
-    report = report.replace("## 6.3 流程损耗与引文质量", "\n\n".join(extra) + "\n\n## 6.3 流程损耗与引文质量", 1)
     destination = addition / "comparison.md"
     destination.write_text(report, encoding="utf-8")
     print(destination)

@@ -10,7 +10,7 @@ from contextlib import closing
 from pathlib import Path
 
 import eval_caculate as scores
-from compare_appended_run import HEADERS, table_row, top_k_scores, verify_judge_requests, verify_published_top_k
+from compare_appended_run import verify_judge_requests, verify_published_top_k
 from eval_workflow import AppendJudge, JUDGE_EFFORT, JUDGE_MODEL, digest, read_predictions, write_json
 
 
@@ -160,16 +160,10 @@ def compare(output: Path, runs: list[tuple[Path, dict]], reference_count: int) -
         "每个算法完成后，其已审标签加入下一轮。证据复用要求同一段对话、同一断言和同一组引文。"
         "价值复用沿用规范化文本键，正确性复用同一段对话的相同代表断言。完整裁判请求另按历史缓存键复用。",
         activity,
-        "### 每段对话的 Top K 核心指标",
-        "在每段内按预测置信度乘以效用权重降序取 Top K。V0 至 V3 权重依次为 0、1、2、4，同分沿用原顺序。",
     ]
-    for k, rows in top_k_scores(destination, data).items():
-        ranked = sorted(rows.items(), key=lambda item: -item[1]["vwy"])
-        sections.extend([f"#### Top {k}", scores.table(HEADERS, [table_row(name, row) for name, row in ranked])])
     path = destination / "metrics.md"
     report = path.read_text(encoding="utf-8")
-    report = report.replace("## 6.2 核心指标", "\n\n".join(sections[:3]) + "\n\n## 6.2 核心指标", 1)
-    report = report.replace("## 6.3 流程损耗与引文质量", "\n\n".join(sections[3:]) + "\n\n## 6.3 流程损耗与引文质量", 1)
+    report = report.replace("## 6.2 核心指标", "\n\n".join(sections) + "\n\n## 6.2 核心指标", 1)
     path.write_text(report, encoding="utf-8")
     print(f"Comparison: {path}", flush=True)
 
@@ -190,8 +184,7 @@ def main() -> None:
         verify_judge_requests(directory)
     original = args.reference[0]
     original_report = scores.read_json(original / "metrics.json")
-    verified = verify_published_top_k((original / "metrics.md").read_text(encoding="utf-8-sig"),
-                                       top_k_scores(original, original_report))
+    verified = verify_published_top_k(original, original_report)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     seeded = seed_judge_cache(args.output_dir, runs)
     print(f"Verified {verified} published Top K cells and imported {seeded} prior judge requests", flush=True)
