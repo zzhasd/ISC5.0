@@ -293,7 +293,7 @@ class CodexJudge:
         instructions = (self.workdir / f"{stage}.txt").as_posix()
         return [
             self.executable, "-a", "never", "exec", "-m", JUDGE_MODEL,
-            "-c", f'model_reasoning_effort="{JUDGE_EFFORT}"',
+            "-c", f'model_reasoning_effort="{self.args.judge_effort}"',
             "-c", f"model_instructions_file={json.dumps(instructions)}",
             "-c", 'web_search="disabled"', "--disable", "shell_tool", "--disable", "apps",
             "--disable", "plugins", "--disable", "multi_agent", "--disable", "multi_agent_v2",
@@ -301,11 +301,14 @@ class CodexJudge:
             "--json", "--color", "never", "--output-schema", str(self.workdir / f"{stage}.json"), "-",
         ]
 
-    async def invoke(self, stage: str, payload: dict) -> tuple[dict, dict | None]:
+    async def invoke(self, stage: str, payload: dict, request_key: str, attempt: int) -> tuple[dict, dict | None]:
+        command = self.command(stage)
         child = await asyncio.create_subprocess_exec(
-            *self.command(stage), cwd=self.workdir, stdin=asyncio.subprocess.PIPE,
+            *command, cwd=self.workdir, stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
         )
+        if self.args.append_from:
+            self.audit(stage, "cli_started", request_key=request_key, attempt=attempt, argv=command)
         try:
             stdout, stderr = await asyncio.wait_for(
                 child.communicate(canonical(payload).encode("utf-8")), self.args.timeout,
@@ -334,7 +337,7 @@ class CodexJudge:
             async with self.slots:
                 started = time.monotonic()
                 try:
-                    answer, usage = await self.invoke(stage, payload)
+                    answer, usage = await self.invoke(stage, payload, key, attempt)
                 except (OSError, RuntimeError, ValueError) as error:
                     self.audit(
                         stage, "retry" if attempt < self.args.attempts else "judge_failed",
@@ -363,7 +366,7 @@ class CodexJudge:
         rubric = RUBRICS[stage]
         if payload.keys() != rubric.input_fields:
             raise ValueError(f"Unexpected fields in {stage} judge input")
-        key = digest([JUDGE_MODEL, JUDGE_EFFORT, ROLE, rubric.instructions, rubric.schema, payload])
+        key = digest([JUDGE_MODEL, self.args.judge_effort, ROLE, rubric.instructions, rubric.schema, payload])
         cached = self.cache.execute("SELECT response FROM answers WHERE request_key = ?", (key,)).fetchone()
         if cached is not None:
             answer = json.loads(cached[0])
@@ -385,6 +388,69 @@ class CodexJudge:
 
 def pool_key(claim: str) -> str:
     return "".join(char for char in claim if not char.isspace() and not unicodedata.category(char).startswith("P"))
+
+
+class AppendJudge:
+    """Extend the historical dialogue pools while keeping earlier adjudications frozen."""
+
+    fields = {
+        "evidence": ("results", "claim_ids_by_position"),
+        "value": ("value_tiers", "claim_ids"),
+        "correctness": ("correctness", "cluster_ids_by_position"),
+    }
+
+    def __init__(self, upstream: CodexJudge, directory: Path, manifest: dict):
+        self.upstream = upstream
+        self.reference = manifest["run_id"]
+        self.labels = {stage: {} for stage in self.fields}
+        for item in manifest["claim_files"]:
+            doc = json.loads((directory / item["file"]).read_text(encoding="utf-8-sig"))
+            for row in doc["claims"]:
+                did, claim = row["dialog_id"], row["claim"]
+                if row["evidence_label"]:
+                    entry = {"claim": claim, "evidence": row["verified_evidence"]}
+                    grade = {k: row[k] for k in ("evidence_label", "citation_support")}
+                    self.store("evidence", did, entry, grade)
+                if row["value_tier"]:
+                    self.store("value", did, claim, row["value_tier"])
+                if row["correctness"] and row["cluster_id"] == row["claim_id"]:
+                    self.store("correctness", did, claim, row["correctness"])
+
+    @staticmethod
+    def key(stage: str, item: object) -> str:
+        if stage == "value":
+            return pool_key(item)
+        return canonical(item)
+
+    def store(self, stage: str, did: str, item: object, label: object) -> None:
+        key = (did, self.key(stage, item))
+        if self.labels[stage].setdefault(key, label) != label:
+            raise ValueError(f"Conflicting frozen {stage} labels in dialogue {did}")
+
+    async def ask(self, stage: str, payload: dict, **context) -> dict | None:
+        if stage not in self.fields:
+            return await self.upstream.ask(stage, payload, **context)
+        did = context["dialog_id"]
+        labels = [self.labels[stage].get((did, self.key(stage, item))) for item in payload["claims"]]
+        known = [i for i, label in enumerate(labels) if label is not None]
+        if not known:
+            return await self.upstream.ask(stage, payload, **context)
+        response_field, id_field = self.fields[stage]
+        self.upstream.audit(stage, "frozen_reuse", dialog_id=did, reference_run=self.reference,
+                            **{id_field: [context[id_field][i] for i in known]},
+                            response={response_field: [labels[i] for i in known]})
+        unknown = [i for i, label in enumerate(labels) if label is None]
+        if unknown:
+            subset = {**payload, "claims": [payload["claims"][i] for i in unknown]}
+            subset_context = {**context, id_field: [context[id_field][i] for i in unknown]}
+            answer = await self.upstream.ask(stage, subset, **subset_context)
+            if answer is None:
+                return None
+            for i, label in zip(unknown, answer[response_field], strict=True):
+                labels[i] = label
+        response = {response_field: labels}
+        check_response(stage, payload, response)
+        return response
 
 
 async def assess_evidence(dialog_id: str, rows: list[dict], transcript: str, judge: CodexJudge, audit: Audit) -> None:
@@ -582,6 +648,10 @@ async def review_value_inversions(
             rows = pooled[key]
             if all(row["value_tier"] == tier for row in rows):
                 continue
+            if isinstance(judge, AppendJudge) and key in judge.labels["value"]:
+                audit("4", "frozen_value_retained", dialog_id=key[0], value_tier=rows[0]["value_tier"],
+                      proposed_tier=tier, claim_ids=[row["claim_id"] for row in rows])
+                continue
             audit("4", "value_tier_revised", dialog_id=key[0], previous=rows[0]["value_tier"],
                   value_tier=tier, claim_ids=[row["claim_id"] for row in rows])
             for row in rows:
@@ -703,6 +773,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--predictions-dir", type=Path, default=DEFAULT_PREDICTIONS)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--append-from", type=Path,
+                        help="Completed baseline run to extend using its judge effort and frozen exact matches.")
     parser.add_argument("--input-condition", choices=("A-only", "Null-A"), default="A-only")
     pick = parser.add_mutually_exclusive_group()
     pick.add_argument("--pilot", action="store_true", help="Select the five original inference pilot dialogues.")
@@ -730,6 +802,21 @@ def main() -> int:
         if not ids or set(ids) - turns.keys():
             raise ValueError(f"No dialogue selected or unknown dialogue IDs: {sorted(set(ids) - turns.keys())}")
         groups = read_predictions(args.predictions_dir.resolve(), ids, args.input_condition)
+        args.judge_effort = JUDGE_EFFORT
+        reference = None
+        if args.append_from:
+            reference = json.loads((args.append_from / "manifest.json").read_text(encoding="utf-8-sig"))
+            judge_config = reference["judge"]
+            if (reference["state"] != "complete" or reference["dialog_ids"] != ids
+                    or reference["input_condition"] != args.input_condition
+                    or Path(reference["dataset"]).resolve() != args.dataset.resolve()
+                    or judge_config["model"] != JUDGE_MODEL or judge_config["backend"] != "codex_cli"
+                    or judge_config["temperature"] is not None):
+                raise ValueError("Append evaluation must match the completed reference cohort and judge.")
+            units = {(r["framework"], r["model"], r["input_condition"]) for r in reference["claim_files"]}
+            if units.intersection(groups):
+                raise ValueError("Append evaluation must contain only new algorithms or models.")
+            args.judge_effort = judge_config["reasoning_effort"]
     except (OSError, ValueError) as error:
         print(str(error), file=sys.stderr)
         return 2
@@ -742,13 +829,16 @@ def main() -> int:
     audit = Audit(audit_path)
     manifest = {
         "schema_version": 1, "run_id": run_id, "started_at": stamp(), "state": "running",
-        "judge": {"backend": "codex_cli", "model": JUDGE_MODEL, "reasoning_effort": JUDGE_EFFORT,
+        "judge": {"backend": "codex_cli", "model": JUDGE_MODEL, "reasoning_effort": args.judge_effort,
                   "temperature": None},
         "dataset": str(args.dataset.resolve()), "predictions_dir": str(args.predictions_dir.resolve()),
         "input_condition": args.input_condition, "dialog_ids": ids, "pilot": args.pilot,
         "cost_dirs": [str(path.resolve()) for path in (args.cost_dir or DEFAULT_COST_DIRS)],
         "events": audit_path.name,
     }
+    if reference:
+        manifest["append_from"] = str(args.append_from.resolve())
+        manifest["reference_run_id"] = reference["run_id"]
     write_json(run_dir / "manifest.json", manifest)
     count = 0
     for unit, batches in groups.items():
@@ -770,10 +860,12 @@ def main() -> int:
             cache = sqlite3.connect(output / "judge_cache.sqlite3")
             try:
                 judge = CodexJudge(executable, Path(temporary), cache, args, audit)
+                if reference:
+                    judge = AppendJudge(judge, args.append_from, reference)
                 manifest.update(asyncio.run(run_stages(args, groups, turns, ids, judge, audit)))
             finally:
                 cache.close()
-    except (OSError, RuntimeError, sqlite3.Error, subprocess.TimeoutExpired) as error:
+    except (OSError, ValueError, RuntimeError, sqlite3.Error, subprocess.TimeoutExpired) as error:
         audit("workflow", "failed", error=str(error))
         print(str(error), file=sys.stderr)
         manifest["error"] = str(error)

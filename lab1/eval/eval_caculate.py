@@ -291,7 +291,8 @@ def token_usage(call: dict) -> int | None:
 
 
 def cost_detail(attempts: list[dict], source: Path) -> dict:
-    calls_complete = all(isinstance(attempt.get("calls"), list) for attempt in attempts)
+    calls_complete = all(isinstance(attempt.get("calls"), list) and not attempt.get("recovered_prediction")
+                         for attempt in attempts)
     calls = [call for attempt in attempts if isinstance(attempt.get("calls"), list) for call in attempt["calls"]]
     token_counts = [token_usage(call) for call in calls]
     missing_usage = token_counts.count(None)
