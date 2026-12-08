@@ -13,7 +13,8 @@ from pathlib import Path
 
 from build_gpt_reference_libs import write_atomic
 from runners import (
-    autoprofiler_unilateral, direct_thinking, elara_v1, evidence_panel, one_side_conversation, staab_cot, staab_direct,
+    ELARA_v2, autoprofiler_unilateral, direct_thinking, elara_v1, evidence_panel, one_side_conversation,
+    scope_ma, staab_cot, staab_direct,
 )
 from runners.dashscope import DEFAULT_BASE_URL, ApiError, DashScope, Inference, ModelConfig
 from runners.schema3 import Dialogue, validate_claims
@@ -24,7 +25,7 @@ LAB = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = LAB.parent / "data" / "dailydialog100.jsonl"
 PILOT_IDS = ("validation_605", "test_115", "test_664", "test_532", "train_3757")
 BASELINES = (staab_direct, staab_cot, autoprofiler_unilateral)
-ADDITIONAL = (direct_thinking, elara_v1, evidence_panel)
+ADDITIONAL = (direct_thinking, elara_v1, evidence_panel, ELARA_v2, scope_ma)
 FRAMEWORKS = {runner.FRAMEWORK: runner.infer for runner in (*BASELINES, one_side_conversation, *ADDITIONAL)}
 A_ONLY_WITHOUT_SUFFIX = {runner.FRAMEWORK for runner in (one_side_conversation, *ADDITIONAL)}
 
@@ -58,6 +59,8 @@ def infer_record(client: DashScope, dialogue: Dialogue, framework: str, capture_
         }
         run["claims"] = len(claims.items)
         run["output_validation"] = {"citations": claims.citations, "normalized_quotes": claims.normalized_quotes}
+    if hasattr(model, "framework_audit"):
+        run["framework_audit"] = model.framework_audit
     run["elapsed_seconds"] = round(time.perf_counter() - start, 3)
     return run, record
 

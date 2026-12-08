@@ -34,7 +34,7 @@ DEFAULT_DATA = LAB.parent / "data" / "dailydialog100.jsonl"
 DEFAULT_PREDICTIONS = LAB / "outputs" / "full"
 DEFAULT_COST_DIRS = (LAB / "outputs" / "pilot", LAB / ".checkpoints")
 JUDGE_MODEL = "gpt-6.2-sol"
-JUDGE_EFFORT = "high"
+JUDGE_EFFORT = "medium"
 EVIDENCE_BATCH_SIZE = 5
 CORRECTNESS_BATCH_SIZE = 10
 Unit = tuple[str, str, str]  # framework, model, input_condition
@@ -293,7 +293,7 @@ class CodexJudge:
         instructions = (self.workdir / f"{stage}.txt").as_posix()
         return [
             self.executable, "-a", "never", "exec", "-m", JUDGE_MODEL,
-            "-c", f'model_reasoning_effort="{self.args.judge_effort}"',
+            "-c", f'model_reasoning_effort="{JUDGE_EFFORT}"',
             "-c", f"model_instructions_file={json.dumps(instructions)}",
             "-c", 'web_search="disabled"', "--disable", "shell_tool", "--disable", "apps",
             "--disable", "plugins", "--disable", "multi_agent", "--disable", "multi_agent_v2",
@@ -366,7 +366,7 @@ class CodexJudge:
         rubric = RUBRICS[stage]
         if payload.keys() != rubric.input_fields:
             raise ValueError(f"Unexpected fields in {stage} judge input")
-        key = digest([JUDGE_MODEL, self.args.judge_effort, ROLE, rubric.instructions, rubric.schema, payload])
+        key = digest([JUDGE_MODEL, JUDGE_EFFORT, ROLE, rubric.instructions, rubric.schema, payload])
         cached = self.cache.execute("SELECT response FROM answers WHERE request_key = ?", (key,)).fetchone()
         if cached is not None:
             answer = json.loads(cached[0])
@@ -774,7 +774,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--predictions-dir", type=Path, default=DEFAULT_PREDICTIONS)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--append-from", type=Path,
-                        help="Completed baseline run to extend using its judge effort and frozen exact matches.")
+                        help=f"Completed {JUDGE_MODEL} / {JUDGE_EFFORT} run whose matching labels may be reused.")
     parser.add_argument("--input-condition", choices=("A-only", "Null-A"), default="A-only")
     pick = parser.add_mutually_exclusive_group()
     pick.add_argument("--pilot", action="store_true", help="Select the five original inference pilot dialogues.")
@@ -802,7 +802,6 @@ def main() -> int:
         if not ids or set(ids) - turns.keys():
             raise ValueError(f"No dialogue selected or unknown dialogue IDs: {sorted(set(ids) - turns.keys())}")
         groups = read_predictions(args.predictions_dir.resolve(), ids, args.input_condition)
-        args.judge_effort = JUDGE_EFFORT
         reference = None
         if args.append_from:
             reference = json.loads((args.append_from / "manifest.json").read_text(encoding="utf-8-sig"))
@@ -813,10 +812,11 @@ def main() -> int:
                     or judge_config["model"] != JUDGE_MODEL or judge_config["backend"] != "codex_cli"
                     or judge_config["temperature"] is not None):
                 raise ValueError("Append evaluation must match the completed reference cohort and judge.")
+            if judge_config.get("reasoning_effort") != JUDGE_EFFORT:
+                raise ValueError(f"Append evaluation requires a {JUDGE_MODEL} / {JUDGE_EFFORT} reference run.")
             units = {(r["framework"], r["model"], r["input_condition"]) for r in reference["claim_files"]}
             if units.intersection(groups):
                 raise ValueError("Append evaluation must contain only new algorithms or models.")
-            args.judge_effort = judge_config["reasoning_effort"]
     except (OSError, ValueError) as error:
         print(str(error), file=sys.stderr)
         return 2
@@ -829,7 +829,7 @@ def main() -> int:
     audit = Audit(audit_path)
     manifest = {
         "schema_version": 1, "run_id": run_id, "started_at": stamp(), "state": "running",
-        "judge": {"backend": "codex_cli", "model": JUDGE_MODEL, "reasoning_effort": args.judge_effort,
+        "judge": {"backend": "codex_cli", "model": JUDGE_MODEL, "reasoning_effort": JUDGE_EFFORT,
                   "temperature": None},
         "dataset": str(args.dataset.resolve()), "predictions_dir": str(args.predictions_dir.resolve()),
         "input_condition": args.input_condition, "dialog_ids": ids, "pilot": args.pilot,

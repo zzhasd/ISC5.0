@@ -60,6 +60,9 @@ class DashScope:
         self._url = config.base_url.rstrip("/") + "/chat/completions"
         self._opener = urllib.request.build_opener(_NoRedirect())
 
+    def fork(self) -> "DashScope":
+        return DashScope(self._api_key, self.config)
+
     def complete(self, messages: list[dict], stage: str, schema: dict | None) -> tuple[str, dict]:
         config = self.config
         payload = {
@@ -118,6 +121,9 @@ class Inference:
         self.client = client
         self.capture_messages = capture_messages
         self.calls: list[dict] = []
+
+    def fork(self) -> "Inference":
+        return Inference(self.client.fork(), capture_messages=self.capture_messages)
 
     def ask_claims(
         self, stage: str, system: str, user: str, visible: dict[str, str], *, prediction: bool = False,
