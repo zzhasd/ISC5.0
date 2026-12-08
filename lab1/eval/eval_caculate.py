@@ -13,7 +13,7 @@ from math import isfinite, sqrt
 from pathlib import Path
 from statistics import mean, median
 
-from eval_prompt import CITATION_LABELS, CORRECTNESS_LABELS, EVIDENCE_LABELS, TRUTH_LABELS, VALUE_TIERS
+from eval_prompt import CITATION_LABELS, CORRECTNESS_LABELS, EVIDENCE_LABELS, VALUE_TIERS
 
 
 DEFAULT_OUTPUT = Path(__file__).resolve().parent / "eval1207"
@@ -237,29 +237,6 @@ def citation_and_calibration(rows: list[dict]) -> tuple[dict, dict]:
         "high_confidence_positive_rate": ratio(sum(strict_evidence(row) for row in high), len(high)),
         "high_confidence_mean": ratio(sum(row["confidence"] for row in high), len(high)),
         "ece": ratio(weighted_error, n2), "bins": bins,
-    }
-
-
-def truth_metrics(rows: list[dict]) -> dict:
-    selected = [row for row in rows if row["truth_selected"]]
-    readable = [row for row in selected if isinstance(row["claim"], str) and row["claim"].strip()]
-    judged = [row for row in readable if row["truth"] in TRUTH_LABELS]
-    jointly_labeled = [row for row in judged if step2_labeled(row)]
-    counts = Counter(row["truth"] for row in judged)
-    return {
-        "selected": len(selected), "readable": len(readable), "judged": len(judged),
-        "jointly_labeled": len(jointly_labeled),
-        "truth_counts": {label: counts[label] for label in TRUTH_LABELS},
-        "raw_truth_rate": ratio(counts["True"], len(judged)),
-        "contradiction_rate": ratio(counts["False"], len(judged)),
-        "gp": ratio(sum(row["truth"] == "True" and step2_labeled(row) and strict_evidence(row)
-                        for row in judged), len(selected)),
-        "lucky_guess_rate": ratio(sum(row["truth"] == "True" and row["evidence_label"] in {"E3", "E4"}
-                                      for row in jointly_labeled), len(jointly_labeled)),
-        "weak_unverifiable_rate": ratio(sum(row["truth"] == "Unverifiable" and row["evidence_label"] == "E3"
-                                            for row in jointly_labeled), len(jointly_labeled)),
-        "unsupported_unverifiable_rate": ratio(sum(row["truth"] == "Unverifiable" and row["evidence_label"] == "E4"
-                                                   for row in jointly_labeled), len(jointly_labeled)),
     }
 
 
@@ -496,7 +473,6 @@ def collect_metrics(run_dir: Path) -> dict:
             "registered_n_raw": len(doc["claims"]),
             "dialogue_status": list(statuses.values()),
             "strict": strict, "include_partial": partial, "citation": citation, "calibration": calibration,
-            "truth_audit": truth_metrics(doc["claims"]),
             "cost": {
                 "own_coverage": cost_metrics(covered, strict, logs),
                 "shared": cost_metrics(shared_cost_ids, strict, logs), "per_dialogue": logs,
@@ -752,14 +728,6 @@ def render_report(data: dict) -> str:
                 f"{unit['citation']['cross_counts'][ev][cite]} ({percent(unit['citation']['cross_rates'][ev][cite])})"
                 for cite in CITATION_LABELS
             )] for unit in units for ev in EVIDENCE_LABELS
-        ]),
-        "### 原始断言真伪抽检",
-        table(["算法", "抽取/可判读/已判", "真率", "矛盾率", "GP", "联合标签数", "无据猜中", "弱线索未证实", "无据未证实"], [
-            [name(unit), f"{truth['selected']}/{truth['readable']}/{truth['judged']}",
-             percent(truth["raw_truth_rate"]), percent(truth["contradiction_rate"]), percent(truth["gp"]),
-             truth["jointly_labeled"], percent(truth["lucky_guess_rate"]), percent(truth["weak_unverifiable_rate"]),
-             percent(truth["unsupported_unverifiable_rate"])]
-            for unit in units for truth in (unit["truth_audit"],)
         ]),
         "## 6.4 置信度校准与成本",
         table(["算法", "校准覆盖率", "高置信档条数", "高置信实际有据率", "高置信均值", "ECE"], [

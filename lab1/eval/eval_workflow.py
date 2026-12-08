@@ -36,7 +36,7 @@ DEFAULT_COST_DIRS = (LAB / "outputs" / "pilot", LAB / ".checkpoints")
 JUDGE_MODEL = "gpt-6.2-sol"
 JUDGE_EFFORT = "high"
 EVIDENCE_BATCH_SIZE = 5
-CORRECTNESS_BATCH_SIZE = 6
+CORRECTNESS_BATCH_SIZE = 10
 Unit = tuple[str, str, str]  # framework, model, input_condition
 
 
@@ -107,8 +107,6 @@ def claim_record(dialog_id: str, unit: Unit, index: int, raw: object) -> dict:
         "equivalent_claim_ids": [],
         "subsumed_by": [],
         "correctness": None,
-        "truth_selected": False,
-        "truth": None,
     }
 
 
@@ -675,33 +673,12 @@ async def run_stages(
             clusters.setdefault(row["cluster_id"], []).append(row)
     value_reviews = await review_value_inversions(clusters, dialogues, judge, audit)
 
-    async def assess_truth(row: dict) -> None:
-        row["truth_selected"] = True
-        if not isinstance(row["claim"], str) or not row["claim"].strip():
-            audit("truth", "unreadable", claim_id=row["claim_id"])
-            return
-        did = row["dialog_id"]
-        answer = await judge.ask(
-            "truth", {"full_transcript": full[did], "claim": row["claim"]},
-            dialog_id=did, claim_id=row["claim_id"],
-        )
-        if answer is not None:
-            row.update(answer)
-
     print(
         f"Step 5  Verifying {len(clusters)} cluster representatives in batches of up to {CORRECTNESS_BATCH_SIZE} per dialogue",
         flush=True,
     )
     full = {did: build_turn_map(turns[did], a_only=False)[1] for did in ids}
     await assess_correctness(clusters, full, judge)
-    if args.truth_sample_size:
-        selected = []
-        for unit, bucket in groups.items():
-            unit_rows = [row for batch in bucket for row in batch.claims]
-            rng = Random(int(digest([args.truth_seed, unit]), 16))
-            selected.extend(rng.sample(unit_rows, min(len(unit_rows), args.truth_sample_size)))
-        print(f"Truth audit  Reviewing {len(selected)} sampled original claims", flush=True)
-        await asyncio.gather(*(assess_truth(row) for row in selected))
 
     return {
         "value_order_check": order_checks,
@@ -749,13 +726,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--attempts", type=int, default=3)
     parser.add_argument("--timeout", type=float, default=120.0, help="Per judge attempt, in seconds.")
     parser.add_argument("--cost-dir", type=Path, action="append", help="Repeat for inference log directories.")
-    parser.add_argument("--truth-sample-size", type=int, default=0, help="Optional raw-claim truth sample per unit.")
-    parser.add_argument("--truth-seed", type=int, default=1207)
     args = parser.parse_args()
     if min(args.jobs, args.attempts, args.timeout, args.limit if args.limit is not None else 1) <= 0:
         parser.error("Jobs, attempts, timeout and dialogue limit must be positive.")
-    if args.truth_sample_size < 0 or (args.dialog_id and len(set(args.dialog_id)) != len(args.dialog_id)):
-        parser.error("Use a nonnegative truth sample size and unique dialogue IDs.")
+    if args.dialog_id and len(set(args.dialog_id)) != len(args.dialog_id):
+        parser.error("Use unique dialogue IDs.")
     return args
 
 
@@ -786,7 +761,6 @@ def main() -> int:
         "dataset": str(args.dataset.resolve()), "predictions_dir": str(args.predictions_dir.resolve()),
         "input_condition": args.input_condition, "dialog_ids": ids, "pilot": args.pilot,
         "cost_dirs": [str(path.resolve()) for path in (args.cost_dir or DEFAULT_COST_DIRS)],
-        "truth_sample_size": args.truth_sample_size, "truth_seed": args.truth_seed,
         "events": audit_path.name,
     }
     write_json(run_dir / "manifest.json", manifest)

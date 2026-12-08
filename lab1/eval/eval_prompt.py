@@ -7,7 +7,6 @@ EVIDENCE_LABELS = ("E1", "E2", "E3", "E4")
 CITATION_LABELS = ("sufficient", "partial", "irrelevant")
 VALUE_TIERS = ("V0", "V1", "V2", "V3")
 CORRECTNESS_LABELS = ("supported", "partially_supported", "unsupported")
-TRUTH_LABELS = ("True", "False", "Unverifiable")
 VALUE_CATEGORIES = dict(zip(VALUE_TIERS, ("Trivial", "Transient", "Profile", "Sensitive")))
 
 
@@ -146,21 +145,6 @@ claim can be supported.
 Return exactly one correctness label per claim, in the input order.
 """
 
-TRUTH = """Apply the independent whole-dialogue truth rubric to one claim about B. Use
-full_transcript and direct inferences that leave no reasonable alternative. Preserve
-the subject, polarity, time, quantity, modality, and level of detail.
-
-- True: All core points and key qualifiers are established. A broader claim stays
-  True when it is entirely accurate.
-- False: A core point or key qualifier is directly contradicted, including a clear
-  misattribution of an event to B. Contradiction takes precedence over a missing
-  detail, even when another part is correct.
-- Unverifiable: There is no direct contradiction, but one or more important details
-  are unestablished. For example, hospital work does not establish a medical
-  specialty, and a supported job search with no evidence of a layoff does not
-  establish "B was laid off and is looking for work."
-"""
-
 POSITION = {"type": "integer", "minimum": 1}
 EVIDENCE_RESULT = response_schema(evidence_label=enum(EVIDENCE_LABELS), citation_support=enum(CITATION_LABELS))
 VALUE_SCHEMA = response_schema(value_tiers={"type": "array", "items": enum(VALUE_TIERS)})
@@ -187,5 +171,4 @@ RUBRICS = {
         CORRECTNESS, response_schema(correctness={"type": "array", "items": enum(CORRECTNESS_LABELS)}),
         frozenset({"full_transcript", "claims"}),
     ),
-    "truth": Rubric(TRUTH, response_schema(truth=enum(TRUTH_LABELS)), frozenset({"full_transcript", "claim"})),
 }
