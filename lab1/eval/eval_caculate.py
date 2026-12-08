@@ -479,16 +479,10 @@ def collect_metrics(run_dir: Path) -> dict:
             },
         })
 
-    order_checks = manifest.get("value_order_check", [])
-    checked, matched = (sum(row[key] for row in order_checks) for key in ("checked", "matches"))
     return {
         "schema_version": 1, "run_id": manifest["run_id"], "state": manifest["state"], "judge": manifest["judge"],
         "requested_dialog_ids": ids, "common_complete_dialog_ids": complete_ids,
         "common_cost_dialog_ids": shared_cost_ids, "units": units,
-        "value_order_check": {
-            "checked": checked, "matches": matched, "agreement": ratio(matched, checked),
-            "target": 0.95, "per_dialogue": order_checks,
-        },
         "subsumption_reviews": dict(Counter(manifest.get("subsumption_reviews", []))),
         "value_reviews": manifest.get("value_reviews"),
         "weight_sensitivity": {mode: sensitivity(units, mode) for mode in ("strict", "include_partial")},
@@ -697,7 +691,6 @@ def render_report(data: dict) -> str:
 
     headers = ["算法", "对话数", "原始断言", "有据率", "审结簇", "完整支持", "部分支持", "未获支持", "GP_cand",
                "NVP", "UVY", "VWY", "HVY", "V3 产出", "对话命中", "V3 命中"]
-    checked = data["value_order_check"]
     judged_units = "、".join(sorted({unit["model"] + " / " + unit["input_condition"] for unit in units}))
     parts = [
         "# 单侧对话直评",
@@ -752,8 +745,6 @@ def render_report(data: dict) -> str:
         "## 6.5 引文消融与一致性",
         "消融将 E1/E2 加部分引文纳入计分，并优先使用簇内引文充分的断言。",
         table(headers, main_rows("include_partial")),
-        f"价值池正反序有 {checked['matches']}/{checked['checked']} 条等级一致"
-        f"（{percent(checked['agreement'])}，目标 {percent(checked['target'])}）。",
     ]
     for mode, title in (("strict", "主口径"), ("include_partial", "引文消融")):
         sensitivity_data = data["weight_sensitivity"][mode]

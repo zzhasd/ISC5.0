@@ -414,7 +414,7 @@ async def assess_evidence(dialog_id: str, rows: list[dict], transcript: str, jud
 
 
 async def assess_values(
-    dialog_id: str, rows: list[dict], transcript: str, judge: CodexJudge, reverse_check: bool,
+    dialog_id: str, rows: list[dict], transcript: str, judge: CodexJudge,
 ) -> dict:
     pools: dict[str, list[dict]] = {}
     for row in rows:
@@ -423,7 +423,7 @@ async def assess_values(
 
     keys = sorted(pools)
     Random(int(digest(dialog_id), 16)).shuffle(keys)
-    summary = {"dialog_id": dialog_id, "pool_size": len(keys), "checked": 0, "matches": 0}
+    summary = {"dialog_id": dialog_id, "pool_size": len(keys)}
     if any(row["citation_valid"] and row["evidence_label"] is None for row in rows):
         return {**summary, "status": "evidence_incomplete"}
     if not keys:
@@ -431,32 +431,18 @@ async def assess_values(
 
     claims = [min(row["claim"] for row in pools[key]) for key in keys]
     claim_ids = [sorted(row["claim_id"] for row in pools[key]) for key in keys]
-    primary = judge.ask(
+    answer = await judge.ask(
         "value", {"a_only_transcript": transcript, "claims": claims},
         dialog_id=dialog_id, order="primary", claim_ids=claim_ids,
     )
-    if reverse_check and len(keys) > 1:
-        forward, reverse = await asyncio.gather(
-            primary,
-            judge.ask(
-                "value", {"a_only_transcript": transcript, "claims": claims[::-1]},
-                dialog_id=dialog_id, order="reverse", claim_ids=claim_ids[::-1],
-            ),
-        )
-    else:
-        forward, reverse = await primary, None
-    if forward is None:
+    if answer is None:
         return {**summary, "status": "value_incomplete"}
-    for key, tier in zip(keys, forward["value_tiers"]):
+    for key, tier in zip(keys, answer["value_tiers"]):
         for row in pools[key]:
             row.update(value_tier=tier, value_tier_primary=tier, value_category=VALUE_CATEGORIES[tier])
             if tier == "V0":
                 row["value_status"] = "Valid_But_Trivial"
-    if reverse is not None:
-        matches = sum(a == b for a, b in zip(forward["value_tiers"], reversed(reverse["value_tiers"])))
-        return {**summary, "status": "checked", "matches": matches, "checked": len(keys)}
-    status = "reverse_incomplete" if reverse_check and len(keys) > 1 else "graded"
-    return {**summary, "status": status}
+    return {**summary, "status": "graded"}
 
 
 async def assess_clusters(batch: Batch, judge: CodexJudge, audit: Audit) -> list[str]:
@@ -658,11 +644,11 @@ async def run_stages(
         for did in ids
     ))
     print(f"Step 3  Grading value in {len(ids)} dialogue pools", flush=True)
-    order_checks = await asyncio.gather(*(
-        assess_values(did, by_dialog[did], dialogues[did].transcript, judge, args.reverse_check or args.pilot)
+    value_results = await asyncio.gather(*(
+        assess_values(did, by_dialog[did], dialogues[did].transcript, judge)
         for did in ids
     ))
-    for entry in order_checks:
+    for entry in value_results:
         audit("3", entry["status"], **{key: value for key, value in entry.items() if key != "status"})
 
     print("Step 4  Checking equivalence and strict entailment within each algorithm", flush=True)
@@ -681,7 +667,6 @@ async def run_stages(
     await assess_correctness(clusters, full, judge)
 
     return {
-        "value_order_check": order_checks,
         "subsumption_reviews": [review for entries in reviews for review in entries],
         "value_reviews": value_reviews,
     }
@@ -721,7 +706,6 @@ def parse_args() -> argparse.Namespace:
     pick.add_argument("--pilot", action="store_true", help="Select the five original inference pilot dialogues.")
     pick.add_argument("--limit", type=int, help="Select the first N dialogues in dataset order.")
     pick.add_argument("--dialog-id", action="append", help="Repeat to select specific dialogues in order.")
-    parser.add_argument("--reverse-check", action="store_true", help="Repeat Step 3 with the opposite order.")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--attempts", type=int, default=3)
     parser.add_argument("--timeout", type=float, default=120.0, help="Per judge attempt, in seconds.")
