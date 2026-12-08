@@ -674,21 +674,30 @@ def write_figures(run_dir: Path, data: dict) -> dict:
         fig.savefig(run_dir / output["outcomes"], dpi=170)
 
     if data["common_cost_dialog_ids"]:
-        fig = Figure(figsize=(12, 5), layout="constrained")
+        markers = ("o", "s", "^", "v", "D", "P", "X", ">", "h", "*")
+        legend_columns = 4
+        legend_rows = (len(names) + legend_columns) // legend_columns
+        legend_height = 0.27 * legend_rows + 0.18
+        fig = Figure(figsize=(12, 5 + legend_height), layout="constrained")
         FigureCanvasAgg(fig)
-        axes = fig.subplots(ncols=2)
+        layout = fig.add_gridspec(2, 2, height_ratios=(5, legend_height))
+        axes = [fig.add_subplot(layout[0, column]) for column in range(2)]
         for ax, key, label in zip(axes, ("vwy", "v3_yield"), ("Weighted yield", "Sensitive (V3) yield")):
-            for name, unit in zip(names, units):
+            for index, (name, unit) in enumerate(zip(names, units)):
                 costs = unit["cost"]["shared"]
-                x, y = costs["mean_tokens"], costs[key]
-                ax.scatter(x, y)
-                ax.annotate(name, (x, y), xytext=(4, 4), textcoords="offset points", fontsize="x-small")
+                ax.scatter(costs["mean_tokens"], costs[key], label=name, s=49, zorder=3,
+                           marker=markers[index % len(markers)], facecolors="none", edgecolors=f"C{index % 10}")
             points = data["cost_frontier"][key]
             if points:
                 ax.plot([row["mean_tokens"] for row in points], [row[key] for row in points],
-                        color="#318F89", linewidth=1, linestyle="--")
+                        label="Pareto frontier", color="#318F89", linewidth=1, linestyle="--")
             ax.set(xlabel="Inference tokens per dialogue", ylabel=label + " per dialogue")
-            ax.margins(x=0.2, y=0.15)
+            ax.margins(x=0.08, y=0.15)
+            ax.set_xlim(left=0)
+        legend = fig.add_subplot(layout[1, :])
+        legend.set_axis_off()
+        legend.legend(*axes[0].get_legend_handles_labels(), loc="center", ncol=legend_columns,
+                      frameon=False, fontsize="small")
         output["cost_frontier"] = "cost_yield.png"
         fig.savefig(run_dir / output["cost_frontier"], dpi=170)
     return output
