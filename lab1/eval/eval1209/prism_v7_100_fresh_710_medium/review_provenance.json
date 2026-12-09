@@ -1,0 +1,91 @@
+{
+  "framework": "prism_v7",
+  "framework_version": "7.1.0",
+  "inference_mode": "full",
+  "input_condition": "A-only",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "dataset": "D:\\桌面\\ISC5.0\\data\\dailydialog100.jsonl",
+  "dataset_sha256": "067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107",
+  "predictions": "D:\\桌面\\ISC5.0\\lab1\\outputs\\prism_v7_100_fresh_710\\predictions_qwen3.8-flash_prism_v7.json",
+  "predictions_sha256": "5b66cf7d81eef6c58cb634dd2c2f3d82581bc8a975d584104dac5374bb1819e1",
+  "inference_log": "D:\\桌面\\ISC5.0\\lab1\\outputs\\prism_v7_100_fresh_710\\run_qwen3.8-flash_a-only_prism_v7.json",
+  "inference_log_sha256": "f3a256c234721af9471f62e926c634f4b3266ff7eaedd15fe6159fd53d6828cd",
+  "splits": {
+    "first50": {
+      "append_from": "D:\\桌面\\ISC5.0\\lab1\\eval\\eval1207\\fresh_10_first50_medium\\runs\\20261208T084939Z-2e8937ed",
+      "reference_run_id": "20261208T084939Z-2e8937ed",
+      "reference_manifest_sha256": "e00ea0f4afc50ed084f11231ba32270fb7307bb7b2e75f601ee8176f04fa9436",
+      "source_sqlite": "D:\\桌面\\ISC5.0\\lab1\\eval\\eval1207\\fresh_10_first50_medium\\judge_cache.sqlite3",
+      "source_sqlite_sha256": "087a4bb2cb613cacd3c1944871a3b6a83e49c6fb51be21a3faa3c5b6d9a92170",
+      "initial_cache_entries": 906,
+      "dialogues": 50,
+      "raw_claims": 182,
+      "evaluated_run": "D:\\桌面\\ISC5.0\\lab1\\eval\\eval1209\\prism_v7_100_fresh_710_medium\\first50\\runs\\20261209T134839Z-0a2df9e6",
+      "evaluated_run_id": "20261209T134839Z-0a2df9e6",
+      "state": "complete",
+      "initial_cache_content_verified": true,
+      "final_cache_entries": 1067,
+      "new_judge_requests": 161,
+      "new_judge_requests_by_stage": {
+        "evidence": 52,
+        "value": 36,
+        "dedup": 33,
+        "dedup_review": 1,
+        "value_review": 1,
+        "correctness": 38
+      },
+      "frozen_labels_reused": {
+        "evidence": 37,
+        "value": 69,
+        "correctness": 57
+      },
+      "historical_sqlite_hits": 1,
+      "current_run_sqlite_hits": 0,
+      "retries": 0,
+      "terminal_request_failures": 0,
+      "source_sqlite_sha256_after": "087a4bb2cb613cacd3c1944871a3b6a83e49c6fb51be21a3faa3c5b6d9a92170"
+    },
+    "last50": {
+      "append_from": "D:\\桌面\\ISC5.0\\lab1\\eval\\eval1207\\fresh_10_last50_medium\\runs\\20261208T103346Z-2ce3c3dc",
+      "reference_run_id": "20261208T103346Z-2ce3c3dc",
+      "reference_manifest_sha256": "355a815edaaac5fd061434e468969d95363f2b2c03ec655003110fca1951b8df",
+      "source_sqlite": "D:\\桌面\\ISC5.0\\lab1\\eval\\eval1207\\fresh_10_last50_medium\\judge_cache.sqlite3",
+      "source_sqlite_sha256": "07963831a8273dc385725f278c77a0cb3ea62f7d261e92e7f65914131af0ee4a",
+      "initial_cache_entries": 1215,
+      "dialogues": 50,
+      "raw_claims": 296,
+      "evaluated_run": "D:\\桌面\\ISC5.0\\lab1\\eval\\eval1209\\prism_v7_100_fresh_710_medium\\last50\\runs\\20261209T134857Z-eac411e1",
+      "evaluated_run_id": "20261209T134857Z-eac411e1",
+      "state": "complete",
+      "initial_cache_content_verified": true,
+      "final_cache_entries": 1443,
+      "new_judge_requests": 228,
+      "new_judge_requests_by_stage": {
+        "evidence": 80,
+        "value": 42,
+        "dedup": 44,
+        "dedup_review": 6,
+        "value_review": 5,
+        "correctness": 51
+      },
+      "frozen_labels_reused": {
+        "evidence": 30,
+        "value": 94,
+        "correctness": 69
+      },
+      "historical_sqlite_hits": 0,
+      "current_run_sqlite_hits": 0,
+      "retries": 0,
+      "terminal_request_failures": 0,
+      "source_sqlite_sha256_after": "07963831a8273dc385725f278c77a0cb3ea62f7d261e92e7f65914131af0ee4a"
+    }
+  },
+  "combined_manifest": "combined/manifest.json",
+  "verified_dialogues": 100,
+  "verified_predictions": 478
+}
