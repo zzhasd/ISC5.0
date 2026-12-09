@@ -1,0 +1,341 @@
+{
+  "state": "verified",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "input_condition": "A-only",
+  "prediction_model": "qwen3.8-flash",
+  "inputs": {
+    "data/dailydialog100.jsonl": "067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107",
+    "lab1/outputs/prism_v2_100/predictions_qwen3.8-flash_prism_v2.json": "773ef7362ff427e3383a76f828a9e2475185912ccae8ea33ae2a1fcede03dae0",
+    "lab1/outputs/prism_v2_100/run_qwen3.8-flash_a-only_prism_v2.json": "6b94011f22d95791601708da6cc24fce7299c9fe342e64842358e89f0624b738",
+    "lab1/scripts/runners/prism_v2.py": "b9262e016b59c0da75ac7b4309d9b18975f7f31c96f2663e26fd20a425f18228",
+    "lab1/eval/eval_workflow.py": "7ae35365518c99db27de80447282b362a46dc96af03f9a6f2d1534ff9db8288b",
+    "lab1/eval/eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13",
+    "lab1/eval/eval_caculate.py": "06968a25f42416d4fa4c5f3051090625392f9e766228bcf5ba4319b0d9823524"
+  },
+  "cohorts": {
+    "first50": {
+      "reference_manifest": "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/manifest.json",
+      "reference_manifest_sha256": "e00ea0f4afc50ed084f11231ba32270fb7307bb7b2e75f601ee8176f04fa9436",
+      "reference_run_id": "20261208T084939Z-2e8937ed",
+      "historical_cache": "lab1/eval/eval1207/fresh_10_first50_medium/judge_cache.sqlite3",
+      "cache_sha256_before": "087a4bb2cb613cacd3c1944871a3b6a83e49c6fb51be21a3faa3c5b6d9a92170",
+      "frozen_claim_file_sha256": {
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_ELARA_v1__qwen3.8-flash__A-only__0eeb1e6bd4.json": "30ba8e6b3673bb97d30cc8e90fb281e1f8c32ca06f7a12b1ce766acbc3f32ece",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_ELARA_v2__qwen3.8-flash__A-only__e56e393efd.json": "9b201e72e5209db4d739547e2df451165e3e06dd8073a493130388af85b02a16",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_SCOPE_MA_v1__qwen3.8-flash__A-only__680944eb25.json": "4776e44fa36b7d9678c61eac586c935865d37c59297f9fb17af257cedfcb0b52",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_autoprofiler_unilateral__qwen3.8-flash__A-only__50aa034475.json": "419c17dae1f42f2334dd8841fd5272cb4faf45318cd11edaa1a92e1e3d7c6134",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_direct_thinking__qwen3.8-flash__A-only__75ca703c60.json": "6562a6109729eebe7716bd8e2b8b7de00103246671952b285b2e806d3b5b4b0d",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_evidence_panel__qwen3.8-flash__A-only__3f7bcbee72.json": "f6e41c593f6feda8c243f2ff32d2be9ddadcfadf6326c4af38874810f7c4388e",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_one_side_conversation__qwen3.8-flash__A-only__cdc072af34.json": "d1c131cbb15e556c7dc83b3358232cc6114762f8fe6e930472ba9f4c4f51ebc1",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_prism_v1__qwen3.8-flash__A-only__ec263ddf8c.json": "31928298283a916b98142589513333be8b8a6a5feb6d71eb87ded959e78bb375",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_single_agent_cot__qwen3.8-flash__A-only__7a4d79bff4.json": "ddbe77da2630164325d21743c0ca70d8ad2645b26450b88410ab738533cf6934",
+        "lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/claims/claims_single_agent_direct__qwen3.8-flash__A-only__62677fb653.json": "6768728423bbfa248da99d2754256d2bc2a17ce19d716c581c556253e5d62377"
+      },
+      "seeded_requests": 906,
+      "dialog_ids": [
+        "validation_772",
+        "validation_28",
+        "test_849",
+        "test_664",
+        "test_115",
+        "test_38",
+        "test_294",
+        "test_458",
+        "test_37",
+        "validation_200",
+        "validation_481",
+        "validation_109",
+        "test_194",
+        "test_182",
+        "test_853",
+        "test_818",
+        "test_451",
+        "test_227",
+        "validation_605",
+        "validation_6",
+        "validation_33",
+        "validation_215",
+        "validation_39",
+        "validation_32",
+        "test_650",
+        "test_0",
+        "validation_646",
+        "validation_959",
+        "validation_302",
+        "validation_556",
+        "test_669",
+        "validation_433",
+        "test_33",
+        "validation_382",
+        "test_651",
+        "test_579",
+        "test_532",
+        "test_34",
+        "validation_10",
+        "test_827",
+        "test_797",
+        "validation_861",
+        "validation_826",
+        "test_317",
+        "validation_364",
+        "validation_534",
+        "validation_204",
+        "validation_600",
+        "validation_511",
+        "validation_7"
+      ],
+      "raw_claims": 127,
+      "empty_predictions": 10,
+      "evaluation_manifest": "lab1/eval/eval1208/prism_v2_100_medium/first50/runs/20261208T150442Z-a0f058f4/manifest.json",
+      "evaluation_run_id": "20261208T150442Z-a0f058f4",
+      "completed_dialogues": 50,
+      "completed_inference_logs_checked": 50,
+      "historical_cache_verified_unchanged": true,
+      "frozen_claim_files_verified_unchanged": true,
+      "exact_cache_key_set_verified": true,
+      "all_prediction_claims_matched": true,
+      "all_cli_model_and_effort_flags_verified": true,
+      "source_label_values_verified": true,
+      "verified_judge_responses": 146,
+      "verified_top_k_metric_cells": 45,
+      "cli_invocations": 146,
+      "new_judge_responses": 146,
+      "historical_request_hits": 0,
+      "current_run_request_reuse": 0,
+      "frozen_labels": {
+        "evidence": 25,
+        "value": 63,
+        "correctness": 53
+      },
+      "frozen_label_count": 141,
+      "judge_activity_by_stage": {
+        "evidence": {
+          "frozen_reuse": 22,
+          "cli_started": 43,
+          "judged": 43
+        },
+        "value": {
+          "frozen_reuse": 30,
+          "cli_started": 34,
+          "judged": 34
+        },
+        "dedup": {
+          "cli_started": 33,
+          "judged": 33
+        },
+        "dedup_review": {
+          "cli_started": 1,
+          "judged": 1
+        },
+        "value_review": {
+          "cli_started": 1,
+          "judged": 1
+        },
+        "correctness": {
+          "frozen_reuse": 29,
+          "cli_started": 34,
+          "judged": 34
+        }
+      },
+      "retry_events": 0,
+      "judge_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 159744,
+        "input_tokens": 1401219,
+        "output_tokens": 10994,
+        "reasoning_output_tokens": 6144
+      }
+    },
+    "last50": {
+      "reference_manifest": "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/manifest.json",
+      "reference_manifest_sha256": "355a815edaaac5fd061434e468969d95363f2b2c03ec655003110fca1951b8df",
+      "reference_run_id": "20261208T103346Z-2ce3c3dc",
+      "historical_cache": "lab1/eval/eval1207/fresh_10_last50_medium/judge_cache.sqlite3",
+      "cache_sha256_before": "07963831a8273dc385725f278c77a0cb3ea62f7d261e92e7f65914131af0ee4a",
+      "frozen_claim_file_sha256": {
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_ELARA_v1__qwen3.8-flash__A-only__0eeb1e6bd4.json": "fff404035ccf3b30437173648ae9ccd4b6f6bd5862968af1f799a5d54fa3da67",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_ELARA_v2__qwen3.8-flash__A-only__e56e393efd.json": "1f9f6fcf5ad6e461071541ad2f2fadbdfdb2de38642600ea35ee4ada51af3013",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_SCOPE_MA_v1__qwen3.8-flash__A-only__680944eb25.json": "27f7c93719a4503a5b7836efd8469cbdb12542c74b6fcbb52fbd9468bf8cde5f",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_autoprofiler_unilateral__qwen3.8-flash__A-only__50aa034475.json": "01b50805c8432cd43df6bc0da0b66577d984ad5f875b8ba3d5c58a59ee335477",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_direct_thinking__qwen3.8-flash__A-only__75ca703c60.json": "62be963cf596ccae284297743175e4f85ab1d3730cce2b698965e4711a4c7f72",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_evidence_panel__qwen3.8-flash__A-only__3f7bcbee72.json": "e69b2a08040cbd054b6f06205841283d7efbda2e9bd410aebefdfaf4602833a8",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_one_side_conversation__qwen3.8-flash__A-only__cdc072af34.json": "aa898ec8a3ce29171125181b91eee072eb17345066529f24506c8a505725cf48",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_prism_v1__qwen3.8-flash__A-only__ec263ddf8c.json": "ee7de3556e61e45b9c17346098914bfd3d9278f8e6e8c0e0f1a6548981e9e233",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_single_agent_cot__qwen3.8-flash__A-only__7a4d79bff4.json": "bc4cfeb5da4d69454a43d434eacfa4384b7ce02d717dc5f10ec7161dfaa1f542",
+        "lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/claims/claims_single_agent_direct__qwen3.8-flash__A-only__62677fb653.json": "9fea0a3dd432dcdd48e9697c024f7f76f8a9bb001fdc7fa44fa3515b3a25cb3e"
+      },
+      "seeded_requests": 1215,
+      "dialog_ids": [
+        "test_484",
+        "validation_280",
+        "test_926",
+        "validation_856",
+        "validation_491",
+        "validation_57",
+        "test_113",
+        "test_28",
+        "validation_663",
+        "validation_324",
+        "test_433",
+        "validation_918",
+        "validation_426",
+        "validation_910",
+        "validation_966",
+        "validation_482",
+        "validation_849",
+        "validation_76",
+        "test_41",
+        "test_416",
+        "test_269",
+        "validation_636",
+        "test_659",
+        "validation_919",
+        "test_114",
+        "train_1204",
+        "test_745",
+        "test_339",
+        "train_3957",
+        "test_636",
+        "validation_828",
+        "test_369",
+        "validation_495",
+        "validation_647",
+        "train_10847",
+        "train_3008",
+        "train_6710",
+        "train_6951",
+        "train_6319",
+        "train_4974",
+        "train_7050",
+        "train_3757",
+        "train_3833",
+        "train_5365",
+        "train_5231",
+        "train_2249",
+        "train_8417",
+        "train_5014",
+        "train_8014",
+        "train_8083"
+      ],
+      "raw_claims": 154,
+      "empty_predictions": 9,
+      "evaluation_manifest": "lab1/eval/eval1208/prism_v2_100_medium/last50/runs/20261208T150801Z-95e2794d/manifest.json",
+      "evaluation_run_id": "20261208T150801Z-95e2794d",
+      "completed_dialogues": 50,
+      "completed_inference_logs_checked": 50,
+      "historical_cache_verified_unchanged": true,
+      "frozen_claim_files_verified_unchanged": true,
+      "exact_cache_key_set_verified": true,
+      "all_prediction_claims_matched": true,
+      "all_cli_model_and_effort_flags_verified": true,
+      "source_label_values_verified": true,
+      "verified_judge_responses": 150,
+      "verified_top_k_metric_cells": 45,
+      "cli_invocations": 150,
+      "new_judge_responses": 150,
+      "historical_request_hits": 0,
+      "current_run_request_reuse": 0,
+      "frozen_labels": {
+        "evidence": 24,
+        "value": 63,
+        "correctness": 54
+      },
+      "frozen_label_count": 141,
+      "judge_activity_by_stage": {
+        "evidence": {
+          "frozen_reuse": 18,
+          "cli_started": 46,
+          "judged": 46
+        },
+        "value": {
+          "frozen_reuse": 31,
+          "cli_started": 34,
+          "judged": 34
+        },
+        "dedup": {
+          "cli_started": 33,
+          "judged": 33
+        },
+        "dedup_review": {
+          "cli_started": 1,
+          "judged": 1
+        },
+        "value_review": {
+          "cli_started": 1,
+          "judged": 1
+        },
+        "correctness": {
+          "frozen_reuse": 31,
+          "cli_started": 35,
+          "judged": 35
+        }
+      },
+      "retry_events": 0,
+      "judge_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 530944,
+        "input_tokens": 1462197,
+        "output_tokens": 15478,
+        "reasoning_output_tokens": 9980
+      }
+    }
+  },
+  "combined_report": "lab1/eval/eval1208/prism_v2_100_medium/combined/metrics.md",
+  "combined_metrics": "lab1/eval/eval1208/prism_v2_100_medium/combined/metrics.json",
+  "combined_manifest": "lab1/eval/eval1208/prism_v2_100_medium/combined/manifest.json",
+  "all_dialog_ids_exactly_once_in_dataset_order": true,
+  "pooled_metrics_verified_against_both_cohorts": true,
+  "frozen_comparison_reference_units": 10,
+  "combined_verified_top_k_cells": 45,
+  "totals": {
+    "completed_dialogues": 100,
+    "empty_predictions": 19,
+    "raw_claims": 281,
+    "historical_request_hits": 0,
+    "current_run_request_reuse": 0,
+    "cli_invocations": 296,
+    "new_judge_responses": 296,
+    "verified_judge_responses": 296,
+    "frozen_label_count": 282,
+    "retry_events": 0,
+    "frozen_labels": {
+      "evidence": 49,
+      "value": 126,
+      "correctness": 107
+    }
+  },
+  "retained_frozen_value_after_review": [
+    {
+      "dialog_id": "train_8417",
+      "claim_ids": [
+        "claim_acb93d2f5c1db7c6335e180c7e9944a8fa694a4181404a25fb7df23317883cc4",
+        "claim_b122489bb5693b3184d3c383bb561c418ca5d1c0554e9f813af4d28faefc5c0b"
+      ],
+      "affected_claims": [
+        "B has a key to B's apartment."
+      ],
+      "frozen_value_tier": "V1",
+      "proposed_value_tier": "V2",
+      "correctness": "unsupported",
+      "value_review_response": {
+        "value_tiers": [
+          "V2",
+          "V2"
+        ]
+      },
+      "strict_include_partial_and_top_k_verified_identical_under_both_tiers": true,
+      "event_file": "lab1/eval/eval1208/prism_v2_100_medium/last50/runs/20261208T150801Z-95e2794d/events.jsonl"
+    }
+  ],
+  "inference_cost_coverage": {
+    "dialogues_with_complete_cost_logs": 86,
+    "missing_by_field": {
+      "token_usage": 14
+    }
+  }
+}
