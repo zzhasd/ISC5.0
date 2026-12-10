@@ -2,9 +2,7 @@
 
 import argparse
 import json
-import os
 import re
-import sys
 import time
 from collections import deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -13,7 +11,7 @@ from pathlib import Path
 
 from build_gpt_reference_libs import write_atomic
 from runners import prism_v6
-from runners.dashscope import DEFAULT_BASE_URL, ApiError, DashScope, Inference, ModelConfig
+from runners.dashscope import ApiError, DashScope, Inference, add_model_arguments, read_model_arguments
 from runners.schema3 import Dialogue, validate_claims
 from validate_reference_libs import load_dataset
 
@@ -113,19 +111,11 @@ def main() -> int:
         help="Maximum internal parallel stage calls per dialogue.",
     )
     parser.add_argument("--input-condition", choices=("A-only", "Null-A"), default="A-only")
-    parser.add_argument("--model", default=ModelConfig.model)
-    parser.add_argument("--base-url", default=os.environ.get("DASHSCOPE_BASE_URL", DEFAULT_BASE_URL))
-    parser.add_argument("--thinking-budget", type=int, default=ModelConfig.thinking_budget)
-    parser.add_argument("--max-tokens", type=int, default=ModelConfig.max_tokens)
-    parser.add_argument("--key-stdin", action="store_true", help="Read the API key from one line of standard input.")
+    add_model_arguments(parser)
     parser.add_argument("--resume", action="store_true", help="Resume missing records using the same run configuration.")
     args = parser.parse_args()
 
-    api_key = (sys.stdin.readline() if args.key_stdin else os.environ.get("DASHSCOPE_API_KEY", "")).strip()
-    if not api_key:
-        parser.error("Set DASHSCOPE_API_KEY or supply the key through --key-stdin.")
-    if min(args.thinking_budget, args.max_tokens) <= 0:
-        parser.error("Token budgets must be positive.")
+    config, api_key = read_model_arguments(parser, args)
     if args.workers < 1 or args.inner_workers < 1 or (args.limit is not None and args.limit < 1):
         parser.error("Workers, inner-workers, and dialogue limit must be positive.")
 
@@ -136,12 +126,6 @@ def main() -> int:
     if missing:
         parser.error(f"Unknown dialogue IDs: {', '.join(missing)}")
 
-    config = ModelConfig(
-        model=args.model,
-        base_url=args.base_url,
-        thinking_budget=args.thinking_budget,
-        max_tokens=args.max_tokens,
-    )
     clients = [DashScope(api_key, config) for _ in range(min(args.workers, len(ids)))]
     model_slug = re.sub(r"[^\w.-]+", "_", config.model)
     condition_slug = args.input_condition.lower()
@@ -254,7 +238,7 @@ def main() -> int:
                 else:
                     err_msg = run.get("error", "")
                     retries_used = dialog_retries.get(dialog_id, 0)
-                    if err_msg.startswith("DashScope ") and retries_used < max_dialog_retries:
+                    if err_msg.startswith(f"{config.provider} ") and retries_used < max_dialog_retries:
                         dialog_retries[dialog_id] = retries_used + 1
                         remaining.append(Dialogue.from_turns(dialog_id, args.input_condition, turns[dialog_id]))
                         overview = f"transient error ({err_msg}); queued retry {retries_used + 1}/{max_dialog_retries}"

@@ -1,12 +1,9 @@
 """Run PRISM v7 on DailyDialog. Supply --from-core DIR to reuse a V7 inference checkpoint."""
 
 import argparse
-import getpass
 import http.client
 import json
-import os
 import re
-import sys
 import time
 from collections import Counter, defaultdict, deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -16,7 +13,7 @@ from pathlib import Path
 
 from build_gpt_reference_libs import write_atomic
 from runners import prism_v7
-from runners.dashscope import DEFAULT_BASE_URL, ApiError, DashScope, Inference, ModelConfig
+from runners.dashscope import ApiError, DashScope, Inference, add_model_arguments, read_model_arguments
 from runners.schema3 import Dialogue, validate_claims
 from validate_reference_libs import load_dataset
 
@@ -98,7 +95,7 @@ def infer_record(
     except ApiError as error:
         run.update(error=str(error), retryable=error.retryable)
     except (OSError, http.client.HTTPException) as error:
-        run.update(error=f"DashScope connection failed: {type(error).__name__}.", retryable=True)
+        run.update(error=f"{client.config.provider} connection failed: {type(error).__name__}.", retryable=True)
     except ValueError as error:
         run.update(error=str(error), retryable=runner is prism_v7)
     else:
@@ -155,22 +152,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--inner-workers", type=int, default=prism_v7.INTERNAL_WORKERS)
     parser.add_argument("--dialogue-attempts", type=int, default=1, help="Retry failed dialogues from their original input.")
     parser.add_argument("--input-condition", choices=("A-only", "Null-A"), default="A-only")
-    parser.add_argument("--model", default=ModelConfig.model)
-    parser.add_argument("--base-url", default=os.environ.get("DASHSCOPE_BASE_URL", DEFAULT_BASE_URL))
-    parser.add_argument("--thinking-budget", type=int, default=ModelConfig.thinking_budget)
-    parser.add_argument("--max-tokens", type=int, default=ModelConfig.max_tokens)
-    parser.add_argument("--key-stdin", action="store_true", help="Read the API key from standard input.")
+    add_model_arguments(parser)
     parser.add_argument("--resume", action="store_true", help="Resume an incomplete run in its existing output directory.")
     parser.add_argument("--from-core", type=Path, help="Run the final stage on an existing V7 core checkpoint.")
     args = parser.parse_args(argv)
-    if min(args.limit, args.workers, args.inner_workers, args.dialogue_attempts, args.thinking_budget, args.max_tokens) < 1:
-        parser.error("Dialogue limits, worker counts, attempts and token budgets must be positive.")
-
-    api_key = os.environ.get("DASHSCOPE_API_KEY", "").strip()
-    if args.key_stdin:
-        api_key = (getpass.getpass("DashScope API key: ") if sys.stdin.isatty() else sys.stdin.readline()).strip()
-    if not api_key:
-        parser.error("Set DASHSCOPE_API_KEY or supply the key through --key-stdin.")
+    if min(args.limit, args.workers, args.inner_workers, args.dialogue_attempts) < 1:
+        parser.error("Dialogue limits, worker counts and attempts must be positive.")
+    config, api_key = read_model_arguments(parser, args)
 
     runner = prism_v7
     if args.from_core:
@@ -182,8 +170,6 @@ def main(argv: list[str] | None = None) -> int:
     ids = list(dict.fromkeys(args.dialog_id or ordered_ids))[:args.limit]
     if not ids or any(dialog_id not in turns for dialog_id in ids):
         parser.error("Select at least one dialogue ID from the dataset.")
-    config = ModelConfig(model=args.model, base_url=args.base_url,
-                         thinking_budget=args.thinking_budget, max_tokens=args.max_tokens)
     dataset = args.dataset.resolve()
     config_fields = {
         "configuration": asdict(config),

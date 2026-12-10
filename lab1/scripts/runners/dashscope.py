@@ -1,29 +1,80 @@
-"""Shared Alibaba Model Studio client and per-stage validation retries."""
+"""Shared chat completions client and per-stage validation retries."""
 
+import argparse
+import getpass
+import http.client
 import json
+import os
+import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from typing import Any, Callable, TypeVar
+from typing import Any, Callable, ClassVar, TypeVar
 
 from .schema3 import CLAIM_DRAFT_RETRY_SCHEMA, CLAIM_DRAFT_SCHEMA, Claims, validate_claims
 from .utility import UTILITY_PROMPT, UTILITY_SCHEMA, validate_utility_response
 
 
 DEFAULT_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+TJUSAI_BASE_URL = "https://tjusai.xzinfra.com/v1"
+RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
+STREAM_STALL_SECONDS = 120
+DEEPSEEK_STREAM_MAX_SECONDS = 360
 RESULT = TypeVar("RESULT")
 
 
 @dataclass(frozen=True)
 class ModelConfig:
+    provider: ClassVar[str] = "DashScope"
+    base_url_env: ClassVar[str] = "DASHSCOPE_BASE_URL"
+    key_env: ClassVar[str] = "DASHSCOPE_API_KEY"
     model: str = "qwen3.8-flash"
     base_url: str = DEFAULT_BASE_URL
     enable_thinking: bool = True
     thinking_budget: int = 1024
     max_tokens: int = 8192
     temperature: float = 0.0
+
+
+@dataclass(frozen=True)
+class DeepSeekConfig(ModelConfig):
+    provider: ClassVar[str] = "TJUSAI"
+    base_url_env: ClassVar[str] = "TJUSAI_BASE_URL"
+    key_env: ClassVar[str] = "TJUSAI_API_KEY"
+    model: str = "DeepSeek-V4.1-Flash-1017"
+    base_url: str = TJUSAI_BASE_URL
+    request_model: str = "DeepSeek-V4.1-Flash"
+    reasoning_effort: str = "max"
+
+
+def add_model_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--model", default=ModelConfig.model)
+    parser.add_argument("--base-url", help="Override the selected provider's API base URL.")
+    parser.add_argument("--thinking-budget", type=int, default=ModelConfig.thinking_budget)
+    parser.add_argument("--max-tokens", type=int, default=ModelConfig.max_tokens)
+    parser.add_argument("--key-stdin", action="store_true", help="Read the API key from standard input.")
+
+
+def read_model_arguments(parser: argparse.ArgumentParser, args: argparse.Namespace) -> tuple[ModelConfig, str]:
+    if min(args.thinking_budget, args.max_tokens) <= 0:
+        parser.error("Token budgets must be positive.")
+    deepseek_names = {DeepSeekConfig.model.casefold(), DeepSeekConfig.request_model.casefold()}
+    config_type = DeepSeekConfig if args.model.casefold() in deepseek_names else ModelConfig
+    config = config_type(
+        model=DeepSeekConfig.model if config_type is DeepSeekConfig else args.model,
+        base_url=args.base_url or os.environ.get(config_type.base_url_env) or config_type.base_url,
+        thinking_budget=args.thinking_budget,
+        max_tokens=args.max_tokens,
+    )
+    if args.key_stdin:
+        key = getpass.getpass(f"{config.provider} API key: ") if sys.stdin.isatty() else sys.stdin.readline()
+    else:
+        key = os.environ.get(config.key_env, "")
+    if not key.strip():
+        parser.error(f"Set {config.key_env} or supply the key through --key-stdin.")
+    return config, key.strip()
 
 
 class ApiError(RuntimeError):
@@ -50,6 +101,50 @@ def _reject_constant(_: str):
     raise ValueError("JSON contains a non-finite number.")
 
 
+def _read_stream(response, *, max_seconds: int | None = None) -> dict:
+    envelope: dict = {}
+    fragments = []
+    finish_reason = None
+    started = last_progress = time.monotonic()
+    for line in response:
+        now = time.monotonic()
+        if now - last_progress >= STREAM_STALL_SECONDS:
+            raise TimeoutError("The completion stream stopped generating tokens.")
+        if max_seconds is not None and now - started >= max_seconds:
+            raise TimeoutError("The completion stream exceeded its time limit.")
+        if not line.startswith(b"data:"):
+            continue
+        data = line.removeprefix(b"data:").strip()
+        if data == b"[DONE]":
+            break
+        chunk = json.loads(data)
+        if not isinstance(chunk, dict):
+            raise ValueError("Invalid chat completion chunk.")
+        if chunk.get("error"):
+            return chunk
+        for field in ("id", "model", "usage"):
+            if chunk.get(field):
+                envelope[field] = chunk[field]
+        choices = chunk.get("choices") or []
+        for choice in choices:
+            if choice.get("index", 0) != 0:
+                continue
+            message = choice.get("delta") or choice.get("message") or {}
+            if isinstance(message.get("content"), str):
+                fragments.append(message["content"])
+            if (
+                message.get("content") or message.get("reasoning_content")
+                or message.get("reasoning") or choice.get("finish_reason")
+            ):
+                last_progress = now
+            finish_reason = choice.get("finish_reason") or finish_reason
+        if finish_reason is not None and chunk.get("usage") and not choices:
+            break
+    if finish_reason is not None:
+        envelope["choices"] = [{"message": {"content": "".join(fragments)}, "finish_reason": finish_reason}]
+    return envelope
+
+
 class DashScope:
     def __init__(self, api_key: str, config: ModelConfig):
         url = urllib.parse.urlsplit(config.base_url)
@@ -65,14 +160,24 @@ class DashScope:
 
     def complete(self, messages: list[dict], stage: str, schema: dict | None) -> tuple[str, dict]:
         config = self.config
+        provider = config.provider
+        deepseek = isinstance(config, DeepSeekConfig)
         payload = {
             "model": config.model,
             "messages": messages,
             "temperature": config.temperature,
-            "enable_thinking": config.enable_thinking,
-            "thinking_budget": config.thinking_budget,
             "max_tokens": config.max_tokens,
         }
+        if deepseek:
+            payload.update(
+                model=config.request_model,
+                reasoning_effort=config.reasoning_effort,
+                thinking_token_budget=config.thinking_budget,
+                stream=True,
+                stream_options={"include_usage": True},
+            )
+        else:
+            payload.update(enable_thinking=config.enable_thinking, thinking_budget=config.thinking_budget)
         if schema is not None:
             payload["response_format"] = {
                 "type": "json_schema",
@@ -85,7 +190,10 @@ class DashScope:
         )
         try:
             with self._opener.open(request, timeout=90) as response:
-                body = json.load(response)
+                if response.headers.get_content_type() == "text/event-stream":
+                    body = _read_stream(response, max_seconds=DEEPSEEK_STREAM_MAX_SECONDS if deepseek else None)
+                else:
+                    body = json.load(response)
         except urllib.error.HTTPError as error:
             with error:
                 try:
@@ -94,26 +202,58 @@ class DashScope:
                 except (ValueError, AttributeError):
                     message = "No JSON error details returned."
             raise ApiError(
-                f"DashScope HTTP {error.code}: {message[:500]}",
-                retryable=error.code in {408, 429, 500, 502, 503, 504},
+                f"{provider} HTTP {error.code}: {message[:500]}",
+                retryable=error.code in RETRYABLE_STATUS,
             ) from None
-        except OSError as error:
-            raise ApiError(f"DashScope connection failed: {type(error).__name__}.", retryable=True) from None
+        except (OSError, http.client.HTTPException) as error:
+            reason = error.reason if isinstance(error, urllib.error.URLError) else error
+            code = getattr(reason, "winerror", None) or getattr(reason, "errno", None)
+            detail = type(reason).__name__ if isinstance(reason, BaseException) else type(error).__name__
+            if code is not None:
+                detail = f"{detail} ({code})"
+            raise ApiError(f"{provider} connection failed: {detail}.", retryable=True) from None
         except ValueError:
-            raise ApiError("DashScope returned an invalid response envelope.", retryable=True) from None
+            raise ApiError(f"{provider} returned an invalid response envelope.", retryable=True) from None
+        error = body.get("error") if isinstance(body, dict) else None
+        if error:
+            code = error.get("code") if isinstance(error, dict) else None
+            message = str(error).replace(self._api_key, "[REDACTED]")
+            raise ApiError(
+                f"{provider} completion error: {message[:500]}",
+                retryable=str(code) in {str(status) for status in RETRYABLE_STATUS}
+                or code in ("rate_limit_exceeded", "server_error", "upstream_stream_truncated"),
+            )
         try:
             choice = body["choices"][0]
             content = choice["message"]["content"]
-            if not isinstance(content, str):
-                content = ""
-            return content, {
-                "request_id": body.get("id"),
-                "provider_model": body.get("model"),
-                "finish_reason": choice.get("finish_reason"),
-                "usage": body.get("usage", {}),
-            }
         except (KeyError, IndexError, TypeError):
-            raise ApiError("DashScope response is missing the expected choice.", retryable=True) from None
+            raise ApiError(f"{provider} response is missing the expected choice.", retryable=True) from None
+
+        provider_model = body.get("model")
+        usage = body.get("usage") or {}
+        if deepseek:
+            if provider_model != config.model:
+                raise ApiError(
+                    f"{provider} returned model {provider_model!r}; expected {config.model}.",
+                    retryable=provider_model == config.request_model,
+                )
+            details = usage.get("completion_tokens_details") or {}
+            reasoning_tokens = details.get("reasoning_tokens")
+            if reasoning_tokens is None:
+                reasoning_tokens = usage.get("reasoning_tokens")
+                if reasoning_tokens is not None:
+                    usage["completion_tokens_details"] = {**details, "reasoning_tokens": reasoning_tokens}
+            if type(reasoning_tokens) is int and reasoning_tokens > config.thinking_budget:
+                raise ApiError(
+                    f"{provider} reported {reasoning_tokens} reasoning tokens against a budget of {config.thinking_budget}.",
+                    retryable=False,
+                )
+        return content if isinstance(content, str) else "", {
+            "request_id": body.get("id"),
+            "provider_model": provider_model,
+            "finish_reason": choice.get("finish_reason"),
+            "usage": usage,
+        }
 
 
 class Inference:

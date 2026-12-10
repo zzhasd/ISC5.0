@@ -2,9 +2,7 @@
 
 import argparse
 import json
-import os
 import re
-import sys
 import time
 from collections import deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -16,7 +14,7 @@ from runners import (
     ELARA_v2, autoprofiler_unilateral, direct_thinking, elara_v1, evidence_panel, one_side_conversation,
     scope_ma, staab_cot, staab_direct,
 )
-from runners.dashscope import DEFAULT_BASE_URL, ApiError, DashScope, Inference, ModelConfig
+from runners.dashscope import ApiError, DashScope, Inference, add_model_arguments, read_model_arguments
 from runners.schema3 import Dialogue, validate_claims
 from validate_reference_libs import load_dataset
 
@@ -109,18 +107,10 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=1, help="Maximum number of simultaneous dialogues.")
     parser.add_argument("--framework", choices=FRAMEWORKS, action="append", help="Repeat to select frameworks.")
     parser.add_argument("--input-condition", choices=("A-only", "Null-A"), default="A-only")
-    parser.add_argument("--model", default=ModelConfig.model)
-    parser.add_argument("--base-url", default=os.environ.get("DASHSCOPE_BASE_URL", DEFAULT_BASE_URL))
-    parser.add_argument("--thinking-budget", type=int, default=ModelConfig.thinking_budget)
-    parser.add_argument("--max-tokens", type=int, default=ModelConfig.max_tokens)
-    parser.add_argument("--key-stdin", action="store_true", help="Read the API key from one line of standard input.")
+    add_model_arguments(parser)
     parser.add_argument("--resume", action="store_true", help="Retry missing records using the same run configuration.")
     args = parser.parse_args()
-    api_key = (sys.stdin.readline() if args.key_stdin else os.environ.get("DASHSCOPE_API_KEY", "")).strip()
-    if not api_key:
-        parser.error("Set DASHSCOPE_API_KEY or supply the key through --key-stdin.")
-    if min(args.thinking_budget, args.max_tokens) <= 0:
-        parser.error("Token budgets must be positive.")
+    config, api_key = read_model_arguments(parser, args)
     if args.workers < 1 or (args.limit is not None and args.limit < 1):
         parser.error("Workers and dialogue limit must be positive.")
 
@@ -131,7 +121,6 @@ def main() -> int:
     if missing:
         parser.error(f"Unknown dialogue IDs: {', '.join(missing)}")
     frameworks = list(dict.fromkeys(args.framework or [runner.FRAMEWORK for runner in BASELINES]))
-    config = ModelConfig(args.model, args.base_url, thinking_budget=args.thinking_budget, max_tokens=args.max_tokens)
     clients = [DashScope(api_key, config) for _ in range(min(args.workers, len(ids)))]
     model_slug = re.sub(r"[^\w.-]+", "_", config.model)
     condition_slug = args.input_condition.lower()
