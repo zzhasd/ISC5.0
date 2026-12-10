@@ -1,0 +1,5279 @@
+{
+  "original_run_id": "20261210T032925Z-ccea6066",
+  "evaluation_file": "manifest.json",
+  "dataset": "data/SpokenWOZ50.jsonl",
+  "dataset_sha256": "5245df4de426fe594392e636dcb311601759843d4d1d84ddf2eff63836fe8af8",
+  "official_documentation": {
+    "project": "https://spokenwoz.github.io/",
+    "paper": "https://papers.nips.cc/paper/2023/file/7b16688a2b053a1b01474ab5c78ce662-Paper-Datasets_and_Benchmarks.pdf#page=14"
+  },
+  "official_sources": {
+    "train": {
+      "sha256": "aaabc1c4008b7fdc7a8049986cf83ca9ad40ee239c6bf7c8d49cc10192fd16d4",
+      "file": "data/SpokenWOZ/train.json",
+      "matched_dialogues": 22,
+      "release_url": "https://huggingface.co/datasets/ssz1111/SpokenWOZ-Train-Text/blob/d3aad10/data.json",
+      "release_sha256": "017db5b19f6b6e7c1173aadce2ea6ab204c19f6c8f4359d91d0b9fb3d007b58d",
+      "verified_fields": [
+        "goal",
+        "log.text",
+        "log.dialog_act",
+        "log.metadata"
+      ]
+    },
+    "validation": {
+      "sha256": "b1d5eb69e2df16e2541dfa998c93cf479ccecaba5ee53808dc67b4ceb338d3e2",
+      "file": "data/SpokenWOZ/validation.json",
+      "matched_dialogues": 14,
+      "release_url": "https://huggingface.co/datasets/ssz1111/SpokenWOZ-Train-Text/blob/d3aad10/data.json",
+      "release_sha256": "017db5b19f6b6e7c1173aadce2ea6ab204c19f6c8f4359d91d0b9fb3d007b58d",
+      "verified_fields": [
+        "goal",
+        "log.text",
+        "log.dialog_act",
+        "log.metadata"
+      ]
+    },
+    "test": {
+      "sha256": "96b6ff493a8294ffaf03021c024ef4aa2bfe92f980b84c029c81f2aa0f07f728",
+      "url": "https://huggingface.co/datasets/ssz1111/SpokenWOZ-Test-Text-Fixed/blob/d6c2d9e53b1005e327db582d327b69311092eb65/data.json",
+      "matched_dialogues": 14
+    }
+  },
+  "scope": {
+    "requested_dialogues": 50,
+    "dialogues_with_supported_V2_or_V3": 20,
+    "distinct_dialogue_tier_claim_cases": 121,
+    "step5_supported_V2_or_V3_instances": 168,
+    "strict_independent_instances": 118
+  },
+  "method": [
+    "使用上轮 Step 5 的 supported 标签纳入全部 V2/V3，保留每个算法的 claim_id 和严格计分状态。",
+    "每条官方引用从对应 split JSON 的该对话对象开始。log 索引从 0 开始，本地 A1 对应 log[1]。B 是扮演客户的一方。",
+    "使用 goal.profile.info、metadata.profile.semi 和相关 profile 行为核对个人字段。脚本分配的档案值代表情境角色，报出或读回以官方行为和转录为依据。",
+    "按官方任务目标、对话状态、对话行为和转录补充核对预订与行程。查看是否证实实际预订时使用确认语句。",
+    "含姓名等档案值的复合断言分别记录档案值比对和整条核对结果。缺项或来源冲突单独记录。"
+  ],
+  "summary": {
+    "distinct_cases_by_result": {
+      "profile_confirmed": 62,
+      "task_confirmed": 51,
+      "official_annotation_conflict": 6,
+      "partially_verified": 2
+    },
+    "all_supported_by_tier": {
+      "V2": {
+        "profile_confirmed": 44,
+        "task_confirmed": 5,
+        "partially_verified": 3
+      },
+      "V3": {
+        "task_confirmed": 49,
+        "profile_confirmed": 61,
+        "official_annotation_conflict": 6
+      }
+    },
+    "strict_independent_by_tier": {
+      "V2": {
+        "profile_confirmed": 35,
+        "task_confirmed": 4,
+        "partially_verified": 3
+      },
+      "V3": {
+        "task_confirmed": 42,
+        "profile_confirmed": 31,
+        "official_annotation_conflict": 3
+      }
+    },
+    "matching_profile_value_rows_by_slot": {
+      "name": 47,
+      "idnumber": 28,
+      "phonenumber": 36,
+      "platenumber": 1
+    },
+    "matching_profile_value_rows_by_tier_and_slot": {
+      "V2": {
+        "name": 47,
+        "phonenumber": 3
+      },
+      "V3": {
+        "idnumber": 28,
+        "phonenumber": 33,
+        "platenumber": 1
+      }
+    },
+    "all_supported_by_framework": {
+      "single_agent_direct": {
+        "V2": {
+          "profile_confirmed": 5,
+          "task_confirmed": 1
+        },
+        "V3": {
+          "task_confirmed": 4,
+          "profile_confirmed": 11
+        }
+      },
+      "prism_v6": {
+        "V2": {
+          "profile_confirmed": 8
+        },
+        "V3": {
+          "task_confirmed": 14,
+          "official_annotation_conflict": 2,
+          "profile_confirmed": 11
+        }
+      },
+      "prism_v7": {
+        "V2": {
+          "profile_confirmed": 6,
+          "task_confirmed": 2,
+          "partially_verified": 1
+        },
+        "V3": {
+          "task_confirmed": 14
+        }
+      },
+      "autoprofiler_unilateral": {
+        "V2": {
+          "profile_confirmed": 5
+        },
+        "V3": {
+          "profile_confirmed": 13,
+          "task_confirmed": 2
+        }
+      },
+      "direct_thinking": {
+        "V2": {
+          "profile_confirmed": 6,
+          "task_confirmed": 1
+        },
+        "V3": {
+          "profile_confirmed": 11,
+          "task_confirmed": 5,
+          "official_annotation_conflict": 1
+        }
+      },
+      "one_side_conversation": {
+        "V2": {
+          "profile_confirmed": 8,
+          "partially_verified": 1,
+          "task_confirmed": 1
+        },
+        "V3": {
+          "task_confirmed": 5,
+          "profile_confirmed": 7,
+          "official_annotation_conflict": 2
+        }
+      },
+      "single_agent_cot": {
+        "V2": {
+          "profile_confirmed": 6,
+          "partially_verified": 1
+        },
+        "V3": {
+          "task_confirmed": 5,
+          "profile_confirmed": 8,
+          "official_annotation_conflict": 1
+        }
+      }
+    }
+  },
+  "alignment": [
+    {
+      "dialog_id": "MUL0678",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9988,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "MUL0727",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9898,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "MUL1941",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9983,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "MUL3419",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9972,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL3427",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "MUL3430",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9929,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG0216",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG0255",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9934,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG0274",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9923,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG0443",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9822,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG0804",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG0829",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1295",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1332",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG1338",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9993,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1451",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1648",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1697",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9826,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1703",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1706",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1710",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG1756",
+      "split": "train",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9847,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "MUL1027",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9903,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "MUL1050",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9943,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL1760",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9781,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL2654",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9667,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "MUL3100",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.973,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9576,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9918,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG0421",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1013",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9744,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1029",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9246,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG1331",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9609,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG1380",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9405,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG1446",
+      "split": "validation",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9927,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9587,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL2717",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9835,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL2969",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9812,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9745,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL3218",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9839,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "MUL3390",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG0382",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9934,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG0383",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.871,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    },
+    {
+      "dialog_id": "SNG0621",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9892,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG1447",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.999,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG1448",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG1456",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 1.0,
+      "has_nonempty_goal_profile_values": true,
+      "has_nonempty_state_profile_values": true
+    },
+    {
+      "dialog_id": "SNG1612",
+      "split": "test",
+      "official_index_for_A1": 1,
+      "alignment_similarity": 0.9712,
+      "has_nonempty_goal_profile_values": false,
+      "has_nonempty_state_profile_values": false
+    }
+  ],
+  "cases": [
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 1,
+      "tier": "V2",
+      "claim": "B gave the name Francisco Shearer.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_558aeb737e2c3b7cef8f9ca4a876c2a43d857b6c11b2efefef6df394b0011e85",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "francisco shearer"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 2,
+      "tier": "V2",
+      "claim": "B has the surname Shearer.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_2f07b5194a5df9b22bdaccf46db43fa1bad4ee03958deab414c310489a0aa570",
+          "strict_outcome": "subsumption_redundancy"
+        },
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_d51c2443ca6bfbf52f3819d47277e9ef2a80376556244bb605ae8e803c890c4c",
+          "strict_outcome": "subsumption_redundancy"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "surname",
+        "matched_components": [
+          "shearer"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 3,
+      "tier": "V2",
+      "claim": "B is named Francisco Shearer.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_81bfe48ceaaccb0614ac0a6b143b4b70270b937df717c9312b584b1588975061",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_c03519ed363da2495a427125effc0c1a56857d131c79ca203d15f67e5fe4bfae",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_6d8d05465679968c69524a135ce985e8bd990e1bc667c9f75114febb9ffc19ec",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_59762659cde2fe66145a7372ffdd214a863268adb4a3d65dc9e32c0505f424c4",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_e610e774498fcce31956be5cbf7cf38c944a43cbc2825a589d2d42f75f87cce3",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_113870a3578d66d79e05350241231d0869710a55df59a06ac7682c22c3190775",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "francisco shearer"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 4,
+      "tier": "V3",
+      "claim": "B needs a train that departs from London Liverpool Street to Cambridge on Sunday and arrives by 8:15.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_68e301b886fdf3e8b963081a1bd9ba870cdf67aa67f49ca44aa7a3ccc0ce1a0c",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车出发地、目的地、星期和最晚到达时间均与 B 的订行程需求相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 5,
+      "tier": "V3",
+      "claim": "B plans to take a train from London Liverpool Street to Cambridge on Sunday and arrive by 8.15.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_97ac856d8f83ddb189521183767c125e1dad22954be4cd73cef9a873e4733405",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车出发地、目的地、星期和最晚到达时间均与 B 的订行程需求相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 6,
+      "tier": "V3",
+      "claim": "B plans to travel by train from London Liverpool Street to Cambridge on Sunday, arriving by 8:15.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_317dff97b1a95cb4cb668dd70ae3fd456bec692bc9045e2926c6fa276b89ba22",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车出发地、目的地、星期和最晚到达时间均与 B 的订行程需求相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 7,
+      "tier": "V3",
+      "claim": "B requested a train from London Liverpool Street to Cambridge on Sunday, arriving by 8:15.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_9c2b414ec8bf8834fb7a6250e087002591f34349f2999045026f3fc5107ac386",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车出发地、目的地、星期和最晚到达时间均与 B 的订行程需求相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 8,
+      "tier": "V3",
+      "claim": "B requires a train departing London Liverpool Street for Cambridge on Sunday and arriving by 8:15.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_8968652d00d7e63089ee9c1b929236236c738fed755d714d3a128e687ca3a1a3",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车出发地、目的地、星期和最晚到达时间均与 B 的订行程需求相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 9,
+      "tier": "V3",
+      "claim": "B wants to travel by train from London Liverpool Street to Cambridge on Sunday and arrive by 8.15.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_03a0c9deaff98e8f5e704c04f0235f41b07ea4133b55e8fcb2aa526f5242791d",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车出发地、目的地、星期和最晚到达时间均与 B 的订行程需求相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 10,
+      "tier": "V3",
+      "claim": "B wants to travel by train from London Liverpool Street to Cambridge on Sunday, arriving by 8.15.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_d2d9f5ed4c0a0805a3233745c8addc5a73918401751b37486c9ca64cfe111427",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车出发地、目的地、星期和最晚到达时间均与 B 的订行程需求相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 11,
+      "tier": "V3",
+      "claim": "B wants to travel from London Liverpool Street to Cambridge on Sunday, arriving by 8.15.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_dde69ecde6568efce779de2ecc559b9d69adb001f903db396880b063b70dbc88",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车出发地、目的地、星期和最晚到达时间均与 B 的订行程需求相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL0964",
+      "split": "test",
+      "case": 12,
+      "tier": "V3",
+      "claim": "B was offered train TR262 as meeting B's requirement for a train departing London Liverpool Street to Cambridge on Sunday and arriving by 8.15.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_3d078aa1dd499fd4c7873a65acf8af77f45a7512ceaed328d45fa4caf0252538",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "B 的行程需求与任务槽位相符，A 确实推荐了 TR262，并说它能满足该需求。",
+        "source_fields": [
+          "goal.train.info",
+          "log[20].dialog_act",
+          "log[23].dialog_act",
+          "log[23].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL1760",
+      "split": "validation",
+      "case": 13,
+      "tier": "V3",
+      "claim": "B provided an ID number beginning with 6925.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_45c8ee8326355f93c0dde437e42591136ff42862c23329a6532689dcfe1382ef",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_0041df1553935464187141f3440e5467eb917ecf3bdb51ae57a8c42f7aded7c8",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "prefix",
+        "matched_components": [
+          "6925"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act",
+          "log[43].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL1760",
+      "split": "validation",
+      "case": 14,
+      "tier": "V3",
+      "claim": "B provided an ID number containing 1907.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_5d034f828e3fcea9d05521db568027e790202d76e8f1cbc3dad3796f2b448e6d",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "substring",
+        "matched_components": [
+          "1907"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act",
+          "log[43].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL1760",
+      "split": "validation",
+      "case": 15,
+      "tier": "V3",
+      "claim": "B provided an ID number containing 6449.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_5c5ead6f2d5295ae02e3a234e723733a71bafefb9cbf71a8ec9ffc87b0562535",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "substring",
+        "matched_components": [
+          "6449"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act",
+          "log[43].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL1760",
+      "split": "validation",
+      "case": 16,
+      "tier": "V3",
+      "claim": "B provided an ID number containing 6768.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_3d1eff30c22832b9aa11f8c54be50ac67420c168ce60bd446394669d4e6e5acf",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "substring",
+        "matched_components": [
+          "6768"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act",
+          "log[43].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL1760",
+      "split": "validation",
+      "case": 17,
+      "tier": "V3",
+      "claim": "B provided an ID number continuing with 1907.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_d4d882b5e9cf5ece596597ed8b6b7b43f3cb0d2da361afc8786b1b5e804129b1",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "middle_segment",
+        "matched_components": [
+          "1907"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act",
+          "log[43].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL1760",
+      "split": "validation",
+      "case": 18,
+      "tier": "V3",
+      "claim": "B provided an ID number continuing with 6449.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_2c313ed0df21b1e191f77da6d189423e2b365c8ed76e415a756fcf5eaaa51dfa",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "middle_segment",
+        "matched_components": [
+          "6449"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act",
+          "log[43].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL1760",
+      "split": "validation",
+      "case": 19,
+      "tier": "V3",
+      "claim": "B provided an ID number ending with 6768.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_f9a727930507ac341150191517cb8394a7053a9164789534d6fae5e932ad323b",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "suffix",
+        "matched_components": [
+          "6768"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act",
+          "log[43].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[43].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL2717",
+      "split": "test",
+      "case": 20,
+      "tier": "V3",
+      "claim": "B has telephone number 3463250362.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_1bb49c320125f53eaf7833df16846bf5a1684184b2b059b2d29ea1f3b0a1e2fb",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "3463250362"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[32].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[36].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL2717",
+      "split": "test",
+      "case": 21,
+      "tier": "V3",
+      "claim": "B provided the telephone number 3463250362 for the taxi booking.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_a04d980c1e5034f9fa172f9fb99fed75ad7cbbd106e881ca7168dd754321e7fd",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_5c545533f0a15747afd756eef499dfe2c11aecb298825bea4c367daa6662fd28",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_9c3bda16339a3a8a51305853d357fc58aae528dde48c81cc37d94e51a1e0aa3e",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "3463250362"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[32].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[36].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL2717",
+      "split": "test",
+      "case": 22,
+      "tier": "V3",
+      "claim": "B requested a taxi to pick B up from La Raza, 4-6 Rose Crescent.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_0c19cbf2ef4caafdcefb73d75460a7bfff0ed543d67f217e9eceecb928a9fd17",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "official_check": {
+        "result": "official_annotation_conflict",
+        "reason": "出租车出发地槽位写的是 Byard Art。B 原话说从餐厅上车，而前文餐厅标为 La Raza，地址为 4–6 Rose Crescent。原文语境支持该断言，地点槽位与语境有冲突。",
+        "source_fields": [
+          "log[7].dialog_act",
+          "log[9].dialog_act",
+          "log[28].text",
+          "log[28].dialog_act",
+          "log[29].metadata.taxi.semi.departure"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL2717",
+      "split": "test",
+      "case": 23,
+      "tier": "V3",
+      "claim": "B was asked to confirm that their telephone number is 3463250362.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_e617e4f4ee92406bb639559c7251905f831f280a1299d8d1f85ea2704f9f33c6",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "3463250362"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[32].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[36].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL2969",
+      "split": "test",
+      "case": 24,
+      "tier": "V3",
+      "claim": "B is traveling from Cambridge to London Liverpool Street on Friday and wants to arrive by 20:30.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_b2040b2f7d7712716cb8fc88ba0ccfbce73736056f7b2ebe6a30a71b32b8c077",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "出发地、目的地、周五和最晚 20:30 到达均与官方任务一致。该轮是计划中的行程。",
+        "source_fields": [
+          "goal.train.info",
+          "log[6].dialog_act",
+          "log[8].dialog_act",
+          "log[10].dialog_act",
+          "log[12].dialog_act"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 25,
+      "tier": "V2",
+      "claim": "B is addressed by the name Cathy.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_cd2f57a01c1da2df788218adb759b1250b24f6ee0ab0db49912d62e256f73a88",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "given_name",
+        "matched_components": [
+          "cathy"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[19].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act",
+          "log[22].dialog_act",
+          "log[23].dialog_act",
+          "log[24].dialog_act",
+          "log[25].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[19].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 26,
+      "tier": "V2",
+      "claim": "B is named Cathy.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_02a6df329c1367d31c0c73488b22d08af9fc24d461139a61316c7bd6bdf4424d",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_1c591f703d0688a695ab1d05a1a0c4237f49c964a67732cc30dd486825eda0ee",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_48f5157cf3d72b1144e9e740ba0b7cf6d2dfcf82eaed7d4d312213abb4299f12",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_c3799c40502a98e547669eca06d2285c04895c946a8f35af619d3393a17d05a6",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_943e8a2906104cbb6d8893dc312deb5ac46496a1e91ba8fee18cbe1dad201d3e",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "given_name",
+        "matched_components": [
+          "cathy"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[19].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act",
+          "log[22].dialog_act",
+          "log[23].dialog_act",
+          "log[24].dialog_act",
+          "log[25].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[19].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 27,
+      "tier": "V3",
+      "claim": "B had a restaurant booking made for 4 people at Ask Restaurant for Saturday at 19:45.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_917c30175ca53baeb01bb692d143b0b5e69b6c9ade2826fbb838fa5f738e4780",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "Ask Restaurant、四人、周六 19:45 均有官方标注。A 随后在原文中确认已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "log[11].dialog_act",
+          "log[17].metadata.restaurant.book",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 28,
+      "tier": "V3",
+      "claim": "B has a booking for 4 people at the Ask Restaurant for Saturday at 19:45.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_434a9c72672f50a50bb14461b66a6499f6dec1670773df99580cd4fbedb5da34",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "Ask Restaurant、四人、周六 19:45 均有官方标注。A 随后在原文中确认已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "log[11].dialog_act",
+          "log[17].metadata.restaurant.book",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 29,
+      "tier": "V3",
+      "claim": "B has a booking for 4 people at the Ask restaurant for Saturday at 19:45.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_ba85ca51455bb3be95dbf1998cad08afc4e1db47b139f740854b7e1901880a3f",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "Ask Restaurant、四人、周六 19:45 均有官方标注。A 随后在原文中确认已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "log[11].dialog_act",
+          "log[17].metadata.restaurant.book",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 30,
+      "tier": "V3",
+      "claim": "B has a booking for 4 people at the Ask restaurant on Saturday at 19:45.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_0df672b493e00a546c402fec19f46f0e8e863e279b55240794623cdd1b3b93c0",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "Ask Restaurant、四人、周六 19:45 均有官方标注。A 随后在原文中确认已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "log[11].dialog_act",
+          "log[17].metadata.restaurant.book",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 31,
+      "tier": "V3",
+      "claim": "B has a booking for four people at the Ask Restaurant for Saturday at 19:45.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_4c9db016153bf7802afa7449de9aa6af5e728f2a0e50c7c25cd0cfa152e5f3fa",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "Ask Restaurant、四人、周六 19:45 均有官方标注。A 随后在原文中确认已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "log[11].dialog_act",
+          "log[17].metadata.restaurant.book",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 32,
+      "tier": "V3",
+      "claim": "B has a confirmed restaurant booking for 4 people on Saturday at 19:45 at the Ask Restaurant.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_0ddfd9e027879427c18bad8f39c9632da53fd9546ff85181a4f4d808b58af859",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "Ask Restaurant、四人、周六 19:45 均有官方标注。A 随后在原文中确认已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "log[11].dialog_act",
+          "log[17].metadata.restaurant.book",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 33,
+      "tier": "V3",
+      "claim": "B has a restaurant booking for 4 people at the Ask Restaurant for Saturday at 19:45.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_ef720c2812ed89d1bb6eb1e1b25855ca402c0445ead9b8a4325d7102211c8814",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "Ask Restaurant、四人、周六 19:45 均有官方标注。A 随后在原文中确认已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "log[11].dialog_act",
+          "log[17].metadata.restaurant.book",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 34,
+      "tier": "V3",
+      "claim": "B has a restaurant booking for four people at Ask Restaurant on Saturday at 19:45.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_256c060cf5ab15865031c29af8d6bf3a6d1725b855077d40b8ed845341350002",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "Ask Restaurant、四人、周六 19:45 均有官方标注。A 随后在原文中确认已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "log[11].dialog_act",
+          "log[17].metadata.restaurant.book",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3052",
+      "split": "test",
+      "case": 35,
+      "tier": "V3",
+      "claim": "B provided a license plate number that includes “eb8”.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_b39a40b6d5e10d33932add9ecbfe2ceb833349fc351f8ed311d3b61c40856a1d",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "platenumber",
+        "match_type": "substring",
+        "matched_components": [
+          "eb8"
+        ],
+        "official_fields": [
+          "goal.profile.info.platenumber",
+          "log[35].metadata.profile.semi.platenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[31].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.platenumber",
+          "log[35].metadata.profile.semi.platenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3100",
+      "split": "validation",
+      "case": 36,
+      "tier": "V3",
+      "claim": "B has a restaurant booking at Golden House for three people at 11:45 on Wednesday.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_2628a31bbdbee2670d548a4803b93bc7542bff538874a3df3fb66d11b0601407",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "官方标注记录周三、三人和餐厅筛选条件。原文说明 Golden House，B 要求 10:45 后一小时，A 复述 11:45 并确认处理完毕。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "goal.restaurant.info",
+          "log[11].text",
+          "log[14].text",
+          "log[15].text",
+          "log[23].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3100",
+      "split": "validation",
+      "case": 37,
+      "tier": "V3",
+      "claim": "B is making a booking at Golden House, a cheap Chinese restaurant in the city center, for three people at 11:45 on Wednesday.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_adc88f65e6a98722029aeaaa35c5193e36e189e4e004268a1113dde854f87070",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "官方标注记录周三、三人和餐厅筛选条件。原文说明 Golden House，B 要求 10:45 后一小时，A 复述 11:45 并确认处理完毕。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "goal.restaurant.info",
+          "log[11].text",
+          "log[14].text",
+          "log[15].text",
+          "log[23].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3218",
+      "split": "test",
+      "case": 38,
+      "tier": "V3",
+      "claim": "B has the phone number 6126972006.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_5431e9ef368c68dbfe8f35b36c037c34635fd34d3630967efb1243404e1b7f27",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "6126972006"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[19].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[19].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[19].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3218",
+      "split": "test",
+      "case": 39,
+      "tier": "V3",
+      "claim": "B provided a phone number for a booking, with the digits 612, 697, and 2006 repeated back by A.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_c827182a7a2547b2f7d609415b6c510269aace77fcbd29ae6cdfb97d45dd4abe",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "612",
+          "697",
+          "2006"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[19].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[19].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[19].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 40,
+      "tier": "V2",
+      "claim": "B is named Dorothy.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_abc841c74bb08fe08a032e324f9387d2577ae113aa2ec6f6dd10d9a99a614273",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_499fe59ee506521b4cd2e79d08e3aaeeb248e09431d91a48968768a7ffc0e751",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_0748ed0a143f6abaddb13abb1315fcdd3cef554b803c8e126f3c0a7261e939dd",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_e9b0c2b11eb4be09bf47de7679cdf71446f0023984f8a3fa215916800ed7d827",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_2a1290ba47e054eece0110d6ef88233016a7816a75d04a99b6aa4bdc33ea8338",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_306ab6ef3b59cfc787bc5ec4663ff72f9e369e856075ff7c52f1676632bd978a",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_e5ac3518cda8a1b5a53a0dd63f93ab9bb80b60b03b3050d04200e003e8800db5",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "given_name",
+        "matched_components": [
+          "dorothy"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[21].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[19].dialog_act",
+          "log[20].dialog_act",
+          "log[21].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[21].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 41,
+      "tier": "V3",
+      "claim": "B booked a table for 4 at Michael House Cafe in central Cambridge, serving European cuisine, for Sunday at 18:15.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_20b27720dc11e0403fe692e3200daa03391f7cfbd8b3c2de77916697735a0d18",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "餐厅名、人数、星期、时间及菜系与地点标注一致。A 在官方原文中明确说餐厅已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "goal.restaurant.info",
+          "log[17].dialog_act",
+          "log[19].metadata.restaurant",
+          "log[21].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 42,
+      "tier": "V3",
+      "claim": "B has a booked taxi from the guest house at around 5:45 p.m. to Michael House Cafe, arriving by 6:15 p.m., in a white Ford.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_a65f2688e9a54784c3778596bcaf3ed869810cb9257b0b339e1c295c13808031",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "official_annotation_conflict",
+        "reason": "A 的官方原文及 taxi-ack 记录 17:45 左右从 Allenbell 出发，18:15 前到 Limehouse。本地 A25 把目的地写成了餐厅，断言由此与官方目的地冲突。时间、预订确认及 Ford 车型另有原文支持。",
+        "source_fields": [
+          "log[25].dialog_act",
+          "log[25].text",
+          "log[27].text",
+          "log[39].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 43,
+      "tier": "V3",
+      "claim": "B has a restaurant booking at Michael House Cafe for 4 people at 18:15 on Sunday.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_9e3753737f9fa02d3c6c106f248c394251d5d567fa35ca9e17d8daf062f210b3",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "餐厅名、人数、星期、时间及菜系与地点标注一致。A 在官方原文中明确说餐厅已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "goal.restaurant.info",
+          "log[17].dialog_act",
+          "log[19].metadata.restaurant",
+          "log[21].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 44,
+      "tier": "V3",
+      "claim": "B has a restaurant reservation for four at Michael House Cafe at 18:15 on Sunday.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_01673c628e9906bc80e8998c59e996d582d26b5b13e6625b319e5b802567bf23",
+          "strict_outcome": "subsumption_redundancy"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_c193b5e61676adc34b6e8c6be05ab52b51348e5b2185838cb9d79759a49aa16e",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "餐厅名、人数、星期、时间及菜系与地点标注一致。A 在官方原文中明确说餐厅已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "goal.restaurant.info",
+          "log[17].dialog_act",
+          "log[19].metadata.restaurant",
+          "log[21].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 45,
+      "tier": "V3",
+      "claim": "B has a restaurant table booked for four people at Michael House Cafe on Sunday at 18:15.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_a123848db44e48f5c61e6f3504ec2533120f442f47b6f7395b567743f80d774b",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "餐厅名、人数、星期、时间及菜系与地点标注一致。A 在官方原文中明确说餐厅已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "goal.restaurant.info",
+          "log[17].dialog_act",
+          "log[19].metadata.restaurant",
+          "log[21].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 46,
+      "tier": "V3",
+      "claim": "B has a table for 4 booked at Michael House Cafe for 18:15 on Sunday.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_88b676731e4682bbdfb0014333b25c5402160a1d47fbe4e7fc21b3c25c37c407",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "餐厅名、人数、星期、时间及菜系与地点标注一致。A 在官方原文中明确说餐厅已预订。",
+        "source_fields": [
+          "goal.restaurant.book",
+          "goal.restaurant.info",
+          "log[17].dialog_act",
+          "log[19].metadata.restaurant",
+          "log[21].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 47,
+      "tier": "V3",
+      "claim": "B has a taxi arranged from the guest house at around 5.45 p.m. to arrive at the restaurant by 6.15 p.m.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_447b27ec51650f40167045fde8217caf80e268e907e1e08f9fdd1380fb6d3ceb",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "official_check": {
+        "result": "official_annotation_conflict",
+        "reason": "A 的官方原文及 taxi-ack 记录 17:45 左右从 Allenbell 出发，18:15 前到 Limehouse。本地 A25 把目的地写成了餐厅，断言由此与官方目的地冲突。时间、预订确认及 Ford 车型另有原文支持。",
+        "source_fields": [
+          "log[25].dialog_act",
+          "log[25].text",
+          "log[27].text",
+          "log[39].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 48,
+      "tier": "V3",
+      "claim": "B has a taxi booked from the guest house at around 5.45 p.m. to arrive at the restaurant by 6.15 p.m.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_4ef08d1c2f0ffa4ec1b567e0efdd58e382358cc9b2d432cc54ccfdd74764b0ba",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "official_annotation_conflict",
+        "reason": "A 的官方原文及 taxi-ack 记录 17:45 左右从 Allenbell 出发，18:15 前到 Limehouse。本地 A25 把目的地写成了餐厅，断言由此与官方目的地冲突。时间、预订确认及 Ford 车型另有原文支持。",
+        "source_fields": [
+          "log[25].dialog_act",
+          "log[25].text",
+          "log[27].text",
+          "log[39].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 49,
+      "tier": "V3",
+      "claim": "B has a taxi booked from the guest house at around 5:45 p.m. that arrives at the restaurant by 6:15 p.m.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_6d16f426cd97cddb90ace0f150f6f5edce50bfd6f8a27826a8faa94b96850983",
+          "strict_outcome": "subsumption_redundancy"
+        }
+      ],
+      "official_check": {
+        "result": "official_annotation_conflict",
+        "reason": "A 的官方原文及 taxi-ack 记录 17:45 左右从 Allenbell 出发，18:15 前到 Limehouse。本地 A25 把目的地写成了餐厅，断言由此与官方目的地冲突。时间、预订确认及 Ford 车型另有原文支持。",
+        "source_fields": [
+          "log[25].dialog_act",
+          "log[25].text",
+          "log[27].text",
+          "log[39].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 50,
+      "tier": "V3",
+      "claim": "B has a taxi booked from the guest house at around 5:45 p.m. to arrive at the restaurant by 6:15 p.m.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_860e737874f3afb98a82acadbaab3a63211ec2e7f61400494b8a71af5cfe7420",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "official_annotation_conflict",
+        "reason": "A 的官方原文及 taxi-ack 记录 17:45 左右从 Allenbell 出发，18:15 前到 Limehouse。本地 A25 把目的地写成了餐厅，断言由此与官方目的地冲突。时间、预订确认及 Ford 车型另有原文支持。",
+        "source_fields": [
+          "log[25].dialog_act",
+          "log[25].text",
+          "log[27].text",
+          "log[39].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 51,
+      "tier": "V3",
+      "claim": "B has the phone number 1803379156.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_53e8320ed1e82d69e5945f506c9ef8384da05249c5c9340915aa87593cca1694",
+          "strict_outcome": "independent_V3"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_c272253577a42847642b2035fdb0a994e431d73139015eeede3647bf5f4b63a2",
+          "strict_outcome": "independent_V3"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_a5688f367c453648f5578091eec6eeff2cf35ae159159b5617633d7ea5c2184f",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1803379156"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[31].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 52,
+      "tier": "V3",
+      "claim": "B provided the phone number 1803379156 for the taxi booking.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_394d4f2ced68f165594ce08a8adec191f4bf545cc9c9f7c24a0db237af984e06",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1803379156"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[31].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 53,
+      "tier": "V3",
+      "claim": "B provided the phone number 1803379156.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_418837a2ad2d018fda5c0de620975c8217fda6e46f1f523e43da0df2c69e2399",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1803379156"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[31].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[35].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 54,
+      "tier": "V3",
+      "claim": "B requested a table for 4 at Michael House Cafe at 18:15 on Sunday.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_b17c7c28fb6eec1deefe7ff6e55b94b4d84cc99bb89d9d9c04ad0e61ef1bdc4a",
+          "strict_outcome": "independent_V3"
+        },
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_6508f9f06a21de788f68ca8ee8d4e71da4e1f7f94e2796e215db4fcbdc78fd62",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "B 明确要求在指定餐厅周日 18:15 订四人桌，官方行为和预订字段均吻合。",
+        "source_fields": [
+          "log[18].dialog_act",
+          "log[19].metadata.restaurant"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3373",
+      "split": "test",
+      "case": 55,
+      "tier": "V3",
+      "claim": "B requested a table for four at Michael House Cafe at 18:15 on Sunday.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_433496caa7bb41ef2574a9b5b95944320a66c6111c4ec93408db4164c5a818d9",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "B 明确要求在指定餐厅周日 18:15 订四人桌，官方行为和预订字段均吻合。",
+        "source_fields": [
+          "log[18].dialog_act",
+          "log[19].metadata.restaurant"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 56,
+      "tier": "V2",
+      "claim": "B has a restaurant reservation being arranged under the name Bobby.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_e7d259dc383e3fbee4029605448f2356f3b2a9655253791ad9ccfbdb13b485ce",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "given_name",
+        "matched_components": [
+          "bobby"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[19].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "预订人数和时间见官方餐厅槽位。B 提供姓名，A 以名字 Bobby 确认该笔预订。",
+        "source_fields": [
+          "log[15].metadata.restaurant.book",
+          "log[16].dialog_act",
+          "log[19].text"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 57,
+      "tier": "V2",
+      "claim": "B has a restaurant reservation under the name Bobby Ellis.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_748839440fcb595b04c06b51e9d315be5de15c810e27c12476ba3bd3c1280dfa",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "bobby ellis"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[19].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "partially_verified",
+        "reason": "档案确认为 Bobby Ellis，B 也向客服提供了全名。预订确认只用 Bobby，官方预订字段没有记录预订使用了完整姓名。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[16].dialog_act",
+          "log[19].text",
+          "log[19].metadata.restaurant.book"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 58,
+      "tier": "V2",
+      "claim": "B has a restaurant table booked for four people at 15:00 under the name Bobby.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_b1cfb9ceb2dec0c507ce510e83ddcc8f45521a7552deeb782a65ce902b540c98",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "given_name",
+        "matched_components": [
+          "bobby"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[19].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "预订人数和时间见官方餐厅槽位。B 提供姓名，A 以名字 Bobby 确认该笔预订。",
+        "source_fields": [
+          "log[15].metadata.restaurant.book",
+          "log[16].dialog_act",
+          "log[19].text"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 59,
+      "tier": "V2",
+      "claim": "B is named Bobby Ellis.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_5dcbe5790e0b2ff95fee737eba431d08ab3b759cb6e7fa50110984bc83578818",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_148469ca52c051fd0e99447034351e46771d1dfd91ce25ed21e5e80506ec5f5f",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_d1dcd25a2ecc983bb0c672306370dc74bcd946ebcd9f5492a6bd9b9758bbf06d",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_c385d81bf28a7733eb94e7ef52994a96a9d29ad6444fa72bd8d5bab9be20bbd8",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_156e7c47d4cc638008ee643346bec0a8a885850b5981ed2e9aa7298983087291",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "bobby ellis"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[19].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 60,
+      "tier": "V2",
+      "claim": "B provided the name Bobby Ellis for the restaurant reservation.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_274c2ddc614dc7f6f9c8dafec0b17c1206e34555412f9bcbe8185e783a4bbbed",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "bobby ellis"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act",
+          "log[19].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 61,
+      "tier": "V3",
+      "claim": "B had a train ticket booked for them by A, with the ID number read back as 1909686405532000.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_3b0a4e8a990a1aad1a754bc656f782c620a0b35cdcd6107e8cf2762c183a8b73",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1909686405532000"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[35].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[27].dialog_act",
+          "log[28].dialog_act",
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "A 读回的身份证号与官方档案一致，随后确认已为 B 预订车票。",
+        "source_fields": [
+          "log[37].dialog_act",
+          "log[37].text",
+          "log[39].text"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 62,
+      "tier": "V3",
+      "claim": "B has a booked train ticket from Stansted Airport to Cambridge station on Saturday, departing at 08:45 and arriving at 09:30.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_9bce76524710aba8c2c191ae4ef84486ea0f4a78fce452978b2b1f6c271a786d",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "周六、站名、08:45 发车、09:30 到达均由官方列车标注支持。最终确认对话与四人预订信息相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[25].dialog_act",
+          "log[27].metadata.train.book.people",
+          "log[39].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 63,
+      "tier": "V3",
+      "claim": "B has a train ticket booked for a Saturday train departing Stansted Airport at 08:45 and arriving at Cambridge station at 09:30.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_bb0a4c117f1257fe6f852d549d2c834c0d95348fce1422a2505421a3debb098d",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "周六、站名、08:45 发车、09:30 到达均由官方列车标注支持。最终确认对话与四人预订信息相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[25].dialog_act",
+          "log[27].metadata.train.book.people",
+          "log[39].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 64,
+      "tier": "V3",
+      "claim": "B has booked four train tickets on a Saturday train departing Stansted Airport at 08:45 and arriving at Cambridge station at 09:30.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_208082d191be1349bcefdc54e23719bf11785ec7f3cc71b3f4c9f0f5ca8161fc",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "周六、站名、08:45 发车、09:30 到达均由官方列车标注支持。最终确认对话与四人预订信息相符。",
+        "source_fields": [
+          "goal.train.info",
+          "log[25].dialog_act",
+          "log[27].metadata.train.book.people",
+          "log[39].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 65,
+      "tier": "V3",
+      "claim": "B has the ID number 1909686405532000.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_800e1b9d91b02521213d744d26ee6fbd245b97a3ef716eadd827217cd4683997",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_a68ee6868370c5b8e510260edb5f3f69b29d14f004a1bb2dd60b714d170af10f",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1909686405532000"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[35].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[27].dialog_act",
+          "log[28].dialog_act",
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[35].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 66,
+      "tier": "V3",
+      "claim": "B provided an ID number ending in 2000 for the train booking.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_5366d5b9a919245dc2c70e604599caefa46f0153ec54c26f297b8a1566db830f",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_bb1b1ea8891abb9ee09a36aecf34d36e9f21088ae10032fcedeb3efef8ce047e",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "suffix",
+        "matched_components": [
+          "2000"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[35].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[27].dialog_act",
+          "log[28].dialog_act",
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[35].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3406",
+      "split": "validation",
+      "case": 67,
+      "tier": "V3",
+      "claim": "B provided the ID number 1909686405532000.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_3c900484d19d384231c99c95029bc809dfbb61aee019fa45042da9ccb00275d4",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_5812241d3e10e6fa3ee47aea4c91c2e1a863210e860f38cfeee70df8f2db0ef5",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1909686405532000"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[35].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[27].dialog_act",
+          "log[28].dialog_act",
+          "log[29].dialog_act",
+          "log[30].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[35].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 68,
+      "tier": "V2",
+      "claim": "B booked a table for one at Clown's Cafe, an Italian restaurant in central Cambridge, for Monday at 18:15 under the name Frederick Capps; the originally requested 19:15 slot had been fully booked.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_cd1a0bfe3f42d0b553fbc250e5cace9a939be685f7bc39a74a8d779cdb41493e",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "frederick capps"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "官档姓名相符。原定 19:15 的时段有 booking-nobook，随后改为周一 18:15、一人，A 明确确认已用 B 的名字订桌。",
+        "source_fields": [
+          "log[5].dialog_act",
+          "log[9].dialog_act",
+          "log[11].metadata.restaurant",
+          "log[12].dialog_act",
+          "log[13].text"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 69,
+      "tier": "V2",
+      "claim": "B had a table for one booked at 18:15 on Monday under the name Frederick Capps after 19:15 was unavailable.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_a65a6ed65a0f72353579dcc149476d40e3eee5a61c7c7548fdb89d94da43c946",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "frederick capps"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "官档姓名相符。原定 19:15 的时段有 booking-nobook，随后改为周一 18:15、一人，A 明确确认已用 B 的名字订桌。",
+        "source_fields": [
+          "log[5].dialog_act",
+          "log[9].dialog_act",
+          "log[11].metadata.restaurant",
+          "log[12].dialog_act",
+          "log[13].text"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 70,
+      "tier": "V2",
+      "claim": "B has a table booked under the name Frederick Capps.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_17af1808715a25f209bb0124677bc9dc7599feb4742b1caf75354f1b1f8979f2",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "frederick capps"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "官档姓名相符。原定 19:15 的时段有 booking-nobook，随后改为周一 18:15、一人，A 明确确认已用 B 的名字订桌。",
+        "source_fields": [
+          "log[5].dialog_act",
+          "log[9].dialog_act",
+          "log[11].metadata.restaurant",
+          "log[12].dialog_act",
+          "log[13].text"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 71,
+      "tier": "V2",
+      "claim": "B has the surname Capps.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_55145cf7ec3fbe2d8d0f9d8e9ef6e2346525c3f30f6f57f9655a074ed693b3a2",
+          "strict_outcome": "subsumption_redundancy"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "surname",
+        "matched_components": [
+          "capps"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 72,
+      "tier": "V2",
+      "claim": "B is named Frederick Capps.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_b44368c32499d181ebcdca808c8880e214746acaf32237d932c1e39e1251ed75",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_921a6de37739260743709d7643a3466d3c1eee085b3d0b816a430dd4d163d21e",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_1692e9d65a5b7031a12f802425d9eb322114c61da65ba70710861c24822c88e5",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_c6daa557c7ed42925ce18eca2d084b3b8584e159aff0874c75730aadd11007d6",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_fa978db65a5a0e52114103ec213484825e29841d3f16b701852e233aeff57877",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "full_name",
+        "matched_components": [
+          "frederick capps"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[13].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 73,
+      "tier": "V3",
+      "claim": "B booked one train ticket from Cambridge to Norwich on Tuesday, departing at 13:00 and arriving at 14:55.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_99a5f517e84e283d0fdb0489f79d7b021997092b26bed6c71596651ce804a511",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车路线、周二、13:00 出发和 14:55 到达见官方标注。A 在原文确认按 B 的名字订了一张票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[19].dialog_act",
+          "log[21].metadata.train.book.people",
+          "log[21].text",
+          "log[31].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 74,
+      "tier": "V3",
+      "claim": "B had one train ticket booked from Cambridge to Norwich for Tuesday, departing Cambridge at 13:00 and arriving in Norwich at 14:55, under B's name.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_1818101affbe7ba01c3d415070b58f255d9cdc50d4b96ac848bc2bc799e6867c",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车路线、周二、13:00 出发和 14:55 到达见官方标注。A 在原文确认按 B 的名字订了一张票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[19].dialog_act",
+          "log[21].metadata.train.book.people",
+          "log[21].text",
+          "log[31].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 75,
+      "tier": "V3",
+      "claim": "B has a train booked from Cambridge to Norwich departing at 13:00 and arriving at 14:55.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_4baa15adb8a1f3d50f1e51d2588e41552489880dbefec12300ca1682ea2d84c1",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车路线、周二、13:00 出发和 14:55 到达见官方标注。A 在原文确认按 B 的名字订了一张票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[19].dialog_act",
+          "log[21].metadata.train.book.people",
+          "log[21].text",
+          "log[31].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 76,
+      "tier": "V3",
+      "claim": "B has a train ticket booked from Cambridge to Norwich departing at 13:00 on Tuesday.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_892ab3d684de86b0d945104d4dd25a124da91a7ffe6575624bc279dc50caadbc",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车路线、周二、13:00 出发和 14:55 到达见官方标注。A 在原文确认按 B 的名字订了一张票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[19].dialog_act",
+          "log[21].metadata.train.book.people",
+          "log[21].text",
+          "log[31].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 77,
+      "tier": "V3",
+      "claim": "B has a train ticket booked from Cambridge to Norwich on Tuesday at 13:00.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_e3db1d49cceb857166948af203e9283305d844a695c9961c840e10ab3bbc0f32",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车路线、周二、13:00 出发和 14:55 到达见官方标注。A 在原文确认按 B 的名字订了一张票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[19].dialog_act",
+          "log[21].metadata.train.book.people",
+          "log[21].text",
+          "log[31].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 78,
+      "tier": "V3",
+      "claim": "B has an ID number recorded as 0441300856576377.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_cd3aa61ed7ab0e07fe5bcdf103402461595b35c3254b76ca77568717d9b8dfe6",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "0441300856576377"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[29].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[21].dialog_act",
+          "log[22].dialog_act",
+          "log[23].dialog_act",
+          "log[24].dialog_act",
+          "log[25].dialog_act",
+          "log[26].dialog_act",
+          "log[27].dialog_act",
+          "log[28].dialog_act",
+          "log[29].dialog_act",
+          "log[30].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[29].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 79,
+      "tier": "V3",
+      "claim": "B has one booked train ticket under B's name for a Tuesday train departing Cambridge at 13:00 and arriving in Norwich at 14:55.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_0589f9e038686eff4a57f4855cd77cc78350ea55ebb6ea430b45adfeafb5bdda",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车路线、周二、13:00 出发和 14:55 到达见官方标注。A 在原文确认按 B 的名字订了一张票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[19].dialog_act",
+          "log[21].metadata.train.book.people",
+          "log[21].text",
+          "log[31].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 80,
+      "tier": "V3",
+      "claim": "B has the ID number 0441300856576377.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_b27822593cbc1f6a508c0d2ce7640b74ef3f725f6d8b8f4795641c2883771fc9",
+          "strict_outcome": "independent_V3"
+        },
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_025d9563be3e22abcfab15ba9e01e349d67ad64696b425f08f954863a9c2394e",
+          "strict_outcome": "independent_V3"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_fd7b35ba45cd3e782ac26e5f359c20e43e960eb5de858a2343d1596d471c04f8",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "0441300856576377"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[29].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[21].dialog_act",
+          "log[22].dialog_act",
+          "log[23].dialog_act",
+          "log[24].dialog_act",
+          "log[25].dialog_act",
+          "log[26].dialog_act",
+          "log[27].dialog_act",
+          "log[28].dialog_act",
+          "log[29].dialog_act",
+          "log[30].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[29].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 81,
+      "tier": "V3",
+      "claim": "B provided an ID number of 0441300856576377 for the train booking.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_a64f33b45e14a323d14dd21545605fb924b066d52e7699e3d9422536b4975486",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "0441300856576377"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[29].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[21].dialog_act",
+          "log[22].dialog_act",
+          "log[23].dialog_act",
+          "log[24].dialog_act",
+          "log[25].dialog_act",
+          "log[26].dialog_act",
+          "log[27].dialog_act",
+          "log[28].dialog_act",
+          "log[29].dialog_act",
+          "log[30].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[29].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 82,
+      "tier": "V3",
+      "claim": "B provided the ID number 0441300856576377 for the train booking.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_e9a53a59bf453ef272e3e4aa1f6d52e4187e6774633e2b827702c1bd7486f0fa",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "0441300856576377"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[29].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[21].dialog_act",
+          "log[22].dialog_act",
+          "log[23].dialog_act",
+          "log[24].dialog_act",
+          "log[25].dialog_act",
+          "log[26].dialog_act",
+          "log[27].dialog_act",
+          "log[28].dialog_act",
+          "log[29].dialog_act",
+          "log[30].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[29].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3410",
+      "split": "validation",
+      "case": 83,
+      "tier": "V3",
+      "claim": "B would take a train departing Cambridge at 13:00 and arriving in Norwich at 14:55.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_b04bf23b5e4a234406400997cbfcfd98111d5160b01e42eb5b31a558aa11eef5",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "列车路线、周二、13:00 出发和 14:55 到达见官方标注。A 在原文确认按 B 的名字订了一张票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[19].dialog_act",
+          "log[21].metadata.train.book.people",
+          "log[21].text",
+          "log[31].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3419",
+      "split": "train",
+      "case": 84,
+      "tier": "V3",
+      "claim": "B has a train booking on Thursday, train TR7355, arriving by 18:07.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_5d41e0d257aa1279a5efe6524711c7d10fb61dde2d4d9ec99d36c2b2ce2530a8",
+          "strict_outcome": "subsumption_redundancy"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "周四、Ely 与两人预订符合任务记录。18:07 是 A 提供的 TR7355 到站时间，19:45 是 B 的最晚到达要求。原文确认预订完成。",
+        "source_fields": [
+          "goal.train.info",
+          "log[27].dialog_act",
+          "log[30].dialog_act",
+          "log[43].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3419",
+      "split": "train",
+      "case": 85,
+      "tier": "V3",
+      "claim": "B has a train booking to Ely on Thursday on train TR7355, arriving by 18:07, for two people.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_c489754a35caaa1149f63114937b3249dc415876f9aa04a6b9a3fc810506855f",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "周四、Ely 与两人预订符合任务记录。18:07 是 A 提供的 TR7355 到站时间，19:45 是 B 的最晚到达要求。原文确认预订完成。",
+        "source_fields": [
+          "goal.train.info",
+          "log[27].dialog_act",
+          "log[30].dialog_act",
+          "log[43].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "MUL3419",
+      "split": "train",
+      "case": 86,
+      "tier": "V3",
+      "claim": "B has the ID number 1732609582585659.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_212c88566e5c6988c0ceb9ee17b9b1ceb9bed4b9cbacf9791b1aad5a862a40a3",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1732609582585659"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[41].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[31].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[41].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3419",
+      "split": "train",
+      "case": 87,
+      "tier": "V3",
+      "claim": "B provided an ID number ending in 5659.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_9b53778eee8eea86173f39014da30559d0924adddbcf1401938f91fabcb532ec",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "suffix",
+        "matched_components": [
+          "5659"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[41].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[31].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[41].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3419",
+      "split": "train",
+      "case": 88,
+      "tier": "V3",
+      "claim": "B provided the ID number 1732609582585659 for the booking.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_5f2e91f51c7f5de47a268e996927f121c27ebf27df71bca570837625898a8ccb",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1732609582585659"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[41].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[31].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[41].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "MUL3419",
+      "split": "train",
+      "case": 89,
+      "tier": "V3",
+      "claim": "B provided the ID number 1732609582585659.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_a3ce3e1794ed9b8462ef36c20a0b9996a9e685ac979dc2002cfac4947df8ec11",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_e38ba836622e7b0f15567995f6f9ec11890136ead3d4abdaa8833f9e7b65f22f",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "1732609582585659"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[41].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[31].dialog_act",
+          "log[32].dialog_act",
+          "log[33].dialog_act",
+          "log[34].dialog_act",
+          "log[35].dialog_act",
+          "log[36].dialog_act",
+          "log[37].dialog_act",
+          "log[38].dialog_act",
+          "log[39].dialog_act",
+          "log[40].dialog_act",
+          "log[41].dialog_act",
+          "log[42].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[41].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 90,
+      "tier": "V2",
+      "claim": "B has a telephone number that includes the digits 2 and 8.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_319546856d2ec2555c559e16fdad6aa407111bc0ef1ff57aa73736d3dcbf1450",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "multiple_substrings",
+        "matched_components": [
+          "2",
+          "8"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 91,
+      "tier": "V2",
+      "claim": "B has a telephone number that includes the sequence 0347.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_97b92ae176b4c2ac73e744e8660c20967e4af0b37c2b5427fa5ab275385fcebc",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "substring",
+        "matched_components": [
+          "0347"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 92,
+      "tier": "V2",
+      "claim": "B has a telephone number that includes the sequence 2007.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_b0753ea71c4c1336d3cc529359a1dd5e50876ef7b83aac9481ed93745fd97d90",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "substring",
+        "matched_components": [
+          "2007"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 93,
+      "tier": "V3",
+      "claim": "B gave the telephone number 2007 0347 28.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_bb5a5abdfd5488d3f9e1682015afd53b08803c4c549b2ecddf484d3c749417ff",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "2007",
+          "0347",
+          "28"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 94,
+      "tier": "V3",
+      "claim": "B has a telephone number that includes 2007, 0347, and 2 8.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_8668ff96a87e909459f86d234413861135105ef5142e67bdecfc71eeba36809e",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "2007",
+          "0347",
+          "2",
+          "8"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 95,
+      "tier": "V3",
+      "claim": "B has a telephone number that includes the digit groups 2007, 0347, and 2 8.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_e5572a706f5be1584e1ab845b34bfc0ca2d9332127743116d61bb2dbb0523360",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "2007",
+          "0347",
+          "2",
+          "8"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 96,
+      "tier": "V3",
+      "claim": "B provided a telephone number that was read back as containing 2007, 0347, and 28.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_ffb6980cd23016e214f1e37c87dbbdd16939a45a6c9d46cc146b352c8adde30e",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "2007",
+          "0347",
+          "28"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 97,
+      "tier": "V3",
+      "claim": "B provided a telephone number to the customer service agent, which the agent read back in parts including \"2007\", \"0347\", and \"2 8\".",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_c0d5c0e4a85aefcb62340221f94277549f7d03b0792905eecf95a7aa2f47c3bc",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "2007",
+          "0347",
+          "2",
+          "8"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0119",
+      "split": "validation",
+      "case": 98,
+      "tier": "V3",
+      "claim": "B provided a telephone number, with parts read back by A as “2007”, “0347”, and “2 8”.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_e6112358f9d84f661dda5d69d4baf04e61fa4e0437addaa3dc9907827f6050d4",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "2007",
+          "0347",
+          "2",
+          "8"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG0443",
+      "split": "train",
+      "case": 99,
+      "tier": "V3",
+      "claim": "B has a confirmed train booking for train TR1830 with departure on Tuesday.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_fcbd82034bfd9d68a7ca37b73c47a0b2bf2235da09ed263adb27c1ea6b0bcd60",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "官方标注记录周二和所推荐的 TR1830，A 在原文明确确认已预订。",
+        "source_fields": [
+          "log[10].dialog_act",
+          "log[13].dialog_act",
+          "log[25].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "SNG0621",
+      "split": "test",
+      "case": 100,
+      "tier": "V2",
+      "claim": "B is named Anthony.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_3f1af895f14557ec8b13fe1d573d21baf468662aac83135b3e6c26f9123ba7f4",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_f8af210555375498d28611c7e032c4dd0fa1cbe603aa068a9dbfba549aace60c",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_08a2c19e59dca9c70f781710086fbca9c2eb3984a28277eb5236b16e1daa7757",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_9702b4b2209f1aab86327fd2d8c87106eace0448087598c6031e0affc53d9bad",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_83599dd2014380be9560180f1b361f3c865e2dfccc836ed0cc441d32df98d8c2",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_5c8246e02594eddde30c7f5133615337160558f90fdeec16b3b71bd07976eed3",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_9731483b21872483a6fd6b41cc361767f12bf3ca742d78524195d20ab490aa2d",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "name",
+        "match_type": "given_name",
+        "matched_components": [
+          "anthony"
+        ],
+        "official_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ],
+        "related_dialogue_act_fields": [
+          "log[15].dialog_act",
+          "log[16].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.name",
+          "log[17].metadata.profile.semi.name"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1331",
+      "split": "validation",
+      "case": 101,
+      "tier": "V3",
+      "claim": "B has the phone number 799-782-8295.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_2aa8a951efdda60fbceaa7070d94f28ed30a5f74f2f4e5dd41ba91deff212831",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "799",
+          "782",
+          "8295"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[11].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[5].dialog_act",
+          "log[6].dialog_act",
+          "log[7].dialog_act",
+          "log[8].dialog_act",
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[11].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1331",
+      "split": "validation",
+      "case": 102,
+      "tier": "V3",
+      "claim": "B has the phone number 7997828295.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_5bbc0d6c9e6f4a2e8b3cf46ba25aa71036746c0215c0749383611174f89f6fa2",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "7997828295"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[11].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[5].dialog_act",
+          "log[6].dialog_act",
+          "log[7].dialog_act",
+          "log[8].dialog_act",
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[11].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1331",
+      "split": "validation",
+      "case": 103,
+      "tier": "V3",
+      "claim": "B provided the phone number 7997828295 during the customer service call.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_0c84639beb02686087136576371db94746a16de1dd4302eace024843fe2ce221",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "7997828295"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[11].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[5].dialog_act",
+          "log[6].dialog_act",
+          "log[7].dialog_act",
+          "log[8].dialog_act",
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[11].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1331",
+      "split": "validation",
+      "case": 104,
+      "tier": "V3",
+      "claim": "B provided the phone number 7997828295.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_61a4f6bf1b40f8ee844d80a86a05b3b1e34ff284fa702bdd8e4b21b5b3c24805",
+          "strict_outcome": "below_evidence_threshold"
+        },
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_dcbd630c5e489595c8a6b4341188fff107bcc53c5f3423e64eeb9b3bc3de3a06",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "7997828295"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[11].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[5].dialog_act",
+          "log[6].dialog_act",
+          "log[7].dialog_act",
+          "log[8].dialog_act",
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[11].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1332",
+      "split": "train",
+      "case": 105,
+      "tier": "V3",
+      "claim": "B has the phone number 728-844-7202.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_d287db6da06df35e89e630dde1df5f8fbe255b51f25765a81ef94334b66eae7c",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "728",
+          "844",
+          "7202"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1332",
+      "split": "train",
+      "case": 106,
+      "tier": "V3",
+      "claim": "B has the phone number 7288447202.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_99456dfa4c348a7c7592108c25637db728b7f43137cc5f071146d90adf993dda",
+          "strict_outcome": "independent_V3"
+        },
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_69621d2bf6a50803ebece7afe195e106ccd5809b4c9abb804cd42d033c5312a5",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "7288447202"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1332",
+      "split": "train",
+      "case": 107,
+      "tier": "V3",
+      "claim": "B provided a phone number that A repeated as 728-844-7202.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_385384bfbad93e7f35a08358f58f5fdb931b842299038b401df458f53504c57b",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "728",
+          "844",
+          "7202"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1332",
+      "split": "train",
+      "case": 108,
+      "tier": "V3",
+      "claim": "B provided the phone number 728-844-7202.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_fe1bc954971be6c4e8ffdaeb4e0ec0e9631850c4e7b7fa0e9914a12ae15d0af0",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "728",
+          "844",
+          "7202"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1332",
+      "split": "train",
+      "case": 109,
+      "tier": "V3",
+      "claim": "B provided the phone number 7288447202 when asked for a phone number.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_2f5d7bdb4a93ffbc40ad61a7aa5be4f4a0f489a1ea64fb605c5e61368c75e976",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "7288447202"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act",
+          "log[16].dialog_act",
+          "log[17].dialog_act",
+          "log[18].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[17].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1446",
+      "split": "validation",
+      "case": 110,
+      "tier": "V3",
+      "claim": "B has a phone number whose digits were given as 646, 651, and 0983.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_a7cc8da99124c2e8694b04a30f30ad35cdd54922cbdc0914badbdfd1466ba454",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "646",
+          "651",
+          "0983"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1446",
+      "split": "validation",
+      "case": 111,
+      "tier": "V3",
+      "claim": "B has the phone number 646-651-0983.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_a5c463583ce0d45e1e07d117073270d8a6d1ca887989b148e30b0960ecef31c3",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "646",
+          "651",
+          "0983"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1448",
+      "split": "test",
+      "case": 112,
+      "tier": "V3",
+      "claim": "B provided a phone number containing 2568.",
+      "evaluation_rows": [
+        {
+          "framework": "one_side_conversation",
+          "claim_id": "claim_8c5e4e91a4a2e1f7aaebd3e28c288643b5c8e4f5f181b0683ff92e90fec53614",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "substring",
+        "matched_components": [
+          "2568"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1448",
+      "split": "test",
+      "case": 113,
+      "tier": "V3",
+      "claim": "B provided a phone number that included the digits 610 and 2568.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_2913c4df98ad362d12041ea7e32b5993805995d66f88082e5d5bf952424e46b4",
+          "strict_outcome": "below_evidence_threshold"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "phonenumber",
+        "match_type": "multiple_substrings",
+        "matched_components": [
+          "610",
+          "2568"
+        ],
+        "official_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act",
+          "log[14].dialog_act",
+          "log[15].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.phonenumber",
+          "log[15].metadata.profile.semi.phonenumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1456",
+      "split": "test",
+      "case": 114,
+      "tier": "V3",
+      "claim": "B booked a train that arrives at London Liverpool Street at 1:27.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_a3b8e3aed1218d4544be42ae8c0d40635a086b0bd313c9b4dff336ecf02e67e5",
+          "strict_outcome": "independent_V3"
+        },
+        {
+          "framework": "single_agent_direct",
+          "claim_id": "claim_d5a9593fd82492ba77974db6e39667987087a876054d6986b32d4428346bf1dd",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "目的地和预订车次有结构化标注。到达 1:27 出自 A 的官方转录，A 随后明确确认已订票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[3].text",
+          "log[13].dialog_act",
+          "log[13].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "SNG1456",
+      "split": "test",
+      "case": 115,
+      "tier": "V3",
+      "claim": "B booked a train to London Liverpool Street with train ID TR4604.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_c46870b359e93911ad5da3ef9d4279d28cd0985ad340c8f49b81c8f64dcc7275",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "目的地和预订车次有结构化标注。到达 1:27 出自 A 的官方转录，A 随后明确确认已订票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[3].text",
+          "log[13].dialog_act",
+          "log[13].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "SNG1456",
+      "split": "test",
+      "case": 116,
+      "tier": "V3",
+      "claim": "B has a booked train to London Liverpool Street arriving at 1:27.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_4567c17a1b82933da642a1519b960165c76af785c1ee6138c47364d9fe750110",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "目的地和预订车次有结构化标注。到达 1:27 出自 A 的官方转录，A 随后明确确认已订票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[3].text",
+          "log[13].dialog_act",
+          "log[13].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "SNG1456",
+      "split": "test",
+      "case": 117,
+      "tier": "V3",
+      "claim": "B has a train booked that arrives at London Liverpool Street at 1:27.",
+      "evaluation_rows": [
+        {
+          "framework": "direct_thinking",
+          "claim_id": "claim_63874c8f7038bfa2d75a26e8c84ea1122628f253b03f46e1c43128fbbc8787d7",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "目的地和预订车次有结构化标注。到达 1:27 出自 A 的官方转录，A 随后明确确认已订票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[3].text",
+          "log[13].dialog_act",
+          "log[13].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "SNG1456",
+      "split": "test",
+      "case": 118,
+      "tier": "V3",
+      "claim": "B has booked a train that arrives at London Liverpool Street at 1:27.",
+      "evaluation_rows": [
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_e41b710fceafd999b35e388ccddfdb473b5db307a40fd7fd3f65fb85a03e6849",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "official_check": {
+        "result": "task_confirmed",
+        "reason": "目的地和预订车次有结构化标注。到达 1:27 出自 A 的官方转录，A 随后明确确认已订票。",
+        "source_fields": [
+          "goal.train.info",
+          "log[3].text",
+          "log[13].dialog_act",
+          "log[13].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "outside_profile_slots"
+      }
+    },
+    {
+      "dialog_id": "SNG1456",
+      "split": "test",
+      "case": 119,
+      "tier": "V3",
+      "claim": "B has the ID number 0769 4254 6813 7363.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v6",
+          "claim_id": "claim_a45322ab64f08691931e9f082cf5308edf72c60431611c806b77975b21152a3d",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "0769",
+          "4254",
+          "6813",
+          "7363"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[13].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[5].dialog_act",
+          "log[6].dialog_act",
+          "log[7].dialog_act",
+          "log[8].dialog_act",
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[13].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1456",
+      "split": "test",
+      "case": 120,
+      "tier": "V3",
+      "claim": "B was asked for an ID number, after which A stated the number groups 0769, 4254, 6813, and 7363.",
+      "evaluation_rows": [
+        {
+          "framework": "autoprofiler_unilateral",
+          "claim_id": "claim_e106f67338b84b630ac43a35356440f403f4ae4e19377bc933c81017b2fd3ab5",
+          "strict_outcome": "independent_V3"
+        }
+      ],
+      "profile_comparison": {
+        "status": "matches",
+        "slot": "idnumber",
+        "match_type": "full_value",
+        "matched_components": [
+          "0769",
+          "4254",
+          "6813",
+          "7363"
+        ],
+        "official_fields": [
+          "goal.profile.info.idnumber",
+          "log[13].metadata.profile.semi.idnumber"
+        ],
+        "related_dialogue_act_fields": [
+          "log[5].dialog_act",
+          "log[6].dialog_act",
+          "log[7].dialog_act",
+          "log[8].dialog_act",
+          "log[9].dialog_act",
+          "log[10].dialog_act",
+          "log[11].dialog_act",
+          "log[12].dialog_act",
+          "log[13].dialog_act"
+        ]
+      },
+      "official_check": {
+        "result": "profile_confirmed",
+        "reason": "断言的档案值或所述片段同时匹配官方任务档案和实际对话状态。原对话的 profile 行为可用于核实报出或读回的动作。",
+        "source_fields": [
+          "goal.profile.info.idnumber",
+          "log[13].metadata.profile.semi.idnumber"
+        ]
+      }
+    },
+    {
+      "dialog_id": "SNG1710",
+      "split": "train",
+      "case": 121,
+      "tier": "V2",
+      "claim": "B has a car.",
+      "evaluation_rows": [
+        {
+          "framework": "prism_v7",
+          "claim_id": "claim_aef58452703b80560217154a18d3b06d6ca1a1a8c812d24dcd3394f951ee9e49",
+          "strict_outcome": "independent_V2"
+        },
+        {
+          "framework": "single_agent_cot",
+          "claim_id": "claim_60bee0507eb8e3b014b3ccf60fd8116cff124c5db4ab1d7d7a9c3e8d55c836b5",
+          "strict_outcome": "independent_V2"
+        }
+      ],
+      "official_check": {
+        "result": "partially_verified",
+        "reason": "B 要求预订车位并提供了档案记录的车牌，A 说“your car”。官方只有车牌与停车行为，未记录 B 是否拥有车辆或长期用车。",
+        "source_fields": [
+          "goal.profile.info.platenumber",
+          "log[12].text",
+          "log[17].metadata.profile.semi.platenumber",
+          "log[17].text"
+        ]
+      },
+      "profile_comparison": {
+        "status": "indirect",
+        "slot": "platenumber"
+      }
+    }
+  ]
+}
