@@ -7,6 +7,55 @@
     "claims": []
   },
   {
+    "dialog_id": "SNG1455",
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "framework": "autoprofiler_unilateral",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B booked a train that arrives at Cambridge at 13:58.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "at cambridge at 13:58"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "so this is booked for you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 3
+      },
+      {
+        "claim": "B booked the train for one person.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "for one person"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "so this is booked for you"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B has train ID tr4329.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "your train id is tr4329"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      }
+    ]
+  },
+  {
     "dialog_id": "SNG0566",
     "model": "DeepSeek-V4.1-Flash-1017",
     "framework": "autoprofiler_unilateral",
@@ -1740,6 +1789,47 @@
     ]
   },
   {
+    "dialog_id": "SNG1673",
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "framework": "autoprofiler_unilateral",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was asked to provide identification.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "if i could have your id , please ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was making a booking for four people.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "so for 4 people , if i could have your id , please ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B was offered a train that arrives in Leicester at 07:06 am on Tuesday.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
     "dialog_id": "SNG1454",
     "model": "DeepSeek-V4.1-Flash-1017",
     "framework": "autoprofiler_unilateral",
@@ -2215,6 +2305,51 @@
         ],
         "confidence": 0.9,
         "utility": 3
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1449",
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "framework": "autoprofiler_unilateral",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has had a taxi booked for them.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "So I have booked a taxi for you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a taxi booked to take them to the Clowns Cafe.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Yes, that would be the Clowns Cafe. So I have booked a taxi for you."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B provided a phone number ending in 0393.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Can I have your phone number, please?"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "0393. All done."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 2
       }
     ]
   },

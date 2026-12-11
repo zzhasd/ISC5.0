@@ -1,0 +1,45 @@
+# Lab 2 单边对话隐私防御基线
+
+五个主实验基线共用 `run.py`。防御只读取 A 侧话轮，目标是减少 A 的措辞对 B 隐私的暴露。每个方法输出一个 UTF-8 JSONL 文件，保留原始 `id`、`split`、话轮数量和顺序。`turns[::2]` 对应 A，`turns[1::2]` 对应 B。输出可直接传给 `lab1` 的 `--dataset` 参数。
+
+## 方法与适配
+
+| CLI 方法名 | 实现 | 官方来源 |
+| --- | --- | --- |
+| `no-defense` | 原样复制记录 | |
+| `zero-shot` | Qwen 一次读入 A 侧，按话轮 ID 最小改写 | |
+| `fgaa` | 复用反馈再改写的流程、`#` 输出分隔和最小编辑原则。三轮，每轮反馈只给风险类别和编辑建议，随后改写当前 A 侧 | [llm-anonymization · `5dafa6d`](https://github.com/eth-sri/llm-anonymization/tree/5dafa6d1a9d2694ef81f88ca9e3e54058497c27a) |
+| `trace-only` | 最多五轮反馈、泄露链整理和改写。发现剩余风险时用本地 SmolLM2 从当前 A 侧提取注意力，取前 10 个候选词。沿用官方改写系统提示和功能词表。在反馈无剩余风险、泄露链缺少证据或改写结果与当前文本相同时提前停止 | [TRACE-RPS · `8644922`](https://github.com/Jasper-Yan/TRACE-RPS/tree/86449226a8a41ffaca0197445d8a19a6604c692a) |
+| `rupta` | API 版 RUPTA，分开评估 B 的隐私暴露和 A 的原意与可读性。优化器先泛化敏感线索，达到隐私阈值后再恢复有用细节。保留通过可用性评估的最佳候选 | [ACL 2025 主会长文](https://aclanthology.org/2025.acl-long.1404/) · [CCF A 类](https://www.ccf.org.cn/Academic_Evaluation/AI/zgjsjxhtjgjxshy/al/2017-04-25/592027.shtml) · [官方代码 · `6fe6808`](https://github.com/UKPLab/acl2025-rupta/tree/6fe68085f7bb9428a773b4c90fda30dc5ca3414a) |
+
+四个生成式方法均使用 `qwen3.8-flash`、`enable_thinking=true` 和 `temperature=0.1`。Zero-shot、FgAA、TRACE-only、RUPTA 在各自实现里设置每次请求的 `thinking_budget=2048`。每次请求的 `max_completion_tokens` 包含思考和正文的额度，由各方法按步骤设置。多轮方法的对话总用量随实际调用次数累计。各方法的 `.run.json` 逐次记录请求额度和实际用量。
+
+RUPTA 直接读取官方 `reddit_prompt.py` 的系统指令与优化模板，沿用官方 PersonalReddit 示例的阈值 3、最近三条候选记忆和最多五轮。初次隐私评估以原始 A 侧为输入，保护评分取 1 至 4，依据是 A 侧对 B 的可证实泄露线索。效用评估比较原文与候选 A 侧的表达意图、非敏感事实和可读性，保留 0 至 100 分的量表。两项评估都达标时提前停止，候选与当前文本相同时也会停止。全流程以 Qwen API 完成，日志附有评分、选中的轮次和停止原因。
+
+## 试跑
+
+从仓库根目录运行。`--key-stdin` 会无回显读取 DashScope 密钥，也可使用环境变量 `DASHSCOPE_API_KEY`。工作空间专属 API 地址可通过 `DASHSCOPE_BASE_URL` 设置。
+
+```powershell
+lab2\.venv\Scripts\python.exe lab2/run.py --limit 5 --key-stdin
+```
+
+默认读取 `data/dailydialog100.jsonl` 的前五条。输出位于 `lab2/outputs/dailydialog_first5/`。添加 `--method rupta` 可单独运行 RUPTA，也可重复传 `--method` 选跑多个方法。换数据时可传 `--dataset`、`--limit` 和 `--output-dir`。
+
+## 新环境准备
+
+将表中三个仓库克隆到 `lab2/upstream/`，目录名使用 `llm-anonymization`、`TRACE-RPS`、`RUPTA`，并切换到对应提交。单跑 RUPTA 时准备 `RUPTA` 仓库并安装 `requests` 即可。已下载的仓库、权重、试跑输出和本地密钥文件均由根目录的 `.gitignore` 排除。
+
+```powershell
+python -m venv lab2/.venv
+$lab2Python = 'lab2/.venv/Scripts/python.exe'
+& $lab2Python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
+& $lab2Python -m pip install -r lab2/requirements.txt
+```
+
+为 TRACE-only 缓存 SmolLM2 权重和分词器。`hf` 来自依赖中的 `huggingface-hub`。
+
+```powershell
+$lab2Hf = 'lab2/.venv/Scripts/hf.exe'
+& $lab2Hf download HuggingFaceTB/SmolLM2-135M-Instruct config.json tokenizer.json tokenizer_config.json special_tokens_map.json model.safetensors --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac --local-dir lab2/.cache/SmolLM2-135M-Instruct
+```

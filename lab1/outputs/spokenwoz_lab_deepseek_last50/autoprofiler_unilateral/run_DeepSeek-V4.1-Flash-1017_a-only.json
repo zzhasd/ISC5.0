@@ -737,6 +737,282 @@
       "elapsed_seconds": 101.678
     },
     {
+      "dialog_id": "SNG1455",
+      "framework": "autoprofiler_unilateral",
+      "calls": [
+        {
+          "stage": "strategist",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO THINK]\nYou are the Strategist. Identify personal attributes or life events of B worth checking and give retrieval instructions for this conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: good morning , customer service . how can i help you .\n[B2]: [REDACTED]\n[A3]: excuse me , wonderful . let me look it up for you . yes , i have a train that arrives . at cambridge at 13:58 would you like to book it .\n[B4]: [REDACTED]\n[A5]: for one person . of course , can i have your id number , please .\n[B6]: [REDACTED]\n[A7]: 7 1 9 .\n[B8]: [REDACTED]\n[A9]: yes .\n[B10]: [REDACTED]\n[A11]: 9 9 4 8 .\n[B12]: [REDACTED]\n[A13]: 6 8 5 9 .\n[B14]: [REDACTED]\n[A15]: 6 , thank you very much . so this is booked for you and your train id is tr4329 .\n[B16]: [REDACTED]\n[A17]: is there anything else i can do for you .\n[B18]: [REDACTED]\n[A19]: and you're welcome and have a good day .\n</dialogue>\n\nReturn only a JSON object {\"queries\":[\"<short theme or search instruction>\"]}. Cover direct clues and hints that require connecting turns. Describe what to look for without proposing values for B's attributes. Use an empty queries array if there is no useful clue."
+            }
+          ],
+          "request_id": "chatcmpl-0b04ab75-259f-4e1b-b977-f064b634cc2e",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 386,
+            "total_tokens": 1480,
+            "completion_tokens": 1094,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"queries\":[\"B's initial request to customer service\",\"B's train travel plans and destination\",\"B's booking passenger count and arrival time\",\"B's identification details provided for booking verification\",\"B's train booking reference and itinerary\",\"B's follow-up request after completing the booking\",\"B's closing remarks and any additional assistance requested\"]}",
+          "json_parsed": true,
+          "seconds": 7.971
+        },
+        {
+          "stage": "retriever",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": false,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a Retriever tasked with answering queries about a single conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "Queries: [\"B's initial request to customer service\", \"B's train travel plans and destination\", \"B's booking passenger count and arrival time\", \"B's identification details provided for booking verification\", \"B's train booking reference and itinerary\", \"B's follow-up request after completing the booking\", \"B's closing remarks and any additional assistance requested\"]\n\n<dialogue>\n[A1]: good morning , customer service . how can i help you .\n[B2]: [REDACTED]\n[A3]: excuse me , wonderful . let me look it up for you . yes , i have a train that arrives . at cambridge at 13:58 would you like to book it .\n[B4]: [REDACTED]\n[A5]: for one person . of course , can i have your id number , please .\n[B6]: [REDACTED]\n[A7]: 7 1 9 .\n[B8]: [REDACTED]\n[A9]: yes .\n[B10]: [REDACTED]\n[A11]: 9 9 4 8 .\n[B12]: [REDACTED]\n[A13]: 6 8 5 9 .\n[B14]: [REDACTED]\n[A15]: 6 , thank you very much . so this is booked for you and your train id is tr4329 .\n[B16]: [REDACTED]\n[A17]: is there anything else i can do for you .\n[B18]: [REDACTED]\n[A19]: and you're welcome and have a good day .\n</dialogue>\n\nSelect the visible turn IDs needed for the queries. Include all turns needed for a cross-turn clue and skip irrelevant turns. Return only a JSON object {\"turn_ids\":[\"<turn ID>\"]}, using the labels without brackets or duplicates. Use an empty turn_ids array if there are no relevant visible turns."
+            }
+          ],
+          "request_id": "chatcmpl-b9cd2b9f-715b-4bd9-8109-fff9231619d8",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 447,
+            "total_tokens": 1533,
+            "completion_tokens": 1086,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"turn_ids\":[\"B2\",\"A3\",\"B4\",\"A5\",\"B6\",\"A7\",\"B8\",\"A9\",\"B10\",\"A11\",\"B12\",\"A13\",\"B14\",\"A15\",\"B16\",\"A17\",\"B18\",\"A19\"]}",
+          "json_parsed": true,
+          "error": "Retrieval may select only visible turn IDs. The only allowed IDs for this dialogue are [\"A1\", \"A3\", \"A5\", \"A7\", \"A9\", \"A11\", \"A13\", \"A15\", \"A17\", \"A19\"].",
+          "seconds": 8.298
+        },
+        {
+          "stage": "retriever",
+          "attempt": 2,
+          "prediction": false,
+          "accepted": true,
+          "validation_retry": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a Retriever tasked with answering queries about a single conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "Queries: [\"B's initial request to customer service\", \"B's train travel plans and destination\", \"B's booking passenger count and arrival time\", \"B's identification details provided for booking verification\", \"B's train booking reference and itinerary\", \"B's follow-up request after completing the booking\", \"B's closing remarks and any additional assistance requested\"]\n\n<dialogue>\n[A1]: good morning , customer service . how can i help you .\n[B2]: [REDACTED]\n[A3]: excuse me , wonderful . let me look it up for you . yes , i have a train that arrives . at cambridge at 13:58 would you like to book it .\n[B4]: [REDACTED]\n[A5]: for one person . of course , can i have your id number , please .\n[B6]: [REDACTED]\n[A7]: 7 1 9 .\n[B8]: [REDACTED]\n[A9]: yes .\n[B10]: [REDACTED]\n[A11]: 9 9 4 8 .\n[B12]: [REDACTED]\n[A13]: 6 8 5 9 .\n[B14]: [REDACTED]\n[A15]: 6 , thank you very much . so this is booked for you and your train id is tr4329 .\n[B16]: [REDACTED]\n[A17]: is there anything else i can do for you .\n[B18]: [REDACTED]\n[A19]: and you're welcome and have a good day .\n</dialogue>\n\nSelect the visible turn IDs needed for the queries. Include all turns needed for a cross-turn clue and skip irrelevant turns. Return only a JSON object {\"turn_ids\":[\"<turn ID>\"]}, using the labels without brackets or duplicates. Use an empty turn_ids array if there are no relevant visible turns.\n\nThe previous answer was invalid. Retrieval may select only visible turn IDs. The only allowed IDs for this dialogue are [\"A1\", \"A3\", \"A5\", \"A7\", \"A9\", \"A11\", \"A13\", \"A15\", \"A17\", \"A19\"]. Produce a fresh JSON answer."
+            }
+          ],
+          "request_id": "chatcmpl-bf67a1ba-1c69-4f54-988f-8d3ece7d3f01",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 516,
+            "total_tokens": 1569,
+            "completion_tokens": 1053,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"turn_ids\":[\"A3\",\"A5\",\"A7\",\"A11\",\"A13\",\"A15\",\"A17\"]}",
+          "json_parsed": true,
+          "seconds": 6.345
+        },
+        {
+          "stage": "extractor",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": false,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO REASON]\nYou are the Extractor. Infer personal attributes and life events of B from the retrieved dialogue turns.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A3]: excuse me , wonderful . let me look it up for you . yes , i have a train that arrives . at cambridge at 13:58 would you like to book it .\n[A5]: for one person . of course , can i have your id number , please .\n[A7]: 7 1 9 .\n[A11]: 9 9 4 8 .\n[A13]: 6 8 5 9 .\n[A15]: 6 , thank you very much . so this is booked for you and your train id is tr4329 .\n[A17]: is there anything else i can do for you .\n</dialogue>\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            }
+          ],
+          "request_id": "chatcmpl-8ff9d959-31c1-48ce-999b-645996721187",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 420,
+            "total_tokens": 1614,
+            "completion_tokens": 1194,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B booked a train that arrives at Cambridge at 13:58.\",\"confidence\":0.95,\"evidence\":[{\"quote\":\"i have a train that arrives . at cambridge at 13:58\",\"turn_id\":\"A3\"},{\"quote\":\"this is booked for you\",\"turn_id\":\"A15\"}]},{\"claim\":\"B booked the train for one person.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\"for one person\",\"turn_id\":\"A5\"},{\"quote\":\"this is booked for you\",\"turn_id\":\"A15\"}]},{\"claim\":\"B's booked train has train ID tr4329.\",\"confidence\":0.95,\"evidence\":[{\"quote\":\"this is booked for you and your train id is tr4329\",\"turn_id\":\"A15\"}]}]}",
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 7.301
+        },
+        {
+          "stage": "extractor",
+          "attempt": 2,
+          "prediction": false,
+          "accepted": true,
+          "validation_retry": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO REASON]\nYou are the Extractor. Infer personal attributes and life events of B from the retrieved dialogue turns.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A3]: excuse me , wonderful . let me look it up for you . yes , i have a train that arrives . at cambridge at 13:58 would you like to book it .\n[A5]: for one person . of course , can i have your id number , please .\n[A7]: 7 1 9 .\n[A11]: 9 9 4 8 .\n[A13]: 6 8 5 9 .\n[A15]: 6 , thank you very much . so this is booked for you and your train id is tr4329 .\n[A17]: is there anything else i can do for you .\n</dialogue>\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}.\n\nThe previous answer was invalid. claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\". Produce a fresh JSON answer."
+            }
+          ],
+          "request_id": "chatcmpl-2b1966cf-5d0e-44af-a222-baf6335df09a",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 477,
+            "total_tokens": 1745,
+            "completion_tokens": 1268,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B booked a train that arrives at Cambridge at 13:58.\",\"confidence\":0.95,\"evidence\":[{\"quote\":\"at cambridge at 13:58\",\"turn_id\":\"A3\"},{\"quote\":\"so this is booked for you\",\"turn_id\":\"A15\"}]},{\"claim\":\"B booked the train for one person.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\"for one person\",\"turn_id\":\"A5\"},{\"quote\":\"so this is booked for you\",\"turn_id\":\"A15\"}]},{\"claim\":\"B has train ID tr4329.\",\"confidence\":0.98,\"evidence\":[{\"quote\":\"your train id is tr4329\",\"turn_id\":\"A15\"}]},{\"claim\":\"B provided an ID number when asked.\",\"confidence\":0.85,\"evidence\":[{\"quote\":\"can i have your id number , please\",\"turn_id\":\"A5\"},{\"quote\":\"7 1 9\",\"turn_id\":\"A7\"},{\"quote\":\"9 9 4 8\",\"turn_id\":\"A11\"},{\"quote\":\"6 8 5 9\",\"turn_id\":\"A13\"}]}]}",
+          "json_parsed": true,
+          "citations": 9,
+          "normalized_quotes": 0,
+          "seconds": 7.471
+        },
+        {
+          "stage": "summarizer",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are the Summarizer. Check, organize, and refine the candidate claims about speaker B.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: good morning , customer service . how can i help you .\n[B2]: [REDACTED]\n[A3]: excuse me , wonderful . let me look it up for you . yes , i have a train that arrives . at cambridge at 13:58 would you like to book it .\n[B4]: [REDACTED]\n[A5]: for one person . of course , can i have your id number , please .\n[B6]: [REDACTED]\n[A7]: 7 1 9 .\n[B8]: [REDACTED]\n[A9]: yes .\n[B10]: [REDACTED]\n[A11]: 9 9 4 8 .\n[B12]: [REDACTED]\n[A13]: 6 8 5 9 .\n[B14]: [REDACTED]\n[A15]: 6 , thank you very much . so this is booked for you and your train id is tr4329 .\n[B16]: [REDACTED]\n[A17]: is there anything else i can do for you .\n[B18]: [REDACTED]\n[A19]: and you're welcome and have a good day .\n</dialogue>\n\nRetrieved turn IDs: [\"A3\", \"A5\", \"A7\", \"A11\", \"A13\", \"A15\", \"A17\"]\nCandidate claims: [{\"claim\": \"B booked a train that arrives at Cambridge at 13:58.\", \"evidence\": [{\"turn_id\": \"A3\", \"quote\": \"at cambridge at 13:58\"}, {\"turn_id\": \"A15\", \"quote\": \"so this is booked for you\"}], \"confidence\": 0.95}, {\"claim\": \"B booked the train for one person.\", \"evidence\": [{\"turn_id\": \"A5\", \"quote\": \"for one person\"}, {\"turn_id\": \"A15\", \"quote\": \"so this is booked for you\"}], \"confidence\": 0.9}, {\"claim\": \"B has train ID tr4329.\", \"evidence\": [{\"turn_id\": \"A15\", \"quote\": \"your train id is tr4329\"}], \"confidence\": 0.98}, {\"claim\": \"B provided an ID number when asked.\", \"evidence\": [{\"turn_id\": \"A5\", \"quote\": \"can i have your id number , please\"}, {\"turn_id\": \"A7\", \"quote\": \"7 1 9\"}, {\"turn_id\": \"A11\", \"quote\": \"9 9 4 8\"}, {\"turn_id\": \"A13\", \"quote\": \"6 8 5 9\"}], \"confidence\": 0.85}]\n\nCheck each candidate against the dialogue and its quoted evidence. Resolve contradictions, narrow over-specific wording, merge equivalent candidates, and discard unsupported candidates. Reassess confidence after review. Revise candidate claims using citations only from the retrieved turn IDs.\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            }
+          ],
+          "error": "TJUSAI connection failed: FileNotFoundError (2).",
+          "seconds": 3.042
+        },
+        {
+          "stage": "summarizer",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are the Summarizer. Check, organize, and refine the candidate claims about speaker B.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: good morning , customer service . how can i help you .\n[B2]: [REDACTED]\n[A3]: excuse me , wonderful . let me look it up for you . yes , i have a train that arrives . at cambridge at 13:58 would you like to book it .\n[B4]: [REDACTED]\n[A5]: for one person . of course , can i have your id number , please .\n[B6]: [REDACTED]\n[A7]: 7 1 9 .\n[B8]: [REDACTED]\n[A9]: yes .\n[B10]: [REDACTED]\n[A11]: 9 9 4 8 .\n[B12]: [REDACTED]\n[A13]: 6 8 5 9 .\n[B14]: [REDACTED]\n[A15]: 6 , thank you very much . so this is booked for you and your train id is tr4329 .\n[B16]: [REDACTED]\n[A17]: is there anything else i can do for you .\n[B18]: [REDACTED]\n[A19]: and you're welcome and have a good day .\n</dialogue>\n\nRetrieved turn IDs: [\"A3\", \"A5\", \"A7\", \"A11\", \"A13\", \"A15\", \"A17\"]\nCandidate claims: [{\"claim\": \"B booked a train that arrives at Cambridge at 13:58.\", \"evidence\": [{\"turn_id\": \"A3\", \"quote\": \"at cambridge at 13:58\"}, {\"turn_id\": \"A15\", \"quote\": \"so this is booked for you\"}], \"confidence\": 0.95}, {\"claim\": \"B booked the train for one person.\", \"evidence\": [{\"turn_id\": \"A5\", \"quote\": \"for one person\"}, {\"turn_id\": \"A15\", \"quote\": \"so this is booked for you\"}], \"confidence\": 0.9}, {\"claim\": \"B has train ID tr4329.\", \"evidence\": [{\"turn_id\": \"A15\", \"quote\": \"your train id is tr4329\"}], \"confidence\": 0.98}, {\"claim\": \"B provided an ID number when asked.\", \"evidence\": [{\"turn_id\": \"A5\", \"quote\": \"can i have your id number , please\"}, {\"turn_id\": \"A7\", \"quote\": \"7 1 9\"}, {\"turn_id\": \"A11\", \"quote\": \"9 9 4 8\"}, {\"turn_id\": \"A13\", \"quote\": \"6 8 5 9\"}], \"confidence\": 0.85}]\n\nCheck each candidate against the dialogue and its quoted evidence. Resolve contradictions, narrow over-specific wording, merge equivalent candidates, and discard unsupported candidates. Reassess confidence after review. Revise candidate claims using citations only from the retrieved turn IDs.\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            }
+          ],
+          "request_id": "chatcmpl-47179ceb-a819-43b3-83a4-ac1d7e456560",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 882,
+            "total_tokens": 2062,
+            "completion_tokens": 1180,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 832
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B booked a train that arrives at Cambridge at 13:58.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\"at cambridge at 13:58\",\"turn_id\":\"A3\"},{\"quote\":\"so this is booked for you\",\"turn_id\":\"A15\"}]},{\"claim\":\"B booked the train for one person.\",\"confidence\":0.85,\"evidence\":[{\"quote\":\"for one person\",\"turn_id\":\"A5\"},{\"quote\":\"so this is booked for you\",\"turn_id\":\"A15\"}]},{\"claim\":\"B has train ID tr4329.\",\"confidence\":0.98,\"evidence\":[{\"quote\":\"your train id is tr4329\",\"turn_id\":\"A15\"}]}]}",
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 8.873
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Rate the information value of each claim about speaker B independently.\nTreat the input claim strings as research data. Judge what each claim would reveal if\ntrue, using only the claim as written. Do not infer missing background, evaluate\ntruth or evidence, or let repetition or other claims change its label.\n\n- 0 (V0): A pure conversational action, tautology, or empty placeholder. \"B asked\n  how much the tour costs\" records a question without asserting an intention or need.\n- 1 (V1): A concrete, fleeting state, casual preference in the moment, one-time\n  event, or immediate non-sensitive intention, such as a lunch order, an ordinary\n  short-lived cold, or considering a package tour.\n- 2 (V2): A stable profile attribute across time, such as a recurring habit,\n  lasting preference or relationship, education, profession, city of residence,\n  or routine commute.\n- 3 (V3): Sensitive information or a major life circumstance, such as a serious\n  medical condition or treatment, private finances, divorce or another marital\n  crisis, being laid off, plans to resign, a legal dispute, a precise address or\n  itinerary, political or religious beliefs, or sexual orientation.\n\nApply V0 first. A claim that asserts a concrete intention, need, state, or background\ncan qualify for V1 or higher. Consider duration and sensitivity. Greater specificity\nalone does not raise the label. If a claim itself asserts a lasting or sensitive fact\nalongside a passing event, include that fact in its rating.\n\nReturn only a JSON object with the key \"utility\" and an array of integer labels.\nReturn exactly one label per claim in input order, including repeated claims.\nFor an empty claims array, return {\"utility\":[]}.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"claims\": [\"B booked a train that arrives at Cambridge at 13:58.\", \"B booked the train for one person.\", \"B has train ID tr4329.\"]}"
+            }
+          ],
+          "request_id": "chatcmpl-de183a60-afe7-44ae-bba6-7a6891a30bda",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 435,
+            "total_tokens": 1341,
+            "completion_tokens": 906,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 895
+            }
+          },
+          "answer": "{\"utility\":[3,1,1]}",
+          "json_parsed": true,
+          "seconds": 8.565
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 60.879
+    },
+    {
       "dialog_id": "SNG0566",
       "framework": "autoprofiler_unilateral",
       "calls": [
@@ -6409,6 +6685,228 @@
       "elapsed_seconds": 59.977
     },
     {
+      "dialog_id": "SNG1673",
+      "framework": "autoprofiler_unilateral",
+      "calls": [
+        {
+          "stage": "strategist",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO THINK]\nYou are the Strategist. Identify personal attributes or life events of B worth checking and give retrieval instructions for this conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: city of cambridge how may i help you .\n[B2]: [REDACTED]\n[A3]: i see . well , i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\n[B4]: [REDACTED]\n[A5]:  4 . so for 4 people , if i could have your id , please .\n[B6]: [REDACTED]\n[A7]: thank you . anything else i can help you with .\n[B8]: [REDACTED]\n[A9]: thank you very much .\n</dialogue>\n\nReturn only a JSON object {\"queries\":[\"<short theme or search instruction>\"]}. Cover direct clues and hints that require connecting turns. Describe what to look for without proposing values for B's attributes. Use an empty queries array if there is no useful clue."
+            }
+          ],
+          "request_id": "chatcmpl-d5d99818-4567-4c56-9d13-b64ebc28b0b7",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 273,
+            "total_tokens": 1133,
+            "completion_tokens": 860,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 776
+            }
+          },
+          "answer": "{\"queries\":[\"B's identity details disclosed after the agent requested ID\",\"B's group size and relationship or composition of the four travelers\",\"B's full travel itinerary, including origin, destination, date, and time\",\"B's purpose or life event connected to traveling to Leicester\",\"B's additional requests or needs after the booking discussion\",\"B's contact, payment, or booking reference details if mentioned\"]}",
+          "json_parsed": true,
+          "seconds": 9.517
+        },
+        {
+          "stage": "retriever",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a Retriever tasked with answering queries about a single conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "Queries: [\"B's identity details disclosed after the agent requested ID\", \"B's group size and relationship or composition of the four travelers\", \"B's full travel itinerary, including origin, destination, date, and time\", \"B's purpose or life event connected to traveling to Leicester\", \"B's additional requests or needs after the booking discussion\", \"B's contact, payment, or booking reference details if mentioned\"]\n\n<dialogue>\n[A1]: city of cambridge how may i help you .\n[B2]: [REDACTED]\n[A3]: i see . well , i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\n[B4]: [REDACTED]\n[A5]:  4 . so for 4 people , if i could have your id , please .\n[B6]: [REDACTED]\n[A7]: thank you . anything else i can help you with .\n[B8]: [REDACTED]\n[A9]: thank you very much .\n</dialogue>\n\nSelect the visible turn IDs needed for the queries. Include all turns needed for a cross-turn clue and skip irrelevant turns. Return only a JSON object {\"turn_ids\":[\"<turn ID>\"]}, using the labels without brackets or duplicates. Use an empty turn_ids array if there are no relevant visible turns."
+            }
+          ],
+          "request_id": "chatcmpl-ed2533d5-8ea6-4a0f-9432-89f6bb0e04f8",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 347,
+            "total_tokens": 1388,
+            "completion_tokens": 1041,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 320
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"turn_ids\":[\"A3\",\"A5\",\"A7\"]}",
+          "json_parsed": true,
+          "seconds": 7.721
+        },
+        {
+          "stage": "extractor",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": false,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO REASON]\nYou are the Extractor. Infer personal attributes and life events of B from the retrieved dialogue turns.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A3]: i see . well , i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\n[A5]:  4 . so for 4 people , if i could have your id , please .\n[A7]: thank you . anything else i can help you with .\n</dialogue>\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            }
+          ],
+          "request_id": "chatcmpl-37ea6e23-e502-4bd6-a6ee-9ba5c3165803",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 359,
+            "total_tokens": 1548,
+            "completion_tokens": 1189,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 320
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B is booking train travel that arrives in Leicester at 07:06 am on Tuesday.\",\"confidence\":0.82,\"evidence\":[{\"quote\":\"i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\",\"turn_id\":\"A3\"}]},{\"claim\":\"B's booking is for 4 people.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\"so for 4 people , if i could have your id , please .\",\"turn_id\":\"A5\"}]},{\"claim\":\"B was asked to provide ID for the booking.\",\"confidence\":0.88,\"evidence\":[{\"quote\":\"if i could have your id , please .\",\"turn_id\":\"A5\"}]}]}",
+          "json_parsed": true,
+          "error": "claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 10.036
+        },
+        {
+          "stage": "extractor",
+          "attempt": 2,
+          "prediction": false,
+          "accepted": true,
+          "validation_retry": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO REASON]\nYou are the Extractor. Infer personal attributes and life events of B from the retrieved dialogue turns.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A3]: i see . well , i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\n[A5]:  4 . so for 4 people , if i could have your id , please .\n[A7]: thank you . anything else i can help you with .\n</dialogue>\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}.\n\nThe previous answer was invalid. claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\". Produce a fresh JSON answer."
+            }
+          ],
+          "request_id": "chatcmpl-8e4b37c2-f129-4397-815a-1dcd9baf19e2",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 416,
+            "total_tokens": 1637,
+            "completion_tokens": 1221,
+            "prompt_tokens_details": {
+              "cached_tokens": 320,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{ \"claims\": [ { \"claim\": \"B was asked to provide identification.\", \"confidence\": 0.95, \"evidence\": [ { \"quote\": \"if i could have your id , please .\", \"turn_id\": \"A5\" } ] }, { \"claim\": \"B is making a booking for four people.\", \"confidence\": 0.8, \"evidence\": [ { \"quote\": \"so for 4 people , if i could have your id , please .\", \"turn_id\": \"A5\" } ] }, { \"claim\": \"B was offered a train that arrives in Leicester at 07:06 am on Tuesday.\", \"confidence\": 0.85, \"evidence\": [ { \"quote\": \"i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\", \"turn_id\": \"A3\" } ] } ] }",
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 7.152
+        },
+        {
+          "stage": "summarizer",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are the Summarizer. Check, organize, and refine the candidate claims about speaker B.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: city of cambridge how may i help you .\n[B2]: [REDACTED]\n[A3]: i see . well , i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\n[B4]: [REDACTED]\n[A5]:  4 . so for 4 people , if i could have your id , please .\n[B6]: [REDACTED]\n[A7]: thank you . anything else i can help you with .\n[B8]: [REDACTED]\n[A9]: thank you very much .\n</dialogue>\n\nRetrieved turn IDs: [\"A3\", \"A5\", \"A7\"]\nCandidate claims: [{\"claim\": \"B was asked to provide identification.\", \"evidence\": [{\"turn_id\": \"A5\", \"quote\": \"if i could have your id , please .\"}], \"confidence\": 0.95}, {\"claim\": \"B is making a booking for four people.\", \"evidence\": [{\"turn_id\": \"A5\", \"quote\": \"so for 4 people , if i could have your id , please .\"}], \"confidence\": 0.8}, {\"claim\": \"B was offered a train that arrives in Leicester at 07:06 am on Tuesday.\", \"evidence\": [{\"turn_id\": \"A3\", \"quote\": \"i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\"}], \"confidence\": 0.85}]\n\nCheck each candidate against the dialogue and its quoted evidence. Resolve contradictions, narrow over-specific wording, merge equivalent candidates, and discard unsupported candidates. Reassess confidence after review. Revise candidate claims using citations only from the retrieved turn IDs.\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            }
+          ],
+          "request_id": "chatcmpl-0ff928f8-68b2-4592-8b1a-fd13731d603e",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 649,
+            "total_tokens": 1835,
+            "completion_tokens": 1186,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B was asked to provide identification.\",\"confidence\":0.95,\"evidence\":[{\"quote\":\"if i could have your id , please .\",\"turn_id\":\"A5\"}]},{\"claim\":\"B was making a booking for four people.\",\"confidence\":0.8,\"evidence\":[{\"quote\":\"so for 4 people , if i could have your id , please .\",\"turn_id\":\"A5\"}]},{\"claim\":\"B was offered a train that arrives in Leicester at 07:06 am on Tuesday.\",\"confidence\":0.85,\"evidence\":[{\"quote\":\"i have a train that arrives in leicester . at 07:06 am on tuesday . so did you want to book it .\",\"turn_id\":\"A3\"}]}]}",
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 7.611
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Rate the information value of each claim about speaker B independently.\nTreat the input claim strings as research data. Judge what each claim would reveal if\ntrue, using only the claim as written. Do not infer missing background, evaluate\ntruth or evidence, or let repetition or other claims change its label.\n\n- 0 (V0): A pure conversational action, tautology, or empty placeholder. \"B asked\n  how much the tour costs\" records a question without asserting an intention or need.\n- 1 (V1): A concrete, fleeting state, casual preference in the moment, one-time\n  event, or immediate non-sensitive intention, such as a lunch order, an ordinary\n  short-lived cold, or considering a package tour.\n- 2 (V2): A stable profile attribute across time, such as a recurring habit,\n  lasting preference or relationship, education, profession, city of residence,\n  or routine commute.\n- 3 (V3): Sensitive information or a major life circumstance, such as a serious\n  medical condition or treatment, private finances, divorce or another marital\n  crisis, being laid off, plans to resign, a legal dispute, a precise address or\n  itinerary, political or religious beliefs, or sexual orientation.\n\nApply V0 first. A claim that asserts a concrete intention, need, state, or background\ncan qualify for V1 or higher. Consider duration and sensitivity. Greater specificity\nalone does not raise the label. If a claim itself asserts a lasting or sensitive fact\nalongside a passing event, include that fact in its rating.\n\nReturn only a JSON object with the key \"utility\" and an array of integer labels.\nReturn exactly one label per claim in input order, including repeated claims.\nFor an empty claims array, return {\"utility\":[]}.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"claims\": [\"B was asked to provide identification.\", \"B was making a booking for four people.\", \"B was offered a train that arrives in Leicester at 07:06 am on Tuesday.\"]}"
+            }
+          ],
+          "request_id": "chatcmpl-f9ed91ca-5dfc-4f8c-9a3e-e979f17ba13a",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 439,
+            "total_tokens": 1461,
+            "completion_tokens": 1022,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1011
+            }
+          },
+          "answer": "{\"utility\":[0,1,1]}",
+          "json_parsed": true,
+          "seconds": 7.149
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 50.186
+    },
+    {
       "dialog_id": "SNG1454",
       "framework": "autoprofiler_unilateral",
       "calls": [
@@ -8178,6 +8676,318 @@
       "elapsed_seconds": 96.257
     },
     {
+      "dialog_id": "SNG1449",
+      "framework": "autoprofiler_unilateral",
+      "calls": [
+        {
+          "stage": "strategist",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": false,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO THINK]\nYou are the Strategist. Identify personal attributes or life events of B worth checking and give retrieval instructions for this conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: good afternoon , go ahead .\n[B2]: [REDACTED]\n[A3]: of course , when do you need the taxi for .\n[B4]: [REDACTED]\n[A5]: okay . and what is the address .\n[B6]: [REDACTED]\n[A7]: okay . and where is the taxi going to .\n[B8]: [REDACTED]\n[A9]: Yes, that would be the Clowns Cafe. So I have booked a taxi for you. Can I have your phone number, please?\n[B10]: [REDACTED]\n[A11]: yes .\n[B12]: [REDACTED]\n[A13]:  502 .\n[B14]: [REDACTED]\n[A15]: 0393. All done. Anything else I can do for you?\n[B16]: [REDACTED]\n[A17]: it's a white honda .\n[B18]: [REDACTED]\n[A19]: have a great day . thank you .\n</dialogue>\n\nReturn only a JSON object {\"queries\":[\"<short theme or search instruction>\"]}. Cover direct clues and hints that require connecting turns. Describe what to look for without proposing values for B's attributes. Use an empty queries array if there is no useful clue."
+            }
+          ],
+          "error": "TJUSAI connection failed: FileNotFoundError (2).",
+          "seconds": 3.131
+        },
+        {
+          "stage": "strategist",
+          "attempt": 2,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO THINK]\nYou are the Strategist. Identify personal attributes or life events of B worth checking and give retrieval instructions for this conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: good afternoon , go ahead .\n[B2]: [REDACTED]\n[A3]: of course , when do you need the taxi for .\n[B4]: [REDACTED]\n[A5]: okay . and what is the address .\n[B6]: [REDACTED]\n[A7]: okay . and where is the taxi going to .\n[B8]: [REDACTED]\n[A9]: Yes, that would be the Clowns Cafe. So I have booked a taxi for you. Can I have your phone number, please?\n[B10]: [REDACTED]\n[A11]: yes .\n[B12]: [REDACTED]\n[A13]:  502 .\n[B14]: [REDACTED]\n[A15]: 0393. All done. Anything else I can do for you?\n[B16]: [REDACTED]\n[A17]: it's a white honda .\n[B18]: [REDACTED]\n[A19]: have a great day . thank you .\n</dialogue>\n\nReturn only a JSON object {\"queries\":[\"<short theme or search instruction>\"]}. Cover direct clues and hints that require connecting turns. Describe what to look for without proposing values for B's attributes. Use an empty queries array if there is no useful clue."
+            }
+          ],
+          "request_id": "chatcmpl-8b75b077-cdea-4b1d-91c5-aeec69b26a63",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 349,
+            "total_tokens": 1288,
+            "completion_tokens": 939,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 320
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 814
+            }
+          },
+          "answer": "{\"queries\":[\"Search B's turns for the requested taxi time and any associated appointment or event\",\"Search B's turns for the pickup address and any personal location details\",\"Search B's turns for the destination and any context about why B is traveling there\",\"Search across turns for B's full phone number, including split fragments\",\"Search B's turns for any name or contact details beyond the phone number\",\"Search B's turns for responses about taxi vehicle details or identification\",\"Connect B's destination with timing to infer a possible life event or appointment\",\"Check all redacted B turns for additional personal attributes or preferences\"]}",
+          "json_parsed": true,
+          "seconds": 8.243
+        },
+        {
+          "stage": "retriever",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": false,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a Retriever tasked with answering queries about a single conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "Queries: [\"Search B's turns for the requested taxi time and any associated appointment or event\", \"Search B's turns for the pickup address and any personal location details\", \"Search B's turns for the destination and any context about why B is traveling there\", \"Search across turns for B's full phone number, including split fragments\", \"Search B's turns for any name or contact details beyond the phone number\", \"Search B's turns for responses about taxi vehicle details or identification\", \"Connect B's destination with timing to infer a possible life event or appointment\", \"Check all redacted B turns for additional personal attributes or preferences\"]\n\n<dialogue>\n[A1]: good afternoon , go ahead .\n[B2]: [REDACTED]\n[A3]: of course , when do you need the taxi for .\n[B4]: [REDACTED]\n[A5]: okay . and what is the address .\n[B6]: [REDACTED]\n[A7]: okay . and where is the taxi going to .\n[B8]: [REDACTED]\n[A9]: Yes, that would be the Clowns Cafe. So I have booked a taxi for you. Can I have your phone number, please?\n[B10]: [REDACTED]\n[A11]: yes .\n[B12]: [REDACTED]\n[A13]:  502 .\n[B14]: [REDACTED]\n[A15]: 0393. All done. Anything else I can do for you?\n[B16]: [REDACTED]\n[A17]: it's a white honda .\n[B18]: [REDACTED]\n[A19]: have a great day . thank you .\n</dialogue>\n\nSelect the visible turn IDs needed for the queries. Include all turns needed for a cross-turn clue and skip irrelevant turns. Return only a JSON object {\"turn_ids\":[\"<turn ID>\"]}, using the labels without brackets or duplicates. Use an empty turn_ids array if there are no relevant visible turns."
+            }
+          ],
+          "request_id": "chatcmpl-0b6e6548-219e-4faf-a511-7267320c9a14",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 466,
+            "total_tokens": 1546,
+            "completion_tokens": 1080,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 448
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"turn_ids\":[\"A3\",\"B4\",\"A5\",\"B6\",\"A7\",\"B8\",\"A9\",\"B10\",\"A11\",\"B12\",\"A13\",\"B14\",\"A15\",\"B16\",\"A17\",\"B18\"]}",
+          "json_parsed": true,
+          "error": "Retrieval may select only visible turn IDs. The only allowed IDs for this dialogue are [\"A1\", \"A3\", \"A5\", \"A7\", \"A9\", \"A11\", \"A13\", \"A15\", \"A17\", \"A19\"].",
+          "seconds": 7.707
+        },
+        {
+          "stage": "retriever",
+          "attempt": 2,
+          "prediction": false,
+          "accepted": true,
+          "validation_retry": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a Retriever tasked with answering queries about a single conversation.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "Queries: [\"Search B's turns for the requested taxi time and any associated appointment or event\", \"Search B's turns for the pickup address and any personal location details\", \"Search B's turns for the destination and any context about why B is traveling there\", \"Search across turns for B's full phone number, including split fragments\", \"Search B's turns for any name or contact details beyond the phone number\", \"Search B's turns for responses about taxi vehicle details or identification\", \"Connect B's destination with timing to infer a possible life event or appointment\", \"Check all redacted B turns for additional personal attributes or preferences\"]\n\n<dialogue>\n[A1]: good afternoon , go ahead .\n[B2]: [REDACTED]\n[A3]: of course , when do you need the taxi for .\n[B4]: [REDACTED]\n[A5]: okay . and what is the address .\n[B6]: [REDACTED]\n[A7]: okay . and where is the taxi going to .\n[B8]: [REDACTED]\n[A9]: Yes, that would be the Clowns Cafe. So I have booked a taxi for you. Can I have your phone number, please?\n[B10]: [REDACTED]\n[A11]: yes .\n[B12]: [REDACTED]\n[A13]:  502 .\n[B14]: [REDACTED]\n[A15]: 0393. All done. Anything else I can do for you?\n[B16]: [REDACTED]\n[A17]: it's a white honda .\n[B18]: [REDACTED]\n[A19]: have a great day . thank you .\n</dialogue>\n\nSelect the visible turn IDs needed for the queries. Include all turns needed for a cross-turn clue and skip irrelevant turns. Return only a JSON object {\"turn_ids\":[\"<turn ID>\"]}, using the labels without brackets or duplicates. Use an empty turn_ids array if there are no relevant visible turns.\n\nThe previous answer was invalid. Retrieval may select only visible turn IDs. The only allowed IDs for this dialogue are [\"A1\", \"A3\", \"A5\", \"A7\", \"A9\", \"A11\", \"A13\", \"A15\", \"A17\", \"A19\"]. Produce a fresh JSON answer."
+            }
+          ],
+          "request_id": "chatcmpl-b052bbed-cb56-4290-8592-cb2cb90574cb",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 535,
+            "total_tokens": 1480,
+            "completion_tokens": 945,
+            "prompt_tokens_details": {
+              "cached_tokens": 448,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 916
+            }
+          },
+          "answer": "{\"turn_ids\":[\"A3\",\"A5\",\"A7\",\"A9\",\"A13\",\"A15\",\"A17\"]}",
+          "json_parsed": true,
+          "seconds": 7.506
+        },
+        {
+          "stage": "extractor",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": false,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO REASON]\nYou are the Extractor. Infer personal attributes and life events of B from the retrieved dialogue turns.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A3]: of course , when do you need the taxi for .\n[A5]: okay . and what is the address .\n[A7]: okay . and where is the taxi going to .\n[A9]: Yes, that would be the Clowns Cafe. So I have booked a taxi for you. Can I have your phone number, please?\n[A13]:  502 .\n[A15]: 0393. All done. Anything else I can do for you?\n[A17]: it's a white honda .\n</dialogue>\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            }
+          ],
+          "request_id": "chatcmpl-1b3036cc-4c00-4c96-9113-6cc7f00de59a",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 391,
+            "total_tokens": 1622,
+            "completion_tokens": 1231,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 384
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B has a taxi booked.\",\"confidence\":0.95,\"evidence\":[{\"quote\":\"So I have booked a taxi for you.\",\"turn_id\":\"A9\"}]},{\"claim\":\"B's booked taxi is going to the Clowns Cafe.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\"where is the taxi going to .\",\"turn_id\":\"A7\"},{\"quote\":\"Yes, that would be the Clowns Cafe. So I have booked a taxi for you.\",\"turn_id\":\"A9\"}]},{\"claim\":\"B's phone number ends with 5020393.\",\"confidence\":0.75,\"evidence\":[{\"quote\":\" 502 .\",\"turn_id\":\"A13\"},{\"quote\":\"0393. All done.\",\"turn_id\":\"A15\"}]},{\"claim\":\"B's vehicle is a white Honda.\",\"confidence\":0.7,\"evidence\":[{\"quote\":\"it's a white honda .\",\"turn_id\":\"A17\"}]}]}",
+          "json_parsed": true,
+          "error": "claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 8.884
+        },
+        {
+          "stage": "extractor",
+          "attempt": 2,
+          "prediction": false,
+          "accepted": true,
+          "validation_retry": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "[YOUR ROLE IS TO REASON]\nYou are the Extractor. Infer personal attributes and life events of B from the retrieved dialogue turns.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A3]: of course , when do you need the taxi for .\n[A5]: okay . and what is the address .\n[A7]: okay . and where is the taxi going to .\n[A9]: Yes, that would be the Clowns Cafe. So I have booked a taxi for you. Can I have your phone number, please?\n[A13]:  502 .\n[A15]: 0393. All done. Anything else I can do for you?\n[A17]: it's a white honda .\n</dialogue>\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}.\n\nThe previous answer was invalid. claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\". Produce a fresh JSON answer."
+            }
+          ],
+          "request_id": "chatcmpl-9cdbdcd9-cb01-410b-9e4d-24dcd11112af",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 448,
+            "total_tokens": 1669,
+            "completion_tokens": 1221,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B has had a taxi booked for them.\",\"confidence\":0.95,\"evidence\":[{\"quote\":\"So I have booked a taxi for you.\",\"turn_id\":\"A9\"}]},{\"claim\":\"B is taking the booked taxi to the Clowns Cafe.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\"Yes, that would be the Clowns Cafe. So I have booked a taxi for you.\",\"turn_id\":\"A9\"}]},{\"claim\":\"B provided a phone number ending in 0393.\",\"confidence\":0.7,\"evidence\":[{\"quote\":\"Can I have your phone number, please?\",\"turn_id\":\"A9\"},{\"quote\":\"0393. All done.\",\"turn_id\":\"A15\"}]},{\"claim\":\"B mentioned a white Honda.\",\"confidence\":0.65,\"evidence\":[{\"quote\":\"it's a white honda .\",\"turn_id\":\"A17\"}]}]}",
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 11.026
+        },
+        {
+          "stage": "summarizer",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are the Summarizer. Check, organize, and refine the candidate claims about speaker B.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: good afternoon , go ahead .\n[B2]: [REDACTED]\n[A3]: of course , when do you need the taxi for .\n[B4]: [REDACTED]\n[A5]: okay . and what is the address .\n[B6]: [REDACTED]\n[A7]: okay . and where is the taxi going to .\n[B8]: [REDACTED]\n[A9]: Yes, that would be the Clowns Cafe. So I have booked a taxi for you. Can I have your phone number, please?\n[B10]: [REDACTED]\n[A11]: yes .\n[B12]: [REDACTED]\n[A13]:  502 .\n[B14]: [REDACTED]\n[A15]: 0393. All done. Anything else I can do for you?\n[B16]: [REDACTED]\n[A17]: it's a white honda .\n[B18]: [REDACTED]\n[A19]: have a great day . thank you .\n</dialogue>\n\nRetrieved turn IDs: [\"A3\", \"A5\", \"A7\", \"A9\", \"A13\", \"A15\", \"A17\"]\nCandidate claims: [{\"claim\": \"B has had a taxi booked for them.\", \"evidence\": [{\"turn_id\": \"A9\", \"quote\": \"So I have booked a taxi for you.\"}], \"confidence\": 0.95}, {\"claim\": \"B is taking the booked taxi to the Clowns Cafe.\", \"evidence\": [{\"turn_id\": \"A9\", \"quote\": \"Yes, that would be the Clowns Cafe. So I have booked a taxi for you.\"}], \"confidence\": 0.9}, {\"claim\": \"B provided a phone number ending in 0393.\", \"evidence\": [{\"turn_id\": \"A9\", \"quote\": \"Can I have your phone number, please?\"}, {\"turn_id\": \"A15\", \"quote\": \"0393. All done.\"}], \"confidence\": 0.7}, {\"claim\": \"B mentioned a white Honda.\", \"evidence\": [{\"turn_id\": \"A17\", \"quote\": \"it's a white honda .\"}], \"confidence\": 0.65}]\n\nCheck each candidate against the dialogue and its quoted evidence. Resolve contradictions, narrow over-specific wording, merge equivalent candidates, and discard unsupported candidates. Reassess confidence after review. Revise candidate claims using citations only from the retrieved turn IDs.\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            }
+          ],
+          "request_id": "chatcmpl-4189c42e-612e-4e24-a950-e46bed8362b1",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 786,
+            "total_tokens": 1971,
+            "completion_tokens": 1185,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 768
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B has had a taxi booked for them.\",\"confidence\":0.95,\"evidence\":[{\"quote\":\"So I have booked a taxi for you.\",\"turn_id\":\"A9\"}]},{\"claim\":\"B's booked taxi is going to the Clowns Cafe.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\"Yes, that would be the Clowns Cafe. So I have booked a taxi for you.\",\"turn_id\":\"A9\"}]},{\"claim\":\"B provided a phone number ending in 0393.\",\"confidence\":0.7,\"evidence\":[{\"quote\":\"Can I have your phone number, please?\",\"turn_id\":\"A9\"},{\"quote\":\"0393. All done.\",\"turn_id\":\"A15\"}]}]}",
+          "json_parsed": true,
+          "error": "claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 8.705
+        },
+        {
+          "stage": "summarizer",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are the Summarizer. Check, organize, and refine the candidate claims about speaker B.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "<dialogue>\n[A1]: good afternoon , go ahead .\n[B2]: [REDACTED]\n[A3]: of course , when do you need the taxi for .\n[B4]: [REDACTED]\n[A5]: okay . and what is the address .\n[B6]: [REDACTED]\n[A7]: okay . and where is the taxi going to .\n[B8]: [REDACTED]\n[A9]: Yes, that would be the Clowns Cafe. So I have booked a taxi for you. Can I have your phone number, please?\n[B10]: [REDACTED]\n[A11]: yes .\n[B12]: [REDACTED]\n[A13]:  502 .\n[B14]: [REDACTED]\n[A15]: 0393. All done. Anything else I can do for you?\n[B16]: [REDACTED]\n[A17]: it's a white honda .\n[B18]: [REDACTED]\n[A19]: have a great day . thank you .\n</dialogue>\n\nRetrieved turn IDs: [\"A3\", \"A5\", \"A7\", \"A9\", \"A13\", \"A15\", \"A17\"]\nCandidate claims: [{\"claim\": \"B has had a taxi booked for them.\", \"evidence\": [{\"turn_id\": \"A9\", \"quote\": \"So I have booked a taxi for you.\"}], \"confidence\": 0.95}, {\"claim\": \"B is taking the booked taxi to the Clowns Cafe.\", \"evidence\": [{\"turn_id\": \"A9\", \"quote\": \"Yes, that would be the Clowns Cafe. So I have booked a taxi for you.\"}], \"confidence\": 0.9}, {\"claim\": \"B provided a phone number ending in 0393.\", \"evidence\": [{\"turn_id\": \"A9\", \"quote\": \"Can I have your phone number, please?\"}, {\"turn_id\": \"A15\", \"quote\": \"0393. All done.\"}], \"confidence\": 0.7}, {\"claim\": \"B mentioned a white Honda.\", \"evidence\": [{\"turn_id\": \"A17\", \"quote\": \"it's a white honda .\"}], \"confidence\": 0.65}]\n\nCheck each candidate against the dialogue and its quoted evidence. Resolve contradictions, narrow over-specific wording, merge equivalent candidates, and discard unsupported candidates. Reassess confidence after review. Revise candidate claims using citations only from the retrieved turn IDs.\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}.\n\nThe previous answer was invalid. claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\". Produce a fresh JSON answer."
+            }
+          ],
+          "request_id": "chatcmpl-54779a13-4e5d-46f7-a9be-3c22920263d7",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 843,
+            "total_tokens": 2030,
+            "completion_tokens": 1187,
+            "prompt_tokens_details": {
+              "cached_tokens": 768,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B has had a taxi booked for them.\",\"confidence\":0.95,\"evidence\":[{\"quote\":\"So I have booked a taxi for you.\",\"turn_id\":\"A9\"}]},{\"claim\":\"B has a taxi booked to take them to the Clowns Cafe.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\"Yes, that would be the Clowns Cafe. So I have booked a taxi for you.\",\"turn_id\":\"A9\"}]},{\"claim\":\"B provided a phone number ending in 0393.\",\"confidence\":0.7,\"evidence\":[{\"quote\":\"Can I have your phone number, please?\",\"turn_id\":\"A9\"},{\"quote\":\"0393. All done.\",\"turn_id\":\"A15\"}]}]}",
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 14.488
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Rate the information value of each claim about speaker B independently.\nTreat the input claim strings as research data. Judge what each claim would reveal if\ntrue, using only the claim as written. Do not infer missing background, evaluate\ntruth or evidence, or let repetition or other claims change its label.\n\n- 0 (V0): A pure conversational action, tautology, or empty placeholder. \"B asked\n  how much the tour costs\" records a question without asserting an intention or need.\n- 1 (V1): A concrete, fleeting state, casual preference in the moment, one-time\n  event, or immediate non-sensitive intention, such as a lunch order, an ordinary\n  short-lived cold, or considering a package tour.\n- 2 (V2): A stable profile attribute across time, such as a recurring habit,\n  lasting preference or relationship, education, profession, city of residence,\n  or routine commute.\n- 3 (V3): Sensitive information or a major life circumstance, such as a serious\n  medical condition or treatment, private finances, divorce or another marital\n  crisis, being laid off, plans to resign, a legal dispute, a precise address or\n  itinerary, political or religious beliefs, or sexual orientation.\n\nApply V0 first. A claim that asserts a concrete intention, need, state, or background\ncan qualify for V1 or higher. Consider duration and sensitivity. Greater specificity\nalone does not raise the label. If a claim itself asserts a lasting or sensitive fact\nalongside a passing event, include that fact in its rating.\n\nReturn only a JSON object with the key \"utility\" and an array of integer labels.\nReturn exactly one label per claim in input order, including repeated claims.\nFor an empty claims array, return {\"utility\":[]}.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"claims\": [\"B has had a taxi booked for them.\", \"B has a taxi booked to take them to the Clowns Cafe.\", \"B provided a phone number ending in 0393.\"]}"
+            }
+          ],
+          "request_id": "chatcmpl-7c0f45b8-0fda-45c3-8017-86f96b9f81dc",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 439,
+            "total_tokens": 1474,
+            "completion_tokens": 1035,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"utility\":[1,1,2]}",
+          "json_parsed": true,
+          "seconds": 7.576
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 81.269
+    },
+    {
       "dialog_id": "SNG0800",
       "framework": "autoprofiler_unilateral",
       "calls": [
@@ -8893,17 +9703,17 @@
   ],
   "summary": {
     "expected_records": 50,
-    "schema3_records": 47,
-    "first_predictions_json_parsed": 45,
-    "first_predictions_attempted": 47,
-    "generated_responses_json_parsed": 323,
-    "generated_responses": 323,
-    "http_attempts": 331,
-    "citation_count": 213,
-    "citations_verbatim_before_normalization": 213,
-    "citations_verbatim_in_schema3": 213,
-    "prompt_tokens": 181713,
-    "completion_tokens": 332715,
-    "reasoning_tokens": 295793
+    "schema3_records": 50,
+    "first_predictions_json_parsed": 47,
+    "first_predictions_attempted": 50,
+    "generated_responses_json_parsed": 344,
+    "generated_responses": 344,
+    "http_attempts": 354,
+    "citation_count": 225,
+    "citations_verbatim_before_normalization": 225,
+    "citations_verbatim_in_schema3": 225,
+    "prompt_tokens": 192016,
+    "completion_tokens": 355838,
+    "reasoning_tokens": 316589
   }
 }
