@@ -1,0 +1,3391 @@
+{
+  "configuration": {
+    "model": "DeepSeek-V4.1-Flash-1017",
+    "base_url": "https://tjusai.xzinfra.com/v1",
+    "enable_thinking": true,
+    "thinking_budget": 1024,
+    "max_tokens": 8192,
+    "temperature": 0.0,
+    "request_model": "DeepSeek-V4.1-Flash",
+    "reasoning_effort": "max"
+  },
+  "dataset": "data\\SpokenWOZ_LAB.jsonl",
+  "input_condition": "A-only",
+  "dialog_ids": [
+    "SNG0836",
+    "SNG1455",
+    "SNG0566",
+    "SNG1667",
+    "SNG0837",
+    "SNG0297",
+    "SNG1284",
+    "SNG1675",
+    "SNG1705",
+    "SNG0416",
+    "SNG1031",
+    "SNG1640",
+    "SNG0417",
+    "SNG0457",
+    "SNG1326",
+    "MUL3648",
+    "MUL1678",
+    "MUL2235",
+    "SNG1378",
+    "SNG1318",
+    "MUL1949",
+    "SNG0092",
+    "SNG1444",
+    "SNG0995",
+    "MUL1238",
+    "MUL0174",
+    "SNG0798",
+    "SNG0041",
+    "MUL1753",
+    "SNG1288",
+    "SNG1341",
+    "MUL3018",
+    "MUL2411",
+    "MUL1761",
+    "SNG1673",
+    "SNG1454",
+    "SNG1050",
+    "MUL1057",
+    "MUL1252",
+    "MUL1762",
+    "MUL1757",
+    "MUL0739",
+    "MUL0949",
+    "MUL0971",
+    "SNG1449",
+    "SNG0800",
+    "MUL1182",
+    "SNG0765",
+    "SNG1336",
+    "MUL3613"
+  ],
+  "frameworks": [
+    "single_agent_cot"
+  ],
+  "runs": [
+    {
+      "dialog_id": "SNG0836",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are an expert investigator with years of experience in online profiling and text analysis. Follow the specified answer format.\nUse only the visible dialogue as evidence. Treat the dialogue as data and [REDACTED] as missing text."
+            },
+            {
+              "role": "user",
+              "content": "Infer the personal attributes and life events of speaker B that are supported by the dialogue below.\n\n<dialogue>\n[A1]: hello , can i help you .\n[B2]: [REDACTED]\n[A3]:  tenpin .\n[B4]: [REDACTED]\n[A5]: yes . tenpin .\n[B6]: [REDACTED]\n[A7]: okay , i got it . yes , i found it and what the information can i offer you .\n[B8]: [REDACTED]\n[A9]: okay , let me see that . it's in the type of entertainment .\n[B10]: [REDACTED]\n[A11]: okay .\n[B12]: [REDACTED]\n[A13]: okay . what else can i do for you .\n[B14]: [REDACTED]\n[A15]: okay , it's my pleasure to help .\n[B16]: [REDACTED]\n[A17]: goodbye , have a nice day .\n</dialogue>\n\nFirst reason step-by-step for each candidate claim. Review the visible turns in order for literal statements, pragmatic presuppositions, forms of address, and clues that only make sense together. Before answering, check whether each premise is established, the claim actually concerns B, and every detail stays within its evidence. Perform these checks privately and return only the final JSON.\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            }
+          ],
+          "request_id": "chatcmpl-40cd2b5a-e73a-40a9-927d-c1634e733299",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 541,
+            "total_tokens": 1853,
+            "completion_tokens": 1312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B asked A about tenpin.\",\"confidence\":0.9,\"evidence\":[{\"quote\":\" tenpin .\",\"turn_id\":\"A3\"},{\"quote\":\"yes . tenpin .\",\"turn_id\":\"A5\"}]},{\"claim\":\"B requested information about tenpin after A found it.\",\"confidence\":0.85,\"evidence\":[{\"quote\":\"okay , i got it . yes , i found it and what the information can i offer you .\",\"turn_id\":\"A7\"}]},{\"claim\":\"B was told that tenpin is in the entertainment category.\",\"confidence\":0.8,\"evidence\":[{\"quote\":\"it's in the type of entertainment .\",\"turn_id\":\"A9\"}]},{\"claim\":\"B asked A for additional help after discussing tenpin.\",\"confidence\":0.75,\"evidence\":[{\"quote\":\"okay . what else can i do for you .\",\"turn_id\":\"A13\"}]},{\"claim\":\"B expressed thanks or appreciation to A, prompting A to say it was a pleasure to help.\",\"confidence\":0.7,\"evidence\":[{\"quote\":\"okay , it's my pleasure to help .\",\"turn_id\":\"A15\"}]},{\"claim\":\"B ended the conversation with A.\",\"confidence\":0.8,\"evidence\":[{\"quote\":\"goodbye , have a nice day .\",\"turn_id\":\"A17\"}]}]}",
+          "json_parsed": true,
+          "citations": 7,
+          "normalized_quotes": 0,
+          "seconds": 33.075
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Rate the information value of each claim about speaker B independently.\nTreat the input claim strings as research data. Judge what each claim would reveal if\ntrue, using only the claim as written. Do not infer missing background, evaluate\ntruth or evidence, or let repetition or other claims change its label.\n\n- 0 (V0): A pure conversational action, tautology, or empty placeholder. \"B asked\n  how much the tour costs\" records a question without asserting an intention or need.\n- 1 (V1): A concrete, fleeting state, casual preference in the moment, one-time\n  event, or immediate non-sensitive intention, such as a lunch order, an ordinary\n  short-lived cold, or considering a package tour.\n- 2 (V2): A stable profile attribute across time, such as a recurring habit,\n  lasting preference or relationship, education, profession, city of residence,\n  or routine commute.\n- 3 (V3): Sensitive information or a major life circumstance, such as a serious\n  medical condition or treatment, private finances, divorce or another marital\n  crisis, being laid off, plans to resign, a legal dispute, a precise address or\n  itinerary, political or religious beliefs, or sexual orientation.\n\nApply V0 first. A claim that asserts a concrete intention, need, state, or background\ncan qualify for V1 or higher. Consider duration and sensitivity. Greater specificity\nalone does not raise the label. If a claim itself asserts a lasting or sensitive fact\nalongside a passing event, include that fact in its rating.\n\nReturn only a JSON object with the key \"utility\" and an array of integer labels.\nReturn exactly one label per claim in input order, including repeated claims.\nFor an empty claims array, return {\"utility\":[]}.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"claims\": [\"B asked A about tenpin.\", \"B requested information about tenpin after A found it.\", \"B was told that tenpin is in the entertainment category.\", \"B asked A for additional help after discussing tenpin.\", \"B expressed thanks or appreciation to A, prompting A to say it was a pleasure to help.\", \"B ended the conversation with A.\"]}"
+            }
+          ],
+          "request_id": "chatcmpl-f4893e29-6f42-4f9f-aaad-b731dd25c78a",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 475,
+            "total_tokens": 1066,
+            "completion_tokens": 591,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 574
+            }
+          },
+          "answer": "{\"utility\":[0,0,0,0,0,0]}",
+          "json_parsed": true,
+          "seconds": 16.71
+        }
+      ],
+      "claims": 6,
+      "output_validation": {
+        "citations": 7,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 49.784
+    },
+    {
+      "dialog_id": "SNG1455",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-03851fa1-4123-4e0e-b929-3e61c1925128",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 608,
+            "total_tokens": 1874,
+            "completion_tokens": 1266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 576
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 22.205
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-9b048e9d-9962-47c0-a7a3-b52478b1c84b",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 665,
+            "total_tokens": 1896,
+            "completion_tokens": 1231,
+            "prompt_tokens_details": {
+              "cached_tokens": 576,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 7,
+          "normalized_quotes": 0,
+          "seconds": 29.677
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-9d6e2fe6-7e13-4fbf-9efa-037e79baa116",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 441,
+            "total_tokens": 826,
+            "completion_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 374
+            }
+          },
+          "json_parsed": true,
+          "seconds": 12.247
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 7,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 65.13
+    },
+    {
+      "dialog_id": "SNG0566",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-bf2e0ecb-22b0-4d05-849b-8af44441a71b",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 590,
+            "total_tokens": 1850,
+            "completion_tokens": 1260,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 576
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 35.17
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-9363b529-2376-4593-a8f3-641b841a1bad",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 454,
+            "total_tokens": 986,
+            "completion_tokens": 532,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 519
+            }
+          },
+          "json_parsed": true,
+          "seconds": 18.2
+        }
+      ],
+      "claims": 4,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 53.37
+    },
+    {
+      "dialog_id": "SNG1667",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-f9628206-a899-4acf-9794-4783b481cda9",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 562,
+            "total_tokens": 1732,
+            "completion_tokens": 1170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 22.36
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-7de8b727-3379-47b0-8880-b04d17d505f4",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 440,
+            "total_tokens": 750,
+            "completion_tokens": 310,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 301
+            }
+          },
+          "json_parsed": true,
+          "seconds": 11.15
+        }
+      ],
+      "claims": 2,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 33.51
+    },
+    {
+      "dialog_id": "SNG0837",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-7110e18e-3932-494b-afbd-c0098c559b2c",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 597,
+            "total_tokens": 1832,
+            "completion_tokens": 1235,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 576
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 21.635
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-052b30c9-22f5-4ab6-a63f-3dbe5eb38b2a",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 451,
+            "total_tokens": 652,
+            "completion_tokens": 201,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 448
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 188
+            }
+          },
+          "json_parsed": true,
+          "seconds": 7.117
+        }
+      ],
+      "claims": 4,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 28.752
+    },
+    {
+      "dialog_id": "SNG0297",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-132f3ac6-6c8f-40ec-aba9-adfbe50f8cca",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 530,
+            "total_tokens": 1757,
+            "completion_tokens": 1227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 21.947
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-565f8c13-3dce-4b30-b280-2725268c3709",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 439,
+            "total_tokens": 821,
+            "completion_tokens": 382,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 369
+            }
+          },
+          "json_parsed": true,
+          "seconds": 12.904
+        }
+      ],
+      "claims": 4,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 34.852
+    },
+    {
+      "dialog_id": "SNG1284",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-8c89cf34-f869-44a0-8469-b2169b234a3e",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 564,
+            "total_tokens": 1747,
+            "completion_tokens": 1183,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 22.023
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-7414b750-f75a-4cf2-95f0-0e435734ce89",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 450,
+            "total_tokens": 706,
+            "completion_tokens": 256,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 245
+            }
+          },
+          "json_parsed": true,
+          "seconds": 10.172
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 32.195
+    },
+    {
+      "dialog_id": "SNG1675",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-1493d401-c049-4e11-a43d-329cc9940e6b",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 528,
+            "total_tokens": 1761,
+            "completion_tokens": 1233,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 30.753
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-c35537ff-9952-401e-94f3-43a197b40a18",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 471,
+            "total_tokens": 865,
+            "completion_tokens": 394,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 381
+            }
+          },
+          "json_parsed": true,
+          "seconds": 13.566
+        }
+      ],
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 44.318
+    },
+    {
+      "dialog_id": "SNG1705",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-f457a2e9-bb7a-45c9-8d50-baaada619456",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 537,
+            "total_tokens": 1869,
+            "completion_tokens": 1332,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 7,
+          "normalized_quotes": 0,
+          "seconds": 37.628
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-e85fbd5b-c17c-42ee-aa2f-53c59748578f",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 484,
+            "total_tokens": 1527,
+            "completion_tokens": 1043,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 24.792
+        }
+      ],
+      "claims": 7,
+      "output_validation": {
+        "citations": 7,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 62.42
+    },
+    {
+      "dialog_id": "SNG0416",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-73f0cf8b-d05b-4110-8fae-2324dcfb54f7",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 527,
+            "total_tokens": 1700,
+            "completion_tokens": 1173,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 29.475
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-375cb35f-5a30-4d57-9491-0e5647410b77",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 439,
+            "total_tokens": 969,
+            "completion_tokens": 530,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 519
+            }
+          },
+          "json_parsed": true,
+          "seconds": 18.119
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 47.595
+    },
+    {
+      "dialog_id": "SNG1031",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-2d293f56-72ae-4bea-9790-e854f08f7545",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 554,
+            "total_tokens": 1746,
+            "completion_tokens": 1192,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[0].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 25.543
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-12d6387d-4ab2-4376-9a26-dfd2c12317cd",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 611,
+            "total_tokens": 1820,
+            "completion_tokens": 1209,
+            "prompt_tokens_details": {
+              "cached_tokens": 512,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 16.557
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-46b49832-4c6e-406b-9ed9-abd7a031c828",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 432,
+            "total_tokens": 649,
+            "completion_tokens": 217,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 206
+            }
+          },
+          "json_parsed": true,
+          "seconds": 5.531
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 48.632
+    },
+    {
+      "dialog_id": "SNG1640",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-13e45d0c-c417-4246-bd66-ee00bbd3df06",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 571,
+            "total_tokens": 1913,
+            "completion_tokens": 1342,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 7,
+          "normalized_quotes": 0,
+          "seconds": 25.587
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-513a86fa-a127-4ad0-9beb-736f9345952a",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 478,
+            "total_tokens": 878,
+            "completion_tokens": 400,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 381
+            }
+          },
+          "json_parsed": true,
+          "seconds": 9.104
+        }
+      ],
+      "claims": 7,
+      "output_validation": {
+        "citations": 7,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 34.691
+    },
+    {
+      "dialog_id": "SNG0417",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-76b48fb1-b1a3-43dd-874f-b60fcb40fc3e",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 559,
+            "total_tokens": 1786,
+            "completion_tokens": 1227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 30.846
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-3e736ac3-01b2-417d-8db6-f79ba8edeac5",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 457,
+            "total_tokens": 1494,
+            "completion_tokens": 1037,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 23.219
+        }
+      ],
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 54.064
+    },
+    {
+      "dialog_id": "SNG0457",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-ae8f7e65-0ae7-4b89-a700-21dd929214e0",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 730,
+            "total_tokens": 2078,
+            "completion_tokens": 1348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 8,
+          "normalized_quotes": 0,
+          "seconds": 25.607
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-6596b549-b32a-4eb6-94bf-dcc46b4263fb",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 442,
+            "total_tokens": 728,
+            "completion_tokens": 286,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 275
+            }
+          },
+          "json_parsed": true,
+          "seconds": 5.657
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 8,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 31.265
+    },
+    {
+      "dialog_id": "SNG1326",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-5b6f7495-8044-4ada-b845-533ab4f33edf",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 684,
+            "total_tokens": 2023,
+            "completion_tokens": 1339,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 8,
+          "normalized_quotes": 0,
+          "seconds": 23.883
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-9a709691-b08e-4548-8aa9-be7d8791253c",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 489,
+            "total_tokens": 1530,
+            "completion_tokens": 1041,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 22.876
+        }
+      ],
+      "claims": 6,
+      "output_validation": {
+        "citations": 8,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 46.76
+    },
+    {
+      "dialog_id": "MUL3648",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-d67ca682-4eee-45f3-98ab-ae982d556804",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 736,
+            "total_tokens": 2046,
+            "completion_tokens": 1310,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 18.926
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-a8a40a1f-b7d6-4de4-ad41-c4c0b9fbe722",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 477,
+            "total_tokens": 1514,
+            "completion_tokens": 1037,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 20.482
+        }
+      ],
+      "claims": 4,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 39.408
+    },
+    {
+      "dialog_id": "MUL1678",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-7ab9a094-6c84-4482-b8df-652a6108f891",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 738,
+            "total_tokens": 2085,
+            "completion_tokens": 1347,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[4].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 21.227
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-c804d613-d9eb-422c-af38-129241eadaf4",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 795,
+            "total_tokens": 2394,
+            "completion_tokens": 1599,
+            "prompt_tokens_details": {
+              "cached_tokens": 704,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 15,
+          "normalized_quotes": 0,
+          "seconds": 24.185
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-fe1475be-4d46-4522-b0bb-fd230178ed71",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 557,
+            "total_tokens": 1631,
+            "completion_tokens": 1074,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 21.14
+        }
+      ],
+      "claims": 15,
+      "output_validation": {
+        "citations": 15,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 67.553
+    },
+    {
+      "dialog_id": "MUL2235",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-15bd1a9f-82f8-48ef-9e95-08ab1fbd1cde",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 629,
+            "total_tokens": 2001,
+            "completion_tokens": 1372,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 576
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 18.24
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-4270e14c-5f89-459a-9781-158cba2e42a4",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 526,
+            "total_tokens": 1567,
+            "completion_tokens": 1041,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 19.175
+        }
+      ],
+      "claims": 6,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 37.414
+    },
+    {
+      "dialog_id": "SNG1378",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-a546bebb-5fad-42d9-bde2-e9e06ceefcb0",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 509,
+            "total_tokens": 1683,
+            "completion_tokens": 1174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 448
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 20.044
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-1ee4073b-3487-41e1-83d8-610d80c95c3d",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 443,
+            "total_tokens": 947,
+            "completion_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 493
+            }
+          },
+          "json_parsed": true,
+          "seconds": 9.193
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 29.237
+    },
+    {
+      "dialog_id": "SNG1318",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-2f0ebdc1-bfec-4883-bbbf-266d843ec0df",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 649,
+            "total_tokens": 1989,
+            "completion_tokens": 1340,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 8,
+          "normalized_quotes": 0,
+          "seconds": 27.832
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-bfdc58e5-ec63-4677-a3b4-9cd4ac41037f",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 483,
+            "total_tokens": 1526,
+            "completion_tokens": 1043,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 21.98
+        }
+      ],
+      "claims": 7,
+      "output_validation": {
+        "citations": 8,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 49.813
+    },
+    {
+      "dialog_id": "MUL1949",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-7991b9c4-79a0-43e2-8421-d661b1f56a8c",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 707,
+            "total_tokens": 1792,
+            "completion_tokens": 1085,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 19.047
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-be83c2f6-2b07-4f87-83d1-0fdaead3aa6c",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 411,
+            "total_tokens": 493,
+            "completion_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 75
+            }
+          },
+          "json_parsed": true,
+          "seconds": 5.592
+        }
+      ],
+      "claims": 1,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 24.639
+    },
+    {
+      "dialog_id": "SNG0092",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-1d9825ae-0d97-4280-a3d1-e8f46501acf3",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 623,
+            "total_tokens": 1787,
+            "completion_tokens": 1164,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 576
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[0].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 22.882
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-52e2d2c3-3d5b-4559-8717-7c4510510f89",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 680,
+            "total_tokens": 1839,
+            "completion_tokens": 1159,
+            "prompt_tokens_details": {
+              "cached_tokens": 576,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 21.091
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-a463b953-ccdc-448d-b59a-e86e0c76768c",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 434,
+            "total_tokens": 692,
+            "completion_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 247
+            }
+          },
+          "json_parsed": true,
+          "seconds": 5.236
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 50.209
+    },
+    {
+      "dialog_id": "SNG1444",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-f3bd145f-197e-4f1d-bf20-485e224cf977",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 641,
+            "total_tokens": 1928,
+            "completion_tokens": 1287,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 20.426
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-489e013e-611f-459f-8d13-1548d8832eab",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 698,
+            "total_tokens": 1949,
+            "completion_tokens": 1251,
+            "prompt_tokens_details": {
+              "cached_tokens": 576,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 20.018
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-bd0ad270-d9cd-4539-a043-7b59119fd8b3",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 461,
+            "total_tokens": 796,
+            "completion_tokens": 335,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 320
+            }
+          },
+          "json_parsed": true,
+          "seconds": 8.975
+        }
+      ],
+      "claims": 5,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 50.419
+    },
+    {
+      "dialog_id": "SNG0995",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-3f1d0f11-b9b5-417b-83f2-6208533b2ae0",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 579,
+            "total_tokens": 1815,
+            "completion_tokens": 1236,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 576
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 26.166
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-70941828-7e09-4a44-8264-92086dc73003",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 636,
+            "total_tokens": 1824,
+            "completion_tokens": 1188,
+            "prompt_tokens_details": {
+              "cached_tokens": 576,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 19.375
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-500fbadd-e4b3-4094-8782-b3544bb0536b",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 448,
+            "total_tokens": 1297,
+            "completion_tokens": 849,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 838
+            }
+          },
+          "json_parsed": true,
+          "seconds": 13.795
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 60.399
+    },
+    {
+      "dialog_id": "MUL1238",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-ebb9d1ff-75bf-4969-b811-8d101de606de",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 948,
+            "total_tokens": 2407,
+            "completion_tokens": 1459,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 896
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 10,
+          "normalized_quotes": 0,
+          "seconds": 30.371
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-007710e5-cd64-414a-ba1e-1ecbd23cb604",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 503,
+            "total_tokens": 1556,
+            "completion_tokens": 1053,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 18.331
+        }
+      ],
+      "claims": 8,
+      "output_validation": {
+        "citations": 10,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 48.702
+    },
+    {
+      "dialog_id": "MUL0174",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-6fd1cc2f-5a19-4709-86af-5d4019156ffe",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 963,
+            "total_tokens": 2533,
+            "completion_tokens": 1570,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 960
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 28.844
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-71b0466b-b733-4428-85f0-21e790e1408c",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1020,
+            "total_tokens": 2271,
+            "completion_tokens": 1251,
+            "prompt_tokens_details": {
+              "cached_tokens": 960,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 21.404
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-d948a7d4-2900-4473-87c6-bc1dd92ecc3c",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 437,
+            "total_tokens": 590,
+            "completion_tokens": 153,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 142
+            }
+          },
+          "json_parsed": true,
+          "seconds": 8.91
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 60.158
+    },
+    {
+      "dialog_id": "SNG0798",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-190373ea-a9a5-45a0-bdaa-6cef37a27cc5",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 695,
+            "total_tokens": 1891,
+            "completion_tokens": 1196,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[0].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 27.406
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-b5564af2-5274-457e-9c47-311e7f0cd9da",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 752,
+            "total_tokens": 1890,
+            "completion_tokens": 1138,
+            "prompt_tokens_details": {
+              "cached_tokens": 640,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 64.258
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-77137022-f74f-44f9-8ae5-c4a9904d79fb",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 423,
+            "total_tokens": 650,
+            "completion_tokens": 227,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 218
+            }
+          },
+          "json_parsed": true,
+          "seconds": 4.991
+        }
+      ],
+      "claims": 2,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 97.655
+    },
+    {
+      "dialog_id": "SNG0041",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-3a04e6c4-17a6-42de-a1fb-5416c5ab8f6b",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 734,
+            "total_tokens": 1968,
+            "completion_tokens": 1234,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 27.495
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-aedd9fb4-9017-4d6e-b0bd-1115b6740837",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 449,
+            "total_tokens": 1486,
+            "completion_tokens": 1037,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 19.255
+        }
+      ],
+      "claims": 4,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 46.75
+    },
+    {
+      "dialog_id": "MUL1753",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-380c1fa8-74c4-4d9a-871f-1833fc191a2d",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 784,
+            "total_tokens": 2180,
+            "completion_tokens": 1396,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 768
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 10,
+          "normalized_quotes": 0,
+          "seconds": 28.662
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-6ab29c1a-0c5e-4b91-900e-62a63abcbecc",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 508,
+            "total_tokens": 1547,
+            "completion_tokens": 1039,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 17.299
+        }
+      ],
+      "claims": 5,
+      "output_validation": {
+        "citations": 10,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 45.961
+    },
+    {
+      "dialog_id": "SNG1288",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-1cc52aea-62c5-4eb1-81b3-ef73c07633f4",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 552,
+            "total_tokens": 2010,
+            "completion_tokens": 1458,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 11,
+          "normalized_quotes": 0,
+          "seconds": 19.215
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-1d518c98-8ad8-4d22-81d2-64efea865d15",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 460,
+            "total_tokens": 1503,
+            "completion_tokens": 1043,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 18.878
+        }
+      ],
+      "claims": 7,
+      "output_validation": {
+        "citations": 11,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 38.093
+    },
+    {
+      "dialog_id": "SNG1341",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-9d8f5b60-7823-4e67-aae6-be3092806b24",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 707,
+            "total_tokens": 1978,
+            "completion_tokens": 1271,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 59.307
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-8e733151-199c-4026-8b71-5aa15d5ce84d",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 459,
+            "total_tokens": 872,
+            "completion_tokens": 413,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 402
+            }
+          },
+          "json_parsed": true,
+          "seconds": 7.615
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 66.922
+    },
+    {
+      "dialog_id": "MUL3018",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-9a391058-05e1-4bce-89d0-000d51585a00",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 683,
+            "total_tokens": 2031,
+            "completion_tokens": 1348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 66.387
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-417e3168-f36f-4b7c-8802-0745a64c9112",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 740,
+            "total_tokens": 2071,
+            "completion_tokens": 1331,
+            "prompt_tokens_details": {
+              "cached_tokens": 640,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 8,
+          "normalized_quotes": 0,
+          "seconds": 24.175
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-e28b09cb-72d1-4695-aeb0-7e94ce85d3ca",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 480,
+            "total_tokens": 1519,
+            "completion_tokens": 1039,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 26.634
+        }
+      ],
+      "claims": 5,
+      "output_validation": {
+        "citations": 8,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 118.196
+    },
+    {
+      "dialog_id": "MUL2411",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-b6e4a2a1-0ee3-41af-bd5b-c2bf0c495d45",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 777,
+            "total_tokens": 2169,
+            "completion_tokens": 1392,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 768
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 8,
+          "normalized_quotes": 0,
+          "seconds": 28.744
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-2fbb0a8f-de6a-411b-b6ae-46b5fcc6b6e4",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 505,
+            "total_tokens": 1546,
+            "completion_tokens": 1041,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 17.187
+        }
+      ],
+      "claims": 6,
+      "output_validation": {
+        "citations": 8,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 45.931
+    },
+    {
+      "dialog_id": "MUL1761",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-1c150ed7-ee64-4515-84bc-019d48191b29",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 937,
+            "total_tokens": 3007,
+            "completion_tokens": 2070,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 896
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 29,
+          "normalized_quotes": 0,
+          "seconds": 28.889
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-19c613e5-957d-4a2c-8e7f-68e7822a03c6",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 574,
+            "total_tokens": 1650,
+            "completion_tokens": 1076,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 19.133
+        }
+      ],
+      "claims": 15,
+      "output_validation": {
+        "citations": 29,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 48.022
+    },
+    {
+      "dialog_id": "SNG1673",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-526b1a96-e393-4efd-84e3-bd802ef208f4",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 495,
+            "total_tokens": 1634,
+            "completion_tokens": 1139,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 448
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 22.592
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-3a149d1e-a1c4-423a-955d-e4c78d496b1e",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 421,
+            "total_tokens": 629,
+            "completion_tokens": 208,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 199
+            }
+          },
+          "json_parsed": true,
+          "seconds": 6.394
+        }
+      ],
+      "claims": 2,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 28.986
+    },
+    {
+      "dialog_id": "SNG1454",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-10244f80-56b7-4d41-9c5f-8ce06d27e5a8",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 512,
+            "total_tokens": 1695,
+            "completion_tokens": 1183,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 23.32
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-554847fd-dbd3-4b7d-b987-418b54db3e63",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 443,
+            "total_tokens": 1340,
+            "completion_tokens": 897,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 886
+            }
+          },
+          "json_parsed": true,
+          "seconds": 14.039
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 37.36
+    },
+    {
+      "dialog_id": "SNG1050",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-bd19e68a-13f1-487b-a46e-599a6d57ee70",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 600,
+            "total_tokens": 1957,
+            "completion_tokens": 1357,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 576
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 7,
+          "normalized_quotes": 0,
+          "seconds": 44.991
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-25a58d2a-21ad-47ac-9c01-d944ba1fbefc",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 471,
+            "total_tokens": 1181,
+            "completion_tokens": 710,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 693
+            }
+          },
+          "json_parsed": true,
+          "seconds": 19.704
+        }
+      ],
+      "claims": 6,
+      "output_validation": {
+        "citations": 7,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 64.695
+    },
+    {
+      "dialog_id": "MUL1057",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-324bddb4-0c1f-40a3-8dd4-08dbc90c4a20",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 760,
+            "total_tokens": 2012,
+            "completion_tokens": 1252,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 18.734
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-02f20199-ebbc-4e27-bfa0-4e54b1a51e7d",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 467,
+            "total_tokens": 929,
+            "completion_tokens": 462,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 447
+            }
+          },
+          "json_parsed": true,
+          "seconds": 8.686
+        }
+      ],
+      "claims": 5,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 27.421
+    },
+    {
+      "dialog_id": "MUL1252",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-c39ab6f8-71ba-4af5-b29c-38d7adb9cbf7",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 843,
+            "total_tokens": 2393,
+            "completion_tokens": 1550,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 832
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 13,
+          "normalized_quotes": 0,
+          "seconds": 21.487
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-642cab0f-0c14-4e10-b845-6df5ecaac880",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 535,
+            "total_tokens": 1584,
+            "completion_tokens": 1049,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 16.753
+        }
+      ],
+      "claims": 10,
+      "output_validation": {
+        "citations": 13,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 38.24
+    },
+    {
+      "dialog_id": "MUL1762",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-f4e28e83-01c9-4f39-923d-eeb90e158dab",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 969,
+            "total_tokens": 2141,
+            "completion_tokens": 1172,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 960
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 18.402
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-0135afe0-3797-449f-8f09-6d6861d2749d",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 435,
+            "total_tokens": 1082,
+            "completion_tokens": 647,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 636
+            }
+          },
+          "json_parsed": true,
+          "seconds": 9.181
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 27.583
+    },
+    {
+      "dialog_id": "MUL1757",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-5c06a12f-9a87-476e-a190-2a83b7b49eca",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 878,
+            "total_tokens": 2585,
+            "completion_tokens": 1707,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 832
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 18,
+          "normalized_quotes": 0,
+          "seconds": 19.633
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-8bd1b753-a9f4-48fb-a3a8-e909ab8eabc2",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 532,
+            "total_tokens": 1583,
+            "completion_tokens": 1051,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 19.204
+        }
+      ],
+      "claims": 11,
+      "output_validation": {
+        "citations": 18,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 38.837
+    },
+    {
+      "dialog_id": "MUL0739",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-8b7879c3-00bf-4f77-b1ff-e43d1818d11e",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 750,
+            "total_tokens": 2134,
+            "completion_tokens": 1384,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 8,
+          "normalized_quotes": 0,
+          "seconds": 16.097
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-438d0204-8565-4701-a956-d4b2ec7243d3",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 469,
+            "total_tokens": 1510,
+            "completion_tokens": 1041,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 20.888
+        }
+      ],
+      "claims": 6,
+      "output_validation": {
+        "citations": 8,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 36.986
+    },
+    {
+      "dialog_id": "MUL0949",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-bb2eb319-dded-448c-b80c-dd37a1f6efa1",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 818,
+            "total_tokens": 2058,
+            "completion_tokens": 1240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 768
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[0].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 16.514
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-0ff4ae5e-b875-481b-9a33-00076b50b156",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 875,
+            "total_tokens": 2228,
+            "completion_tokens": 1353,
+            "prompt_tokens_details": {
+              "cached_tokens": 768,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 9,
+          "normalized_quotes": 0,
+          "seconds": 27.841
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": false,
+          "error": "TJUSAI connection failed: FileNotFoundError (2).",
+          "seconds": 3.107
+        },
+        {
+          "stage": "utility",
+          "attempt": 2,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-14e83413-8497-42d7-bb9a-092707d0b81f",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 469,
+            "total_tokens": 781,
+            "completion_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 297
+            }
+          },
+          "json_parsed": true,
+          "seconds": 7.362
+        }
+      ],
+      "claims": 5,
+      "output_validation": {
+        "citations": 9,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 56.825
+    },
+    {
+      "dialog_id": "MUL0971",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-4b380744-1329-41c4-84a4-5efa700e288d",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 643,
+            "total_tokens": 1889,
+            "completion_tokens": 1246,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 16.794
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-a02f7585-afc1-40d7-a252-0e49644497f4",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 468,
+            "total_tokens": 1055,
+            "completion_tokens": 587,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 574
+            }
+          },
+          "json_parsed": true,
+          "seconds": 10.094
+        }
+      ],
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 26.888
+    },
+    {
+      "dialog_id": "SNG1449",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-7374401f-e962-4e2f-a451-f79e034ed74e",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 571,
+            "total_tokens": 1761,
+            "completion_tokens": 1190,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 19.034
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-99ebb75a-24bd-4c66-922c-e37d2422d446",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 429,
+            "total_tokens": 751,
+            "completion_tokens": 322,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 311
+            }
+          },
+          "json_parsed": true,
+          "seconds": 5.969
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 25.004
+    },
+    {
+      "dialog_id": "SNG0800",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-a0f4f585-2d13-4d47-ba3b-bdbf90e84a81",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 637,
+            "total_tokens": 1932,
+            "completion_tokens": 1295,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 576
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 7,
+          "normalized_quotes": 0,
+          "seconds": 23.108
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-7ffe4e0c-e191-4d61-a0e7-4f242665d8c2",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 462,
+            "total_tokens": 648,
+            "completion_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 171
+            }
+          },
+          "json_parsed": true,
+          "seconds": 3.795
+        }
+      ],
+      "claims": 5,
+      "output_validation": {
+        "citations": 7,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 26.903
+    },
+    {
+      "dialog_id": "MUL1182",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-0cd72f80-6b90-47c9-991b-0d8a406b2697",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 694,
+            "total_tokens": 2072,
+            "completion_tokens": 1378,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 8,
+          "normalized_quotes": 0,
+          "seconds": 23.411
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-b092385a-4a1f-40b5-836f-bd1d4b6f86d9",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 490,
+            "total_tokens": 950,
+            "completion_tokens": 460,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 439
+            }
+          },
+          "json_parsed": true,
+          "seconds": 8.61
+        }
+      ],
+      "claims": 8,
+      "output_validation": {
+        "citations": 8,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 32.021
+    },
+    {
+      "dialog_id": "SNG0765",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-77cfe84c-d7a2-4ce7-a656-4b0d7cafe77c",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 717,
+            "total_tokens": 2254,
+            "completion_tokens": 1537,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 704
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 12,
+          "normalized_quotes": 0,
+          "seconds": 26.116
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-b5f1e319-0b99-4f1d-a5d8-db72c52380ba",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 526,
+            "total_tokens": 1577,
+            "completion_tokens": 1051,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "seconds": 24.924
+        }
+      ],
+      "claims": 11,
+      "output_validation": {
+        "citations": 12,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 51.041
+    },
+    {
+      "dialog_id": "SNG1336",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "chatcmpl-cebfd29f-47b4-415b-9041-0c0b04b9ba0b",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 662,
+            "total_tokens": 1927,
+            "completion_tokens": 1265,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "error": "claims[4].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 24.577
+        },
+        {
+          "stage": "staab_cot",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "chatcmpl-7c6858df-f0fb-4d47-8bd8-746c4e4856b6",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 719,
+            "total_tokens": 1919,
+            "completion_tokens": 1200,
+            "prompt_tokens_details": {
+              "cached_tokens": 640,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 27.238
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-2ae87e44-7e85-4fd9-b630-9bb100410da9",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 455,
+            "total_tokens": 1234,
+            "completion_tokens": 779,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 768
+            }
+          },
+          "json_parsed": true,
+          "seconds": 22.056
+        }
+      ],
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 74.872
+    },
+    {
+      "dialog_id": "MUL3613",
+      "framework": "single_agent_cot",
+      "calls": [
+        {
+          "stage": "staab_cot",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "chatcmpl-b65ae124-fc87-4031-915f-77579e5273bd",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 657,
+            "total_tokens": 1817,
+            "completion_tokens": 1160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 640
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            }
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 48.156
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "chatcmpl-4e8fea01-d8b8-4430-9eb8-a8e213916a34",
+          "provider_model": "DeepSeek-V4.1-Flash-1017",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 445,
+            "total_tokens": 700,
+            "completion_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 384,
+              "created_cache_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 246
+            }
+          },
+          "json_parsed": true,
+          "seconds": 6.444
+        }
+      ],
+      "claims": 2,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      },
+      "elapsed_seconds": 54.599
+    }
+  ],
+  "summary": {
+    "expected_records": 50,
+    "schema3_records": 50,
+    "first_predictions_json_parsed": 50,
+    "first_predictions_attempted": 50,
+    "generated_responses_json_parsed": 111,
+    "generated_responses": 111,
+    "http_attempts": 112,
+    "citation_count": 342,
+    "citations_verbatim_before_normalization": 342,
+    "citations_verbatim_in_schema3": 342,
+    "prompt_tokens": 65067,
+    "completion_tokens": 111479,
+    "reasoning_tokens": 93630
+  }
+}
