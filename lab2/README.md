@@ -43,3 +43,37 @@ $lab2Python = 'lab2/.venv/Scripts/python.exe'
 $lab2Hf = 'lab2/.venv/Scripts/hf.exe'
 & $lab2Hf download HuggingFaceTB/SmolLM2-135M-Instruct config.json tokenizer.json tokenizer_config.json special_tokens_map.json model.safetensors --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac --local-dir lab2/.cache/SmolLM2-135M-Instruct
 ```
+
+## 防御效用评价
+
+实现见 [主流程](eval/eval_workflow_utility.py)、[指标计算](eval/eval_caculate_utility.py) 和 [裁判指令](eval/eval_prompt_utility.py)。按照[实施方案](效用评价实施方案.md)使用 Python 3.11+、NumPy 和已登录的 Codex CLI。裁判固定为 `gpt-6.2-sol`、`medium`。裁判只看到 A 侧文本，所有 B 轮均以 `[REDACTED]` 呈现。作图需要 Matplotlib，选用 RoBERTa 诊断时还需要本地模型、Torch 和 Transformers。
+
+从仓库根目录运行下面的命令可新建五条对话的评测。默认读取 `data/dailydialog100.jsonl` 和 `lab2/outputs/dailydialog_first50_deepseek/*.jsonl`，用 `--dataset` 和 `--candidates-dir` 可换输入。省略 `--limit` 会评估全部候选行。可重复指定 `--method` 选择文件名，例如 `--method rupta --method pragmatic-mincut`。额外算法用不同文件名区分。每批均包含原文和全删对照。
+
+```powershell
+$py = 'lab2/.venv/Scripts/python.exe'
+& $py lab2/eval/eval_workflow_utility.py --limit 5 --jobs 3 --review-size 5
+```
+
+输出默认在 `lab2/outputs/utility/` 下按时间新建。用 `--output-dir` 可指定目录。中断后用同一输入和原目录续跑，已完成的目录保留为冻结结果。`manifest.json` 记录输入文件全量字节 SHA-256、实际选取的对话 ID、模型、指令和 Schema 的指纹。`cases.jsonl` 保存本地分流，`reference_units.jsonl` 固定参考单元，`judgments.jsonl` 和 `events.jsonl` 保存原始标签与调用轨迹。应用空轮和占位符规则后的逐轮标签、统计检验和分数见 `metrics.json`，汇总见 `metrics.md`。
+
+### 复用缓存与离线计算
+
+以下两条命令均不调用裁判。第一条用已完成的试评估缓存验证相同样本，第二条从已有标签重算统计结果。离线重算默认写到原运行下的 `rescored/`，可用 `--output-dir` 改到独立目录。
+
+```powershell
+$run = 'lab2/outputs/utility/dailydialog_first5_deepseek_sol_medium'
+& $py lab2/eval/eval_workflow_utility.py --limit 5 --cache-from $run --cache-only
+& $py lab2/eval/eval_caculate_utility.py --run-dir $run
+& $py -m unittest lab2.eval.test_utility -v
+```
+
+- 扩大样本量时用 `--cache-from $run`，去掉 `--cache-only` 后只会对未命中的请求调用模型。
+- 同一批对话追加算法时用 `--append-from $run --candidates-dir 新算法目录`。重复传入可合并多份历史结果。旧算法及参考库冻结，重新计算所有配对检验并核验旧分数。缓存只按完整送审内容复用。
+- 默认用种子 42 做 10,000 次对话整群配对 Bootstrap。无参考单元的对话仍贡献轮级统计量。整次抽样没有参考单元时，NB-IF 和综合效用未定义，报告中记录有效抽样次数。
+
+### 可选诊断
+
+- `--safe-pool` 接收基于原始数据集的 Lab 1 完整 A-only 审计运行目录。汇集全部算法 E1/E2、V1–V3 且 supported 的引文定位风险轮，其余轮计算 Safe-Lock 和词面 Jaccard。加 `--roberta-dir lab2/.cache/roberta-base` 后用末层非填充位置均值计算余弦相似度，空改写记零。
+- `--review-size 20` 按改动比例分层抽取最多 20 段对话。只向两位标注员分别提供 `review_blind.jsonl` 和方案第 4 章的中文手册，保留本地 `review_key.json`。两人分别填写空标签，保留原有 ID 和顺序。离线计算时加 `--human-labels 一审.jsonl 二审.jsonl`，可得到加权 κ、有序 α、混淆矩阵和综合效用排名的 Spearman ρ。
+- `--privacy 文件.json` 接收 Lab 1 对齐索引。顶层的 `dataset_hash` 和 `dialog_ids` 与本次清单一致。顶层 `methods` 以防御名称为键，每个值提供 `candidate_jsonl_sha256` 和对应的 `metrics` 文件路径（相对于索引）。顶层 `framework` 和 `model` 指定各文件共同使用的攻击系统。也可以在每个方法下直接给出已对齐的 `vwy`、`hvy`。各方法的攻击与证据仅使用改写 A 侧，事实核验始终使用原始 A+B。必须包含 no-defense 和所有实测防御，delete-all 可选。匹配后输出三个 β 的联合分和 Pareto 图。原文泄露量为零时对应降幅未定义。
