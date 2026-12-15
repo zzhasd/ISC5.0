@@ -1,0 +1,12 @@
+dailydialog100_deepseek  单侧对话评价来源（2026-12-15 整理）
+data/dailydialog100.jsonl  SHA-256  067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107
+DeepSeek-V4.1-Flash-1017，A-only。裁判为 gpt-6.2-sol，强度 medium。
+每个算法按数据集顺序收录 100 段对话，空预测也计入。latest.json 指向本目录唯一一份报告。
+全部七个方法均为 full，每个方法一次完成 100 段评价。
+full 表示该批次共同送评，append 表示在已有判定上追加送评。清单中的 evaluation_counts 以对话为单位。
+送评文件保存在本目录的 predictions_input，成本使用 lab1/outputs/dailydialog100_deepseek 的逐段推理日志。
+以下路径和原始清单哈希用于溯源。当前评价从本目录和对应的推理目录读取数据。
+
+full  第 1–100 段  autoprofiler_unilateral、direct_thinking、one_side_conversation、prism_v6、prism_v8、single_agent_cot、single_agent_direct
+  lab1/eval/eval1212/dailydialog100_deepseek_7_full_medium/runs/20261212T032320Z-600494b7
+  manifest SHA-256  1089c992a21b2d00cdf7a3494264be2c08ffe02db6c8b6ef564423b78e6f3467

@@ -6,14 +6,14 @@
 
 ## 数据来源与复核口径
 
-下表记录各方法所用的原始评估。数据集见 [dailydialog100.jsonl](../../../../data/dailydialog100.jsonl)。
+数据集见 [dailydialog100.jsonl](../../../../data/dailydialog100.jsonl)。七种方法的 100 段评价见[聚合清单](../../../eval/eval1215/dailydialog100_qwen/runs/aggregate-1215-ea6629169030/manifest.json)。各批次的送评方式和原始路径见[来源记录](../../../eval/eval1215/dailydialog100_qwen/来源.txt)。
 
-| 样本范围 | 方法 | 评估清单 |
+| 样本范围 | 方法 | 原评估编号 |
 | --- | --- | --- |
-| 第 1–50 条 | 五个基线 | [20261208T084939Z-2e8937ed](../../../eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed/manifest.json) |
-| 第 51–100 条 | 五个基线 | [20261208T103346Z-2ce3c3dc](../../../eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc/manifest.json) |
-| 第 1–100 条 | `prism_v6` | [prism_v6_100_medium_combined](../../../eval/eval1209/prism_v6_100_medium/combined/manifest.json) |
-| 第 1–100 条 | `prism_v8` | [prism_v8_100_medium_f06934b2_50fd11b9](../../../eval/eval1209/prism_v8_100_medium/combined/manifest.json) |
+| 第 1–50 条 | 五个基线 | `20261208T084939Z-2e8937ed` |
+| 第 51–100 条 | 五个基线 | `20261208T103346Z-2ce3c3dc` |
+| 第 1–100 条 | `prism_v6` | `prism_v6_100_medium_combined` |
+| 第 1–100 条 | `prism_v8` | `prism_v8_100_medium_f06934b2_50fd11b9` |
 
 `prism_v6` 和 `prism_v8` 的百段对话断言文件均已逐条核对，与各自前 50 段及后 50 段的拼接完全一致。原 `prism_v6` 评估对 `train_7050` 留有一处价值档位倒挂待裁决，本表按归档标签计分。
 

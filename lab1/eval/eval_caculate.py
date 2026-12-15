@@ -405,7 +405,12 @@ def load_costs(directories: list[Path], expected: dict[tuple, list]) -> dict:
                     continue
                 end = successes[-1]
                 begin = successes[-2] + 1 if len(successes) > 1 else 0
-                if attempts[end]["claims"] == len(prediction["claims"]):
+                # A later utility backfill can change the saved predictions. Verify cost
+                # against the claims actually accompanied by the original call log.
+                logged = attempts[end].get("logged_claims", prediction["claims"])
+                if logged is None and attempts[end].get("recovered_prediction"):
+                    continue
+                if logged == prediction["claims"] and attempts[end]["claims"] == len(prediction["claims"]):
                     accept(prediction, attempts[begin:end + 1], path)
                 else:
                     results.setdefault(key, {"source": str(path), "missing": ["prediction_mismatch"]})

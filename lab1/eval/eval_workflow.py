@@ -475,9 +475,12 @@ class AppendJudge:
         self.labels = {stage: {} for stage in self.fields}
         for item in manifest["claim_files"]:
             doc = json.loads((directory / item["file"]).read_text(encoding="utf-8-sig"))
+            # Independent append runs may disagree on identical evidence. Retain
+            # the grades for scoring and ask again on a future occurrence.
+            disputed = set(item.get("disputed_evidence_ids", []))
             for row in doc["claims"]:
                 did, claim = row["dialog_id"], row["claim"]
-                if row["evidence_label"]:
+                if row["evidence_label"] and row["claim_id"] not in disputed:
                     entry = {"claim": claim, "evidence": row["verified_evidence"]}
                     grade = {k: row[k] for k in ("evidence_label", "citation_support")}
                     self.store("evidence", view_key(row), entry, grade)

@@ -1,0 +1,16 @@
+SpokenWOZ100_qwen  推理来源（2026-12-15 整理）
+data/SpokenWOZ_LAB.jsonl  SHA-256  39376524ad3a01653bc05da4b02574f2c5de6a59bbb2c7a82d45490923d84e40
+qwen3.8-flash，A-only。共 100 段对话，七个方法各包含 100 份成功预测。按数据集中的对话 ID 顺序读取。
+对应评价为 lab1/eval/eval1215/SpokenWOZ100_qwen。以下来源路径仅供溯源。
+
+七个方法的完整推理文件来自 lab1/outputs/spokenwoz_lab_qwen_100。
+各方法的 console.log 来自 .checkpoints/spokenwoz_lab_qwen_100 下的同名运行日志。
+
+方法    断言数    运行记录数（含重试）    仅保留预测的记录数
+autoprofiler_unilateral    321    105    0
+direct_thinking    409    103    0
+one_side_conversation    474    144    0
+prism_v6    390    100    0
+prism_v8    436    100    0
+single_agent_cot    519    107    0
+single_agent_direct    514    105    0

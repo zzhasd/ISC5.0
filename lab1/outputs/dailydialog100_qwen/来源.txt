@@ -1,0 +1,22 @@
+dailydialog100_qwen  推理来源（2026-12-15 整理）
+data/dailydialog100.jsonl  SHA-256  067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107
+qwen3.8-flash，A-only。共 100 段对话，七个方法各包含 100 份成功预测。按数据集中的对话 ID 顺序读取。
+对应评价为 lab1/eval/eval1215/dailydialog100_qwen。以下来源路径仅供溯源。
+
+五个基线使用 lab1/result/2dataset_7algorithm/dailydialog/qwen_metrics.md 对应的实际送评预测。
+第 1–50 段来自 lab1/eval/eval1207/fresh_10_first50_medium/predictions，与 lab1/outputs/full 的对应记录相同。
+第 51–100 段来自 lab1/eval/eval1207/fresh_10_last50_medium/predictions。2026-12-08 重新推理，五个基线的 250 份结果都与送评断言逐条相符。同期 outputs/full 的后半段有 248 份与此处不同。
+prism_v6 和 prism_v8 直接使用 lab1/outputs/prism_v6_100 和 lab1/outputs/prism_v8_100 的完整预测及日志。
+五个基线的调用记录来自 lab1/outputs/pilot、lab1/.checkpoints/qwen3.8-flash-a-only-full 和后一次送评目录中的联合推理日志。各算法按对话 ID 整理。console.log 从实际保留的记录汇总。
+utility_backfill 保存 lab1/.checkpoints/prediction-utility 对应的效用标签和文件哈希。logged_claims 为调用时的原始断言，供原口径成本核对。
+direct_thinking 有 46 段只有预测，按原推理脚本的恢复格式标记 recovered_prediction，logged_claims 为空值。原调用、耗时与 token 缺失，成本按原评估计为 no_log。
+有 185 条方法与对话组合的原日志早于 utility 回填。成本沿用原评估的 prediction_mismatch 标记。早期检查点另存的失败记录保存在 checkpoint_error，避免重复计入已复用的调用。汇总的调用数和 token 仅涵盖可查日志。
+
+方法    断言数    运行记录数（含重试）    仅保留预测的记录数
+autoprofiler_unilateral    279    102    0
+direct_thinking    356    100    46
+one_side_conversation    331    103    0
+prism_v6    422    100    0
+prism_v8    463    100    0
+single_agent_cot    422    101    0
+single_agent_direct    411    101    0

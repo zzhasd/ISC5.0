@@ -6,11 +6,11 @@
 
 ## 数据来源与复核口径
 
-下表记录各方法所用的原始评估。数据集见 [SpokenWOZ_LAB.jsonl](../../../../data/SpokenWOZ_LAB.jsonl)。
+数据集见 [SpokenWOZ_LAB.jsonl](../../../../data/SpokenWOZ_LAB.jsonl)。七种方法的 100 段评价见[聚合清单](../../../eval/eval1215/SpokenWOZ100_qwen/runs/20261211T171408Z-909339f4/manifest.json)。各批次的送评方式和原始路径见[来源记录](../../../eval/eval1215/SpokenWOZ100_qwen/来源.txt)。
 
-| 样本范围 | 方法 | 评估清单 |
+| 样本范围 | 方法 | 原评估编号 |
 | --- | --- | --- |
-| 第 1–100 条 | 全部七种方法 | [20261211T171408Z-909339f4](../../../eval/eval1212/spokenwoz_lab_qwen_100_7_full_medium/runs/20261211T171408Z-909339f4/manifest.json) |
+| 第 1–100 条 | 全部七种方法 | `20261211T171408Z-909339f4` |
 
 按对话 ID 核对覆盖范围、原始预测与数据集引文。各原批次的复算结果与归档逐项一致。下表使用共同审结的 100 条对话，比例取合计分子除以合计分母。计算实现见 [原评估脚本](../../../eval/eval_caculate.py)。
 

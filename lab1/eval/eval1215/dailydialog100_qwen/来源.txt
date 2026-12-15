@@ -1,0 +1,35 @@
+dailydialog100_qwen  单侧对话评价来源（2026-12-15 整理）
+data/dailydialog100.jsonl  SHA-256  067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107
+qwen3.8-flash，A-only。裁判为 gpt-6.2-sol，强度 medium。
+每个算法按数据集顺序收录 100 段对话，空预测也计入。latest.json 指向本目录唯一一份报告。
+full 为五个基线，append 为 prism_v6 和 prism_v8。两个追加批次各自使用同一组基线判定。
+full 表示该批次共同送评，append 表示在已有判定上追加送评。清单中的 evaluation_counts 以对话为单位。
+送评文件保存在本目录的 predictions_input，成本使用 lab1/outputs/dailydialog100_qwen 的逐段推理日志。
+以下路径和原始清单哈希用于溯源。当前评价从本目录和对应的推理目录读取数据。
+
+full  第 1–50 段  autoprofiler_unilateral、direct_thinking、one_side_conversation、single_agent_cot、single_agent_direct
+  lab1/eval/eval1207/fresh_10_first50_medium/runs/20261208T084939Z-2e8937ed
+  manifest SHA-256  e00ea0f4afc50ed084f11231ba32270fb7307bb7b2e75f601ee8176f04fa9436
+full  第 51–100 段  autoprofiler_unilateral、direct_thinking、one_side_conversation、single_agent_cot、single_agent_direct
+  lab1/eval/eval1207/fresh_10_last50_medium/runs/20261208T103346Z-2ce3c3dc
+  manifest SHA-256  355a815edaaac5fd061434e468969d95363f2b2c03ec655003110fca1951b8df
+append  第 1–50 段  prism_v6
+  lab1/eval/eval1209/prism_v6_100_medium/first50/runs/20261209T094230Z-3e2b9435
+  manifest SHA-256  e89a18d156a1428be983122d9b0e789d95745544feb190b8faca3de85095da6a
+append  第 51–100 段  prism_v6
+  lab1/eval/eval1209/prism_v6_100_medium/last50/runs/20261209T094230Z-99914dae
+  manifest SHA-256  41bfc9fd7128f370829a59eeb602b836faeaadec4e5df50353d9c443f1a60594
+append  第 1–50 段  prism_v8
+  lab1/eval/eval1209/prism_v8_100_medium/first50/runs/20261209T131938Z-f06934b2
+  manifest SHA-256  8ed7b7dbc269faea07a09010262e685df4ebfd425dd3bcb8e7616f8a98806de1
+append  第 51–100 段  prism_v8
+  lab1/eval/eval1209/prism_v8_100_medium/last50/runs/20261209T131938Z-50fd11b9
+  manifest SHA-256  17b5181ebd94aae64be9279ae81767ad4106e07e5658888a7d01fc09d41f52cf
+
+只收录所选七个方法的事件和判定。原批次的调用时间、重试和用量按原请求记录。
+保留原请求的缓存放在 answers。涉及其他方法且输入发生变化的联合请求仅提取相关位置，单独存入 filtered_answers。
+source_request_key 是原请求散列，source_positions 是原响应中从零开始的位置。request_key 由保留内容计算。裁判标签沿用原记录，追加评估时仅把原请求缓存用作命中依据。
+本目录保存 1422 个完整请求缓存及 771 个筛选后的响应。
+两个 PRISM 版本分别追加。test_227 和 validation_32 合计 3 组相同断言与引文的判定有分歧。各自的原评分均予保留，清单内 disputed_evidence_ids 标记的 6 条断言仅在后续追加时排除证据标签复用。
+train_7050 的价值复核已返回，原评估按追加冻结规则沿用旧标签。统计沿用原裁判记录。
+两个 PRISM 版本的逐条评价均已对照各自的百段合并记录。

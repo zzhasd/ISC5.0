@@ -117,7 +117,16 @@ def verify_judge_requests(directory: Path) -> tuple[int, int, int]:
                 payload["full_transcript"] = workflow.build_turn_map(turns[did], a_only=False)[1]
             rubric = workflow.RUBRICS[stage]
             key = workflow.digest([model, effort, workflow.ROLE, rubric.instructions, rubric.schema, payload])
-            cached = cache.execute("SELECT response FROM answers WHERE request_key = ?", (key,)).fetchone()
+            if "source_request_key" in event:
+                # A filtered multi-method batch keeps only its selected positions.
+                # Its labels must never seed the live cache as a new judge call.
+                cached = cache.execute(
+                    "SELECT response FROM filtered_answers WHERE source_request_key = ? "
+                    "AND request_key = ? AND source_positions = ?",
+                    (event["source_request_key"], key, workflow.canonical(event["source_positions"])),
+                ).fetchone()
+            else:
+                cached = cache.execute("SELECT response FROM answers WHERE request_key = ?", (key,)).fetchone()
             if key != event["request_key"] or not cached or json.loads(cached[0]) != event["response"]:
                 raise ValueError(f"Judge request or cached response differs in {stage} / {did}")
             checked += 1

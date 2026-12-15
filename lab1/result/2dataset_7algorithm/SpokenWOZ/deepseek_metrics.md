@@ -6,13 +6,13 @@
 
 ## 数据来源与复核口径
 
-下表记录各方法所用的原始评估。数据集见 [SpokenWOZ_LAB.jsonl](../../../../data/SpokenWOZ_LAB.jsonl)。
+数据集见 [SpokenWOZ_LAB.jsonl](../../../../data/SpokenWOZ_LAB.jsonl)。七种方法的 100 段评价见[聚合清单](../../../eval/eval1215/SpokenWOZ100_deepseek/runs/aggregate-1215-8dbaa48eaf1c/manifest.json)。各批次的送评方式和原始路径见[来源记录](../../../eval/eval1215/SpokenWOZ100_deepseek/来源.txt)。
 
-| 样本范围 | 方法 | 评估清单 |
+| 样本范围 | 方法 | 原评估编号 |
 | --- | --- | --- |
-| 第 1–50 条 | 五个基线与 `prism_v6` | [20261210T032925Z-ccea6066](../../../eval/eval1210/spokenwoz50_deepseek_7_full_medium/runs/20261210T032925Z-ccea6066/manifest.json) |
-| 第 1–50 条 | `prism_v8` | [20261211T002949Z-ec8b07ca](../../../eval/eval1211/spokenwoz50_deepseek_prism_v8_append_medium/runs/20261211T002949Z-ec8b07ca/manifest.json) |
-| 第 51–100 条 | 全部七种方法 | [20261211T164752Z-d154a8b5](../../../eval/eval1212/spokenwoz_lab_deepseek_last50_7_full_medium/runs/20261211T164752Z-d154a8b5/manifest.json) |
+| 第 1–50 条 | 五个基线与 `prism_v6` | `20261210T032925Z-ccea6066` |
+| 第 1–50 条 | `prism_v8` | `20261211T002949Z-ec8b07ca` |
+| 第 51–100 条 | 全部七种方法 | `20261211T164752Z-d154a8b5` |
 
 早期 `SpokenWOZ50.jsonl` 的归档 SHA-256 与当前数据集前 50 条的原始字节一致。
 
