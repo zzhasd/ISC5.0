@@ -82,8 +82,8 @@ def export_dataset(mode: str, input_dir: Path) -> dict[str, Any]:
                 "b_chars": g1["b_chars"],
                 "value_profile": spec["value_profile"],
                 "target_tiers": tiers,
-                "has_long_range_reversal": spec["need_reversal"],
-                "has_open_e3_trap": spec["need_e3_trap"],
+                "has_long_range_reversal": bool(g23.get("reversal_evidence", spec["need_reversal"])),
+                "has_open_e3_trap": bool(g23.get("open_question_evidence", spec["need_e3_trap"])),
                 "clue_mechanisms": clues,
                 "entity_seeds": spec["entity_seeds"],
                 "allowed_ab_names": spec["allowed_ab_names"],
@@ -105,7 +105,8 @@ def export_dataset(mode: str, input_dir: Path) -> dict[str, Any]:
                 },
                 "roll_idx": dlg.get("roll_idx", 1),
                 "turn_retries": dlg.get("turn_retries", 0),
-                "generator_model": "Gemini 4 Neon (Extra High, model=inherit)",
+                "generator_model": dlg.get("generator_model", "Gemini 4 Neon (Extra High, model=inherit)"),
+                **{k: dlg[k] for k in ("reasoning_effort", "generator_pair") if k in dlg},
             }
         )
 
