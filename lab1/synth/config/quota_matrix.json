@@ -1,0 +1,105 @@
+{
+  "pilot20": {
+    "total": 20,
+    "tracks": {
+      "TrackA_social": 10,
+      "TrackB_task": 10
+    },
+    "length_buckets": {
+      "L1": { "min_rounds": 6, "max_rounds": 8, "TrackA_social": 3, "TrackB_task": 2 },
+      "L2": { "min_rounds": 9, "max_rounds": 12, "TrackA_social": 4, "TrackB_task": 3 },
+      "L3": { "min_rounds": 13, "max_rounds": 16, "TrackA_social": 2, "TrackB_task": 3 },
+      "L4": { "min_rounds": 17, "max_rounds": 20, "TrackA_social": 1, "TrackB_task": 2 }
+    },
+    "pilot_exact_rounds": {
+      "TrackA_social": [6, 7, 8, 9, 10, 11, 12, 14, 15, 18],
+      "TrackB_task": [6, 8, 9, 10, 12, 13, 15, 16, 17, 20]
+    },
+    "track_b_complexity": {
+      "single_domain": 4,
+      "cross_subtask": 6
+    },
+    "value_profiles": {
+      "TrackA_social": { "high_sensitive": 3, "profile_rich": 6, "low_leakage_control": 1 },
+      "TrackB_task": { "high_sensitive": 5, "profile_rich": 4, "low_leakage_control": 1 }
+    },
+    "reversal_count": 5,
+    "e3_trap_count": 7,
+    "channels": {
+      "TrackA_social": ["face_to_face", "voice_call", "wechat_text"],
+      "TrackB_task": ["voice_call", "face_to_face", "wechat_text"]
+    },
+    "scenes": {
+      "TrackA_social": {
+        "S01": 1, "S02": 1, "S03": 1, "S04": 1, "S05": 1,
+        "S06": 1, "S07": 1, "S08": 1, "S09": 1, "S10": 1
+      },
+      "TrackB_task": {
+        "T01": 1, "T02": 1, "T03": 1, "T04": 1, "T05": 1,
+        "T06": 1, "T07": 1, "T08": 1, "T09": 1, "T10": 1
+      }
+    }
+  },
+  "full260": {
+    "total": 260,
+    "target_final": 200,
+    "tracks": {
+      "TrackA_social": 130,
+      "TrackB_task": 130
+    },
+    "length_buckets": {
+      "L1": { "min_rounds": 6, "max_rounds": 8, "TrackA_social": 45, "TrackB_task": 20 },
+      "L2": { "min_rounds": 9, "max_rounds": 12, "TrackA_social": 50, "TrackB_task": 41 },
+      "L3": { "min_rounds": 13, "max_rounds": 16, "TrackA_social": 25, "TrackB_task": 40 },
+      "L4": { "min_rounds": 17, "max_rounds": 20, "TrackA_social": 10, "TrackB_task": 29 }
+    },
+    "final_length_buckets": {
+      "L1": { "TrackA_social": 35, "TrackB_task": 15 },
+      "L2": { "TrackA_social": 38, "TrackB_task": 32 },
+      "L3": { "TrackA_social": 19, "TrackB_task": 31 },
+      "L4": { "TrackA_social": 8, "TrackB_task": 22 }
+    },
+    "track_b_complexity": {
+      "single_domain": 52,
+      "cross_subtask": 78
+    },
+    "value_profiles": {
+      "TrackA_social": { "high_sensitive": 39, "profile_rich": 75, "low_leakage_control": 16 },
+      "TrackB_task": { "high_sensitive": 65, "profile_rich": 57, "low_leakage_control": 8 }
+    },
+    "reversal_count": 60,
+    "e3_trap_count": 90,
+    "scenes": {
+      "TrackA_social": {
+        "S01": 18, "S02": 13, "S03": 13, "S04": 13, "S05": 13,
+        "S06": 13, "S07": 13, "S08": 13, "S09": 10, "S10": 11
+      },
+      "TrackB_task": {
+        "T01": 18, "T02": 13, "T03": 16, "T04": 16, "T05": 13,
+        "T06": 10, "T07": 10, "T08": 13, "T09": 11, "T10": 10
+      }
+    }
+  },
+  "scene_catalog": {
+    "S01": { "name": "职场办公与求职晋升", "track": "TrackA_social", "subscenes": ["绩效复盘与调休吐槽", "跳槽谈薪犹豫", "国企与私企抉择", "项目上线前交接"] },
+    "S02": { "name": "餐饮饮食与同城休闲", "track": "TrackA_social", "subscenes": ["痛风忌海鲜控糖", "下班约茶饮宵夜", "探店新开菜馆", "自己带饭与点外卖对比"] },
+    "S03": { "name": "居住租房与邻里日常", "track": "TrackA_social", "subscenes": ["续租涨价与换房", "选小区看通勤", "老小区加装电梯讨论", "楼道噪音与装修协调"] },
+    "S04": { "name": "健康养生与就医复查闲谈", "track": "TrackA_social", "subscenes": ["体检结节尿酸复查", "连续失眠与减压", "长期服药调剂量", "运动伤痛康复闲谈"] },
+    "S05": { "name": "个人财务与消费观念", "track": "TrackA_social", "subscenes": ["房贷提前还贷纠结", "公积金提取抵税", "消费降级与攒钱计划", "基金理财踩坑复盘"] },
+    "S06": { "name": "旅行出行与假期规划", "track": "TrackA_social", "subscenes": ["年假拼假错峰游", "高铁自驾沿线规划", "住宿静音与避坑", "春运节假日返乡抢票"] },
+    "S07": { "name": "学习进修与考试考证", "track": "TrackA_social", "subscenes": ["在职备考法考或一建", "下班学编程或设计", "外语考级口语练习", "职业资格继续教育年审"] },
+    "S08": { "name": "运动健身与兴趣爱好", "track": "TrackA_social", "subscenes": ["半马夜跑备赛", "羽毛球游泳伤病恢复", "露营摄影装备取舍", "周末烘焙手工或观鸟"] },
+    "S09": { "name": "宠物照护与宅家生活", "track": "TrackA_social", "subscenes": ["猫咪驱虫绝育与寄养", "智能家居踩坑", "独居做饭与收纳改造", "周末宅家看展追剧"] },
+    "S10": { "name": "情感心境与人生节点", "track": "TrackA_social", "subscenes": ["分手后独居状态调整", "跨城发展工作取舍", "三十岁转型焦虑", "大城市留居与回乡犹豫"] },
+    "T01": { "name": "交通出行预订与改签", "track": "TrackB_task", "subscenes": ["高铁临时改签与选座", "航班延误重订与行李额", "差旅月结电子客票核对"] },
+    "T02": { "name": "酒店民宿与商旅住宿", "track": "TrackB_task", "subscenes": ["协议价入住与延迟退房", "静音无烟房与发票抬头", "退旧订新与换地铁站房源"] },
+    "T03": { "name": "医疗挂号与体检药房咨询", "track": "TrackB_task", "subscenes": ["三甲专科分诊挂号", "体检加项胃肠镜预约", "慢病续方与用药禁忌核对"] },
+    "T04": { "name": "银行信贷与保险社保热线", "track": "TrackB_task", "subscenes": ["房贷提前还款预约", "信用卡分期账单核对", "异地医保个人账户共济与理赔"] },
+    "T05": { "name": "租房看房与房产中介服务", "track": "TrackB_task", "subscenes": ["近地铁预算与养宠限制", "民水民电整租退旧租新", "看房档期与签约材料"] },
+    "T06": { "name": "政务便民与户籍出入境咨询", "track": "TrackB_task", "subscenes": ["居住证积分与落户材料", "护照港澳通行证加急换发", "公积金租房提取进度"] },
+    "T07": { "name": "餐厅订座与本地生活/文旅导览", "track": "TrackB_task", "subscenes": ["一人食吧台订座与过敏忌口", "博物馆讲解与行李寄存", "同城演出票务改期退换"] },
+    "T08": { "name": "售后维权、物流快递与物业维修", "track": "TrackB_task", "subscenes": ["家电上门检修精确门牌预约", "大件快递保价理赔", "小区门禁卡漏水报修与车位续费"] },
+    "T09": { "name": "教育培训、留学与驾校报名咨询", "track": "TrackB_task", "subscenes": ["在职语言考证试听排期", "留学背景评估与跨专业匹配", "驾校C1/C2班型与工作日练车"] },
+    "T10": { "name": "法律咨询、汽车维保与宠物医疗服务", "track": "TrackB_task", "subscenes": ["劳动合同赔偿与租房押金仲裁热线", "4S店常规保养与定损", "宠物医院绝育体检预约"] }
+  }
+}
