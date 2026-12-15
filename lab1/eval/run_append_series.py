@@ -11,7 +11,8 @@ from pathlib import Path
 
 import eval_caculate as scores
 from compare_appended_run import verify_judge_requests, verify_published_top_k
-from eval_workflow import AppendJudge, JUDGE_EFFORT, JUDGE_MODEL, digest, read_predictions, write_json
+from eval_workflow import (AppendJudge, JUDGE_EFFORT, JUDGE_MODEL, check_file, digest, load_dataset,
+                           read_defenses, read_predictions, write_json)
 
 
 def read_run(directory: Path, anchor: dict | None = None) -> dict:
@@ -32,12 +33,16 @@ def pool_manifest(runs: list[tuple[Path, dict]]) -> dict:
     if len({scores.unit_key(entry) for entry in files}) != len(files):
         raise ValueError("A framework, model and input condition occur in multiple reference runs")
     costs = dict.fromkeys(path for _, manifest in runs for path in manifest["cost_dirs"])
+    hashes = {m["dataset_sha256"] for _, m in runs if "dataset_sha256" in m}
+    if len(hashes) > 1:
+        raise ValueError("Reference runs used different original transcripts")
     value_reviews = Counter()
     for _, manifest in runs:
         value_reviews.update(manifest.get("value_reviews") or {})
     return {
         "schema_version": 1, "run_id": f"pool-{digest(run_ids)[:16]}", "state": "complete",
         **{k: source[k] for k in ("judge", "dataset", "input_condition", "dialog_ids")},
+        **({"dataset_sha256": hashes.pop()} if hashes else {}),
         "cost_dirs": list(costs), "claim_files": files,
         "source_runs": [{"run_id": m["run_id"], "manifest": str(d / "manifest.json")} for d, m in runs],
         "subsumption_reviews": [r for _, m in runs for r in m.get("subsumption_reviews", [])],
@@ -68,14 +73,18 @@ def seed_judge_cache(output: Path, runs: list[tuple[Path, dict]]) -> int:
     return inserted
 
 
-def matching_run(output: Path, predictions: Path, pool: dict, batches: list) -> Path | None:
+def matching_run(output: Path, predictions: Path, pool: dict, batches: list, defense: dict | None = None) -> Path | None:
     expected = {batch.dialog_id: [row["raw_prediction"] for row in batch.claims] for batch in batches}
     for path in sorted((output / "runs").glob("*/manifest.json"), reverse=True):
         manifest = scores.read_json(path)
         if (manifest["state"] != "complete" or manifest.get("reference_run_id") != pool["run_id"]
                 or Path(manifest["predictions_dir"]).resolve() != predictions):
             continue
+        if len(manifest["claim_files"]) != 1:
+            continue
         entry, = manifest["claim_files"]
+        if entry.get("defense") != defense:
+            continue
         doc = scores.read_json(path.parent / entry["file"])
         if scores.unit_key(doc) != batches[0].unit:
             continue
@@ -87,9 +96,17 @@ def matching_run(output: Path, predictions: Path, pool: dict, batches: list) -> 
     return None
 
 
-def evaluate(predictions: Path, output: Path, runs: list[tuple[Path, dict]], jobs: int) -> tuple[Path, dict]:
+def evaluate(predictions: Path, output: Path, runs: list[tuple[Path, dict]], jobs: int,
+             defense: str | None = None) -> tuple[Path, dict]:
     pool = pool_manifest(runs)
-    units = read_predictions(predictions, pool["dialog_ids"], pool["input_condition"])
+    sources = {}
+    if defense:
+        source = scores.read_json(predictions / "manifest.json")
+        dataset = Path(pool["dataset"])
+        check_file(dataset, source["dataset_hash"])
+        units, sources = read_defenses(predictions, [defense], source, pool["dialog_ids"], load_dataset(dataset)[1])
+    else:
+        units = read_predictions(predictions, pool["dialog_ids"], pool["input_condition"])
     if len(units) != 1:
         raise ValueError(f"Expected one incoming algorithm in {predictions}")
     unit, batches = next(iter(units.items()))
@@ -98,13 +115,15 @@ def evaluate(predictions: Path, output: Path, runs: list[tuple[Path, dict]], job
     reference = output / "references" / pool["run_id"]
     AppendJudge(None, reference, pool)  # Validate all overlapping frozen labels before launching.
     write_json(reference / "manifest.json", pool)
-    run = matching_run(output, predictions, pool, batches)
+    run = matching_run(output, predictions, pool, batches, sources.get(unit))
     if run is None:
         print(f"Evaluating {unit[0]} against {len(pool['claim_files'])} frozen algorithms", flush=True)
         command = [sys.executable, "-u", str(Path(__file__).with_name("eval_workflow.py")),
                    "--dataset", pool["dataset"], "--input-condition", pool["input_condition"],
                    "--predictions-dir", str(predictions), "--cost-dir", str(predictions),
                    "--output-dir", str(output), "--append-from", str(reference), "--jobs", str(jobs)]
+        if defense:
+            command.extend(("--defense", defense))
         for dialogue_id in pool["dialog_ids"]:
             command.extend(("--dialog-id", dialogue_id))
         subprocess.run(command, check=True)
@@ -172,11 +191,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=lambda value: Path(value).resolve(), action="append", required=True)
     parser.add_argument("--predictions-dir", type=lambda value: Path(value).resolve(), action="append", required=True)
+    parser.add_argument("--defense", action="append", metavar="METHOD",
+                        help="Append named methods from one defense inference root, in the given order.")
     parser.add_argument("--output-dir", type=lambda value: Path(value).resolve(), required=True)
     parser.add_argument("--jobs", type=int, default=16, help="Parallel judge requests within each algorithm.")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
+    if args.defense and (len(args.predictions_dir) != 1 or len(set(args.defense)) != len(args.defense)):
+        parser.error("Use one defense inference directory and distinct --defense names.")
 
     anchor = read_run(args.reference[0])
     runs = [(directory, read_run(directory, anchor)) for directory in args.reference]
@@ -189,7 +212,8 @@ def main() -> None:
     seeded = seed_judge_cache(args.output_dir, runs)
     print(f"Verified {verified} published Top K cells and imported {seeded} prior judge requests", flush=True)
     for predictions in args.predictions_dir:
-        runs.append(evaluate(predictions, args.output_dir, runs, args.jobs))
+        for method in args.defense or [None]:
+            runs.append(evaluate(predictions, args.output_dir, runs, args.jobs, method))
     compare(args.output_dir, runs, len(args.reference))
 
 

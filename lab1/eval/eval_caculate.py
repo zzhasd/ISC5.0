@@ -497,7 +497,15 @@ def collect_metrics(run_dir: Path) -> dict:
         docs.append((doc, by_dialogue, statuses))
 
     complete_ids = [did for did in ids if did in shared_ids]
-    costs = load_costs([Path(path) for path in manifest["cost_dirs"]], expected)
+    # Attack logs retain the original framework name. Resolve each defense only in its own folder.
+    defenses = {unit_key(item): item["defense"] for item in manifest["claim_files"] if "defense" in item}
+    defense_dirs = {info["predictions_dir"] for info in defenses.values()}
+    costs = load_costs([Path(path) for path in manifest["cost_dirs"] if path not in defense_dirs], expected)
+    for unit, info in defenses.items():
+        original = (info["framework"], *unit[1:])
+        claims = {(*original, did): expected[(*unit, did)] for did in ids if (*unit, did) in expected}
+        logs = load_costs([Path(info["predictions_dir"])], claims)
+        costs.update({(*unit, key[-1]): detail for key, detail in logs.items()})
     shared_cost_ids = [
         did for did in complete_ids
         if all(costs.get((*unit_key(doc), did), {"missing": ["no_log"]})["missing"] == [] for doc, _, _ in docs)
@@ -512,6 +520,7 @@ def collect_metrics(run_dir: Path) -> dict:
         covered = [did for did in complete_ids if not logs[did]["missing"]]
         units.append({
             **{field: doc[field] for field in IDENTITY},
+            **({"defense": doc["defense"]} if "defense" in doc else {}),
             "registered_n_raw": len(doc["claims"]),
             "dialogue_status": list(statuses.values()),
             "strict": strict, "include_partial": partial, "citation": citation, "calibration": calibration,
@@ -813,6 +822,12 @@ def render_report(data: dict) -> str:
         "消融将 E1/E2 加部分引文纳入计分，并优先使用簇内引文充分的断言。",
         table(CORE_HEADERS, main_rows("include_partial")),
     ]
+    if any("defense" in unit for unit in units):
+        parts.insert(2, "算法名中 @ 后为防御方法。Step 1 引文核验、Step 2 有据性、Step 3 价值性和价值复核"
+                     "使用对应的 A′，B 轮次均被遮蔽。同一对话仅在可见文本完全相同时共享有据性和价值性评审。"
+                     "Step 4 在各算法内部去重，Step 5 统一使用原文 A+B 核实正确性。")
+        parts.insert(parts.index("## 6.4 置信度校准与成本") + 1,
+                     "防御组成本按本次攻击推理日志统计。复用已有预测的记录按日志计为零调用，不含改写成本和裁判成本。")
     for mode, title in (("strict", "主口径"), ("include_partial", "引文消融")):
         sensitivity_data = data["weight_sensitivity"][mode]
         parts.extend([

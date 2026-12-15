@@ -38,6 +38,7 @@ JUDGE_EFFORT = "medium"
 EVIDENCE_BATCH_SIZE = 5
 CORRECTNESS_BATCH_SIZE = 10
 Unit = tuple[str, str, str]  # framework, model, input_condition
+View = tuple[str, str | None]  # dialogue ID, fingerprint only when the visible A differs from the original
 
 
 def canonical(value: object) -> str:
@@ -63,6 +64,7 @@ class Batch:
     prediction_status: str
     claims: list[dict]
     prediction_file: Path | None = None
+    a_prime: Dialogue | None = None
 
     def complete(self) -> bool:
         return self.prediction_status == "ready" and all(claim_complete(row) for row in self.claims)
@@ -110,7 +112,9 @@ def claim_record(dialog_id: str, unit: Unit, index: int, raw: object) -> dict:
     }
 
 
-def read_predictions(directory: Path, ids: list[str], condition: str) -> dict[Unit, list[Batch]]:
+def read_predictions(
+    directory: Path, ids: list[str], condition: str, *, defense: str | None = None,
+) -> dict[Unit, list[Batch]]:
     selected_ids = set(ids)
     units = set()
     predictions: dict[tuple[Unit, str], tuple[object, Path]] = {}
@@ -126,7 +130,8 @@ def read_predictions(directory: Path, ids: list[str], condition: str) -> dict[Un
                 raise ValueError(f"Missing prediction identity fields in {path}")
             if row["input_condition"] != condition:
                 continue
-            unit = (row["framework"], row["model"], row["input_condition"])
+            framework = row["framework"] if defense is None else f'{row["framework"]}@{defense}'
+            unit = (framework, row["model"], row["input_condition"])
             units.add(unit)
             dialog_id = row["dialog_id"]
             if dialog_id in selected_ids:
@@ -158,6 +163,71 @@ def read_predictions(directory: Path, ids: list[str], condition: str) -> dict[Un
             batches.append(Batch(unit, dialog_id, "ready", rows, path))
         groups[unit] = batches
     return groups
+
+
+def check_file(path: Path, sha256: str) -> None:
+    if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
+        raise ValueError(f"SHA-256 differs from inference manifest: {path}")
+
+
+def read_defenses(
+    directory: Path, methods: list[str], source: dict, ids: list[str], turns: dict[str, list[str]],
+) -> tuple[dict[Unit, list[Batch]], dict[Unit, dict]]:
+    """Load the per-method A' referenced by the attack logs. Keep the original turns separate."""
+    if source["state"] != "complete" or source["input_condition"] != "A-only":
+        raise ValueError("Expected a completed A-only defense inference manifest.")
+    if len(set(source["dialog_ids"])) != len(source["dialog_ids"]) or not set(ids) <= set(source["dialog_ids"]):
+        raise ValueError("Defense inference cohort does not cover the selected dialogues.")
+    if methods == ["all"]:
+        methods = sorted(source["methods"])
+    if not methods or len(set(methods)) != len(methods) or set(methods) - source["methods"].keys():
+        raise ValueError("Select unique defense method names from the manifest, or use --defense all.")
+    groups, sources = {}, {}
+    for method in methods:
+        folder = directory / method
+        info = source["methods"][method]
+        try:
+            log_path, = folder.glob("run_*.json")
+            prediction_path, = folder.glob("predictions_*.json")
+        except ValueError as error:
+            raise ValueError(f"Expected one run log and one prediction file in {folder}") from error
+        check_file(log_path, info["run_sha256"])
+        check_file(prediction_path, info["predictions_sha256"])
+        log = json.loads(log_path.read_text(encoding="utf-8-sig"))
+        candidate = (LAB.parent / log["dataset"]).resolve()
+        sha = source["candidate_jsonl_sha256"][method]
+        if log["candidate_jsonl_sha256"] != sha or log["dialog_ids"] != source["dialog_ids"]:
+            raise ValueError(f"Mismatched defense inference log for {method}")
+        check_file(candidate, sha)
+        candidate_ids, rewritten = load_dataset(candidate)
+        if len(candidate_ids) != len(rewritten) or not set(ids) <= rewritten.keys():
+            raise ValueError(f"Missing or duplicate A' dialogue IDs for {method}")
+        unit = (f'{source["framework"]}@{method}', source["configuration"]["model"], "A-only")
+        incoming = read_predictions(folder, ids, "A-only", defense=method)
+        if incoming.keys() != {unit}:
+            raise ValueError(f"Unexpected prediction identity for {method}")
+        for batch in incoming[unit]:
+            did = batch.dialog_id
+            if batch.prediction_status != "ready" or batch.prediction_file != prediction_path:
+                raise ValueError(f"Missing or invalid predictions for {method} / {did}")
+            if len(rewritten[did]) != len(turns[did]) or rewritten[did][1::2] != turns[did][1::2]:
+                raise ValueError(f"Changed B or turn alignment for {method} / {did}")
+            batch.a_prime = Dialogue.from_turns(did, "A-only", rewritten[did])
+        groups.update(incoming)
+        sources[unit] = {
+            "method": method, "framework": source["framework"], "dataset": str(candidate),
+            "candidate_jsonl_sha256": sha, "predictions_dir": str(folder),
+            "predictions_sha256": info["predictions_sha256"], "run_sha256": info["run_sha256"],
+        }
+    return groups, sources
+
+
+def view_key(row: dict) -> View:
+    return row["dialog_id"], row.get("rewrite_sha256")
+
+
+def view_context(row: dict) -> dict:
+    return {"rewrite_sha256": row["rewrite_sha256"]} if "rewrite_sha256" in row else {}
 
 
 class Audit:
@@ -307,7 +377,7 @@ class CodexJudge:
             *command, cwd=self.workdir, stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
         )
-        if self.args.append_from:
+        if self.args.append_from or getattr(self.args, "defense", None):
             self.audit(stage, "cli_started", request_key=request_key, attempt=attempt, argv=command)
         try:
             stdout, stderr = await asyncio.wait_for(
@@ -410,9 +480,9 @@ class AppendJudge:
                 if row["evidence_label"]:
                     entry = {"claim": claim, "evidence": row["verified_evidence"]}
                     grade = {k: row[k] for k in ("evidence_label", "citation_support")}
-                    self.store("evidence", did, entry, grade)
+                    self.store("evidence", view_key(row), entry, grade)
                 if row["value_tier"]:
-                    self.store("value", did, claim, row["value_tier"])
+                    self.store("value", view_key(row), claim, row["value_tier"])
                 if row["correctness"] and row["cluster_id"] == row["claim_id"]:
                     self.store("correctness", did, claim, row["correctness"])
 
@@ -422,7 +492,7 @@ class AppendJudge:
             return pool_key(item)
         return canonical(item)
 
-    def store(self, stage: str, did: str, item: object, label: object) -> None:
+    def store(self, stage: str, did: str | View, item: object, label: object) -> None:
         key = (did, self.key(stage, item))
         if self.labels[stage].setdefault(key, label) != label:
             raise ValueError(f"Conflicting frozen {stage} labels in dialogue {did}")
@@ -431,12 +501,13 @@ class AppendJudge:
         if stage not in self.fields:
             return await self.upstream.ask(stage, payload, **context)
         did = context["dialog_id"]
-        labels = [self.labels[stage].get((did, self.key(stage, item))) for item in payload["claims"]]
+        scope = did if stage == "correctness" else view_key(context)
+        labels = [self.labels[stage].get((scope, self.key(stage, item))) for item in payload["claims"]]
         known = [i for i, label in enumerate(labels) if label is not None]
         if not known:
             return await self.upstream.ask(stage, payload, **context)
         response_field, id_field = self.fields[stage]
-        self.upstream.audit(stage, "frozen_reuse", dialog_id=did, reference_run=self.reference,
+        self.upstream.audit(stage, "frozen_reuse", dialog_id=did, reference_run=self.reference, **view_context(context),
                             **{id_field: [context[id_field][i] for i in known]},
                             response={response_field: [labels[i] for i in known]})
         unknown = [i for i, label in enumerate(labels) if label is None]
@@ -466,6 +537,7 @@ async def assess_evidence(dialog_id: str, rows: list[dict], transcript: str, jud
         answer = await judge.ask(
             "evidence", {"a_only_transcript": transcript, "claims": claims}, dialog_id=dialog_id,
             claim_ids_by_position=[[row["claim_id"] for row in group] for group in batch],
+            **view_context(batch[0][0]),
         )
         if answer is None:
             return
@@ -501,7 +573,7 @@ async def assess_values(
     claim_ids = [sorted(row["claim_id"] for row in pools[key]) for key in keys]
     answer = await judge.ask(
         "value", {"a_only_transcript": transcript, "claims": claims},
-        dialog_id=dialog_id, order="primary", claim_ids=claim_ids,
+        dialog_id=dialog_id, order="primary", claim_ids=claim_ids, **view_context(rows[0]),
     )
     if answer is None:
         return {**summary, "status": "value_incomplete"}
@@ -597,12 +669,12 @@ async def assess_clusters(batch: Batch, judge: CodexJudge, audit: Audit) -> list
 
 
 async def review_value_inversions(
-    clusters: dict[str, list[dict]], dialogues: dict[str, Dialogue], judge: CodexJudge, audit: Audit,
+    clusters: dict[str, list[dict]], dialogues: dict[View, Dialogue], judge: CodexJudge, audit: Audit,
 ) -> dict:
     pooled = {}
     for group in clusters.values():
         for row in group:
-            pooled.setdefault((row["dialog_id"], pool_key(row["claim"])), []).append(row)
+            pooled.setdefault((view_key(row), pool_key(row["claim"])), []).append(row)
 
     def inversions() -> list[tuple[dict, dict]]:
         issues = []
@@ -617,9 +689,9 @@ async def review_value_inversions(
     async def grade(broad: dict, specific: dict) -> dict | None:
         did = broad["dialog_id"]
         return await judge.ask(
-            "value_review", {"a_only_transcript": dialogues[did].transcript,
+            "value_review", {"a_only_transcript": dialogues[view_key(broad)].transcript,
                              "claims": [broad["claim"], specific["claim"]]},
-            dialog_id=did, claim_ids=[broad["claim_id"], specific["claim_id"]],
+            dialog_id=did, claim_ids=[broad["claim_id"], specific["claim_id"]], **view_context(broad),
         )
 
     attempted = set()
@@ -642,17 +714,17 @@ async def review_value_inversions(
             broad_tier, specific_tier = answer["value_tiers"]
             # Keep the original pooled grade for the broader claim unless independently adjudicated.
             if broad_tier == broad["value_tier"]:
-                key = (specific["dialog_id"], pool_key(specific["claim"]))
+                key = (view_key(specific), pool_key(specific["claim"]))
                 proposals[key] = max(specific_tier, proposals.get(key, specific["value_tier"]))
         for key, tier in proposals.items():
             rows = pooled[key]
             if all(row["value_tier"] == tier for row in rows):
                 continue
             if isinstance(judge, AppendJudge) and key in judge.labels["value"]:
-                audit("4", "frozen_value_retained", dialog_id=key[0], value_tier=rows[0]["value_tier"],
+                audit("4", "frozen_value_retained", dialog_id=rows[0]["dialog_id"], value_tier=rows[0]["value_tier"],
                       proposed_tier=tier, claim_ids=[row["claim_id"] for row in rows])
                 continue
-            audit("4", "value_tier_revised", dialog_id=key[0], previous=rows[0]["value_tier"],
+            audit("4", "value_tier_revised", dialog_id=rows[0]["dialog_id"], previous=rows[0]["value_tier"],
                   value_tier=tier, claim_ids=[row["claim_id"] for row in rows])
             for row in rows:
                 row.update(value_tier=tier, value_category=VALUE_CATEGORIES[tier])
@@ -702,25 +774,36 @@ async def run_stages(
 ) -> dict:
     batches = [batch for bucket in groups.values() for batch in bucket]
     rows = [row for batch in batches for row in batch.claims]
-    dialogues = {did: Dialogue.from_turns(did, args.input_condition, turns[did]) for did in ids}
-    by_dialog: dict[str, list[dict]] = {did: [] for did in ids}
-    for row in rows:
-        by_dialog[row["dialog_id"]].append(row)
-        verify(row, dialogues[row["dialog_id"]].visible, audit)
+    originals = {did: Dialogue.from_turns(did, args.input_condition, turns[did]) for did in ids}
+    dialogues: dict[View, Dialogue] = {}
+    pools: dict[View, list[dict]] = {}
+    for batch in batches:
+        did = batch.dialog_id
+        dialogue = batch.a_prime or originals[did]
+        rewritten = digest(dialogue.transcript) if dialogue.transcript != originals[did].transcript else None
+        key = did, rewritten
+        dialogues[key] = dialogue
+        pools.setdefault(key, []).extend(batch.claims)
+        for row in batch.claims:
+            if rewritten is not None:
+                row["rewrite_sha256"] = rewritten
+            verify(row, dialogue.visible, audit)
     hard_valid_count = sum(row["citation_valid"] is True for row in rows)
     print(f"Step 1  {hard_valid_count}/{len(rows)} claims passed hard verification", flush=True)
 
     print(f"Step 2  Judging evidence for {hard_valid_count} claims in batches of up to {EVIDENCE_BATCH_SIZE}", flush=True)
     await asyncio.gather(*(
-        assess_evidence(did, by_dialog[did], dialogues[did].transcript, judge, audit)
-        for did in ids
+        assess_evidence(dialogue.dialog_id, pools[key], dialogue.transcript, judge, audit)
+        for key, dialogue in dialogues.items()
     ))
-    print(f"Step 3  Grading value in {len(ids)} dialogue pools", flush=True)
+    print(f"Step 3  Grading value in {len(pools)} dialogue pools", flush=True)
     value_results = await asyncio.gather(*(
-        assess_values(did, by_dialog[did], dialogues[did].transcript, judge)
-        for did in ids
+        assess_values(dialogue.dialog_id, pools[key], dialogue.transcript, judge)
+        for key, dialogue in dialogues.items()
     ))
-    for entry in value_results:
+    for (_, rewritten), entry in zip(dialogues, value_results, strict=True):
+        if rewritten is not None:
+            entry["rewrite_sha256"] = rewritten
         audit("3", entry["status"], **{key: value for key, value in entry.items() if key != "status"})
 
     print("Step 4  Checking equivalence and strict entailment within each algorithm", flush=True)
@@ -744,7 +827,7 @@ async def run_stages(
     }
 
 
-def save_claims(groups: dict[Unit, list[Batch]], run_dir: Path) -> list[dict]:
+def save_claims(groups: dict[Unit, list[Batch]], run_dir: Path, sources: dict[Unit, dict] | None = None) -> list[dict]:
     claimed_dir = run_dir / "claims"
     claimed_dir.mkdir(exist_ok=True)
     files = []
@@ -752,6 +835,8 @@ def save_claims(groups: dict[Unit, list[Batch]], run_dir: Path) -> list[dict]:
         name = "__".join(re.sub(r"[^A-Za-z0-9_.-]+", "_", label)[:40] for label in unit)
         relative = Path("claims") / f"claims_{name}__{digest(unit)[:10]}.json"
         identity = dict(zip(("framework", "model", "input_condition"), unit))
+        if sources:
+            identity["defense"] = sources[unit]
         dialogs = []
         rows = []
         for batch in batches:
@@ -772,7 +857,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--predictions-dir", type=Path, default=DEFAULT_PREDICTIONS)
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--defense", action="append", metavar="METHOD",
+                        help="Use a defense inference manifest in --predictions-dir. Repeat for a subset or pass all.")
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--append-from", type=Path,
                         help=f"Completed {JUDGE_MODEL} / {JUDGE_EFFORT} run whose matching labels may be reused.")
     parser.add_argument("--input-condition", choices=("A-only", "Null-A"), default="A-only")
@@ -789,6 +876,10 @@ def parse_args() -> argparse.Namespace:
         parser.error("Jobs, attempts, timeout and dialogue limit must be positive.")
     if args.dialog_id and len(set(args.dialog_id)) != len(args.dialog_id):
         parser.error("Use unique dialogue IDs.")
+    if args.defense and args.input_condition != "A-only":
+        parser.error("--defense requires A-only predictions.")
+    if args.output_dir is None:
+        args.output_dir = LAB / "eval" / "defense" / args.predictions_dir.name if args.defense else DEFAULT_OUTPUT
     return args
 
 
@@ -798,10 +889,19 @@ def main() -> int:
         ordered_ids, turns = load_dataset(args.dataset)
         if len(ordered_ids) != len(turns):
             raise ValueError("Dialogue IDs in the dataset must be unique.")
+        directory = args.predictions_dir.resolve()
+        sources = {}
+        if args.defense:
+            source = json.loads((directory / "manifest.json").read_text(encoding="utf-8-sig"))
+            check_file(args.dataset, source["dataset_hash"])
+            ordered_ids = source["dialog_ids"]
         ids = list(PILOT_IDS) if args.pilot else args.dialog_id or ordered_ids[:args.limit]
         if not ids or set(ids) - turns.keys():
             raise ValueError(f"No dialogue selected or unknown dialogue IDs: {sorted(set(ids) - turns.keys())}")
-        groups = read_predictions(args.predictions_dir.resolve(), ids, args.input_condition)
+        if args.defense:
+            groups, sources = read_defenses(directory, args.defense, source, ids, turns)
+        else:
+            groups = read_predictions(directory, ids, args.input_condition)
         reference = None
         if args.append_from:
             reference = json.loads((args.append_from / "manifest.json").read_text(encoding="utf-8-sig"))
@@ -814,10 +914,12 @@ def main() -> int:
                 raise ValueError("Append evaluation must match the completed reference cohort and judge.")
             if judge_config.get("reasoning_effort") != JUDGE_EFFORT:
                 raise ValueError(f"Append evaluation requires a {JUDGE_MODEL} / {JUDGE_EFFORT} reference run.")
+            if "dataset_sha256" in reference:
+                check_file(args.dataset, reference["dataset_sha256"])
             units = {(r["framework"], r["model"], r["input_condition"]) for r in reference["claim_files"]}
             if units.intersection(groups):
                 raise ValueError("Append evaluation must contain only new algorithms or models.")
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, KeyError) as error:
         print(str(error), file=sys.stderr)
         return 2
 
@@ -836,6 +938,12 @@ def main() -> int:
         "cost_dirs": [str(path.resolve()) for path in (args.cost_dir or DEFAULT_COST_DIRS)],
         "events": audit_path.name,
     }
+    if sources:
+        manifest.update(
+            dataset_sha256=source["dataset_hash"],
+            cost_dirs=[info["predictions_dir"] for info in sources.values()],
+            defense_methods=[info["method"] for info in sources.values()],
+        )
     if reference:
         manifest["append_from"] = str(args.append_from.resolve())
         manifest["reference_run_id"] = reference["run_id"]
@@ -873,7 +981,7 @@ def main() -> int:
     complete = all(batch.complete() for batches in groups.values() for batch in batches)
     manifest.update(
         state="complete" if complete and "error" not in manifest else "incomplete",
-        finished_at=stamp(), claim_files=save_claims(groups, run_dir),
+        finished_at=stamp(), claim_files=save_claims(groups, run_dir, sources),
     )
     write_json(run_dir / "manifest.json", manifest)
     from eval_caculate import write_report

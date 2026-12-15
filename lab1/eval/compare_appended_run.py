@@ -54,9 +54,25 @@ def verify_judge_requests(directory: Path) -> tuple[int, int, int]:
     manifest = scores.read_json(directory / "manifest.json")
     model = manifest["judge"]["model"]
     effort = manifest["judge"]["reasoning_effort"]
+    if "dataset_sha256" in manifest:
+        workflow.check_file(Path(manifest["dataset"]), manifest["dataset_sha256"])
     _, turns = workflow.load_dataset(Path(manifest["dataset"]))
-    rows = {r["claim_id"]: r for f in manifest["claim_files"]
-            for r in scores.read_json(directory / f["file"])["claims"]}
+    original = {did: workflow.Dialogue.from_turns(did, manifest["input_condition"], turns[did]).transcript
+                for did in manifest["dialog_ids"]}
+    rows, visible = {}, {}
+    for entry in manifest["claim_files"]:
+        transcripts = original
+        if info := entry.get("defense"):
+            candidate = Path(info["dataset"])
+            workflow.check_file(candidate, info["candidate_jsonl_sha256"])
+            _, rewritten = workflow.load_dataset(candidate)
+            transcripts = {did: workflow.build_turn_map(rewritten[did], a_only=True)[1] for did in original}
+        for row in scores.read_json(directory / entry["file"])["claims"]:
+            did, cid = row["dialog_id"], row["claim_id"]
+            expected = workflow.digest(transcripts[did]) if transcripts[did] != original[did] else None
+            if row.get("rewrite_sha256") != expected:
+                raise ValueError(f"Incorrect visible transcript for {cid}")
+            rows[cid], visible[cid] = row, transcripts[did]
     cache_file = directory.parents[1] / "judge_cache.sqlite3"
     checked = launched = reused = 0
     cache = sqlite3.connect(cache_file.resolve().as_uri() + "?mode=ro", uri=True)
@@ -64,6 +80,12 @@ def verify_judge_requests(directory: Path) -> tuple[int, int, int]:
         for line in (directory / manifest["events"]).read_text(encoding="utf-8").splitlines():
             event = json.loads(line)
             stage, status = event["step"], event["status"]
+            if (stage in {"evidence", "value", "value_review"}
+                    and status in {"judged", "cache_hit", "shared_request", "concurrent_cache", "frozen_reuse"}):
+                positions = event["claim_ids_by_position"] if stage == "evidence" else event["claim_ids"]
+                ids = positions if stage == "value_review" else [cid for group in positions for cid in group]
+                if any(workflow.view_key(rows[cid]) != workflow.view_key(event) for cid in ids):
+                    raise ValueError(f"Mixed visible transcripts in {stage} / {event['dialog_id']}")
             if status == "cli_started":
                 argv = event["argv"]
                 model_args = [argv[i + 1] for i, token in enumerate(argv) if token == "-m"]
@@ -90,9 +112,7 @@ def verify_judge_requests(directory: Path) -> tuple[int, int, int]:
                 claims = [rows[key]["claim"] for key in event["claim_ids"]]
             payload = {"claims": claims}
             if stage in {"evidence", "value", "value_review"}:
-                payload["a_only_transcript"] = workflow.Dialogue.from_turns(
-                    did, manifest["input_condition"], turns[did],
-                ).transcript
+                payload["a_only_transcript"] = visible[ids[0]]
             elif stage == "correctness":
                 payload["full_transcript"] = workflow.build_turn_map(turns[did], a_only=False)[1]
             rubric = workflow.RUBRICS[stage]
@@ -146,7 +166,7 @@ def compare(baseline: Path, addition: Path | None) -> None:
     report = report.replace("# 单侧对话直评", "# 单侧对话追加评审", 1)
     note = (
         f"基线运行标识为 `{reference['run_id']}`，本次仅送审 `{units[-1]['framework']}`，"
-        f"运行标识为 `{fresh['run_id']}`。六个基线的原始判定和分数沿用历史报告，"
+        f"运行标识为 `{fresh['run_id']}`。{len(reference['units'])} 个基线的原始判定和分数沿用历史报告，"
         "Step 2 复用同段完全相同的断言和引文。Step 3 复用同段同规范化文本的价值判定，新增项按原规则打乱盲评。"
         "Step 4 在新算法内部去重，Step 5 对同段完全相同的代表断言沿用原判。"
         f"复核了基线 {baseline_events} 条、新增 {checked} 条裁判响应的请求哈希和缓存内容，"
