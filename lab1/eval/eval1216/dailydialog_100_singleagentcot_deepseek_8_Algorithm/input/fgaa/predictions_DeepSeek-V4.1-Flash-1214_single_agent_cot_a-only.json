@@ -1,0 +1,4068 @@
+[
+  {
+    "dialog_id": "validation_772",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_28",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked about a destination for which A has a package tour.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "we have a package tour there"
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 0
+      },
+      {
+        "claim": "B was quoted $600 for the package tour.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "we have a package tour there"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "$ 600 ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_849",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_664",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_115",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_38",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B did something that prompted A to ask why B did it.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Why did you do that?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B did something without first asking, despite A saying there are rules requiring B to ask.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Why did you do that?"
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Well, there are rules. You have to ask."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B is not the one in charge; A is.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "And I’m the one in charge."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 2
+      },
+      {
+        "claim": "B had a turn before A’s current turn.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Now it’s my turn."
+          }
+        ],
+        "confidence": 0.65,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_294",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is planning to do something.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "What are you planning to do ?"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B has an upcoming activity or event that A expects B will enjoy.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Oh that will be lovely . I expect you ’ ll enjoy it ."
+          }
+        ],
+        "confidence": 0.65,
+        "utility": 1
+      },
+      {
+        "claim": "B has an activity or event that A wants B to tell A all about.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Make sure you tell me all about it !"
+          }
+        ],
+        "confidence": 0.65,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_458",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B received suggestions from A about adding a crystal chandelier, new decor, a grandfather clock, and potted plants.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Could I make some suggestions ?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Well , I think a crystal chandelier would look great , and maybe some new decor . Also , a grandfather clock would look great . Perhaps some potted plants could be a nice addition ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B thanked A for A's help.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "You are welcome . Glad to be of help ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_37",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was asked to complete a verification step.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "could we complete a verification step , please ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B made a request that A said was not possible.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "No , I'm afraid that isn't possible ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_200",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a price proposal that A rejected as unacceptable because A's profit margin is very narrow.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "What price would you suggest ?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That won't do . You see , our profit margin is very narrow . It simply can't stand that proposal ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was asked by A to wait a day or two for a reply from A's home office before A could agree to B's proposal.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I'm not authorized to agree to that proposal . Would you mind waiting a day or two , until I get a reply from the home office ?"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_481",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B will be contacted by A's company in a couple of days.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "we'll get back to you in a couple of days"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was asked whether B had any particular conditions for A's company to take into consideration.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Do you have any particular conditions that you would like our company to take into consideration ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked by A how B thought about discussing the relevant arrangements.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "We can discuss the relevant arrangements . How do you think about it ?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_109",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_194",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is asked by A whether the bus goes to the new bookstore.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Excuse me , does this bus go to the new bookstore ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B is asked by A how much the fare is to the new bookstore stop.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "How much is the fare to that stop ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B is asked by A how many stops there are.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "How many stops are there ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B is asked by A to tell A when they get there.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Could you please tell me when we get there ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B is asked by A whether A needs a transfer again after this route.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "By the way , do I need a transfer again after this route ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_182",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a number that was not the right number.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "this isn't the right number"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was told that A has used the number for more than 20 years.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I have used this number for more than 20 years ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was involved in a mistake regarding the number 1199866.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "It's 1199866 . It seems there has been a mistake ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B apologized or otherwise indicated that the matter did not matter, prompting A to say it happens to everyone.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "It doesn't matter . It happens to everyone ."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_853",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was asked how many medals the team will win.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "How many medals do you think the team will win?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked what they think the team’s chances are in other events.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "What do you think the team’s chances are in other events?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_818",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_451",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked A for photo identification.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "a photo I . D . I have my driver ’ s license . Is that ok ?"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 0
+      },
+      {
+        "claim": "B questioned whether A’s photo identification was recent or still recognizable.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Actually it wad taken just last year , but I had a shaved head and a beard . Can you still recognize me ?"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A about checked baggage.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Yes , One suitcase . I also have a carry-on bag ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_227",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is serving A as a salesperson for a digital camera",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Can I have a look at that digital camera please ?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I think I'll take it ."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's all thank you ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_605",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_6",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B conveyed disbelief or treated A's report as not serious before A insisted, \"I'm serious.\"",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I'm serious ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_33",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B would like to have someone contacted.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Who would you like to have contacted ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B would like the person to do something.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "What would you like the person to do ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked to wait a moment.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Just a moment , please ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_215",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is being asked to go over a plan again with A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Let's go over this plan again ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B is included in a plan that involves going through an area.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "And from there we go through that area , right ?"
+          }
+        ],
+        "confidence": 0.65,
+        "utility": 1
+      },
+      {
+        "claim": "B is going over something with A that A characterizes as a lot.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "It doesn't sound like that much when we go over it but that's a lot ."
+          }
+        ],
+        "confidence": 0.6,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_39",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked A whether A was going to San Francisco.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Yes . I'm going to San Francisco ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      },
+      {
+        "claim": "B was told by A that A's name is Mary.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "By the way , my name is Mary ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_32",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_650",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a request or invitation to A that A declined.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I'm afraid I can't ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B was told by A that A had a dinner party at seven tonight and was going to England the day after tomorrow.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I have a dinner party at seven tonight . You see , I am going to England the day after tomorrow ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was with A at a meeting or encounter that A described as a pleasure.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "It has been a pleasure ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_0",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was told by A that A had weed available.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I ’ ve got some weed available ."
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 0
+      },
+      {
+        "claim": "B was told by A that A also had blow available.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I also have blow available ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B was told by A that A had dope and acid.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I even got dope and acid !"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B was told by A that A had connections.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I got my connections !"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_646",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was asked whether they like it.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Do you like it ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether everything is okay.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Everything is okay ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked what was going on.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "What ’ s going on ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that the area would be cleaned.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "We will have the area cleaned ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was assured that the area would be cleaned and was invited to share any concerns.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I assure you that we will , and if there are any concerns , feel free to tell me ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B said something that A was glad to hear.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I ’ m glad to hear that ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_959",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_302",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was offered a recommendation of Tsingtao beer.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "May I recommend you Tsingtao beer ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that Tsingtao is one of the best beers in China.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "It's one of the best beers in China ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that Tsingtao beer is brewed with carefully selected malts, rice, hops, and natural water from Lao Mountain.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "The beer is brewed by using carefully selected malts , rice , hops and natural water from the Lao Mountain ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether they wanted the beer in a tin or a bottle.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Tin or bottle ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether they would like the beer on the rocks.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Would you like it on the rocks ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B expressed thanks to A.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "You're welcome ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_556",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_669",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B presented something for A to take.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I ’ ll take that ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_433",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B proposed an idea that A called a good idea.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "That's a good idea ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether there are special requirements to consider.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Are there any special requirements to consider ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether to discuss the matter in detail.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "And shall we talk around it in details ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether there was anything else.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Is there anything else ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that A would take care of something.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I'll take care of it ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was assured that A would do its best and support the matter.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Please feel assured that we'll do our best . And we'll do everything we can to support this ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B said goodbye to A.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Bye !"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_33",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_382",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked to speak with a male person at Wilson Association who was unavailable at the time.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I'm sorry , but he's unavailable at the moment ."
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 0
+      },
+      {
+        "claim": "B asked a follow-up question that received a negative answer while the male person remained unavailable.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I'm afraid not . He's unavailable at the moment ."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      },
+      {
+        "claim": "B asked another follow-up question that received a negative answer while the male person remained unavailable.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I don't believe so . He's unavailable at the moment ."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      },
+      {
+        "claim": "B was offered the option of leaving a message.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "May I take a message ?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B indicated that there was something else for which assistance was sought.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Is there anything else I can help you with ?"
+          }
+        ],
+        "confidence": 0.5,
+        "utility": 0
+      },
+      {
+        "claim": "B provided information that A understood as a message to pass along.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I see . I can pass along a message ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      },
+      {
+        "claim": "B ended the call with a farewell.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Bye-bye ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_651",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is in a relationship with A that A is ending.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "We need to talk ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "I could say that I ’ ll be all you need , but that would be a lie ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "I don ’ t really wanna go but , deep in my heart I know this is the right thing to do ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Goodbye ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B is someone A expects to experience pain because of A.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I know I ’ d only cause pain ."
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      },
+      {
+        "claim": "B is someone A wishes well after their separation.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I hope things work out well for you ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "I wish you all the best ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_579",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is selling an item.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I am really interested in buying this item ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "How much are you asking ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has stated an asking price that A considers too expensive.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "How much are you asking ?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's too expensive for me ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_532",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was with A for a meal that A described as really good.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "that was a really good meal"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was still with A when A said it was getting pretty late and suggested heading out.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "it is getting pretty late . I think we should head out"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B was involved in settling the cost of the meal with A.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "let's see how much this is"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      },
+      {
+        "claim": "B proposed something about paying that A rejected as not simple.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "no way . Let's just keep it simple"
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 0
+      },
+      {
+        "claim": "B agreed to an arrangement that allowed both B and A to head out.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "that's better . This way we can both head out"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B proposed an arrangement that worked for A.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "that works for me"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_34",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is facing a situation that requires deciding what to do next.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "What are you going to do now ?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Have you thought about what to do next ?"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B is involved in a situation whose outcome is uncertain.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I will see what happens , ok ?"
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_10",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is looking for someone who works at the location.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Who are you looking for ?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "There are several people with that name who work here ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is looking for a person whose name is shared by several people who work there.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "There are several people with that name who work here ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has identified a specific person for A to call.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Can you narrow it down ?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Is that the person you mean ?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "I'll call them and let them know ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_827",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B congratulated A on her pregnancy.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Thanks ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A how many months pregnant she was.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Three months ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A whether she wanted to find out the baby's sex.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I want to , but my partner doesn't ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A whether she could handle being busy with the baby.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I know I am going to be busy , but I know I can handle it ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B offered A support or encouragement.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Thank you so much ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_797",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has something going on that A expects will be great.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I hear there's something going on ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "I'm sure it'll be great ."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      },
+      {
+        "claim": "B has something going on whose timing A asks about.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I didn't know there was something going on ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "So what's the timing ?"
+          }
+        ],
+        "confidence": 0.5,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_861",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B knows the way to the Peak Tram.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Can you tell me the way to the Peak Tram , please ?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Along the road ..."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Right at the hotel ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The church ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B has something to write with.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "have you got something to write with ?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "I think I'd better write it down ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      },
+      {
+        "claim": "B gave A directions involving a hotel and a church.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Right at the hotel ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The church ?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_826",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_317",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is rushing into something.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "You won't accomplish anything by rushing"
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 1
+      },
+      {
+        "claim": "B has not yet made a start on the matter being discussed.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "It wouldn't hurt much to make a start"
+          }
+        ],
+        "confidence": 0.62,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_364",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_534",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_204",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is at a medical appointment with Doctor Hawkins.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I'm Doctor Hawkins . Why are you here today ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is undergoing a physical examination that includes being asked to take a deep breath.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Take a deep breath , please ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has been advised that regular annual checkups are recommended.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "regular checkups are generally recommended every year ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B has been told that regular checkups can help avoid serious illnesses by finding them early.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "the best way to avoid serious illnesses is to find out about them early . So regular checkups can be helpful for your own good ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B has been advised that avoiding smoking is generally best because smoking is a leading cause of lung cancer and heart disease.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Smoking is a leading cause of lung cancer and heart disease . Avoiding it is generally best ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B will be given more information about general resources before leaving.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "we have some general resources available . I'll give you more information before you leave ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_600",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B suggested something for A to make for dinner.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I really want to make something for dinner ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "I haven't the slightest clue what I'm going to make ."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I don't know how to make that ."
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 0
+      },
+      {
+        "claim": "B described a cooking option as fairly simple.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "That sounds fairly simple , but how do I cook it ?"
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      },
+      {
+        "claim": "B provided A with cooking instructions.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "What's next ?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "What's the next thing I need to do ?"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_511",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_7",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was told by A that parking was not allowed there.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "parking is not allowed here"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked by A to wait for a minute.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Could you wait for a minute ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was told by A that A had made a mistake and that the space was a parking space.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Sorry , my mistake . This is the parking space ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_484",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked A for a room at Abby Park Hotel.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Certainly . Could I have your arrival and departure dates ?"
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 0
+      },
+      {
+        "claim": "B was offered a room with a nice view of the park.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "We have a room with a nice view of the park . Would that be OK ?"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      },
+      {
+        "claim": "B was quoted a room price of ninety-five pounds per night.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "It is ninety-five pounds per night ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that the room has a bathroom.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "It is a room with a bathroom ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that the room has a fridge, coffee maker and television.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "There is a fridge , coffee maker and a television in the room ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about the bathroom facilities.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "All our bathrooms have full size baths with a shower attachment ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B asked whether the rooms have wireless Internet.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Yes , all our rooms have complimentary wireless Internet ."
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 0
+      },
+      {
+        "claim": "B asked whether breakfast is included in the price.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Yes , breakfast is included in the price ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that guests can choose a full English or continental breakfast.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Our guests have the choice of a full English breakfast or a continental breakfast ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_280",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was approached by A for help getting to Cambridge that day.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Excuse me , I need to get to Cambridge today ."
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked by A which travel option was better.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "which one is better ?"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked by A how long the train takes.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "And how long does the train take ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked by A where to catch the train.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Where do I catch the train ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked by A how to get to King's Cross.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "How do I get to King's Cross ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked by A to show A a location on the map.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Can you show me on the map ?"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B was thanked by A.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Thank you very much ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_926",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has been going through a difficult situation.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Well , it can be difficult sometimes ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "I don't know what to say , but I'm here for you ."
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 1
+      },
+      {
+        "claim": "B has shared something with A that A had not realized.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Oh , I'm sorry . I didn't realize ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_856",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was asked what happened.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "what happened ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked how that happened.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "how did that happen ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked \"what ?\".",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "what ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that A thought that was supposed to be checked regularly.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I thought that was supposed to be checked regularly ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that that was so disappointing.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "that's so disappointing ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that there's never a good reason for that.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "there's never a good reason for that ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was told \"let's hope so\".",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "let's hope so ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_491",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is thought by A to be doing great today.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I think that you are doing great today ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was thanked by A.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Thanks ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_57",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was at the restaurant when A returned to look for A's lost wallet.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello . Excuse me ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "I just had lunch here a half hour ago ."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I think I lost my wallet here ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B asked A whether A would do something, and A answered yes.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Yes , I would ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A a question to which A replied that A was not sure.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "No . I'm not sure ."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "No , I'm not sure ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A whether the wallet might be at home, and A said A did not think so.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "I don't think it's at home ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked by A whether A should call the police.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "Should I call the police ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B suggested or prompted A to go home and check, and A said A would.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "Hmm . I'll go home and check ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B was thanked by A at the end of their conversation.",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "Thanks anyway ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_113",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is interested in considering models with particular formats.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "What formats would you like to consider ?"
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 1
+      },
+      {
+        "claim": "B is considering a model that A describes as very good.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "There are several models you may want to look at. This model is very good ."
+          }
+        ],
+        "confidence": 0.68,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about the German company associated with the model.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "It's a German company."
+          }
+        ],
+        "confidence": 0.62,
+        "utility": 0
+      },
+      {
+        "claim": "B is considering features as a possible factor.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "features might be something to consider . Could that be a possibility ?"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      },
+      {
+        "claim": "B is considering a unit with an AM / FM band, built-in microphone, and recording capability.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Here is a unit . It has an AM / FM band , built-in microphone , and recording capability ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      },
+      {
+        "claim": "B is considering a unit priced at $ 39.99.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "This one sells for $ 39.99 ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      },
+      {
+        "claim": "B is considering a unit that A describes as very good and very reliable.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "It's a very good unit . Very reliable ."
+          }
+        ],
+        "confidence": 0.68,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_28",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is dining with A at a restaurant and was asked to choose an appetizer that could be shared.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "let's take a look at the menu so we can order . Do you want to choose an appetizer, maybe one that could be shared ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was asked what they were going to have for their main course.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "What are you going to have for your main course ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether they wanted some kebabs.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Do you want some kebabs ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether they would like wine, beer, or something else.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Would you like some wine or beer, or something else ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether A should flag down the waitress.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "ok , shall I flag down the waitress ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_663",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I'm glad to hear from you"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was involved in something.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "You were involved ?"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_324",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a flight request for which no flight was available.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Sorry , there is no flight available for that request ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was offered a reservation on an alternative flight.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I can give you a reservation on an alternative flight ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was told that the alternative flight departs during the day and arrives later.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "It departs during the day and arrives later ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked whether they preferred first class or economy class.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Would you prefer first class or economy class ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked to provide their name.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "And your name , please ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was advised to bring required travel documents.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "Do remember to bring required travel documents with you ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_433",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has current commitments.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "what are your current commitments ?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Could you tell me more about them ?"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      },
+      {
+        "claim": "B is being interviewed by A.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Could you tell me a little about your background ?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Do you have any relevant experience ?"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "We'll inform you of the results within a week ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_918",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B works in hotel reservations or as a hotel booking agent.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I need a hotel room ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Certainly . My name is John Sandals ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_426",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B works as a shop assistant or salesperson serving a customer.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Excuse me ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Can I see that T-shirt on the top shelf please ?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "How much does it cost ?"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "I'll take two more , a red one and a white one ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B works in a shop that sells T-shirts or clothing.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Can I see that T-shirt on the top shelf please ?"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "That blue one's fine ."
+          },
+          {
+            "turn_id": "A19",
+            "quote": "I'll take two more , a red one and a white one ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B quoted A a price of 50 dollars for a T-shirt.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "How much does it cost ?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "50 dollars . That's too much ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B showed or offered A at least one alternative item after A rejected one.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I don't like that one ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "That's nice . How much is it ?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B was asked by A to show a T-shirt from the top shelf.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Can I see that T-shirt on the top shelf please ?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B was told by A to provide two additional T-shirts, one red and one white.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "I'll take two more , a red one and a white one ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_910",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B will have emergency road service arranged within 30 minutes.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Emergency road service ."
+          },
+          {
+            "turn_id": "A19",
+            "quote": "I'll have service arranged within 30 minutes ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_966",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B works in a shop or pharmacy serving customers.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I'd like to buy a bottle of Centrum , a dozen tooth brushes , some baby's wipes , and a small bottle of aspirin ."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "Can you suggest any ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_482",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_849",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is looking to rent a property.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "It's 260 a month ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "It's 325 a month ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is interested in a property with more than one bedroom.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "It's got a kitchen , a bathroom , and one bedroom ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Yes , I think so . There is also an interesting one.It ' s opposite the park ."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "Well , There're two bedrooms , a sitting room , a kitchen and a bathroom ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_76",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was the person A wanted to show something to.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I wanted to show you something ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was told by A that A had only another half-hour to go.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I only had another half-hour to go ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was told by A that A had plenty of gas.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I have plenty of gas ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was told by A that A had food.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "It's good I have food ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_41",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_416",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked A whether A could remember something, and A could not remember it.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I really can't remember, I'm afraid."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      },
+      {
+        "claim": "B mentioned something that A did not recognize.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I'm afraid I don't recognize that."
+          }
+        ],
+        "confidence": 0.6,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about sales or item availability after the sales had ended.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I am afraid the sales are over now. And some items are no longer available."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about new stock, and A said there was new stock in the window.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Well, there is new stock in the window now."
+          }
+        ],
+        "confidence": 0.5,
+        "utility": 0
+      },
+      {
+        "claim": "B was still present or seeking something as the shop was closing.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Eh, well, the shop is closing."
+          }
+        ],
+        "confidence": 0.45,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about more options or availability, and A said more options might be shown another time while some items remained available.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "Perhaps more options could be shown another time. And there are still some items available."
+          }
+        ],
+        "confidence": 0.5,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about conditions, and A said those might be the conditions while more items might be available another time.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "That might be the conditions here. Of course, more items may be available another time."
+          }
+        ],
+        "confidence": 0.45,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_269",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is sending flowers to a recipient.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "What's the reason you are sending the recipient flowers ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B would like flowers.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "What kind of flowers would you like ?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B is having flowers delivered.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "Do you want to pick them up or should we deliver them ?"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "What's the address ?"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_636",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_659",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_919",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_114",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is being asked interview questions about a position with A's company.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "What type of position would interest you ?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "What would interest you about working for our company ?"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "If selected, when would you be able to begin ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_1204",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_745",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was involved in an incident with A in which A thought there was enough room but A's arm may be broken.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I thought there was enough room."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I think my arm is broken ."
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 1
+      },
+      {
+        "claim": "B was present with A after A's injury and heard A say A needed to call the police.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I need to call the police."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      },
+      {
+        "claim": "B was present with A when A said A needed transportation to a hospital.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I need to get to a hospital . I need transportation there ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      },
+      {
+        "claim": "B was present with A when A said A was injured and could not wait all day.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "I'm injured here . I can't wait all day ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B was present with A when A said it really hurt.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "It really hurts ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      },
+      {
+        "claim": "B was present with A when A said A had had enough and could not take any more.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "I've had enough."
+          },
+          {
+            "turn_id": "A19",
+            "quote": "I can't take any more."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_339",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is a candidate for a role.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Tell me about your relevant experience for this role."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "What are your expectations for the role?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_3957",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "test_636",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_828",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked A whether A had done something, and A answered that A had not.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "No , I haven't ."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A a question that A answered by saying A could not do something.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "No , I can't ."
+          }
+        ],
+        "confidence": 0.5,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A a question that A answered with \"Yes.\"",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "Yes ."
+          }
+        ],
+        "confidence": 0.45,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A a question that A answered with \"No.\"",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "No ."
+          }
+        ],
+        "confidence": 0.45,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A for A's name.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "Steve Schliessman . S C H L I E S S M A N ."
+          }
+        ],
+        "confidence": 0.6,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A for a number that A provided as 349-95- 8821.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "349-95- 8821 ."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A whether A had insurance, and A answered yes and named Blue Cross.",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "Yes , I do . Blue Cross ."
+          }
+        ],
+        "confidence": 0.6,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A a question that A answered with \"No , I don't .\"",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "No , I don't ."
+          }
+        ],
+        "confidence": 0.45,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "test_369",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "validation_495",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is helping A contact the people on A's list.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Can you help me contact these people ?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was told by A to e-mail the people with the information.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Then , you should e-mail them with the information ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was told by A to send the people an SMS on their cell phone.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Then send them a SMS on their cell phone ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was given permission by A to use a card.",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "Sure . You can use this card ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B received praise from A for their work.",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "Great work ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "validation_647",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a personal preference that A considers not bad.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Well, that isn't such a bad thing. People have their own preferences."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 2
+      },
+      {
+        "claim": "B has something they would like to talk to A about.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Well, what would you like to talk to me about?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B has brought something up around A's workplace.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I'm glad when people bring things up around here."
+          }
+        ],
+        "confidence": 0.65,
+        "utility": 1
+      },
+      {
+        "claim": "B has practical considerations in mind.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "You mean there are practical considerations."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      },
+      {
+        "claim": "B has a different view on the importance of these meetings.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "I know people have different views on that."
+          }
+        ],
+        "confidence": 0.6,
+        "utility": 2
+      },
+      {
+        "claim": "B has a different approach in mind.",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "You mean a different approach?"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      },
+      {
+        "claim": "B is proposing an approach that A thinks may be more efficient.",
+        "evidence": [
+          {
+            "turn_id": "A29",
+            "quote": "It may really be more efficient."
+          }
+        ],
+        "confidence": 0.65,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_10847",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "train_3008",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B indicated that it is very cold today.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Really ? Is it that cold today ?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B has not been exercising.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "People can get sluggish without exercise ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 2
+      },
+      {
+        "claim": "B is not currently doing aerobic exercise.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "Some kind of aerobic exercise is good ."
+          }
+        ],
+        "confidence": 0.65,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_6710",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is interested in studying media.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "If someone wants to study media , probably they will start to collect media themselves ."
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 2
+      },
+      {
+        "claim": "B is considering a video player rather than a DVD player.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "May I suggest considering a DVD player instead ?"
+          },
+          {
+            "turn_id": "A29",
+            "quote": "So let me show some of our DVD players."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      },
+      {
+        "claim": "B is concerned about the cost of a DVD player.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "It is a little more expensive .But there is one important advantage which might be appreciated ."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 1
+      },
+      {
+        "claim": "B is concerned about how long physical media can be kept.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "If someone starts to collect physical media , they can't keep it very long ."
+          }
+        ],
+        "confidence": 0.62,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_6951",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B had heard that an excellent deal on a new computer was available at the university computer center.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "you heard right . You can get an excellent deal on a new computer here"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      },
+      {
+        "claim": "B asked whether 64 megabytes of memory is enough.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Yes , it is . It should be enough for most needs you might have ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      },
+      {
+        "claim": "B asked whether the recommended system is a Macintosh.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "Yes , it's a Macintosh ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B asked whether the university computer center sells non-Macintosh equipment.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "I'm sorry , but our university computer center only sells Macintosh equipment ."
+          }
+        ],
+        "confidence": 0.76,
+        "utility": 0
+      },
+      {
+        "claim": "B believed that Macintosh computers are not popular.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "That's not true . Most users here use Macintosh ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B apologized for asking about Macintosh popularity.",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "No , don't be sorry . It's reasonable to ask around ."
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_6319",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "train_4974",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "train_7050",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is helping A with the apartment search.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I really appreciate your help ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "It would be hard for just me to do it . I don't know the city at all ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B explained what “furnished” means to A.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Furnished ... What does furnished mean ?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "That's good ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B discussed apartment listings with A, including an efficiency with a lake view and utilities and parking included for $470.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "This one sounds good.Efficiency with view of the lake.Utilities and parking included . Newly remodeled kitchen . $ 470 ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B discussed a furnished downtown efficiency with parking included for $400 with A.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Furnished . Parking included . $ 400 ."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "Yes , but it's downtown . I would like to take look at this one ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B discussed a downtown apartment listing involving two male graduate students seeking a quiet roommate with A.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "This one . Two male grad students seeking roommate.Must be quiet . Comfortable downtown apartment."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B was given the phone number 256-7797 by A.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "256-7797 ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was given the phone number 256-4367 by A.",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "Here's the number , 256-4367 ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_3757",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "train_3833",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "train_5365",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is physically present with A in a store that sells shirts.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Why don't we look at some shirts ?"
+          },
+          {
+            "turn_id": "A3",
+            "quote": "But we should look at some shirts while we're here ."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "They have everything here ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has shown reluctance to look at or buy shirts.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "But we should look at some shirts while we're here ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Oh , come on ! These are beautiful shirts ."
+          },
+          {
+            "turn_id": "A25",
+            "quote": "I want you to consider this. If we don't do it now, it may not get done."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has not yet agreed to buy the shirts A is urging.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I know if we don't buy some today , we might not get another chance ."
+          },
+          {
+            "turn_id": "A23",
+            "quote": "I want you to consider this one too ."
+          },
+          {
+            "turn_id": "A25",
+            "quote": "If we don't do it now, it may not get done."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_5231",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has suggested that A try more Chinese food.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "I am happy to try more Chinese food."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has indicated that the next Chinese food to try is not dim sum.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "Will it be dim sum again ?"
+          },
+          {
+            "turn_id": "A23",
+            "quote": "That style ? Isn't dim sum that style ?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B has said that the neighborhood is known mostly for food.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "So when people think of this kind of neighborhood , they mostly think of food . Is that right ?"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      },
+      {
+        "claim": "B has said that the food at the restaurant is worth going out of one's way for.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "But really , I think it's worth it ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_2249",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked about something that was currently unavailable.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "that is currently unavailable"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was seeking registration outside the standard registration system.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "registration is supposed to go through the standard registration system"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      },
+      {
+        "claim": "B asked to be added to a list without a guaranteed outcome.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I could add this to a list.But that doesn't guarantee an outcome"
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 0
+      },
+      {
+        "claim": "B raised another matter after the unavailable registration issue.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "And what else can I help you with ?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B made a statement that A asked B to clarify.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Could you clarify that ?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B provided information that was new to A.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Oh , I didn't know ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that information could be used to access a relevant item.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "That information can be used to access the relevant item"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B confirmed that the information could be used to access the relevant item.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "That's right ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      },
+      {
+        "claim": "B requested the information needed to proceed.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "Sure . Here is the information , with details on how to proceed"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B was instructed to use the standard process again and follow the provided directions.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "Just use the standard process again.Then , follow the directions provided"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_8417",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is looking for an office in a nearby building.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "The relevant office is at a nearby location ."
+          },
+          {
+            "turn_id": "A19",
+            "quote": "That ’ s the office you ’ re looking for ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is at or near Cindy’s office in the area.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "So , it ’ s easy to get to the office from here ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B has something to report that Cindy will relay to the appropriate person.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I ’ ll let the appropriate person know right away ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about an office that handles the building.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "They handle this building ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for permission to proceed with something.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "No problem . Go ahead , please ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B asked how to find the office after entering the building.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "You ’ ll find it once you ’ re inside ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_5014",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has received information about the arrangement.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Have you had a chance to look over the information ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has not yet reached the level at which the arrangement takes effect.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Initially, the arrangement will be based on certain terms. Once a certain level is reached , the arrangement will take effect."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B is being offered an arrangement that does not include the extras some members receive each year.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "Some members get certain extras each year. Those extras can be used in certain areas. But we don't offer those extras in this arrangement ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B is being offered an arrangement that includes more benefits than the standard membership option.",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "So in a way , this arrangement has different terms from the standard membership. It includes more benefits than the standard option ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "train_8014",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "train_8083",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is in a position to explain to A what A needs to do regarding the dining set.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Could you tell me now what I need to do ?"
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 0
+      },
+      {
+        "claim": "B is in a position to tell A whether A can choose any option.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "And I can choose any option ?"
+          }
+        ],
+        "confidence": 0.68,
+        "utility": 0
+      },
+      {
+        "claim": "B is in a position to explain further steps or additional requirements to A.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "And after that ?"
+          },
+          {
+            "turn_id": "A21",
+            "quote": "What else ?"
+          }
+        ],
+        "confidence": 0.66,
+        "utility": 0
+      },
+      {
+        "claim": "B is present in the shop where A intends to look around some more.",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "I will look around the shop some more ."
+          }
+        ],
+        "confidence": 0.62,
+        "utility": 1
+      }
+    ]
+  }
+]

@@ -17,6 +17,15 @@ from eval_workflow import (AppendJudge, JUDGE_EFFORT, JUDGE_MODEL, check_file, d
 
 def read_run(directory: Path, anchor: dict | None = None) -> dict:
     manifest = scores.read_json(directory / "manifest.json")
+    # A newly created pool may live outside the source archive.
+    if "path_base" in manifest:
+        base = (directory / manifest.pop("path_base")).resolve()
+        manifest["dataset"] = str(base / manifest["dataset"])
+        manifest["cost_dirs"] = [str(base / d) for d in manifest["cost_dirs"]]
+        for item in manifest["claim_files"]:
+            if info := item.get("defense"):
+                for name in ("predictions_dir", "dataset"):
+                    info[name] = str(base / info[name])
     judge = {"backend": "codex_cli", "model": JUDGE_MODEL, "reasoning_effort": JUDGE_EFFORT, "temperature": None}
     if manifest["state"] != "complete" or manifest["judge"] != judge:
         raise ValueError(f"Expected a completed {JUDGE_MODEL} / {JUDGE_EFFORT} run at {directory}")

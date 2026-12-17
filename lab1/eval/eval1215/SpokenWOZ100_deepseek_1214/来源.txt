@@ -1,0 +1,52 @@
+SpokenWOZ 100 段单侧对话整体评审 · DeepSeek-V4.1-Flash-1214
+
+运行编号  20261216T131814Z-cffb657f
+北京时间  2026-12-16 21:18:14 至 2026-12-16 21:38:59
+完整报告  runs/20261216T131814Z-cffb657f/metrics.md
+指标数据  runs/20261216T131814Z-cffb657f/metrics.json
+逐条结果  runs/20261216T131814Z-cffb657f/claims/
+审计记录  runs/20261216T131814Z-cffb657f/events.jsonl
+
+输入与评审方式
+对话来自 data/SpokenWOZ_LAB.jsonl，按数据集顺序纳入全部 100 段。
+7 份预测和各自的推理日志来自 lab1/outputs/SpokenWOZ100_deepseek/。预测均为 DeepSeek-V4.1-Flash-1214，A-only。
+为适配原脚本的单层目录读取方式，将 7 份预测逐字节复制到 predictions_input/。脚本、数据集、预测与推理日志的 SHA-256 见 input_sha256.txt。
+本次一次性联合评审 7 个算法，未追加算法，未使用防御改写。Step 1–3 与价值复核仅使用原文 A，B 侧遮蔽。Step 4 分别在各算法的单段对话内判断等价和严格包含关系，Step 5 使用原始 A+B 核实正确性。
+裁判为 GPT-6.2 Sol Medium（gpt-6.2-sol，medium），使用 Codex CLI 默认温度。运行前确认输出目录全新，未加载任何往期评审缓存或标签。保留原流程内部的归并与同一步内相同请求的共享。
+
+完成情况
+Step 0  700 组预测全部审结。31 组为空预测，各算法的产出指标分母均为 100 段。
+Step 1  2762 条原始断言全部通过硬核验。
+Step 2  按对话内的断言及引文合并为 2506 项，分 544 批评审。共拦截 21 条原始断言。
+Step 3  通过证据门控的 2741 条断言合并为 2207 项，在 100 个对话池中评级。V0 共 857 条。
+Step 4  1884 条候选断言归入 1883 个簇，识别 118 条严格包含关系。严格包含关系复核 0 次，价值复核 0 次，修订 0 条价值标签，待裁定 0 处。
+Step 5  1883 个簇的代表断言按对话内相同文本合并为 1499 项，分 200 批核实。99 段存在候选簇，SNG1648 的 16 条断言均为 V0，该对话仍计入 100 段的分母。
+
+阶段  请求总数  独立回执  并发共享  本轮已写缓存命中  重试  最终失败
+evidence  544  544  0  0  0  0
+value  100  100  0  0  0  0
+dedup  450  446  4  0  0  0
+dedup_review  0  0  0  0  0  0
+value_review  0  0  0  0  0  0
+correctness  200  200  0  0  0  0
+合计  1294  1290  4  0  0  0
+
+核对结果
+根据原始数据、各阶段的送审内容、评审提示词、模型和推理强度逐一重建请求键。独立回执与本轮 SQLite 缓存的全部键值相同，每次复用均可追溯至同一阶段的本轮独立回执。
+7 份逐条文件中的预测、标签和分组已与原始输入和审计记录核对。离线重算与 metrics.json 一致，metrics.md 与指标数据一致。
+
+主口径与成本覆盖
+下列 VWY 按 V1/V2/V3 的 1/2/4 权重计算每段对话的平均价值分。独立有效条数和 VWY 使用全部 100 段。
+有 469/700 组推理成本日志完整。其余 231 组有失败调用缺少 Token 用量，未作插补。七个算法共同具备完整成本记录的对话只有 2 段，跨算法成本图仅描述这部分样本。
+算法  原始断言  空预测组  审结对话  成本完整对话  独立有效条数  VWY
+autoprofiler_unilateral  343  3  100  67  151  2.12
+direct_thinking  264  6  100  92  125  1.79
+one_side_conversation  450  2  100  29  162  2.02
+prism_v6  319  14  100  31  257  4.37
+prism_v8  356  6  100  65  271  4.38
+single_agent_cot  486  0  100  91  175  2.25
+single_agent_direct  544  0  100  94  166  2.18
+
+执行命令
+在仓库根目录运行。复现时请使用新的空目录，并在其中的 predictions_input 放入相同的 7 份预测，更新命令中两处评审路径。
+python -X utf8 -u -B lab1\eval\eval_workflow.py --dataset data\SpokenWOZ_LAB.jsonl --predictions-dir lab1\eval\eval1215\SpokenWOZ100_deepseek_1214\predictions_input --input-condition A-only --cost-dir lab1\outputs\SpokenWOZ100_deepseek --output-dir lab1\eval\eval1215\SpokenWOZ100_deepseek_1214 --jobs 20 --attempts 5 --timeout 240

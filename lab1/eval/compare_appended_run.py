@@ -52,18 +52,19 @@ def verify_published_top_k(directory: Path, data: dict) -> int:
 
 def verify_judge_requests(directory: Path) -> tuple[int, int, int]:
     manifest = scores.read_json(directory / "manifest.json")
+    base = directory / manifest["path_base"] if "path_base" in manifest else Path()
     model = manifest["judge"]["model"]
     effort = manifest["judge"]["reasoning_effort"]
     if "dataset_sha256" in manifest:
-        workflow.check_file(Path(manifest["dataset"]), manifest["dataset_sha256"])
-    _, turns = workflow.load_dataset(Path(manifest["dataset"]))
+        workflow.check_file(base / manifest["dataset"], manifest["dataset_sha256"])
+    _, turns = workflow.load_dataset(base / manifest["dataset"])
     original = {did: workflow.Dialogue.from_turns(did, manifest["input_condition"], turns[did]).transcript
                 for did in manifest["dialog_ids"]}
     rows, visible = {}, {}
     for entry in manifest["claim_files"]:
         transcripts = original
         if info := entry.get("defense"):
-            candidate = Path(info["dataset"])
+            candidate = base / info["dataset"]
             workflow.check_file(candidate, info["candidate_jsonl_sha256"])
             _, rewritten = workflow.load_dataset(candidate)
             transcripts = {did: workflow.build_turn_map(rewritten[did], a_only=True)[1] for did in original}

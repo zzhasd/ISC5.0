@@ -123,6 +123,25 @@ class EndToEnd(unittest.TestCase):
         with patch.object(w.Judge, "invoke", fake_judge), redirect_stdout(io.StringIO()):
             return w.run(config)
 
+    def test_aligned_offset_and_full_input_hashes(self):
+        originals = [{**ROW, "id": key} for key in ("first", "second", "third")]
+        candidate = self.inputs / "a.jsonl"
+        w.save_rows(self.original, originals)
+        w.save_rows(candidate, [{**r, "turns": [r["id"], *r["turns"][1:]]} for r in originals])
+        root = self.workflow("offset", "--method", "a", "--offset", "1", "--limit", "1")
+        meta = m.read_json(root / "manifest.json")
+        self.assertEqual(meta["dialog_ids"], ["second"])
+        self.assertEqual(meta["dataset_hash"], m.file_hash(self.original))
+        self.assertEqual(meta["candidates"]["a"]["candidate_jsonl_sha256"], m.file_hash(candidate))
+        cases = m.read_rows(root / "cases.jsonl")
+        self.assertEqual([c["dialog_id"] for c in cases], ["second"] * 3)
+        self.assertEqual(cases[0]["rewritten_a"]["A1"], "second")
+        tail = self.workflow("tail", "--method", "a", "--offset", "1")
+        self.assertEqual(m.read_json(tail / "manifest.json")["dialog_ids"], ["second", "third"])
+        for extra in (("--offset", "3"), ("--offset", "2", "--limit", "2")):
+            with self.assertRaisesRegex(ValueError, "coverage"):
+                self.workflow("invalid", "--method", "a", *extra)
+
     def test_shared_requests_append_and_rescore(self):
         root = self.workflow("first", "--method", "a", "--method", "b", "--review-size", "1")
         meta = m.read_json(root / "manifest.json")
@@ -194,6 +213,26 @@ class EndToEnd(unittest.TestCase):
         case = w.make_case(ROW, "a", w.a_turns(ROW))
         meta = {"dialog_ids": ["one"], "dataset_hash": m.file_hash(self.original)}
         self.assertEqual(m.safe_turns(self.root, meta, [case]), {("one", "A3")})
+
+    def test_portable_safe_diagnostics(self):
+        case = w.make_case(ROW, "a", {"A1": "Here.", "A3": ROW["turns"][2]})
+        meta = {"candidates": {"a": {}}, "safe_pool": None}
+        path = self.root / "safe_turns.jsonl"
+        row = {"dialog_id": "one", "turn_id": "A1", "roberta_cosine": {"a": .75}}
+        meta["safe_turns_hash"] = w.save_rows(path, [row])
+        result = m.safe_metrics(meta, [case], self.root)["a"]
+        self.assertEqual(result["n"], 1)
+        self.assertEqual(result["safe_lock"], 0)
+        self.assertEqual(result["roberta_cosine"], .75)
+        w.save_rows(path, [row, row])
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            m.safe_metrics(meta, [case], self.root)
+        meta["safe_turns_hash"] = m.file_hash(path)
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            m.safe_metrics(meta, [case], self.root)
+        meta["safe_turns_hash"] = w.save_rows(path, [{**row, "turn_id": "A5"}])
+        with self.assertRaisesRegex(ValueError, "turn IDs"):
+            m.safe_metrics(meta, [case], self.root)
 
     def test_invalid_answer_not_cached_and_resume(self):
         args = w.parse_args(["--dataset", str(self.original), "--candidates-dir", str(self.inputs),

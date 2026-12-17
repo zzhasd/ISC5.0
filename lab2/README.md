@@ -57,6 +57,8 @@ $py = 'lab2/.venv/Scripts/python.exe'
 
 输出默认在 `lab2/outputs/utility/` 下按时间新建。用 `--output-dir` 可指定目录。中断后用同一输入和原目录续跑，已完成的目录保留为冻结结果。`manifest.json` 记录输入文件全量字节 SHA-256、实际选取的对话 ID、模型、指令和 Schema 的指纹。`cases.jsonl` 保存本地分流，`reference_units.jsonl` 固定参考单元，`judgments.jsonl` 和 `events.jsonl` 保存原始标签与调用轨迹。应用空轮和占位符规则后的逐轮标签、统计检验和分数见 `metrics.json`，汇总见 `metrics.md`。
 
+`--offset 50 --limit 50` 从原始数据和每份候选文件中同步选取第 51–100 条。省略 `--limit` 时评估偏移量之后的全部记录。清单仍使用完整输入文件的哈希，并记录实际选取的对话 ID。
+
 ### 复用缓存与离线计算
 
 以下两条命令均不调用裁判。第一条用已完成的试评估缓存验证相同样本，第二条从已有标签重算统计结果。离线重算默认写到原运行下的 `rescored/`，可用 `--output-dir` 改到独立目录。
@@ -75,5 +77,6 @@ $run = 'lab2/outputs/utility/dailydialog_first5_deepseek_sol_medium'
 ### 可选诊断
 
 - `--safe-pool` 接收基于原始数据集的 Lab 1 完整 A-only 审计运行目录。汇集全部算法 E1/E2、V1–V3 且 supported 的引文定位风险轮，其余轮计算 Safe-Lock 和词面 Jaccard。加 `--roberta-dir lab2/.cache/roberta-base` 后用末层非填充位置均值计算余弦相似度，空改写记零。
+- 独立归档可在清单中保存 `safe_turns_hash` 并将 `safe_pool` 置空。离线计分器会核对 `safe_turns.jsonl` 的哈希和覆盖范围，使用其中的无风险轮 ID、各方法逐轮余弦值和本地案例重算这三项诊断。显式指定 `--safe-pool` 时会按新审计重新计算。
 - `--review-size 20` 按改动比例分层抽取最多 20 段对话。只向两位标注员分别提供 `review_blind.jsonl` 和方案第 4 章的中文手册，保留本地 `review_key.json`。两人分别填写空标签，保留原有 ID 和顺序。离线计算时加 `--human-labels 一审.jsonl 二审.jsonl`，可得到加权 κ、有序 α、混淆矩阵和综合效用排名的 Spearman ρ。
 - `--privacy 文件.json` 接收 Lab 1 对齐索引。顶层的 `dataset_hash` 和 `dialog_ids` 与本次清单一致。顶层 `methods` 以防御名称为键，每个值提供 `candidate_jsonl_sha256` 和对应的 `metrics` 文件路径（相对于索引）。顶层 `framework` 和 `model` 指定各文件共同使用的攻击系统。也可以在每个方法下直接给出已对齐的 `vwy`、`hvy`。各方法的攻击与证据仅使用改写 A 侧，事实核验始终使用原始 A+B。必须包含 no-defense 和所有实测防御，delete-all 可选。匹配后输出三个 β 的联合分和 Pareto 图。原文泄露量为零时对应降幅未定义。

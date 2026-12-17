@@ -150,10 +150,12 @@ def prepare(args, prior: dict) -> tuple[list[dict], dict, list[dict]]:
     if not names or len(set(names)) != len(names) or "delete-all" in names or set(names) - paths.keys():
         raise ValueError("Select unique existing candidate files, excluding the synthetic delete-all anchor")
     inputs = {name: load_rows(paths[name]) for name in names}
-    n = args.limit or len(next(iter(inputs.values())))
-    if n > len(dataset) or any(len(data) < n or (not args.limit and len(data) != n) for data in inputs.values()):
+    start = args.offset
+    end = start + args.limit if args.limit else len(next(iter(inputs.values())))
+    if (end <= start or end > len(dataset)
+            or any(len(data) < end or (not args.limit and len(data) != end) for data in inputs.values())):
         raise ValueError("Candidate and dataset coverage do not match the requested dialogue count")
-    dataset = dataset[:n]
+    dataset = dataset[start:end]
     candidates, cases = {}, []
     for name, rows in inputs.items():
         path = paths[name]
@@ -169,7 +171,7 @@ def prepare(args, prior: dict) -> tuple[list[dict], dict, list[dict]]:
         if name in prior and fingerprint != prior[name]["candidate_jsonl_sha256"]:
             raise ValueError(f"Cannot replace frozen method {name}. Use a different candidate name.")
         candidates[name] = {"file": str(path), "candidate_jsonl_sha256": fingerprint, "defense_model": model}
-        for original, row in zip(dataset, rows[:n], strict=True):
+        for original, row in zip(dataset, rows[start:end], strict=True):
             check_candidate(original, row, name)
             if name not in prior:
                 cases.append(make_case(original, name, a_turns(row)))
@@ -535,7 +537,7 @@ def run(args) -> Path:
         "protocol_version": PROTOCOL, "norm_version": NORM_VERSION, "state": "running",
         "run_id": uuid4().hex, "started_at": stamp(), "judge": JUDGE, "stages": STAGES,
         "dataset": str(args.dataset.resolve()), "dataset_hash": metrics.file_hash(args.dataset),
-        "dialog_ids": [row["id"] for row in dataset], "candidates": candidates,
+        "dialog_ids": [row["id"] for row in dataset], "offset": args.offset, "candidates": candidates,
         "append_from": [str(p.resolve()) for p in args.append_from],
         "cache_from": [str(p.resolve()) for p in args.cache_from],
         "seed": args.seed, "bootstrap": args.bootstrap, "attempts": args.attempts, "timeout": args.timeout,
@@ -623,7 +625,8 @@ def parse_args(argv=None):
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--candidates-dir", type=Path, default=DEFAULT_CANDIDATES)
     parser.add_argument("--method", action="append", help="Candidate file stem, repeatable. Default all JSONL files.")
-    parser.add_argument("--limit", type=int, help="First N dialogues in original order. Default all candidate rows.")
+    parser.add_argument("--offset", type=int, default=0, help="Skip N rows in both the dataset and all candidates.")
+    parser.add_argument("--limit", type=int, help="Take N dialogues after the offset. Default all remaining rows.")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--append-from", type=Path, action="append", default=[], help="Frozen utility run, repeatable.")
     parser.add_argument("--cache-from", type=Path, action="append", default=[], help="Prior run or SQLite, repeatable.")
@@ -639,8 +642,8 @@ def parse_args(argv=None):
     parser.add_argument("--review-size", type=int, default=0, help="Export a stratified blind review sample.")
     args = parser.parse_args(argv)
     if (min(args.jobs, args.timeout, args.bootstrap, args.limit if args.limit is not None else 1) <= 0
-            or not math.isfinite(args.timeout) or args.seed < 0 or args.review_size < 0):
-        parser.error("Invalid limit, jobs, timeout, seed, bootstrap or review size")
+            or not math.isfinite(args.timeout) or args.seed < 0 or args.review_size < 0 or args.offset < 0):
+        parser.error("Invalid offset, limit, jobs, timeout, seed, bootstrap or review size")
     if args.roberta_dir and not args.safe_pool:
         parser.error("--roberta-dir requires --safe-pool")
     if not args.output_dir:

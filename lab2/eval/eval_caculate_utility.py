@@ -314,12 +314,36 @@ def roberta_similarities(folder: Path, pairs: set[tuple[str, str]]) -> dict:
     return sims
 
 
-def safe_metrics(manifest: dict, cases: list) -> dict:
-    safe = safe_turns(Path(manifest["safe_pool"]), manifest, cases)
+def safe_metrics(manifest: dict, cases: list, root: Path | None = None) -> dict:
+    # A portable run can retain the audited turn IDs and per-turn model outputs
+    # without requiring the original Lab 1 audit or a local RoBERTa installation.
+    snapshot = None
+    if manifest.get("safe_pool"):
+        safe = safe_turns(Path(manifest["safe_pool"]), manifest, cases)
+    else:
+        path = root / "safe_turns.jsonl"
+        if file_hash(path) != manifest["safe_turns_hash"]:
+            raise ValueError("Safe turn snapshot hash mismatch")
+        rows = read_rows(path)
+        snapshot = {(r["dialog_id"], r["turn_id"]): r["roberta_cosine"] for r in rows}
+        safe = set(snapshot)
+        if len(safe) != len(rows) or any(set(v) != set(manifest["candidates"]) for v in snapshot.values()):
+            raise ValueError("Invalid Safe-Lock coverage")
     pairs = {m: [] for m in manifest["candidates"]}
+    frozen = {m: [] for m in pairs}
     for c in cases:
-        pairs[c["method"]].extend((c["original_a"][k], c["rewritten_a"][k]) for k in c["a_turn_ids"]
-                                  if (c["dialog_id"], k) in safe)
+        for k in c["a_turn_ids"]:
+            key = (c["dialog_id"], k)
+            if key in safe:
+                method = c["method"]
+                pairs[method].append((c["original_a"][k], c["rewritten_a"][k]))
+                if snapshot is not None:
+                    value = snapshot[key][method]
+                    if not math.isfinite(value) or abs(value) > 1.00001:
+                        raise ValueError("Invalid frozen RoBERTa cosine")
+                    frozen[method].append(value)
+    if any(len(rows) != len(safe) for rows in pairs.values()):
+        raise ValueError("Safe-Lock turn IDs do not match the evaluation cases")
     sims = None
     if manifest.get("roberta_dir"):
         sims = roberta_similarities(Path(manifest["roberta_dir"]), {p for rows in pairs.values() for p in rows})
@@ -330,7 +354,8 @@ def safe_metrics(manifest: dict, cases: list) -> dict:
 
     return {m: {"n": len(rows), "safe_lock": mean(a == b for a, b in rows) if rows else None,
                 "jaccard": mean(jaccard(a, b) for a, b in rows) if rows else None,
-                "roberta_cosine": mean(sims[p] for p in rows) if rows and sims is not None else None}
+                "roberta_cosine": (mean(sims[p] for p in rows) if rows and sims is not None
+                                   else mean(frozen[m]) if frozen[m] else None)}
             for m, rows in pairs.items()}
 
 
@@ -469,9 +494,12 @@ def markdown(report: dict) -> str:
                            [[k, data[k]["n"], *(fmt(data[k][v]) for v in ("linear_kappa", "quadratic_kappa", "ordinal_alpha"))]
                             for k in ORDERS])
     audit = report["audit"]
+    scope = "纳入汇总的来源记录共调用" if audit.get("aggregated") else "本次运行实际调用"
     lines += ["## 裁判调度审计", "",
-              f"本次运行实际调用 {audit['cli_calls']} 次，含重试。成功请求合计输入 {audit['input_tokens']:,} tokens，"
+              f"{scope} {audit['cli_calls']} 次，含重试。成功请求合计输入 {audit['input_tokens']:,} tokens，"
               f"输出 {audit['output_tokens']:,} tokens。", ""]
+    if audit.get("aggregated"):
+        lines += ["聚合与复算均未调用裁判。各批次的来源和追加标记见 manifest.json 的 evaluation_sources。", ""]
     lines += table(["状态", REF, NBIF, DAFC, "合计"],
                    [[s, *(audit[stage][s] for stage in (REF, NBIF, DAFC)),
                      sum(audit[stage][s] for stage in (REF, NBIF, DAFC))] for s in STATUSES])
@@ -506,6 +534,8 @@ def write_report(root: Path, manifest: dict, humans=None, destination=None) -> d
     gates = check_anchors(methods)
     pairs = bootstrap(methods, series, manifest["bootstrap"], manifest["seed"])
     audit = {"cli_calls": manifest["cli_calls"]}
+    if manifest.get("evaluation_sources"):
+        audit.update(aggregated=True, aggregation_cli_calls=0)
     for stage in (REF, NBIF, DAFC):
         counts = Counter(r["status"] for r in records if r["stage"] == stage)
         audit[stage] = {s: counts[s] for s in STATUSES}
@@ -516,7 +546,8 @@ def write_report(root: Path, manifest: dict, humans=None, destination=None) -> d
         **{k: manifest[k] for k in ("protocol_version", "judge", "dataset_hash", "dialog_ids", "reference_hash")},
         "methods": methods, "anchors": gates, "audit": audit, "privacy": privacy,
         "bootstrap": {"seed": manifest["seed"], "replicates": manifest["bootstrap"], "pairs": pairs},
-        "safe_turns": safe_metrics(manifest, cases) if manifest["safe_pool"] else None,
+        "safe_turns": (safe_metrics(manifest, cases, root)
+                       if manifest["safe_pool"] or manifest.get("safe_turns_hash") else None),
         "human": compare_humans(root, humans, cases, units, responses) if humans else None,
     }
     out = destination or root

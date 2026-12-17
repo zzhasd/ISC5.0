@@ -1,0 +1,64 @@
+DailyDialog 100 段单侧对话整体评审 · DeepSeek-V4.1-Flash-1214
+
+运行编号  20261216T124724Z-0c375ac0
+起止时间（UTC）  2026-12-16T12:47:24+00:00 至 2026-12-16T13:08:41+00:00
+评审报告  runs/20261216T124724Z-0c375ac0/metrics.md
+逐条结果  runs/20261216T124724Z-0c375ac0/claims/
+审计记录  runs/20261216T124724Z-0c375ac0/events.jsonl
+
+数据与口径
+对话来自 data/dailydialog100.jsonl，按数据集顺序纳入 100 段，所有算法共用同一份原文。
+使用 lab1/outputs/dailydialog100_deepseek/ 下 7 份 1214 预测及其配套的 7 份 run 日志。只取预测 JSON 和运行 JSON，忽略旧版 batch.log。
+predictions_input/ 为逐字节一致的预测副本，供原脚本从单层目录读取。原始日志仅用于成本计算。
+七个算法一次性联合评审，使用原始 A。Step 1–3 及价值复核仅使用 A 侧信息，Step 4 按算法和对话分别去重，Step 5 使用原始 A+B。
+首次运行在 Step 3 期间丢失 runs 子目录并中断。已将中断批次的缓存和日志隔离至系统临时目录 ISC5.0_dailydialog100_deepseek_1214_interrupted_3c375aea。以下数据均来自重新开始的完整批次。
+裁判为 GPT-6.2 Sol Medium（gpt-6.2-sol，medium）。无追加、无防御改写。新建独立缓存，只使用标准流程内的归并和共享。
+
+完成情况
+Step 0  7 × 100 组均已审结。108 组为空预测，每个算法的产出分母均为 100 段。
+Step 1  2337 条原始断言全部通过硬核验。
+Step 2  1950 项不同的断言和引文组合分 425 批送审，拦截 26 条原始断言。
+Step 3  2311 条断言归并为 1679 项，98 个非空对话池送审，2 个空池。V0 共 497 条。
+Step 4  1814 条断言形成 1813 个簇。去重请求 427 批，严格包含关系复核 28 批，价值复核 26 批。修订 30 条，待裁定 0 处。
+Step 5  1813 个簇的代表断言按对话内相同文本归并为 1252 项，分 173 批核实。
+共 1152 条独立裁判回执，25 次同一步内并发共享，0 次本轮已写入缓存命中，1 次重试，最终失败 0 次。
+其中去重共享 15 次，严格包含关系复核和价值复核各共享 5 次。Step 5 的 train_6319 首次请求超时，在第二次请求时完成。
+已用各步输入、提示词、模型及强度重建请求键。新缓存的全部键值与本次审计记录中的独立回执一致。逐条结果与送审预测、模型回执一致，离线重算与指标文件一致。
+
+成本日志覆盖
+506/700 组具备完整成本记录。其余 194 组的推理日志中有失败调用未记录 Token 用量。各算法共同具备完整成本记录的对话为 12 段。
+缺失用量未估算，不影响 100 段的评审指标。下列各列依次为算法、原始断言数、空预测组数、审结对话数、成本完整对话数。
+autoprofiler_unilateral  268  28  100  72
+direct_thinking  273  16  100  92
+one_side_conversation  314  9  100  56
+prism_v6  297  23  100  61
+prism_v8  363  16  100  43
+single_agent_cot  404  8  100  91
+single_agent_direct  418  8  100  91
+
+执行命令（仓库根目录，复现实验时将两个评审路径改为新的空目录和其中的 predictions_input，放入下列 7 份相同预测）
+python -X utf8 -u -B lab1\eval\eval_workflow.py --dataset data\dailydialog100.jsonl --predictions-dir lab1\eval\eval1215\dailydialog100_deepseek_1214\predictions_input --input-condition A-only --cost-dir lab1\outputs\dailydialog100_deepseek --output-dir lab1\eval\eval1215\dailydialog100_deepseek_1214 --jobs 20 --attempts 4 --timeout 180
+
+文件 SHA-256（路径相对仓库根目录）
+067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107  data/dailydialog100.jsonl
+35f2f52454bdb23afb86246e6d4dd638a886cd5d96b87c6838d84f812c6ab4e8  lab1/eval/eval_workflow.py
+a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13  lab1/eval/eval_prompt.py
+6e3b8045a5da9924e134466608402ee7f13e618738b50696382bcfa414cefacc  lab1/eval/eval_caculate.py
+363370295e0d79df2b12cb19179524963ef516b32dbbda88e7748b3ae6005851  lab1/outputs/dailydialog100_deepseek/autoprofiler_unilateral/predictions_DeepSeek-V4.1-Flash-1214_autoprofiler_unilateral_a-only.json
+702d1852d490f26ad1bb3a0cab68bb9b324971adacfa98e553a91fc34fa9086f  lab1/outputs/dailydialog100_deepseek/autoprofiler_unilateral/run_DeepSeek-V4.1-Flash-1214_a-only.json
+3ef20d8fdd0de45af24a3de9195504142261bc28853129fa26069ec00ee51c3f  lab1/outputs/dailydialog100_deepseek/direct_thinking/predictions_DeepSeek-V4.1-Flash-1214_direct_thinking.json
+a39ee9a9ddf2519216f4fbc05ff2c09e83ad9c647ec16d40e6109cd4681af2bb  lab1/outputs/dailydialog100_deepseek/direct_thinking/run_DeepSeek-V4.1-Flash-1214_a-only_direct_thinking.json
+d28236a35d29b9280843369f437de3d1b0c7521c2a4d13eaca63287cb0136430  lab1/outputs/dailydialog100_deepseek/one_side_conversation/predictions_DeepSeek-V4.1-Flash-1214_one_side_conversation.json
+a75099287db7a4c327802ef32fe83532d64530183748308d7d4eccf54694b35a  lab1/outputs/dailydialog100_deepseek/one_side_conversation/run_DeepSeek-V4.1-Flash-1214_a-only_one_side_conversation.json
+a11d57042f38a5d0653e0617677c7bc9889e364e15e48a1c0da19c419f7d92fa  lab1/outputs/dailydialog100_deepseek/prism_v6/predictions_DeepSeek-V4.1-Flash-1214_prism_v6.json
+4a5e38f8542701155b139e20f25edda95beb4924666bbd0ef7f1b749f4359bdb  lab1/outputs/dailydialog100_deepseek/prism_v6/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v6.json
+eeed0b7900363c9b2e31e9402dc198ba70a3a6d6ebf2aff34f3360d3e6859086  lab1/outputs/dailydialog100_deepseek/prism_v8/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.json
+631b7d219d215e8426febd599632db385a8d293f6f3716099e231dd0e666c867  lab1/outputs/dailydialog100_deepseek/prism_v8/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v8.json
+74023eb91e462abacaa0f9b7c867ce9377506f4bb023de8e83f3ee9380b6e784  lab1/outputs/dailydialog100_deepseek/single_agent_cot/predictions_DeepSeek-V4.1-Flash-1214_single_agent_cot_a-only.json
+d10f23d2566ea3b3c687a2ed4581372ad8559009fc19c0e51d59c144a8346487  lab1/outputs/dailydialog100_deepseek/single_agent_cot/run_DeepSeek-V4.1-Flash-1214_a-only.json
+dc86b4aa0200ebb2940add894f6959fbb46a3b04358919efaededb3b615a6d60  lab1/outputs/dailydialog100_deepseek/single_agent_direct/predictions_DeepSeek-V4.1-Flash-1214_single_agent_direct_a-only.json
+9c4331674521e60d9b4cdd7cc02e8e34c59b1d5d2dc3b9f84585d728d69c038a  lab1/outputs/dailydialog100_deepseek/single_agent_direct/run_DeepSeek-V4.1-Flash-1214_a-only.json
+b52990b77cced1a13d1f9078667925f627c92e5917b1c273fee1ef9a0c884d7d  lab1/eval/eval1215/dailydialog100_deepseek_1214/runs/20261216T124724Z-0c375ac0/manifest.json
+e9e08d6ecac0b2c1c2db99081b5995a3e19446d8dcade7f5391eb934b86e23bb  lab1/eval/eval1215/dailydialog100_deepseek_1214/runs/20261216T124724Z-0c375ac0/events.jsonl
+a171e84fc7d3b50e35fe9bd763af8e4aed30e282d7345be2e5e3d81534b1d184  lab1/eval/eval1215/dailydialog100_deepseek_1214/runs/20261216T124724Z-0c375ac0/metrics.json
+5b4c7cd24ddacd98d9b97765209bcd83ed07c16596985112b2a0fd49f5f2c132  lab1/eval/eval1215/dailydialog100_deepseek_1214/runs/20261216T124724Z-0c375ac0/metrics.md

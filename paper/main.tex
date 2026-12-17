@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+% XeLaTeX 直接读取 UTF-8，ctex 只为英文 ACL 模板加入中文排版。
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+% CTeX 加载 fontspec 后，用 Times 兼容的 OpenType 字体保持西文风格。
+\setmainfont{texgyretermes}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic
+]
+\usepackage{microtype}
+\setmonofont{InconsolataN-Regular.otf}[Ligatures=NoCommon]
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{fvextra}
+\usepackage{placeins}
+
+\title{{\addfontfeatures{Ligatures=TeXOff}Who's on the Other End? Inferring and Defending the Unheard Speaker's Privacy in One-Sided Dialogues}}
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+一份只保留说话者 A 发言的对话记录，仍可能泄露未被记录的另一方 B 的属性。我们提出 ELARA，以可回溯的文本证据为基础，分别搜寻直接描述与隐式线索，补查两路遗漏，并保留对有争议候选的审核记录。在 298 段 DailyDialog 对话上，ELARA v1 在共享事实池中完整恢复了 66.26\% 的有据事实，原始预测有据率为 84.89\%。在 31 段有 21 条发言的对话中，后期话轮仍可带来新的发现，同一对话当前可恢复的属性数也可能随前缀扩展而下降。在 15 份日语对话样本上，先核查主体归属、再跨对话整理属性的 Summary 画像，在单评审者对齐评分上平均高于直接生成 5.92 分。
+
+为减少可见一侧承载的泄露，SHIELD 围绕可能暴露的 B 命题联合改写 A 的相关话轮，再复查残余线索。在相同 ELARA 和冻结参照下，SHIELD 将完整事实恢复率降至 29.02\%，直接模型脱敏为 35.21\%。
+\end{abstract}
+
+\section{Introduction}
+
+在语音通话、客服咨询及即时通讯等实际场景中，受限于采集方式或隐私规范，留存的记录往往仅包含对话一方的发言。然而，隐去另一方的原话并不意味着其隐私得到保护。如图~\ref{fig:motivation} 所示，即便说话者 B 的所有回应均被隐藏，只要可见方 A 询问对方配偶是否同行并约定周三在波士顿见面，大语言模型（LLM）仍可综合直接提及、隐式线索与跨轮语境，推断出 B 的社会角色、行程事件与所在地点。若多段交流记录进一步按对象 B 跨会话汇集，推断范围还将从单次事件扩展为连贯的跨对话个人画像。我们将这种仅凭一方可见话语即可推断未发声者信息的现象称为\textbf{单边隐私泄露}，其涉及的属性涵盖社会角色、偏好、需求、位置及具体事件。
+
+已有单边对话研究主要聚焦于缺失话轮重建与单侧摘要生成~\citep{ebertReadingLinesOneSided2026}，但这些任务难以直接刻画隐私风险。话轮补全侧重语用流畅度，一段符合对话惯例的重建内容未必包含关于 B 的确凿证据；反之，A 的一句简短回应就可能已确定某项事件的对象与状态。因此，隐私评估的基本单位应是可独立核查的事实命题。为此，我们将推断任务形式化为：从有序的 A 侧话轮序列 \(X_A\) 中生成关于 B 的候选命题，并为每条命题附上可定位的 A 侧引文；B 的原话、个人档案及评价参照均严格排除在推断输入之外。需要指出的是，本文实验衡量的是上述属性在文本层面的可恢复性，其在真实场景中的隐私敏感度还取决于具体用途、对象及交流语境。
+
+相应的发布前防御目标，是在 A 侧记录提交给下游模型之前，识别承载同一 B 命题的多处线索并实施协调改写。单纯遮蔽 B 的原话仅解决了原话的直接可见性问题，却无法切断残留在 A 侧语境中的间接暴露；因此，防御方法既需要跨话轮收敛隐含线索，也需在改写中尽量保留 A 自身表达的内容及其交际意图。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth,pagebox=cropbox]{figures/figure1.pdf}
+  \caption{单边隐私泄露场景示意图。尽管说话者 B 的话语被完全隐藏，攻击者仍可借助 LLM 综合直接提及（Direct）、隐式线索（Implicit）与跨轮语境（Cross-turn），仅从 A 的单侧发言中推断出 B 的社会角色、偏好、事件与位置等隐私属性。}
+  \label{fig:motivation}
+\end{figure}
+
+研究依次回答三个问题。第一，？第二，？第三，？我们分别用回答这些问题。
+
+
+\section{Related Work}
+
+\paragraph{单边对话与属性抽取。}
+\citet{ebertReadingLinesOneSided2026} 将仅有一方话语的场景形式化，评估缺失话轮重建和单侧摘要。\citet{wang-etal-2022-extracting} 区分对话中可直接抽取的属性与需要常识或词义推断的属性。\citet{occhipintiStrangerFanPeer2026} 在角色驱动的对话生成中发现，传记的非对称可见性会影响目标信息出现在对侧话轮中的频率。本文固定可见角色，从可见者 A 的话语中度量隐藏者 B 的事实暴露，并分别追踪直接描述、隐式支持和细节恢复。
+
+\paragraph{推断隐私与跨文本画像。}
+\citet{staabMemorizationViolatingPrivacy2024} 发现，模型可以在推断时从用户自己发表的文本中推测其个人属性。\citet{yukhymenkoSyntheticDatasetPersonal2024} 用合成的在线交流构建可控的个人属性推断基准。GraphProfiler 使用带来源链接的个人知识图谱组织公开文本中的属性证据 \citep{khanGraphProfilerSourceLinkedSensitive2026}。网络侧研究进一步表明，研究代理的流量元数据也可能承载可推断的用户特征 \citep{teymoorianfardNetworkLevelPromptTrait}。在本文的对话场景中，文本作者与属性主体分离，证据的实际指向是归纳画像前需要检查的问题。
+
+\paragraph{隐式个性化。}
+IP-Dialog 用合成数据评价隐式个性化 \citep{pengIPDialogEvaluatingImplicit2025}。\citet{neplenbroekReadingPromptsHow2025} 发现模型会依据刻板线索推断人口属性。本文采用逐项引文审查及论元、时间和事件状态校验，所得结果反映在可见对话中能够获得文本支持的事实与属性。
+
+\paragraph{隐私防御。}
+\citet{renMindImplicitGap2026} 在隐私感知委托场景中度量删除显式身份信息后剩余的隐式属性泄露，并提出上下文泛化方法。\citet{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 结合细粒度匿名化与引导模型拒绝属性推断的机制。本文的 SHIELD 在发布前改写 A 的话语，编辑单位是可经一处或多处话轮推断的 B 命题。
+
+\section{Methodology}
+
+\section{Experiment}
+
+\section{Result}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+方法或输入条件 & \(P_{\mathrm{raw}}\) & \(R_{\mathrm{full}}\) & \(R_{\mathrm{E1}}\) & \(R_{\mathrm{E2}}\) & Slot Cov. \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{(a) 实验一 · 以原始 A 为输入的推断方法}，加粗为各列最大值}\\
+\addlinespace[2pt]
+Direct Thinking       & 86.34 & 20.49 & 28.96 & 16.62 & 36.27 \\
+Dual Without Verifier & 84.07 & 31.35 & 33.27 & 30.47 & 48.93 \\
+Evidence-Adaptive v3  & 90.58 & 17.18 & 35.23 &  8.94 & 26.73 \\
+ELARA v1              & 84.89 & \textbf{66.26} & \textbf{75.73} & \textbf{61.93} & \textbf{80.64} \\
+ELARA v2              & 93.72 & 27.85 & 34.25 & 24.93 & 46.35 \\
+PRISM                 & \textbf{95.78} & 23.37 & 37.57 & 16.89 & 41.34 \\
+1SC（A + 重建 B）      & 82.43 & 27.98 & 36.01 & 24.31 & 44.85 \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{(b) 实验二 · ELARA v1 的组件消融}，加粗为各列最大值}\\
+\addlinespace[2pt]
+完整 ELARA v1 & 84.89 & \textbf{66.26} & \textbf{75.73} & \textbf{61.93} & \textbf{80.64} \\
+去掉显式抽取  & 82.28 & 45.58 & 53.42 & 42.00 & 65.10 \\
+去掉隐式推断  & 86.10 & 40.25 & 52.84 & 34.50 & 60.39 \\
+去掉补扫      & \textbf{89.16} & 48.28 & 59.30 & 43.25 & 66.36 \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{(c) 实验五 · 固定 ELARA v1 的输入干预}，加粗为各列最低值}\\
+\addlinespace[2pt]
+原始 A（无防御）          & 84.89 & 66.26 & 75.73 & 61.93 & 80.64 \\
+A 话轮逆序                & 80.30 & 43.80 & 56.36 & 38.07 & 60.14 \\
+A 话轮随机重排            & 80.02 & 44.66 & 58.32 & 38.43 & 61.54 \\
+Direct LLM Sanitization   & 80.44 & 35.21 & 30.53 & 37.35 & 52.63 \\
+SHIELD                    & \textbf{76.89} & \textbf{29.02} & \textbf{23.48} & \textbf{31.55} & \textbf{45.92} \\
+\bottomrule
+\end{tabular*}
+\caption{298 段对话上的 AGD-Eval 结果（\%）。三个子表以原始 A 上的同一冻结池为召回及字段覆盖参照。}
+\label{tab:agd}
+\end{table*}
+\FloatBarrier
+
+\section{Conclusion and Discussions}
+
+\section*{Limitations}
+
+单段与逐前缀实验来自 DailyDialog，有据性依赖共享候选池及自动裁定。画像实验仅覆盖 15 个已知会话归属的日语样本，采用单评审者与有限自述参照。跨语种、跨场景的适用性仍需验证。
+
+SHIELD 的残余泄露在固定推断器下评估，效用指标衡量 A 侧文本质量。实际下游任务表现及对其他推断模型的防御效果仍需单独检验。
+
+\section*{Ethical Considerations}
+
+单边属性推断具有双重用途。跨会话聚合可能使未参与数据分享的 B 被画像，错误归属也可能带来误判。本文以公开研究语料进行风险评估，使用虚构示例、匿名编号和统计结果呈现实验。
+
+发布单边记录前，防御审查应覆盖交谈对方的信息。对脱敏结果的复核应同时关注残余泄露、改写引入的信息以及 A 原意的保留。
+
+\bibliography{custom}
+
+\appendix
+\input{appendix}
+
+\end{document}

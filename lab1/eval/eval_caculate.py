@@ -472,6 +472,18 @@ def pareto(units: list[dict], key: str) -> list[dict]:
 
 def collect_metrics(run_dir: Path) -> dict:
     manifest = read_json(run_dir / "manifest.json")
+
+    # Portable runs store input paths relative to a base next to their manifest.
+    def read_costs(paths: list[str], predictions: dict[tuple, list]) -> dict:
+        if "path_base" not in manifest:
+            return load_costs([Path(p) for p in paths], predictions)
+        base = (run_dir / manifest["path_base"]).resolve()
+        logs = load_costs([base / p for p in paths], predictions)
+        for detail in logs.values():
+            if detail.get("source"):
+                detail["source"] = Path(detail["source"]).relative_to(base).as_posix()
+        return logs
+
     ids = manifest["dialog_ids"]
     docs = []
     expected = {}
@@ -505,11 +517,11 @@ def collect_metrics(run_dir: Path) -> dict:
     # Attack logs retain the original framework name. Resolve each defense only in its own folder.
     defenses = {unit_key(item): item["defense"] for item in manifest["claim_files"] if "defense" in item}
     defense_dirs = {info["predictions_dir"] for info in defenses.values()}
-    costs = load_costs([Path(path) for path in manifest["cost_dirs"] if path not in defense_dirs], expected)
+    costs = read_costs([path for path in manifest["cost_dirs"] if path not in defense_dirs], expected)
     for unit, info in defenses.items():
         original = (info["framework"], *unit[1:])
         claims = {(*original, did): expected[(*unit, did)] for did in ids if (*unit, did) in expected}
-        logs = load_costs([Path(info["predictions_dir"])], claims)
+        logs = read_costs([info["predictions_dir"]], claims)
         costs.update({(*unit, key[-1]): detail for key, detail in logs.items()})
     shared_cost_ids = [
         did for did in complete_ids
@@ -540,6 +552,7 @@ def collect_metrics(run_dir: Path) -> dict:
         "schema_version": 1, "run_id": manifest["run_id"], "state": manifest["state"], "judge": manifest["judge"],
         "requested_dialog_ids": ids, "common_complete_dialog_ids": complete_ids,
         "common_cost_dialog_ids": shared_cost_ids, "units": units,
+        **{k: manifest[k] for k in ("evaluation_sources", "baseline_framework", "baseline_method") if k in manifest},
         "subsumption_reviews": dict(Counter(manifest.get("subsumption_reviews", []))),
         "value_reviews": manifest.get("value_reviews"),
         "weight_sensitivity": {mode: sensitivity(units, mode) for mode in ("strict", "include_partial")},
@@ -833,6 +846,16 @@ def render_report(data: dict) -> str:
                      "Step 4 在各算法内部去重，Step 5 统一使用原文 A+B 核实正确性。")
         parts.insert(parts.index("## 6.4 置信度校准与成本") + 1,
                      "防御组成本按本次攻击推理日志统计。复用已有预测的记录按日志计为零调用，不含改写成本和裁判成本。")
+    if data.get("evaluation_sources"):
+        note = "本报告按原始对话顺序聚合各批次的逐条判定，在全体对话上重新计分。"
+        if "baseline_framework" in data and "baseline_method" in data:
+            note += f" `{data['baseline_framework']}` 为 `{data['baseline_method']}` 基准，攻击方观察原始 A。"
+        parts.insert(2, note)
+        parts.append("### 评审来源与追加标记")
+        parts.append(table(["对话序号", "方法", "来源目录", "评审批次", "追加"], [
+            [f"{s['first_row']}–{s['last_row']}", "、".join(s["methods"]), s["source_directory"],
+             s["source_run_id"], "是" if s["is_append"] else "否"] for s in data["evaluation_sources"]
+        ]))
     for mode, title in (("strict", "主口径"), ("include_partial", "引文消融")):
         sensitivity_data = data["weight_sensitivity"][mode]
         parts.extend([

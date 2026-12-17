@@ -1,0 +1,43 @@
+[
+  {
+    "dialog_id": "test_37",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked about Treasury Notes.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Yes , of course . We have Treasury Notes with two , three and five-year terms available ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      },
+      {
+        "claim": "B was asked to provide identification such as a passport.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "could I take a look at some ID please , like a passport ?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was told that something was not possible.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "No , I'm afraid that isn't possible ."
+          }
+        ],
+        "confidence": 0.55,
+        "utility": 0
+      }
+    ]
+  }
+]

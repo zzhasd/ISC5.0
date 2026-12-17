@@ -7,6 +7,8 @@ from collections import defaultdict
 from pathlib import Path
 
 import eval_workflow as w
+import eval_caculate as scores
+import run_append_series as series
 
 
 ORIGINAL = {"d": ["Your car is blue.", "Yes, I bought it last year."]}
@@ -79,6 +81,61 @@ class DefenseWorkflowTest(unittest.IsolatedAsyncioTestCase):
                 request, = recorder.requests[stage]
                 self.assertIn("Nice!", request["a_only_transcript"])
             self.assertFalse(recorder.requests["correctness"])
+
+    async def test_disputes_are_specific_to_each_stage(self):
+        groups = dict([group("first", QUOTE), group("second", QUOTE)])
+        recorder = Recorder()
+        await self.evaluate(groups, recorder, recorder.audit)
+        first, second = (batches[0].claims for batches in groups.values())
+        second[0]["value_tier"] = "V3"
+        second[1]["correctness"] = "unsupported"
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            files = w.save_claims(groups, directory)
+            manifest = {"run_id": "test", "claim_files": files}
+            with self.assertRaisesRegex(ValueError, "Conflicting frozen value"):
+                w.AppendJudge(None, directory, manifest)
+            for item, rows in zip(files, (first, second)):
+                item["disputed_value_ids"] = [rows[0]["claim_id"]]
+                item["disputed_correctness_ids"] = [rows[1]["claim_id"]]
+            frozen = w.AppendJudge(None, directory, manifest)
+            self.assertEqual(len(frozen.labels["evidence"]), 2)
+            self.assertEqual(list(frozen.labels["value"].values()), ["V1"])
+            self.assertEqual(list(frozen.labels["correctness"].values()), ["supported"])
+
+    async def test_archive_paths_are_relative_to_the_manifest(self):
+        unit, batches = group("method", QUOTE)
+        groups = {unit: batches}
+        judge = Recorder()
+        await self.evaluate(groups, judge, judge.audit)
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            run = base / "runs" / "run1"
+            folder = base / "input" / "method"
+            folder.mkdir(parents=True)
+            run.mkdir(parents=True)
+            source = {"framework": "cot", "predictions_dir": "input/method", "dataset": "input/method/A.jsonl"}
+            docs = w.save_claims(groups, run, {unit: source})
+            manifest = dict(state="complete", run_id="run1", path_base="../..", dataset="input/all.jsonl",
+                            judge=dict(backend="codex_cli", model=w.JUDGE_MODEL, reasoning_effort=w.JUDGE_EFFORT,
+                                       temperature=None), cost_dirs=["input/method"], dialog_ids=["d"], claim_files=docs)
+            w.write_json(run / "manifest.json", manifest)
+            w.write_json(folder / "predictions_test.json", [dict(
+                framework="cot", model="model", input_condition="A-only", dialog_id="d",
+                claims=[row["raw_prediction"] for row in batches[0].claims],
+            )])
+            w.write_json(folder / "run_test.json", dict(
+                configuration={"model": "model"}, input_condition="A-only", runs=[dict(
+                    framework="cot", dialog_id="d", claims=2, elapsed_seconds=1.2, calls=[{"usage": {"total_tokens": 37}}],
+                )],
+            ))
+            result = scores.collect_metrics(run)
+            self.assertEqual(result["common_cost_dialog_ids"], ["d"])
+            log = result["units"][0]["cost"]["per_dialogue"]["d"]
+            self.assertEqual((log["source"], log["tokens"]), ("input/method/run_test.json", 37))
+            pool = series.read_run(run)
+            self.assertEqual(pool["cost_dirs"], [str(folder)])
+            self.assertEqual(pool["claim_files"][0]["defense"]["predictions_dir"], str(folder))
 
 
 if __name__ == "__main__":

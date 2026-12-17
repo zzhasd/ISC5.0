@@ -194,7 +194,8 @@ def read_defenses(
         check_file(log_path, info["run_sha256"])
         check_file(prediction_path, info["predictions_sha256"])
         log = json.loads(log_path.read_text(encoding="utf-8-sig"))
-        candidate = (LAB.parent / log["dataset"]).resolve()
+        base = directory / source["path_base"] if "path_base" in source else LAB.parent
+        candidate = (base / log["dataset"]).resolve()
         sha = source["candidate_jsonl_sha256"][method]
         if log["candidate_jsonl_sha256"] != sha or log["dialog_ids"] != source["dialog_ids"]:
             raise ValueError(f"Mismatched defense inference log for {method}")
@@ -475,18 +476,19 @@ class AppendJudge:
         self.labels = {stage: {} for stage in self.fields}
         for item in manifest["claim_files"]:
             doc = json.loads((directory / item["file"]).read_text(encoding="utf-8-sig"))
-            # Independent append runs may disagree on identical evidence. Retain
-            # the grades for scoring and ask again on a future occurrence.
-            disputed = set(item.get("disputed_evidence_ids", []))
+            # Keep independently graded labels for scoring. Only unambiguous
+            # labels can be frozen for later requests, separately for each stage.
+            disputed = {s: set(item.get(f"disputed_{s}_ids", [])) for s in self.fields}
             for row in doc["claims"]:
                 did, claim = row["dialog_id"], row["claim"]
-                if row["evidence_label"] and row["claim_id"] not in disputed:
+                if row["evidence_label"] and row["claim_id"] not in disputed["evidence"]:
                     entry = {"claim": claim, "evidence": row["verified_evidence"]}
                     grade = {k: row[k] for k in ("evidence_label", "citation_support")}
                     self.store("evidence", view_key(row), entry, grade)
-                if row["value_tier"]:
+                if row["value_tier"] and row["claim_id"] not in disputed["value"]:
                     self.store("value", view_key(row), claim, row["value_tier"])
-                if row["correctness"] and row["cluster_id"] == row["claim_id"]:
+                if (row["correctness"] and row["cluster_id"] == row["claim_id"]
+                        and row["claim_id"] not in disputed["correctness"]):
                     self.store("correctness", did, claim, row["correctness"])
 
     @staticmethod
@@ -909,9 +911,10 @@ def main() -> int:
         if args.append_from:
             reference = json.loads((args.append_from / "manifest.json").read_text(encoding="utf-8-sig"))
             judge_config = reference["judge"]
+            base = args.append_from / reference["path_base"] if "path_base" in reference else Path()
             if (reference["state"] != "complete" or reference["dialog_ids"] != ids
                     or reference["input_condition"] != args.input_condition
-                    or Path(reference["dataset"]).resolve() != args.dataset.resolve()
+                    or (base / reference["dataset"]).resolve() != args.dataset.resolve()
                     or judge_config["model"] != JUDGE_MODEL or judge_config["backend"] != "codex_cli"
                     or judge_config["temperature"] is not None):
                 raise ValueError("Append evaluation must match the completed reference cohort and judge.")
