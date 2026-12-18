@@ -1,6 +1,7 @@
-"""Run PRISM v8.1 on DailyDialog100, omitting M1, M3 and M4 in turn.
+"""Run PRISM v8.1 on DailyDialog100 with the v8 DeepSeek settings and HTTP limits.
 
-All three groups disable M2 and share the v8 DeepSeek settings and HTTP limits.
+Use --mode FULL for v8 with only M2 disabled. Use --mode M1, M3 or M4 to
+disable one additional module. By default, run the three ablations in order.
 
 Use TJUSAI_API_KEY or --key-stdin. Rerunning resumes validated dialogues.
 """
@@ -26,6 +27,8 @@ from validate_reference_libs import load_dataset
 
 
 OUTPUT = LAB / "outputs" / "dailydialog100_deepseek_v8.1_ablation"
+# Completed runs from before FULL can be validated and skipped, never extended.
+PRE_FULL_RUNNER_SHA256 = "a19c7b6d19f244487149e15e36fbf8985fef8ca628dbba5d3c8e6559a8476d14"
 
 
 def load_runner():
@@ -68,8 +71,9 @@ def infer_record(client, dialogue, module, framework, capture):
 
 
 def run_group(module, dialogues, dataset, output, key, *, check_only=False):
-    framework = f"prism_v8.1_wo_{module.lower()}"
-    folder = output / f"wo_{module.lower()}"
+    group = "full" if module == "FULL" else f"wo_{module.lower()}"
+    framework = "prism_v8.1" if module == "FULL" else f"prism_v8.1_{group}"
+    folder = output / group
     log = folder / f"run_{CONFIG.model}_a-only_{framework}.json"
     pred = folder / f"predictions_{CONFIG.model}_{framework}.json"
     ids = list(dialogues)
@@ -80,15 +84,14 @@ def run_group(module, dialogues, dataset, output, key, *, check_only=False):
         "dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),
         "runner_sha256": hashlib.sha256(Path(prism.__file__).read_bytes()).hexdigest(),
         "input_condition": "A-only", "dialog_ids": ids, "frameworks": [framework],
-        "ablation": module, "disabled_modules": ["M2", module],
-        "disabled_stages": list(prism.ABLATIONS[module]),
+        **prism.mode_settings(module),
         "concurrency_levels": list(LEVELS), "inner_workers": prism.INTERNAL_WORKERS,
     }
     report = {**settings, "runs": [], "sessions": []}
     predictions = {}
     if log.exists():
         report = json.loads(log.read_text(encoding="utf-8"))
-        if any(report.get(k) != v for k, v in settings.items()):
+        if any(report.get(k) != v for k, v in settings.items() if k != "runner_sha256"):
             raise ValueError(f"{module} configuration changed. Use a separate output directory.")
     elif pred.exists():
         raise ValueError(f"Missing run log for {pred}")
@@ -110,6 +113,9 @@ def run_group(module, dialogues, dataset, output, key, *, check_only=False):
                 predictions[did] = record
 
     remaining = deque(did for did in ids if did not in predictions)
+    if report.get("runner_sha256") != settings["runner_sha256"]:
+        if remaining or module not in prism.ABLATIONS or report.get("runner_sha256") != PRE_FULL_RUNNER_SHA256:
+            raise ValueError(f"{module} runner changed. Use a separate output directory.")
     if check_only or not remaining:
         summary = summarize(report["runs"], len(ids), predictions)
         print(module, json.dumps(summary), flush=True)
@@ -166,8 +172,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    parser.add_argument("--mode", type=str.upper, choices=tuple(prism.MODES),
+                        help="Run one mode only. Omit to run M1, M3 and M4 in order.")
     parser.add_argument("--key-stdin", action="store_true")
-    parser.add_argument("--check-only", action="store_true", help="Validate all three groups offline.")
+    parser.add_argument("--check-only", action="store_true", help="Validate the selected runs offline.")
     args = parser.parse_args()
     key = os.environ.get(CONFIG.key_env, "").strip()
     if not args.check_only:
@@ -181,7 +189,8 @@ def main():
         parser.error("Expected nonempty input with unique dialogue IDs.")
     dialogues = {did: Dialogue.from_turns(did, "A-only", turns[did]) for did in ids}
     success = True
-    for module in prism.ABLATIONS:
+    modes = (args.mode,) if args.mode else prism.ABLATIONS
+    for module in modes:
         if not run_group(module, dialogues, dataset, args.output_dir, key, check_only=args.check_only):
             success = False
             if not args.check_only:

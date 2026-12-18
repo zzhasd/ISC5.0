@@ -1,8 +1,8 @@
-"""PRISM v8.1 ablations on top of v8 without M2.
+"""PRISM v8.1 FULL and its three single-module ablations.
 
-The merged discovery pool goes straight to verification. Each experiment
-additionally removes M1 (generic discovery), M3 (no evidence checks, repair
-or rescue), or M4 (utility annotations only, without selection).
+FULL passes the Stage 1A discovery pool directly to Stage 3, as in v8
+without M2. The ablations additionally remove M1 (generic discovery), M3
+(no evidence checks, repair or rescue), or M4 (utility annotations only).
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ ABLATIONS = {
     "M3": (*M2_STAGES, "3", "4", "5"),
     "M4": (*M2_STAGES, "6"),
 }
+MODES = {"FULL": M2_STAGES, **ABLATIONS}
 # Same input for every unverified candidate. Clears all Stage 6 admission
 # thresholds without inventing an ordering or a direct-evidence verdict.
 UNVERIFIED_CONFIDENCE = 0.90
@@ -1397,15 +1398,19 @@ def _prune_final(model: Inference, verified: list[dict], audit: dict, *, workers
     return candidates
 
 
-def infer(model: Inference, dialogue: Dialogue, *, ablate: str, workers: int = INTERNAL_WORKERS) -> Claims:
-    if ablate not in ABLATIONS:
-        raise ValueError("Select M1, M3 or M4. M2 is always disabled in v8.1.")
-    visible = dialogue.visible
-    audit: dict[str, Any] = {
-        "version": VERSION, "a_turns": len(visible), "ablation": ablate,
-        "disabled_modules": ["M2", ablate],
-        "disabled_stages": list(ABLATIONS[ablate]),
+def mode_settings(ablate: str) -> dict[str, Any]:
+    if ablate not in MODES:
+        raise ValueError("Select FULL, M1, M3 or M4. M2 is always disabled in v8.1.")
+    return {
+        "ablation": ablate,
+        "disabled_modules": ["M2"] if ablate == "FULL" else ["M2", ablate],
+        "disabled_stages": list(MODES[ablate]),
     }
+
+
+def infer(model: Inference, dialogue: Dialogue, *, ablate: str = "FULL", workers: int = INTERNAL_WORKERS) -> Claims:
+    visible = dialogue.visible
+    audit: dict[str, Any] = {"version": VERSION, "a_turns": len(visible), **mode_settings(ablate)}
     if not visible:
         audit["mode"] = "empty"
         model.framework_audit = audit
