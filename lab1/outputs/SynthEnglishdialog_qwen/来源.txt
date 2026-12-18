@@ -1,0 +1,35 @@
+SynthEnglishdialog_qwen  七种方法的推理来源
+北京时间  2026-12-17 20:35:53 至 2026-12-18 02:15:57
+data/SynthEnglishdialog.jsonl  SHA-256  78dea58cabd7e817dffa939d89505a0597f2d653ead54c00c60d1a73fc11e858
+qwen3.8-flash，A-only。109 段对话按输入文件的 ID 顺序保存，每种方法各 109 份预测。
+百炼接口  https://dashscope.aliyuncs.com/compatible-mode/v1
+开启思考，thinking_budget=1024，max_tokens=8192，temperature=0。
+按下表顺序串行执行。每种方法初始并发 10，补跑仅处理尚未通过校验的对话。
+使用 lab1/scripts/ 内的 run_inference_pilot.py、run_prism_v6.py、run_prism_v8.py 和 runners/ 中的推理与 utility 标注流程。
+PRISM v6 和 v8 依次执行。每段内部的并发数为 1。
+one_side_conversation 沿用 scenario_2_2 和被遮蔽 B 轮的词数。证据仅允许引用原始 A 轮。
+
+方法    预测数    断言数    空预测数    引文数    补跑段次    HTTP 尝试    缺用量的尝试    已报告 token
+single_agent_cot    109    746    0    863    4    342    60    506308
+single_agent_direct    109    758    2    840    5    356    71    495981
+direct_thinking    109    674    0    729    3    327    55    448557
+autoprofiler_unilateral    109    619    1    680    24    883    204    1088985
+one_side_conversation    109    687    1    747    77    1711    107    3508945
+prism_v6    109    1276    1    2605    0    5267    26    12234645
+prism_v8    109    1370    0    2535    1    5141    24    12254134
+总计    763    6130    5    8999    114    14027    547    30537555
+
+各方法目录下的 predictions_*.json 保存 Schema 3 预测，run_*.json 保留各阶段调用、失败与重试。
+每条断言均含 utility，所有引文都能在标注的 A 轮找到逐字匹配。空预测保留在对话总数内。
+补跑段次按额外的整段运行记录计。HTTP 尝试包含阶段内重试。已报告 token 仅合计接口返回的用量。
+已用 eval_workflow.py 离线读取和核查引文，并用 eval_caculate.py 核对每段预测与调用日志的对应关系。
+
+运行说明
+AutoProfiler 最近 15 段中有 4 段在阶段内重试后仍未通过，并发上限从 10 降至 6。
+AutoProfiler 遇到网络中断，保留已完成的 99 份预测。网络恢复后从剩余 10 段续跑。
+one_side_conversation 运行期间的并发上限由 10 降为 6，调整时间见该方法的 console.log。
+2026-12-17 21:44:02 至 21:54:01（北京时间）暂停 one_side_conversation，恢复后从已保存的 41 段继续。跨越暂停时段的原始耗时包含这段等待。
+one_side_conversation 对多次未通过的对话沿用 SpokenWOZ 的重试做法。已完成的重建尽量复用，引用校验未通过时提示核对原始 A 轮。
+其中 15 段沿用 SpokenWOZ 的引文索引补跑。由模型选取原始 A 轮编号，程序据此填入对应 A 轮的完整原文，再按 Schema 3 核验。
+引文索引补跑的对话 ID  CHN0013、CHN0042、CHN0053、CHN0074、CHN0094、CHN0181、CHN0187、CHN0197、zh_tsk_004、CHN0209、CHN0240、CHN0262、CHN0264、CHN0269、CHN0271
+每条成功预测均有阶段调用和用量记录。未返回用量的 HTTP 尝试共 547 次，实际计费请以服务商账单为准。

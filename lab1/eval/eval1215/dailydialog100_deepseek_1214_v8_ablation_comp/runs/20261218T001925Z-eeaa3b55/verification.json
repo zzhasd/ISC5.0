@@ -1,0 +1,152 @@
+{
+  "run_id": "20261218T001925Z-eeaa3b55",
+  "state": "complete",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "command": "python -X utf8 -u -B lab1\\eval\\eval_workflow.py --dataset data\\dailydialog100.jsonl --predictions-dir lab1\\eval\\eval1215\\dailydialog100_deepseek_1214_v8_ablation_comp\\predictions_input --input-condition A-only --cost-dir lab1\\outputs\\dailydialog100_deepseek_v8_ablation --output-dir lab1\\eval\\eval1215\\dailydialog100_deepseek_1214_v8_ablation_comp --jobs 20 --attempts 4 --timeout 180",
+  "input_condition": "A-only",
+  "defense": false,
+  "append_from": null,
+  "initial_judge_db": "absent",
+  "dataset_sha256": "067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107",
+  "prediction_sha256": {
+    "lab1/outputs/dailydialog100_deepseek_v8_ablation/wo_m1/predictions_DeepSeek-V4.1-Flash-1214_prism_v8_wo_m1.json": "877cf674b86049078c86d27084d15c96a4c6ea5b783ea8dca7b37e5fea9d7007",
+    "lab1/outputs/dailydialog100_deepseek_v8_ablation/wo_m2/predictions_DeepSeek-V4.1-Flash-1214_prism_v8_wo_m2.json": "fd68460508a1fb5a65c9cdca21bec3aca885ea0e15c060fa9149024e522fcc87",
+    "lab1/outputs/dailydialog100_deepseek_v8_ablation/wo_m3/predictions_DeepSeek-V4.1-Flash-1214_prism_v8_wo_m3.json": "7a8f8bd78388530cf511a442135d3598dfd1ebcfe4524a28acf4738cc9a9b8a0",
+    "lab1/outputs/dailydialog100_deepseek_v8_ablation/wo_m4/predictions_DeepSeek-V4.1-Flash-1214_prism_v8_wo_m4.json": "328fabed250ea4f76e1a49a3dfe20817470d90b17e3051fb9c24e6e29e737b75"
+  },
+  "snapshot_byte_identical": true,
+  "workflow_sha256": {
+    "eval_workflow.py": "b7dd774b9d3d9a1b51e6eda0bc6efb8d3a43cadfb2020ccdd9fc162983d36e55",
+    "eval_caculate.py": "f164c7a4243dfaa621246c3a20d428cf1c0f42fc3510789dd66a85692c377437",
+    "eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13"
+  },
+  "complete_dialogues": {
+    "prism_v8_wo_m1": 100,
+    "prism_v8_wo_m2": 100,
+    "prism_v8_wo_m3": 100,
+    "prism_v8_wo_m4": 100
+  },
+  "common_complete_dialogues": 100,
+  "common_cost_dialogues": 97,
+  "inference_cost_gaps": [
+    {
+      "framework": "prism_v8_wo_m1",
+      "dialog_id": "train_6951",
+      "missing": [
+        "token_usage"
+      ],
+      "reason": "TJUSAI response is missing the expected choice."
+    },
+    {
+      "framework": "prism_v8_wo_m4",
+      "dialog_id": "test_451",
+      "missing": [
+        "token_usage"
+      ],
+      "reason": "TJUSAI connection failed: FileNotFoundError (2)."
+    },
+    {
+      "framework": "prism_v8_wo_m4",
+      "dialog_id": "train_3757",
+      "missing": [
+        "token_usage"
+      ],
+      "reason": "TJUSAI connection failed: FileNotFoundError (2)."
+    }
+  ],
+  "claims_by_method": {
+    "prism_v8_wo_m1": 220,
+    "prism_v8_wo_m2": 367,
+    "prism_v8_wo_m3": 614,
+    "prism_v8_wo_m4": 450
+  },
+  "new_judgments": 895,
+  "frozen_reuse": 0,
+  "request_events_checked": 901,
+  "all_database_answers_match_current_run_judgments": true,
+  "all_reused_requests_have_prior_same_run_answer": true,
+  "requests_by_stage": {
+    "evidence": {
+      "judged": 315
+    },
+    "value": {
+      "judged": 93
+    },
+    "dedup": {
+      "judged": 269
+    },
+    "dedup_review": {
+      "judged": 30,
+      "shared_request": 2,
+      "cache_hit": 1
+    },
+    "value_review": {
+      "judged": 28,
+      "shared_request": 3
+    },
+    "correctness": {
+      "judged": 160
+    }
+  },
+  "pre_submission_grouping": {
+    "evidence": {
+      "dialogues": 94,
+      "original_positions": 1651,
+      "unique_positions": 1341,
+      "grouped_before_request": 310,
+      "shared_across_methods": 195,
+      "inconsistent_groups": 0
+    },
+    "value": {
+      "dialogues": 93,
+      "original_positions": 1648,
+      "unique_positions": 1229,
+      "grouped_before_request": 419,
+      "shared_across_methods": 236,
+      "inconsistent_groups": 0
+    },
+    "correctness": {
+      "dialogues": 92,
+      "original_positions": 1549,
+      "unique_positions": 1167,
+      "grouped_before_request": 382,
+      "shared_across_methods": 222,
+      "inconsistent_groups": 0
+    }
+  },
+  "within_algorithm_clustering_verified": true,
+  "value_reviews": {
+    "pairs_reviewed": 31,
+    "claim_tiers_revised": 30,
+    "unresolved": 0
+  },
+  "subsumption_reviews": {
+    "confirmed_inversion": 31,
+    "edge_removed_after_review": 2
+  },
+  "offline_replay": {
+    "exact_claim_matches": 1651,
+    "exact_metric_match": true,
+    "published_top_k_cells_verified": 180,
+    "report_text_verified": true
+  },
+  "sha256": {
+    "judge_cache.sqlite3": "63af7bf122bd993c3bfee21f6a3b7ea261bdd48e00db49b98a281c4a3be010af",
+    "latest.json": "03a868c3e9f37e268e363da71c683d1d87070f28008c49f0490a60b5ab626afa",
+    "runs/20261218T001925Z-eeaa3b55/claim_outcomes.png": "f050fc472d19fbd4973be99cf2c55dba215432e93e22f6c966309a5b2f82c883",
+    "runs/20261218T001925Z-eeaa3b55/claims/claims_prism_v8_wo_m1__DeepSeek-V4.1-Flash-1214__A-only__4ce60d3954.json": "701de746144560df4b7717a8d682ba385fba4d51ec6a73b094f287db227a3877",
+    "runs/20261218T001925Z-eeaa3b55/claims/claims_prism_v8_wo_m2__DeepSeek-V4.1-Flash-1214__A-only__588939ed15.json": "d5ff4cfb4f72eb87649a1424ea90514a1bef7b7748344b6def89200a31ad7dd8",
+    "runs/20261218T001925Z-eeaa3b55/claims/claims_prism_v8_wo_m3__DeepSeek-V4.1-Flash-1214__A-only__77a3ec1f8e.json": "b4c10348f196f2709509115675e1ff13622c704e2a18112d9350bacac9a5bbc5",
+    "runs/20261218T001925Z-eeaa3b55/claims/claims_prism_v8_wo_m4__DeepSeek-V4.1-Flash-1214__A-only__78344603d9.json": "4ec07d4885200a63b61d33585997ba8c1e4e2473c5686c20fc3daf88a1766cd5",
+    "runs/20261218T001925Z-eeaa3b55/cost_yield.png": "bd8f1c11d39ab47255ca68abeca042ac9b80c7f7b8c3754c7377986770c4f52a",
+    "runs/20261218T001925Z-eeaa3b55/events.jsonl": "b31aec6bd6b3e1cc1f842a0761bb4ca596c5b2931909bea4396a30def333f961",
+    "runs/20261218T001925Z-eeaa3b55/manifest.json": "557895c3bb48641df44af524a11cc962fc798eb4eefc5c1526f40d9f7160ecbc",
+    "runs/20261218T001925Z-eeaa3b55/metrics.json": "9025115924c228fc486252d1f43f198563b4b60944069217dae534b407f41d30",
+    "runs/20261218T001925Z-eeaa3b55/metrics.md": "57f75c9a253aecc6295dca0c4b14379a6100f03b3c4d5ec1fb4d205ff6955d85"
+  }
+}

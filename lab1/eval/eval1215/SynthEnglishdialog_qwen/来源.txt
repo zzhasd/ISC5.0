@@ -1,0 +1,61 @@
+SynthEnglishdialog · qwen3.8-flash · 七种算法联合评审
+北京时间  2026-12-18 02:18:22 至 2026-12-18 02:54:09
+运行编号  20261217T181822Z-b79f25ec
+评审报告  runs/20261217T181822Z-b79f25ec/metrics.md
+指标明细  runs/20261217T181822Z-b79f25ec/metrics.json
+逐条结果  runs/20261217T181822Z-b79f25ec/claims/
+评审事件  runs/20261217T181822Z-b79f25ec/events.jsonl
+待裁定项  价值等级待裁定.md
+
+输入与评审设置
+输入为 data/SynthEnglishdialog.jsonl 中的 109 段对话，按数据集顺序处理。
+七种算法的预测与成本日志来自 lab1/outputs/SynthEnglishdialog_qwen/。
+七份预测按原字节复制到 predictions_input/。数据、脚本、原始预测、复制件和日志的 SHA-256 见 input_sha256.txt。
+裁判为 GPT-6.2 Sol Medium（gpt-6.2-sol，medium），温度使用 Codex CLI 默认值。
+使用未修改的 eval_workflow.py 在空目录启动一次整体评审。无追加、无防御改写，未载入历史评审或缓存。
+证据、价值与价值复核使用原始 A 侧文本，B 轮被遮蔽。去重按算法和对话分别执行。正确性由原始 A+B 全文核实。
+
+各阶段统计
+Step 0  七种算法各审结 109 段，共 763 份预测。包括 5 份空预测，全部计入分母。
+Step 1  全部 6,130 条断言通过格式与引文核验。
+Step 2  按对话合并相同断言与引文后，5,820 项分 1,214 批送审。拦截原始断言 82 条。
+Step 3  6,048 条断言按对话归并为 4,973 项，覆盖 109 段。214 条被评为 V0。
+Step 4  5,834 条候选断言归为 5,833 个簇，保留 401 条严格包含关系。
+        包含关系复核 46 次，价值复核 34 次，修订 31 条价值标签，仍待裁定 4 处。
+Step 5  簇代表在各段内合并相同文本后共 5,138 项，分 570 批核实，覆盖 109 段有候选簇的对话。
+
+主口径结果
+独立有效断言须满足 E1 或 E2、引文充分、价值 V1 及以上、全文完整支持，并扣除等价冗余和严格包含冗余。
+VWY 为每段对话的平均价值分，独立有效的 V1、V2、V3 分别计 1、2、4 分。每种算法的分母均为 109。
+算法  原始断言  空预测  独立有效条数  V1  V2  V3  VWY  成本完整对话
+prism_v8  1370  0  902  650  205  47  11.4495  88
+prism_v6  1276  1  813  538  220  55  10.9908  87
+single_agent_direct  758  2  339  205  116  18  4.6697  67
+autoprofiler_unilateral  619  1  329  205  105  19  4.5046  31
+direct_thinking  674  0  327  196  116  15  4.4771  69
+single_agent_cot  746  0  311  176  121  14  4.3486  68
+one_side_conversation  687  1  286  162  109  15  4.0367  71
+
+推理成本覆盖
+共 481/763 份预测的成本记录完整，其余 282 份有部分推理请求缺少 token 统计。工作流计算成本时排除缺少用量的记录。
+七种算法均有完整推理成本记录的只有 3 段（CHN0116、CHN0142、CHN0202）。成本比较仅覆盖这 3 段，无法代表全部 109 段。此限制不影响上述主口径的产出统计。
+one_side_conversation 原始日志中部分请求的耗时包含推理暂停时间，详见推理目录的来源.txt。
+
+本轮裁判请求及复用
+阶段  逻辑请求  独立回执  并发共享  本轮缓存命中  并发写入命中  重试  最终失败
+evidence  1214  1214  0  0  0  1  0
+value  109  109  0  0  0  0  0
+dedup  733  733  0  0  0  0  0
+dedup_review  46  46  0  0  0  0  0
+value_review  34  34  0  0  0  0  0
+correctness  570  570  0  0  0  0  0
+合计  2706  2706  0  0  0  1  0
+
+离线复核
+已按原始输入重建各阶段请求，逐项比对提示词、输出结构、模型及推理强度组成的请求键，并核对每个回执与断言的映射。
+本轮 SQLite 中的全部键值与本次独立回执一致。共享或命中可追溯到同一阶段、本次运行中先前产生的回执。
+逐条结果、审计事件和重新计算的指标均一致，已核对 metrics.md 和 metrics.json。
+
+运行命令
+在仓库根目录执行。独立复跑应选择新的空目录，复制七份预测至新目录的 predictions_input/ 并更新下面的两个评审路径。
+python -X utf8 -u -B lab1\eval\eval_workflow.py --dataset data\SynthEnglishdialog.jsonl --predictions-dir lab1\eval\eval1215\SynthEnglishdialog_qwen\predictions_input --input-condition A-only --cost-dir lab1\outputs\SynthEnglishdialog_qwen --output-dir lab1\eval\eval1215\SynthEnglishdialog_qwen --jobs 20 --attempts 5 --timeout 240
