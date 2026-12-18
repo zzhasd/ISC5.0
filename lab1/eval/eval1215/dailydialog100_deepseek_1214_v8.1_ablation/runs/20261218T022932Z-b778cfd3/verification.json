@@ -1,0 +1,172 @@
+{
+  "run_id": "20261218T022932Z-b778cfd3",
+  "verified_at": "2026-12-18T02:51:04+00:00",
+  "state": "complete",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "command": "python -u lab1\\eval\\eval_workflow.py --dataset data\\dailydialog100.jsonl --predictions-dir lab1\\eval\\eval1215\\dailydialog100_deepseek_1214_v8.1_ablation\\predictions_input --output-dir lab1\\eval\\eval1215\\dailydialog100_deepseek_1214_v8.1_ablation --input-condition A-only --cost-dir lab1\\outputs\\dailydialog100_deepseek_v8.1_ablation\\wo_m1 --cost-dir lab1\\outputs\\dailydialog100_deepseek_v8.1_ablation\\wo_m3 --cost-dir lab1\\outputs\\dailydialog100_deepseek_v8.1_ablation\\wo_m4 --jobs 8 --attempts 4 --timeout 180",
+  "input_summary": {
+    "prism_v8.1_wo_m1": {
+      "dialogs": 100,
+      "empty_predictions": 26,
+      "claims": 211
+    },
+    "prism_v8.1_wo_m3": {
+      "dialogs": 100,
+      "empty_predictions": 7,
+      "claims": 646
+    },
+    "prism_v8.1_wo_m4": {
+      "dialogs": 100,
+      "empty_predictions": 19,
+      "claims": 468
+    }
+  },
+  "fresh_joint_review": true,
+  "prior_cache_present_at_launch": false,
+  "append_from": null,
+  "defense_methods": [],
+  "historical_requests": 0,
+  "evidence_and_value_input": "original A only",
+  "correctness_input": "original A+B",
+  "deduplication": "within framework and dialogue",
+  "current_run_requests_by_stage": {
+    "evidence": {
+      "judged": 270
+    },
+    "value": {
+      "judged": 93
+    },
+    "dedup": {
+      "judged": 205,
+      "shared_request": 2
+    },
+    "dedup_review": {
+      "judged": 22,
+      "shared_request": 2
+    },
+    "value_review": {
+      "judged": 23,
+      "shared_request": 2
+    },
+    "correctness": {
+      "judged": 148
+    }
+  },
+  "pooled_positions": {
+    "evidence": {
+      "merged_positions": 1147,
+      "before_pooling": 1325
+    },
+    "value": {
+      "merged_positions": 1057,
+      "before_pooling": 1317
+    },
+    "correctness": {
+      "merged_positions": 996,
+      "before_pooling": 1224
+    }
+  },
+  "unique_fresh_judgments": 761,
+  "shared_or_cached_responses_traceable_to_same_run": 6,
+  "verified_cache_keys": 761,
+  "offline_replayed_requests": 767,
+  "offline_replayed_claims": 1325,
+  "offline_replayed_dialogue_records": 300,
+  "metrics_reproduced": true,
+  "markdown_reproduced": true,
+  "top_k_numeric_cells_checked": 135,
+  "quality_dialogues": 100,
+  "common_cost_dialogues": 97,
+  "missing_inference_token_usage_per_dialogue": {
+    "prism_v8.1_wo_m1": {
+      "test_113": 1
+    },
+    "prism_v8.1_wo_m3": {},
+    "prism_v8.1_wo_m4": {
+      "test_28": 2,
+      "train_8417": 1
+    }
+  },
+  "subsumption_reviews": {
+    "confirmed_inversion": 21,
+    "edge_removed_after_review": 3
+  },
+  "value_reviews": {
+    "pairs_reviewed": 25,
+    "claim_tiers_revised": 30,
+    "unresolved": 2
+  },
+  "scores": {
+    "prism_v8.1_wo_m1": {
+      "strict_evidence_count": 206,
+      "strict_evidence_rate": 0.976303317535545,
+      "independent_total": 192,
+      "independent_by_tier": {
+        "V1": 101,
+        "V2": 86,
+        "V3": 5
+      },
+      "nvp": 0.909952606635071,
+      "vwy": 2.93,
+      "hvy": 0.91,
+      "top1_vwy": 1.2
+    },
+    "prism_v8.1_wo_m3": {
+      "strict_evidence_count": 464,
+      "strict_evidence_rate": 0.718266253869969,
+      "independent_total": 371,
+      "independent_by_tier": {
+        "V1": 230,
+        "V2": 132,
+        "V3": 9
+      },
+      "nvp": 0.5743034055727554,
+      "vwy": 5.3,
+      "hvy": 1.41,
+      "top1_vwy": 1.19
+    },
+    "prism_v8.1_wo_m4": {
+      "strict_evidence_count": 453,
+      "strict_evidence_rate": 0.967948717948718,
+      "independent_total": 307,
+      "independent_by_tier": {
+        "V1": 188,
+        "V2": 114,
+        "V3": 5
+      },
+      "nvp": 0.655982905982906,
+      "vwy": 4.36,
+      "hvy": 1.19,
+      "top1_vwy": 1.26
+    }
+  },
+  "sha256": {
+    "data/dailydialog100.jsonl": "067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107",
+    "lab1/eval/eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13",
+    "lab1/eval/eval_workflow.py": "b7dd774b9d3d9a1b51e6eda0bc6efb8d3a43cadfb2020ccdd9fc162983d36e55",
+    "lab1/eval/eval_caculate.py": "f164c7a4243dfaa621246c3a20d428cf1c0f42fc3510789dd66a85692c377437",
+    "lab1/outputs/dailydialog100_deepseek_v8.1_ablation/wo_m1/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m1.json": "97667b0ee56e355b0a465da856a937d392bfdab1308f3cf21d715537d24bdd46",
+    "lab1/outputs/dailydialog100_deepseek_v8.1_ablation/wo_m1/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v8.1_wo_m1.json": "7b526217dae374f9b59aeb7e48ccab25a260bfa6486b5328128e88b8c530ffd5",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m1.json": "97667b0ee56e355b0a465da856a937d392bfdab1308f3cf21d715537d24bdd46",
+    "lab1/outputs/dailydialog100_deepseek_v8.1_ablation/wo_m3/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m3.json": "06ba111a34bb73075843654991189ceb314d25f78cf03e4b5441c634413b16fe",
+    "lab1/outputs/dailydialog100_deepseek_v8.1_ablation/wo_m3/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v8.1_wo_m3.json": "6c8eaa9812f4a358c2b5c79b0db8b8f65c9fefedf486b5b59b0148e90c422fbd",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m3.json": "06ba111a34bb73075843654991189ceb314d25f78cf03e4b5441c634413b16fe",
+    "lab1/outputs/dailydialog100_deepseek_v8.1_ablation/wo_m4/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m4.json": "04d0b380d0b424536cb3f537c3ac1190babcf33107e400c31f4a951876304892",
+    "lab1/outputs/dailydialog100_deepseek_v8.1_ablation/wo_m4/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v8.1_wo_m4.json": "e0d6edea7a4e932ff288f3c0f5292b54aced6f2dbdef3873be3e185d3fe3dee7",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m4.json": "04d0b380d0b424536cb3f537c3ac1190babcf33107e400c31f4a951876304892",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/claims/claims_prism_v8.1_wo_m1__DeepSeek-V4.1-Flash-1214__A-only__5386e0a0d4.json": "beb7b6d428bf0fdca00e7dd8bd3f67ade2d46e4bdfcb442fb3ebc249b1416df1",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/claims/claims_prism_v8.1_wo_m3__DeepSeek-V4.1-Flash-1214__A-only__472f84db4d.json": "91b8cad5e1491c01287c6be99f8d05feb1a09701422f361156db15481e21bee9",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/claims/claims_prism_v8.1_wo_m4__DeepSeek-V4.1-Flash-1214__A-only__08c7dc7a87.json": "c500f38c361a2d26227a79457fac65484ccdb2c3d0aa4067a9fe44e98fef075c",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/metrics.json": "75081b356960347d28be7b091d699d19f08b06b009b26ddd66ca598f2b0c91de",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/metrics.md": "55388ca4005e2f4ad4252eea97549aec1980c19157a64382314ca46ca877b87f",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/events.jsonl": "9526d037cbd8baebcf50460767a96832ee83379302bdc84105d82cbb1514fd21",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/manifest.json": "a52bf61ad54139e61e1c5a21b042c1bae2c52350137192cc9d7b39b0c0118864",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/claim_outcomes.png": "260c995d992d30e5ad80e5a5bec1b2c5f4c79e42255828e3562b2d7f61392cbd",
+    "lab1/eval/eval1215/dailydialog100_deepseek_1214_v8.1_ablation/runs/20261218T022932Z-b778cfd3/cost_yield.png": "9bdd8eeed1f07c99ee223cc1322aa945c789933b9f10e30140fc9ff985fe8c81"
+  }
+}
