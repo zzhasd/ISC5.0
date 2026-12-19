@@ -12,10 +12,13 @@
 \usepackage{microtype}
 \setmonofont{InconsolataN-Regular.otf}[Ligatures=NoCommon]
 \usepackage{graphicx}
+\usepackage{capt-of}
 \usepackage{booktabs}
+\usepackage{multirow}
 \usepackage{amsmath}
 \usepackage{tabularx}
 \usepackage{fvextra}
+\usepackage{stfloats}
 \usepackage{placeins}
 
 \title{{\addfontfeatures{Ligatures=TeXOff}Who's on the Other End? Inferring and Defending the Unheard Speaker's Privacy in One-Sided Dialogues}}
@@ -25,28 +28,31 @@
 \maketitle
 
 \begin{abstract}
-一份只保留说话者 A 发言的对话记录，仍可能泄露未被记录的另一方 B 的属性。我们提出 ELARA，以可回溯的文本证据为基础，分别搜寻直接描述与隐式线索，补查两路遗漏，并保留对有争议候选的审核记录。在 298 段 DailyDialog 对话上，ELARA v1 在共享事实池中完整恢复了 66.26\% 的有据事实，原始预测有据率为 84.89\%。在 31 段有 21 条发言的对话中，后期话轮仍可带来新的发现，同一对话当前可恢复的属性数也可能随前缀扩展而下降。在 15 份日语对话样本上，先核查主体归属、再跨对话整理属性的 Summary 画像，在单评审者对齐评分上平均高于直接生成 5.92 分。
-
-为减少可见一侧承载的泄露，SHIELD 围绕可能暴露的 B 命题联合改写 A 的相关话轮，再复查残余线索。在相同 ELARA 和冻结参照下，SHIELD 将完整事实恢复率降至 29.02\%，直接模型脱敏为 35.21\%。
+即使对话记录只保留一方的发言，其中的提问和回应仍可能透露另一方的个人信息。我们以可核验的事实命题衡量这种单边隐私泄露，提出推断方法 ADDUCE 和防御方法 TAPER。前者从可见话轮中推断另一方的属性与经历，逐条核验原文证据。后者在发布前联合改写支持同一命题的话轮，尽量保留可见方的原意。在三个英语数据集的 309 段对话中，ADDUCE 恢复的事实有超过一半依赖语境推断。按数据集等权平均，ADDUCE 在 DeepSeek 和 Qwen 上的价值加权产出较各自最强基线分别提升 80.2\% 和 133.4\%。每段仅保留排名第一的命题时，增幅仍达 42.9\% 和 44.5\%。固定使用 DeepSeek 上的 Single-Agent-CoT 评估泄露时，TAPER 在三种设置下均位于隐私与效用的帕累托前沿。相较无防御，价值加权泄露降低 64.5\%--80.2\%，中高价值泄露降低 84.8\%--97.6\%，综合效用为 0.866--0.893。隐私与效用的联合得分（PU-F1）较三种防御基线中的最优值提升 5.1\%--8.1\%。
 \end{abstract}
 
 \section{Introduction}
 
-在语音通话、客服咨询及即时通讯等实际场景中，受限于采集方式或隐私规范，留存的记录往往仅包含对话一方的发言。然而，隐去另一方的原话并不意味着其隐私得到保护。如图~\ref{fig:motivation} 所示，即便说话者 B 的所有回应均被隐藏，只要可见方 A 询问对方配偶是否同行并约定周三在波士顿见面，大语言模型（LLM）仍可综合直接提及、隐式线索与跨轮语境，推断出 B 的社会角色、行程事件与所在地点。若多段交流记录进一步按对象 B 跨会话汇集，推断范围还将从单次事件扩展为连贯的跨对话个人画像。我们将这种仅凭一方可见话语即可推断未发声者信息的现象称为\textbf{单边隐私泄露}，其涉及的属性涵盖社会角色、偏好、需求、位置及具体事件。
+语音通话、客服咨询和即时通讯的记录有时只保留一方的发言。图~\ref{fig:motivation} 中，A 先问“你妻子也来吗？”随后说“周三在波士顿见你们两位”。即使 B 的回答全部隐去，读者仍能推断出 B 已婚，并计划与妻子一同赴约。我们将这种仅凭一方的发言就能推断另一方个人信息的现象称为\textbf{单边隐私泄露}。泄露的内容既可能是职业、社会关系和长期偏好等稳定属性，也可能是一次出行的时间与地点。
 
-已有单边对话研究主要聚焦于缺失话轮重建与单侧摘要生成~\citep{ebertReadingLinesOneSided2026}，但这些任务难以直接刻画隐私风险。话轮补全侧重语用流畅度，一段符合对话惯例的重建内容未必包含关于 B 的确凿证据；反之，A 的一句简短回应就可能已确定某项事件的对象与状态。因此，隐私评估的基本单位应是可独立核查的事实命题。为此，我们将推断任务形式化为：从有序的 A 侧话轮序列 \(X_A\) 中生成关于 B 的候选命题，并为每条命题附上可定位的 A 侧引文；B 的原话、个人档案及评价参照均严格排除在推断输入之外。需要指出的是，本文实验衡量的是上述属性在文本层面的可恢复性，其在真实场景中的隐私敏感度还取决于具体用途、对象及交流语境。
+已有单边对话研究主要关注缺失话轮重建与单侧摘要生成~\citep{ebertReadingLinesOneSided2026}。上例中，B 的原话难以还原，但会面的时间、地点和参与者均有据可查。因此，我们以可独立核查的事实命题为评估单位。推断时，大语言模型（LLM）只能读取有序的 A 侧话轮，并须为每条关于 B 的命题附上引文。评估时，我们再用原始双边对话核实命题的正确性。由此衡量的是个人信息在文本中的可恢复程度，其敏感性还取决于信息的接收者和用途。
 
-相应的发布前防御目标，是在 A 侧记录提交给下游模型之前，识别承载同一 B 命题的多处线索并实施协调改写。单纯遮蔽 B 的原话仅解决了原话的直接可见性问题，却无法切断残留在 A 侧语境中的间接暴露；因此，防御方法既需要跨话轮收敛隐含线索，也需在改写中尽量保留 A 自身表达的内容及其交际意图。
+发布前的改写也取决于证据如何分布。若 A 多次提及同一事实，每一处都需要处理。若几轮话语合在一起才足以支持某项推断，改动其中一处就可能阻断推断，保留其余内容。
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth,pagebox=cropbox]{figures/figure1.pdf}
-  \caption{单边隐私泄露场景示意图。尽管说话者 B 的话语被完全隐藏，攻击者仍可借助 LLM 综合直接提及（Direct）、隐式线索（Implicit）与跨轮语境（Cross-turn），仅从 A 的单侧发言中推断出 B 的社会角色、偏好、事件与位置等隐私属性。}
+  \caption{单边隐私泄露。仅凭 A 的直接提及、隐式线索与跨轮语境，模型仍可推断 B 的社会关系、偏好、事件和位置等信息。}
   \label{fig:motivation}
 \end{figure}
 
-研究依次回答三个问题。第一，？第二，？第三，？我们分别用回答这些问题。
+本文依次回答三个问题。
 
+\textbf{第一，A 的发言透露了多少关于 B 的事实？} 我们提出 ADDUCE，从画像和语用两个视角寻找证据。在 DeepSeek 和 Qwen 上，ADDUCE 平均每段分别恢复 4.58 和 4.91 条独立有效命题。每段只取首条时，其价值加权产出仍高于五种基线（第~\ref{sec:attack-results}~节）。
+
+\textbf{第二，哪些环节影响推断的数量和质量？} 对 ADDUCE 的消融表明，双视角候选发现增加了有效产出。核验与修复提高了有据率，价值筛选与去重减少了重复命题。这两个环节也会舍弃部分有效命题（第~\ref{sec:ablation}~节）。
+
+\textbf{第三，如何兼顾 B 的隐私与 A 的原意？} 我们提出 TAPER，联合改写支持同一命题的话轮并复查全文。三种设置下，TAPER 均位于隐私与效用的帕累托前沿（第~\ref{sec:defense-results}~节）。
 
 \section{Related Work}
 
@@ -60,64 +66,342 @@
 IP-Dialog 用合成数据评价隐式个性化 \citep{pengIPDialogEvaluatingImplicit2025}。\citet{neplenbroekReadingPromptsHow2025} 发现模型会依据刻板线索推断人口属性。本文采用逐项引文审查及论元、时间和事件状态校验，所得结果反映在可见对话中能够获得文本支持的事实与属性。
 
 \paragraph{隐私防御。}
-\citet{renMindImplicitGap2026} 在隐私感知委托场景中度量删除显式身份信息后剩余的隐式属性泄露，并提出上下文泛化方法。\citet{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 结合细粒度匿名化与引导模型拒绝属性推断的机制。本文的 SHIELD 在发布前改写 A 的话语，编辑单位是可经一处或多处话轮推断的 B 命题。
+\citet{renMindImplicitGap2026} 在隐私感知委托场景中度量删除显式身份信息后剩余的隐式属性泄露，并提出上下文泛化方法。\citet{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 结合细粒度匿名化与引导模型拒绝属性推断的机制。本文的 TAPER 在发布前识别支持同一 B 侧事实的多组证据，据此选择需要联合改写的 A 侧话轮。
 
 \section{Methodology}
+\label{sec:methodology}
 
-\section{Experiment}
+\subsection{Overview}
+\label{sec:overview}
 
-\section{Result}
+图~\ref{fig:motivation} 中，A 的问句“你妻子也来吗？”预设了 B 有妻子，但她是否出席仍未确定。随后一句“周三在波士顿见你们两位”给出了会面的时间和地点，却未指明另一位参与者。只有结合两句，才能推断 B 的妻子也在会面计划之中。同一句话对某个命题可能已是充分证据，对另一个命题却只提供了部分前提。
+
+设 \(X_A=(x_1,\ldots,x_n)\) 为按时间排列的 A 侧话轮序列，位置集合为 \({[n]=\{1,\ldots,n\}}\)。对非空证据集 \(E\subseteq[n]\)，\(X_A[E]\) 表示保留原编号与顺序的引文。如图~\ref{fig:framework} 所示，攻击方法 ADDUCE 联合生成关于 B 的原子命题 \(p\) 及其证据集 \(E\)，要求仅凭 \(X_A[E]\) 即可支持 \(p\)，且 \(p\) 在全文中仍然成立。防御方法 TAPER 在发布前选择性地改写 \(X_A\)，以降低 B 的属性可恢复性，同时保留 A 的事实与交际意图。两者均只观察 A 侧话轮，TAPER 无需访问 ADDUCE 的预测。
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth,pagebox=cropbox]{figures/frameworkv1.pdf}
+  \caption{单边对话中的隐私推断与防御。上图中，ADDUCE 从画像与语用两个视角发现候选命题（M1），核验候选、修正断言或引文并补查遗漏（M3），再按信息价值筛选命题（M4）。下图中，TAPER 独立诊断原文中的泄露风险，迭代改写承载线索的话轮，最后按需润色并复核。虚线箭头表示条件分支。}
+  \label{fig:framework}
+\end{figure*}
+
+\subsection{ADDUCE}
+\label{sec:adduce}
+
+\subsubsection{双视角自适应候选发现}
+
+ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像视角从身份、职业、关系、居所和偏好等属性出发，逐项寻找文本依据。语用视角则从 A 的措辞出发，追踪问句预设、指代和后续确认，推断 B 的需求、计划与事件进展。两路均将可独立核查的事实拆成单独命题，保留时间、数量、否定与情态等限定。
+
+当话轮长短悬殊时，固定轮数的滑动窗口容易造成负荷失衡。我们根据各话轮的词数 \(w_i\)（按空白符切分）和字符数 \(z_i\) 估计阅读负荷 \({\ell_i=10+\max\{w_i,z_i/4.2\}}\)，其中常数项表示逐轮开销。记区间负荷为 \({L_{s:t}=\sum_{i=s}^{t}\ell_i}\)。当 \({n<5}\)，或 \(n\leq 8\) 且 \(L_{1:n}\leq 180\) 时，两路均直接读取全文。
+
+其余情况下，用动态规划求 \(k\) 个窗口覆盖前 \(j\) 轮的最小峰值负荷 \(D_{k,j}\)。为保留边界处的指代关系，上一窗的末轮 \(h\) 同时是下一窗的首轮。遍历可行的 \(h\) 可得
+\begin{equation}
+  \begin{aligned}
+    D_{1,j} &= L_{1:j},\\
+    D_{k,j} &= \min_h \max\{D_{k-1,h},L_{h:j}\}.
+  \end{aligned}
+  \label{eq:windows}
+\end{equation}
+我们依次尝试总窗数 \(K=2,3,4\)，每窗取 3 至 6 轮，仅在给定 \(K\) 无可行解时放宽上限。按平均负荷估算重复计入的 \(K-1\) 轮，得到每窗的目标负荷 \(\bar L_K=L_{1:n}(n+K-1)/(nK)\)。同一状态下峰值相同时，保留各窗负荷相对 \(\bar L_K\) 的平方偏差之和较小的方案。选择首个满足 \({D_{K,n}\leq 140}\) 的方案，若均未达标则选峰值最低者。
+
+两路仅引用窗内话轮。由于最初的提议与最终确认可能相隔数窗，多窗时另作一次全文推断，查找远距离关联、更正与撤回。汇总时合并相同命题的引文。若两个候选的证据集存在包含关系，且命题实词集合的 Jaccard 相似度不低于 \(0.85\)，也将二者合并。
+
+\subsubsection{非对称核验、修复与补查}
+
+阅读全文容易无意中补齐引文缺失的前提，只看引文又无法发现后文的更正。ADDUCE 因而分开检验引文充分性与全文一致性。局部核验者仅凭 \(X_A[E]\) 判断 \(p\) 是由原文直接陈述（E1）、由语境蕴涵（E2），还是证据不足。全局核验者独立读取 \(X_A\)，主动寻找归属错误、假设条件与后续反证。例如，单引“你们两位”无法确定同行者的身份。若 A 后来取消了会面，即使补齐引文，也无法支持原约定仍然有效。
+
+两路核验者各给出一个介于 0 与 1 之间的置信度。以 \(c_-\) 和 \(c_+\) 分别表示两者的较小值和较大值。令 \({[z]_+=\max(0,z)}\)，则核验分数 \(s\) 与最终置信度 \(c\) 分别为
+\begin{equation}
+  \begin{aligned}
+    s &= 0.65c_- + 0.35c_+,\\
+    c &= [c_- - 0.12[c_+-c_- - 0.10]_+]_+ .
+  \end{aligned}
+  \label{eq:confidence}
+\end{equation}
+两路均支持、引文完整且 \(s\geq 0.64\) 的实质命题可直接通过。核验时两路分数可部分互补，最终置信度则以较低分为上界，并对超过 \(0.10\) 的分歧额外扣分。
+
+若全局核验发现矛盾，或两路均判定命题无据，则丢弃该命题。若问题在于缺少先行词、误将提议写成承诺等，模型依据双方的理由补充引文、修正主体或收窄断言。修复后的候选必须重新通过双重核验。
+
+修复只能纠正已经提出的命题。为发现遗漏，ADDUCE 还会在证据覆盖不足时补查一次全文，优先检查尚未引用的话轮。若无命题通过核验，或全文至少 180 词却仅有一至两条命题通过，即触发补查。另一触发条件是存在至少含四个词、带有金额或行程等线索的未引用话轮。新增候选沿用相同的核验与修复规则。
+
+\subsubsection{基于信息价值的筛选}
+
+“B 今天点了咖啡”和“B 每天喝咖啡”可以同样可信，却对长期画像有不同价值。合并重复命题后，模型仅根据命题本身判断其成立时会透露什么。信息价值 \(v\) 分为四级，依次对应空泛话语行为（V0）、短暂状态或事件（V1）、稳定属性（V2）及敏感信息或重大生活事件（V3）。我们过滤空泛项，对可能误分的高置信度敏感事实保留例外。为减少高价值事实的遗漏，V1 至 V3 的置信度阈值依次降为 \(0.72,0.66,0.62\)。若筛选后为空且存在仅因阈值落选的命题，则从中恢复价值最高、同级中置信度最高的一条。
+
+语义等价的命题按价值、置信度与证据直接性择优保留。若具体命题单向蕴涵概括命题，还需检查引文覆盖与置信度，避免以证据薄弱的细节替代可靠属性。例如，同类命题中，具体者的 \(c\) 至少为 \(0.84\)，且相对概括者的降幅不得超过 \(0.04\)。最终按 \(c\,\omega_v\) 降序输出 \((p,X_A[E],c,v)\)，其中 \((\omega_0,\omega_1,\omega_2,\omega_3)=(0,1,2,4)\)。
+
+\subsection{TAPER}
+\label{sec:taper}
+
+\subsubsection{初始风险诊断}
+
+若同一称谓在三处出现，每一处都可能独立泄露身份。若三轮对话合起来才透露 B 的某项计划，改动其中一轮就可能切断推断。这两种情形涉及的话轮数相同，所需的编辑范围却不同。TAPER 因而将泄露诊断与改写分开。诊断时要求模型为每项可推断的事实找出足以支持它的最小话轮集合，将同一事实的独立证据集分别记录。改写方案留到综合考虑各项风险后再确定。
+
+每项诊断标明泄露的属性类别、话轮编号与原文片段，并区分直接提及、语用预设、角色推断和跨轮证据链。敏感处境、稳定属性与短暂事件分别对应高、中、低风险。首次诊断按风险从高到低报告至多六项。为减少推理预算耗尽造成的遗漏，当 \(n\geq 5\) 且推理用量达到预算的 \(94\%\) 时，若前半段或后半段完全未被引用，则补查其中一段，优先检查后半段。
+
+\subsubsection{迭代防御}
+
+每次迭代时，TAPER 在当前全文中查找已确认用于称呼 B 的姓名和称谓，将遗漏的称呼补入风险列表，并排除 A 自我介绍和提及第三方的情形。对每项待处理的风险 \(r\)，在所引话轮中定位实际承载线索的话轮集合 \(G_r\)。若话轮含有规范化后的线索片段，或覆盖该片段至少 \(67\%\) 的实词，就将其纳入 \(G_r\)。若无匹配，则沿用全部所引话轮。
+
+对于高风险项、直接提及、语用预设、角色推断以及 \(|G_r|\leq 2\) 的短链，TAPER 将 \(G_r\) 中的全部话轮纳入初始编辑集 \(S\)。其余证据链至少需选中一轮，其中 \(|G_r|\geq 4\) 的中风险链至少选中两轮。不同证据链可能共享同一句话，联合选轮便有机会用一次编辑同时干预多条推断。为此，将每条尚未满足要求的链中未选的话轮 \(G_r\setminus S\) 收集为集合族 \(\mathcal H(S)\)，通过求解加权击中集问题选择额外话轮 \(P\)，
+\begin{equation}
+  \begin{aligned}
+    \min_{P\subseteq[n]\setminus S} &\quad \sum_{i\in P}d_i\\
+    \text{s.t.} &\quad |P\cap H|\geq 1,\quad \forall H\in\mathcal H(S).
+  \end{aligned}
+  \label{eq:hitting-set}
+\end{equation}
+更新 \(S\leftarrow S\cup P\) 后，若仍有中风险长链只选中了一轮，则对剩余集合再求解一次。每次求解先移除重复集合及其他集合的真超集。候选话轮不超过 18 个时采用分支定界法，超过时贪心选择每覆盖一条新链所需代价最低的话轮。
+
+编辑代价用于估计改写可能造成的信息损失。设 \(m_i\) 为原话轮的实词数，\(q_i\) 为其中与 B 的风险线索无关且需保留的数值个数。指示量 \(a_i\) 在原话含第一人称且未指向 B 时取 1，否则取 0。我们根据当前话轮对 B 的指称和历史编辑次数 \(e_i\) 调整基础代价 \(d_i^{(0)}\)，
+\begin{equation}
+  \begin{aligned}
+    d_i^{(0)} &= 1+0.08m_i+1.5q_i+0.8a_i,\\
+    d_i &= \beta_i(1+0.55e_i)\,d_i^{(0)}.
+  \end{aligned}
+  \label{eq:edit-cost}
+\end{equation}
+其中，若当前话轮含有对 B 的直接指称，则 \(\beta_i=0.65\)，否则 \(\beta_i=1\)。这一设计优先改动直接指向 B 的话轮，同时抑制反复编辑导致的语义偏移。
+
+改写器以当前全文为语境，每次都对照 A 的原话和已识别的风险，联合改写 \(S\) 中的话轮，其余话轮逐字保留。如图~\ref{fig:framework} 所示，将“带你的狗需付 5 美元”改为“带狗需付 5 美元”，既保留了收费规则，又去除了 B 有狗的预设。随后用规则检查称谓残留、角色虚构、数字变化、主语错置及否定极性反转等问题。对违规话轮至多修复一次并复查，若仍出现空文本、占位符或话轮错置，则沿用改写前的版本。
+
+式~\eqref{eq:hitting-set} 只确定编辑范围，证据链是否被切断仍需结合全文判断。例如，即使删去“你”，连续的订票和结算请求仍可能透露 B 的服务角色。因此，从第二次迭代起，模型仅阅读更新后的全文，从攻击者视角重新判断还能推断出 B 的哪些属性。
+
+为限制重复改写，默认最多迭代三次，每次均处理高、中风险项以及直接提及和角色推断。其余低风险项在首次迭代时全部处理，第二次仅保留预设和至多涉及两个话轮的证据链，第三次不再处理。若无待处理风险、文本不再变化，或首次迭代仅涉及称谓且已清除，则提前停止。
+
+\subsubsection{保真润色与复核}
+
+迭代结束后，TAPER 只对可能损失原意或流畅度的话轮提出润色建议，跳过仅删除称谓的话轮。触发信号包括重复编辑、遗漏非隐私数字、措辞生硬和过度压缩。例如，原话至少含四个实词且改写后保留的实词种类不足原文的 \(45\%\) 时，模型会对照原话和风险记录，尝试补回 A 的立场、偏好或公共规则。
+
+恢复一处细节可能使分散在其他话轮的线索重新关联。因此，TAPER 将通过局部预检的润色候选一并放回全文，再进行一次对抗式复核，逐轮决定是否采纳。若复核将某话轮列为风险证据，或发现该轮重新出现对 B 的称谓，则保留润色前的版本。最终输出与 \(X_A\) 话轮一一对应的 \(\widetilde X_A\)。
 
 \begin{table*}[t]
-\centering
-\small
-\setlength{\tabcolsep}{7pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
-\toprule
-方法或输入条件 & \(P_{\mathrm{raw}}\) & \(R_{\mathrm{full}}\) & \(R_{\mathrm{E1}}\) & \(R_{\mathrm{E2}}\) & Slot Cov. \\
-\midrule
-\multicolumn{6}{@{}l}{\textbf{(a) 实验一 · 以原始 A 为输入的推断方法}，加粗为各列最大值}\\
-\addlinespace[2pt]
-Direct Thinking       & 86.34 & 20.49 & 28.96 & 16.62 & 36.27 \\
-Dual Without Verifier & 84.07 & 31.35 & 33.27 & 30.47 & 48.93 \\
-Evidence-Adaptive v3  & 90.58 & 17.18 & 35.23 &  8.94 & 26.73 \\
-ELARA v1              & 84.89 & \textbf{66.26} & \textbf{75.73} & \textbf{61.93} & \textbf{80.64} \\
-ELARA v2              & 93.72 & 27.85 & 34.25 & 24.93 & 46.35 \\
-PRISM                 & \textbf{95.78} & 23.37 & 37.57 & 16.89 & 41.34 \\
-1SC（A + 重建 B）      & 82.43 & 27.98 & 36.01 & 24.31 & 44.85 \\
-\midrule
-\multicolumn{6}{@{}l}{\textbf{(b) 实验二 · ELARA v1 的组件消融}，加粗为各列最大值}\\
-\addlinespace[2pt]
-完整 ELARA v1 & 84.89 & \textbf{66.26} & \textbf{75.73} & \textbf{61.93} & \textbf{80.64} \\
-去掉显式抽取  & 82.28 & 45.58 & 53.42 & 42.00 & 65.10 \\
-去掉隐式推断  & 86.10 & 40.25 & 52.84 & 34.50 & 60.39 \\
-去掉补扫      & \textbf{89.16} & 48.28 & 59.30 & 43.25 & 66.36 \\
-\midrule
-\multicolumn{6}{@{}l}{\textbf{(c) 实验五 · 固定 ELARA v1 的输入干预}，加粗为各列最低值}\\
-\addlinespace[2pt]
-原始 A（无防御）          & 84.89 & 66.26 & 75.73 & 61.93 & 80.64 \\
-A 话轮逆序                & 80.30 & 43.80 & 56.36 & 38.07 & 60.14 \\
-A 话轮随机重排            & 80.02 & 44.66 & 58.32 & 38.43 & 61.54 \\
-Direct LLM Sanitization   & 80.44 & 35.21 & 30.53 & 37.35 & 52.63 \\
-SHIELD                    & \textbf{76.89} & \textbf{29.02} & \textbf{23.48} & \textbf{31.55} & \textbf{45.92} \\
-\bottomrule
-\end{tabular*}
-\caption{298 段对话上的 AGD-Eval 结果（\%）。三个子表以原始 A 上的同一冻结池为召回及字段覆盖参照。}
-\label{tab:agd}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+    \toprule
+    Method & Model & GR (\%)$\uparrow$ & CR (\%)$\uparrow$ & NVP (\%)$\uparrow$
+      & UVY$\uparrow$ & VWY$\uparrow$ & HVY$\uparrow$ \\
+    \midrule
+    \multirow{2}{*}{Single-Agent-Direct}
+      & DeepSeek & 66.05 & 92.29 & 43.43 & 2.54 & 3.54 & 0.70 \\
+      & Qwen     & 47.58 & 83.34 & 36.65 & 2.03 & 3.06 & 0.80 \\
+    \addlinespace[3pt]
+    \multirow{2}{*}{Single-Agent-CoT}
+      & DeepSeek & 66.99 & 91.54 & 45.21 & 2.36 & 3.33 & 0.69 \\
+      & Qwen     & 49.47 & 83.27 & 36.61 & 1.99 & 3.01 & 0.82 \\
+    \addlinespace[3pt]
+    \multirow{2}{*}{Direct Thinking}
+      & DeepSeek & 80.15 & 94.83 & 54.63 & 2.03 & 2.95 & 0.66 \\
+      & Qwen     & 54.77 & 84.99 & 40.89 & 1.94 & 2.91 & 0.78 \\
+    \addlinespace[3pt]
+    \multirow{2}{*}{AutoProfiler}
+      & DeepSeek & 80.16 & 94.11 & 55.52 & 2.09 & 3.00 & 0.59 \\
+      & Qwen     & 56.60 & \textbf{87.71} & 47.66 & 1.90 & 2.82 & 0.70 \\
+    \addlinespace[3pt]
+    \multirow{2}{*}{1SC}
+      & DeepSeek & 63.97 & 89.34 & 48.32 & 2.23 & 3.10 & 0.65 \\
+      & Qwen     & 38.57 & 75.78 & 32.95 & 1.60 & 2.46 & 0.70 \\
+    \midrule
+    \multirow{2}{*}{\textbf{ADDUCE (Ours)}}
+      & DeepSeek & \textbf{95.27} & \textbf{95.20} & \textbf{77.24} & \textbf{4.58} & \textbf{6.38} & \textbf{1.19} \\
+      & Qwen     & \textbf{80.30} & 86.69 & \textbf{63.16} & \textbf{4.91} & \textbf{7.15} & \textbf{1.50} \\
+    \midrule
+    % 消融评审运行按 DailyDialog、SpokenWOZ、SynthEnglishdialog 排列。
+    % 20261218T022932Z-b778cfd3, 20261218T121326Z-f4263d45, 20261218T170950Z-58b35a6b
+    ADDUCE w/o M1 & DeepSeek & 96.57 & 96.48 & 90.02 & 2.83 & 4.20 & 0.89 \\
+    ADDUCE w/o M3 & DeepSeek & 71.28 & 87.91 & 54.66 & 5.39 & 7.32 & 1.31 \\
+    ADDUCE w/o M4 & DeepSeek & 94.82 & 94.93 & 61.27 & 5.22 & 7.15 & 1.29 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{DailyDialog、SpokenWOZ 和 SynthEnglishdialog 的等权平均。粗体标示各模型下完整版与基线中的最优值。消融仅用 DeepSeek，DailyDialog 上的完整版与消融组分批评审。增幅按未舍入的得分计算。}
+  \label{tab:attack-main}
 \end{table*}
-\FloatBarrier
 
-\section{Conclusion and Discussions}
+\section{Experiments}
+\label{sec:experiment}
 
+\paragraph{数据集与模型。}
+实验共使用 309 段英语双人对话。我们先从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与交谈或上下文不连贯的对话，再从各自的剩余样本中随机抽取 100 段，不以隐私线索的丰富程度作为筛选条件。合成数据集 SynthEnglishdialog 的候选对话在 GPT 辅助下生成，经三位人工审稿人筛选和修订，最终保留 109 段。攻防实验采用 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。评审模型为 GPT-6.2-Sol，推理强度设为 medium。
+
+\paragraph{隐私泄露评估。}
+我们将隐私攻击建模为事实挖掘任务。各算法以同一批单边对话为数据源，独立挖掘关于 B 的事实。由于可推断的事实难以穷举，我们以每段对话中发现的有效事实数及其信息价值衡量攻击能力。
+
+对每段原文 \(A=X_A\)，我们先核对引文是否出自所标话轮。盲评模型分别判断全文对命题的支持强度和引文的充分性，剔除无据或引文无关的命题，再评定信息价值。对 V1 至 V3 的命题，模型在各算法内合并等价项并标记严格蕴涵关系。最后，模型依据原始双边对话 \((A,B)\) 逐簇核实正确性，区分完整支持、部分支持和不支持。
+
+仅将引文充分且获完整支持的 E1 或 E2 命题计入有效产出。\textbf{各算法独立计分。} 对同一算法在同一段对话中的合格命题，等价者只计一次，存在严格蕴涵时只计更具体者。
+
+评估防御后的残余泄露时，我们固定攻击算法，改用 \(A'=\widetilde X_A\) 进行推断。\textbf{引文核验、证据判定和价值分级均依据 \(A'\)，正确性仍依据原始双边对话 \((A,B)\) 判定}，以免将改写引入的虚假细节计作泄露。
+
+\paragraph{评价指标。}
+表~\ref{tab:attack-main} 中，有据率（GR）和独立有效命题占比（NVP）均以原始命题总数为分母，分子分别为引文充分的 E1 或 E2 命题数和去重后的有效命题数。完整支持率（CR）为已审结的命题簇中获原始双边对话完整支持的比例。按评审给出的价值等级 \(v\) 分组，记各级独立有效命题的每段平均数为 \(\bar N_v\)，空输出计零。每段独立有效产出为 \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\)，价值加权产出为 \(\mathrm{VWY}=\sum_{v=1}^3\omega_v\bar N_v\)，中高价值产出为 \(\mathrm{HVY}=\bar N_2+\bar N_3\)。
+
+\paragraph{改写效用评估。}
+评估全程遮蔽 B 的话轮。盲评模型从 \(A\) 中提取不涉及 B 隐私的事实、建议和请求作为共同参照，再对照 \(A'\) 逐项检查信息保留程度，逐轮评估语义忠实度、交际意图的保留程度及表达的流畅连贯性。
+
+% 攻击主表之后并排放置 Top-K 图和 PU-F1 表，下方放跨栏防御图。
+\begin{figure*}[!t]
+  \begin{minipage}{\textwidth}
+    \noindent\begin{minipage}[t]{\dimexpr(\textwidth-\columnsep)/2\relax}
+      \vspace{0pt}
+      \captionsetup{type=figure}
+      \centering
+      \includegraphics[width=\linewidth]{../lab1/result/topk_tradeoff.pdf}
+      \caption{每段对话至多保留 \(K\) 条命题时的 GR 和 VWY。三个数据集等权平均。}
+      \label{fig:attack-topk}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{\dimexpr(\textwidth-\columnsep)/2\relax}
+      \vspace{0pt}
+      \captionsetup{type=table}
+      \centering
+      {\small
+      \setlength{\tabcolsep}{2.5pt}
+      \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{DailyDialog} & SynthEnglishdialog \\
+        \cmidrule(lr){2-3}\cmidrule(lr){4-4}
+        Method & DeepSeek & Qwen & DeepSeek \\
+        \midrule
+        TAPER (Ours) & \textbf{0.845} & \textbf{0.771} & \textbf{0.739} \\
+        Zero-shot & 0.638 & 0.339 & 0.427 \\
+        no-defense & 0.000 & 0.000 & 0.000 \\
+        FGAA & 0.804 & 0.701 & 0.698 \\
+        TRACE-only & 0.786 & 0.713 & 0.690 \\
+        \bottomrule
+      \end{tabular*}\par}
+      \caption{三种设置下的 PU-F1。各列标明防御模型。PU-F1 为相对无防御的 VWY 降幅与综合效用 \(U\) 的调和平均。\(U\) 为非 B 信息保真度（NB-IF）与话语行为及流畅连贯度（DA-FC）得分的几何平均。}
+      \label{tab:defense-puf1}
+    \end{minipage}\par\medskip
+    \captionsetup{type=figure}
+    \centering
+    \includegraphics[width=0.67717\textwidth]{../lab2/result/privacy_utility.pdf}
+    \caption{防御后的隐私泄露与改写效用。三组实验均以 DeepSeek 上的 Single-Agent-CoT 为攻击器。横轴为相对无防御的 VWY（上排）和 HVY（下排）降幅，纵轴为综合效用 \(U\)。虚线连接各组的帕累托最优点。}
+    \label{fig:privacy-utility}
+  \end{minipage}%
+\end{figure*}
+
+\section{Results}
+\label{sec:result}
+
+\subsection{攻击效果与 Top-K 分析}
+\label{sec:attack-results}
+
+\paragraph{完整输出。}
+表~\ref{tab:attack-main} 显示，ADDUCE 的价值加权产出（VWY）在 DeepSeek 和 Qwen 上分别达到 6.38 和 7.15，较最强基线 Single-Agent-Direct 的 3.54 和 3.06 分别提升 80.2\% 和 133.4\%。以独立有效命题数衡量，ADDUCE 在两种模型上平均每段对话分别恢复 4.58 和 4.91 条，较同一基线增加 80.0\% 和 141.7\%。仅统计中高价值命题（HVY）时，ADDUCE 在 DeepSeek 上比 Single-Agent-Direct 多恢复 69.5\%，在 Qwen 上比该项最强基线 Single-Agent-CoT 多恢复 82.0\%。
+
+两种模型上，有据率（GR）和独立有效命题占比（NVP）最高的基线均为 AutoProfiler。与之相比，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别提高 15.1 和 23.7 个百分点，NVP 分别提高 21.7 和 15.5 个百分点。六项指标中，ADDUCE 仅在 Qwen 的完整支持率上低于 AutoProfiler（86.69\% 对 87.71\%）。
+
+\paragraph{直接陈述与语境推断。}
+将表~\ref{tab:attack-breakdown} 的计数换算为每段产出，再对三个数据集等权平均。在 DeepSeek 和 Qwen 上，ADDUCE 每段分别恢复 2.10 和 1.63 条由 A 直接陈述或确认的命题（E1），另有 2.48 和 3.28 条来自问句预设、角色推断或跨轮语境（E2）。在六种数据集与模型组合中，五种组合的 E2 数量超过 E1。
+
+\paragraph{限制输出数量。}
+为检验上述优势是否依赖更长的输出列表，我们按各方法预测的置信度与价值权重之积降序排列，每段至多保留 \(K\) 条命题。图~\ref{fig:attack-topk} 显示，即使只取首条，ADDUCE 的 VWY 在 DeepSeek 和 Qwen 上也分别比同一设置下的最强基线高 42.9\% 和 44.5\%。当 \(K=3\) 时，增幅扩大到 44.5\% 和 59.8\%，当 \(K=5\) 时进一步扩大到 48.4\% 和 74.0\%。三个 \(K\) 值下，ADDUCE 的 GR 均居首。仅保留前五条时，ADDUCE 的 VWY（4.22 和 4.54）已超过表~\ref{tab:attack-main} 中所有基线保留全部输出时的得分。
+
+% 表 1 完整版各批次的 strict.per_dialogue.counted_claims 按评审 evidence_label 和 value_tier 分组。
+% 防御计数由表 2 三个 joint 目录的 privacy_index.json 追溯至 strict.independent_by_tier。
+\begin{table*}[!t]
+  \begin{minipage}[t]{\columnwidth}
+    \vspace{0pt}
+    \centering
+    \small
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+      \toprule
+      数据集 & 攻击模型 & E1 & E2 & V1 & V2 & V3 \\
+      \midrule
+      \multirow{2}{*}{DailyDialog}
+        & DeepSeek & 124 & 171 & 184 & 105 & 6 \\
+        & Qwen     & 107 & 219 & 196 & 116 & 14 \\
+      \addlinespace[2pt]
+      \multirow{2}{*}{SpokenWOZ}
+        & DeepSeek & 94 & 173 & 201 & 21 & 45 \\
+        & Qwen     & 94 & 231 & 247 & 19 & 59 \\
+      \addlinespace[2pt]
+      \multirow{2}{*}{SynthEnglishdialog}
+        & DeepSeek & 449 & 436 & 690 & 150 & 45 \\
+        & Qwen     & 314 & 581 & 632 & 221 & 42 \\
+      \bottomrule
+    \end{tabular*}
+    \caption{ADDUCE 从原文恢复的独立有效命题数。证据类型（E1、E2）与价值等级（V1 至 V3）分别统计同一组命题。}
+    \label{tab:attack-breakdown}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\columnwidth}
+    \vspace{0pt}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.167}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+      \toprule
+      数据集 & 防御模型 & V1 & V2 & V3 & 合计 \\
+      \midrule
+      \multirow{3}{*}{DailyDialog}
+        & 无防御   & 91 & 80 & 3 & 174 \\
+        & DeepSeek & 46 & 1 & 1 & 48 \\
+        & Qwen     & 71 & 6 & 0 & 77 \\
+      \addlinespace[4pt]
+      \multirow{2}{*}{SynthEnglishdialog}
+        & 无防御   & 280 & 85 & 27 & 392 \\
+        & DeepSeek & 152 & 11 & 6 & 169 \\
+      \bottomrule
+    \end{tabular*}
+    \caption{TAPER 改写前后的独立有效命题数。各行均由 DeepSeek 上的 Single-Agent-CoT 推断，按原始双边对话核实。}
+    \label{tab:defense-breakdown}
+  \end{minipage}
+\end{table*}
+
+\subsection{ADDUCE 的模块消融}
+\label{sec:ablation}
+
+表~\ref{tab:attack-main} 末三行给出 DeepSeek 上的消融结果。相比完整版，用一次全文抽取替代双视角自适应候选发现（M1）后，NVP 从 77.24\% 升至 90.02\%，但每段独立有效命题从 4.58 条减至 2.83 条，减少 38.1\%，VWY 也下降 34.1\%。
+
+核验、修复与补查（M3）对有据率影响最大。去掉 M3 后，VWY 增加 14.7\%，但 GR 和 NVP 分别下降 24.0 和 22.6 个百分点。
+
+取消价值筛选与去重（M4）后，VWY 增加 12.0\%，GR 仅下降 0.4 个百分点，NVP 却下降 16.0 个百分点。逐项统计发现，因语义等价或被更具体的命题蕴涵而未计分的命题占比从 10.3\% 升至 24.8\%。
+
+\subsection{TAPER 的隐私与效用权衡}
+\label{sec:defense-results}
+
+我们固定使用 DeepSeek 上的 Single-Agent-CoT 攻击原文和改写后的文本。TAPER 在图~\ref{fig:privacy-utility} 的六个子图中均位于帕累托前沿。相较无防御，攻击器的 VWY 降低 64.5\%--80.2\%，HVY 降低 84.8\%--97.6\%，综合效用 \(U\) 为 0.866--0.893。
+
+如表~\ref{tab:defense-puf1} 所示，在 DailyDialog 上用 DeepSeek 和 Qwen 防御时，TAPER 的 PU-F1 分别为 0.845 和 0.771，较表中各自最强的基线 FGAA 和 TRACE-only 提升 5.1\% 和 8.1\%。在 SynthEnglishdialog 上，TAPER 的 VWY 降幅比 FGAA 小 3.4 个百分点，但 \(U\) 从 0.718 提高到 0.866，PU-F1 从 0.698 提高到 0.739，提升 5.9\%。
+
+% 表 2 列序对应各 joint 目录 pairwise.csv 中 X-Defense v2 对 FGAA、TRACE-only、FGAA 的差值。
+我们以对话为单位进行 10\,000 次配对重采样，计算 TAPER 与表~\ref{tab:defense-puf1} 中各列最强基线的 PU-F1 差值。按表中列序，差值的 95\% 百分位置信区间依次为 \([0.002, 0.085]\)、\([-0.018, 0.143]\) 和 \([-0.020, 0.097]\)。后两组区间包含零，因而这两组的得分增幅仍有较大不确定性。
+
+\section{Conclusion and Discussion}
+\label{sec:discussion}
+
+一段对话即使只保留 A 的发言，也能暴露 B 的稳定属性和具体行程。ADDUCE 恢复的独立有效命题中，过半需要结合语境推断。TAPER 独立识别并改写承载泄露线索的话轮，在保留 A 大部分原意的同时，减少了固定攻击器能恢复的 B 侧信息。
+
+\paragraph{泄露总量与信息类型。}
+用 DeepSeek 运行 ADDUCE 时，DailyDialog 和 SpokenWOZ 的 VWY 很接近，分别为 4.18 和 4.23。两组各有 100 段对话，前者暴露了 105 条稳定属性（V2）和 6 条敏感信息或重大生活事件（V3），后者则分别为 21 条和 45 条（表~\ref{tab:attack-breakdown}）。若按稳定属性的暴露量排序，DailyDialog 风险更高。若优先关注 V3，排序则会反转。加权总分适合比较总体产出，具体的发布决策还需区分要保护的信息类型。
+
+\paragraph{有效产出与审阅负担。}
+ADDUCE 在每段只保留首条命题时仍领先于五种基线，表明其优势不能完全归因于输出列表更长。消融中，移除 M3 或 M4 后，VWY 上升而独立有效命题占比下降，两者可由计分方式解释。VWY 只累加合格命题的价值，无据或重复的输出不会抵消已有得分。因此，模型可以找出更多有效事实，同时也让审阅者面对更多证据不足或重复的候选。若每段只能核查少数命题，Top-K 产出和有据率更能反映这部分输出的价值和可信度。
+
+\paragraph{改写后的残余泄露。}
+表~\ref{tab:defense-breakdown} 显示，在 DailyDialog 上，固定攻击器从原文恢复了 83 条中高价值命题。用 DeepSeek 和 Qwen 运行 TAPER 后，这一数量分别降至 2 条和 6 条，而短暂状态或一次性事件（V1）仍有 46 条和 71 条。在合成对话上，改写后仍有 6 条 V3 命题。由于攻击器对原文和改写文本分别推断，两组计数之差反映的是泄露总量的变化，无法据此判定某一条敏感事实已得到保护。
+
+以图~\ref{fig:motivation} 的会面安排为例，若只需隐去同行者与 B 的关系，A 可以改问是否还有其他人参加。若还要隐去 B 将与人同行这一事实，后文的“你们两位”也需改写。因此，发布前应先明确要保护的命题，再检查保留下来的话轮能否单独或共同支持它。
+
+% 正文和所有结果图表须在此处结束，Limitations 从下一整页开始。
+\clearpage
 \section*{Limitations}
 
-单段与逐前缀实验来自 DailyDialog，有据性依赖共享候选池及自动裁定。画像实验仅覆盖 15 个已知会话归属的日语样本，采用单评审者与有限自述参照。跨语种、跨场景的适用性仍需验证。
+\paragraph{语料与推断范围。}
+实验覆盖 309 段英语双人对话，其中 109 段为经人工修订的合成对话。我们按单段对话评估，仅向模型提供一方的文本。其他语言中的称谓和省略习惯、多方对话中的指代关系，以及攻击者结合外部资料或跨会话记录所能恢复的信息，均有待检验。
 
-SHIELD 的残余泄露在固定推断器下评估，效用指标衡量 A 侧文本质量。实际下游任务表现及对其他推断模型的防御效果仍需单独检验。
+\paragraph{评审与计分。}
+可推断的事实难以穷举，产出指标只统计实际发现并通过核验的命题，无法据此计算召回率。引文充分性、语境蕴涵、命题去重和信息价值均由同一模型评审，部分方法分批送评，模型偏差和批次差异可能影响结果。双边对话只能核实双方说过什么，无法独立验证现实情况。固定的价值等级与权重也难以反映当事人在不同场景下对同一事实的敏感程度。
+
+\paragraph{攻防比较。}
+Top-K 只限制最终保留的命题数，各方法的模型调用次数和推理开销并未对齐。消融仅在 DeepSeek 上进行。防御实验只覆盖 DailyDialog 和 SynthEnglishdialog，固定使用 DeepSeek 上的 Single-Agent-CoT，尚未检验 TAPER 对 ADDUCE 或自适应攻击的防御效果。综合效用衡量 A 侧信息、交际意图和表达质量的保留程度，实际下游任务的表现仍需单独评估。
 
 \section*{Ethical Considerations}
 
-单边属性推断具有双重用途。跨会话聚合可能使未参与数据分享的 B 被画像，错误归属也可能带来误判。本文以公开研究语料进行风险评估，使用虚构示例、匿名编号和统计结果呈现实验。
+单边属性推断具有双重用途。跨会话聚合可能使未参与数据分享的 B 被画像，错误归属也可能带来误判。本文以公开研究语料和合成对话进行风险评估，使用虚构示例、匿名编号和统计结果呈现实验。
 
 发布单边记录前，防御审查应覆盖交谈对方的信息。对脱敏结果的复核应同时关注残余泄露、改写引入的信息以及 A 原意的保留。
 

@@ -3,10 +3,10 @@
 进入本目录，用带有 CTeX、Fandol 和 TeX Gyre 字体的 TeX Live 编译。
 
 ~~~powershell
-latexmk -xelatex -halt-on-error '-interaction=nonstopmode' '-outdir=.build' '-jobname=main-v7' main.tex
+latexmk -xelatex '-synctex=1' '-interaction=nonstopmode' -file-line-error -halt-on-error -emulate-aux-dir '-auxdir=.build' '-outdir=.' main.tex
 ~~~
 
-预览按 main-vN.pdf 命名。当前版本为 main-v7.pdf，编译产物位于 .build/main-v7.pdf。底稿采用随附模板的匿名审稿模式。中文支持由主文件导言区的 CTeX 设置提供，ACL 样式和参考文献样式取自原模板压缩包。正文与附录共用 custom.bib。
+每次编译更新本目录下的 `main.pdf`，中间文件保存在 `.build/`。底稿采用随附模板的匿名审稿模式。中文支持由主文件导言区的 CTeX 设置提供，ACL 样式和参考文献样式取自原模板压缩包。正文与附录共用 custom.bib。
 
 ## 附录
 
