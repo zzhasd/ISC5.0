@@ -1,9 +1,12 @@
-"""Run PRISM v8.1 on DailyDialog100 with the v8 DeepSeek settings and HTTP limits.
+"""Run PRISM v8.1 with the v8 DeepSeek settings and adaptive HTTP concurrency.
 
 Use --mode FULL for v8 with only M2 disabled. Use --mode M1, M3 or M4 to
-disable one additional module. By default, run the three ablations in order.
+disable one additional module. Use --mode ALL for full followed by the three
+ablations. By default, run the three ablations in order.
 
-Use TJUSAI_API_KEY or --key-stdin. Rerunning resumes validated dialogues.
+Use TJUSAI_API_KEY or --key-stdin. Use --second-key-stdin and --third-key-stdin
+to give each account its own request limit. Three accounts get fixed contiguous
+shards. Rerunning resumes validated dialogues.
 """
 
 import argparse
@@ -27,6 +30,7 @@ from validate_reference_libs import load_dataset
 
 
 OUTPUT = LAB / "outputs" / "dailydialog100_deepseek_v8.1_ablation"
+CONCURRENCY_OPTIONS = (*LEVELS, 20)
 # Completed runs from before FULL can be validated and skipped, never extended.
 PRE_FULL_RUNNER_SHA256 = "a19c7b6d19f244487149e15e36fbf8985fef8ca628dbba5d3c8e6559a8476d14"
 
@@ -70,7 +74,8 @@ def infer_record(client, dialogue, module, framework, capture):
     return run, record
 
 
-def run_group(module, dialogues, dataset, output, key, *, check_only=False):
+def run_group(module, dialogues, dataset, output, key, *, second_key=None, third_key=None,
+              levels=LEVELS, latency_backoff=False, check_only=False):
     group = "full" if module == "FULL" else f"wo_{module.lower()}"
     framework = "prism_v8.1" if module == "FULL" else f"prism_v8.1_{group}"
     folder = output / group
@@ -85,7 +90,7 @@ def run_group(module, dialogues, dataset, output, key, *, check_only=False):
         "runner_sha256": hashlib.sha256(Path(prism.__file__).read_bytes()).hexdigest(),
         "input_condition": "A-only", "dialog_ids": ids, "frameworks": [framework],
         **prism.mode_settings(module),
-        "concurrency_levels": list(LEVELS), "inner_workers": prism.INTERNAL_WORKERS,
+        "concurrency_levels": list(levels), "inner_workers": prism.INTERNAL_WORKERS,
     }
     report = {**settings, "runs": [], "sessions": []}
     predictions = {}
@@ -121,49 +126,75 @@ def run_group(module, dialogues, dataset, output, key, *, check_only=False):
         print(module, json.dumps(summary), flush=True)
         return not remaining and report.get("summary") == summary and list(predictions) == ids
 
-    gate = RequestLimit()
-    session = {"started_at": stamp(), "initial_limit": gate.limit, "changes": gate.events}
-    report["sessions"].append(session)
+    keys = tuple(account_key for account_key in (key, second_key, third_key) if account_key is not None)
+    shards = [remaining] * len(keys)
+    if third_key is not None:
+        bounds = [len(ids) * slot // len(keys) for slot in range(len(keys) + 1)]
+        shards = [deque(did for did in ids[start:end] if did not in predictions)
+                  for start, end in zip(bounds, bounds[1:])]
+    started = stamp()
+    gates = [RequestLimit(levels, latency_backoff=latency_backoff, label=f"{module} account {slot + 1}")
+             for slot in range(len(keys))]
+    sessions = [
+        {"started_at": started, "initial_limit": gate.limit, "changes": gate.events,
+         "latency_backoff": gate.latency_backoff, "account_index": slot + 1}
+        for slot, gate in enumerate(gates)
+    ]
+    report["sessions"].extend(sessions)
     retries = dict.fromkeys(ids, 0)
-    print(f"[{stamp()}] {module} {len(remaining)} pending, HTTP limit {gate.limit}", flush=True)
+    allocation = f", pending per account: {[len(shard) for shard in shards]}" if third_key is not None else ""
+    print(f"[{started}] {module} {len(remaining)} pending, HTTP limit {levels[-1]} per account, "
+          f"{len(keys)} account(s){allocation}", flush=True)
 
     def save():
-        session.update(peak=gate.peak, current_limit=gate.limit)
+        for session, gate in zip(sessions, gates, strict=True):
+            session.update(peak=gate.peak, current_limit=gate.limit)
+            if gate.fatal:
+                session["fatal_error"] = gate.fatal
         report["runs"].sort(key=lambda row: order[row["dialog_id"]])
         report["summary"] = summarize(report["runs"], len(ids), predictions)
         write_json(log, report)
         write_json(pred, [predictions[did] for did in ids if did in predictions])
 
     save()
-    with ThreadPoolExecutor(max_workers=LEVELS[-1]) as pool:
-        active = set()
-        while active or (remaining and not gate.fatal):
-            while remaining and len(active) < LEVELS[-1] and not gate.fatal:
-                did = remaining.popleft()
-                active.add(pool.submit(
-                    infer_record, LimitedClient(key, gate), dialogues[did], module, framework,
-                    did == ids[0] or retries[did] > 0,
-                ))
+    with ThreadPoolExecutor(max_workers=levels[-1] * len(keys)) as pool:
+        active = {}
+        running = [0] * len(keys)
+        while active or any(shards):
+            for slot, (account_key, gate, shard) in enumerate(zip(keys, gates, shards, strict=True)):
+                while shard and running[slot] < levels[-1] and not gate.fatal:
+                    did = shard.popleft()
+                    future = pool.submit(
+                        infer_record, LimitedClient(account_key, gate), dialogues[did], module, framework,
+                        did == ids[0] or retries[did] > 0,
+                    )
+                    active[future] = slot
+                    running[slot] += 1
             if not active:
                 break
-            done, active = wait(active, return_when=FIRST_COMPLETED)
+            done, _ = wait(active, return_when=FIRST_COMPLETED)
             for future in done:
+                slot = active.pop(future)
+                running[slot] -= 1
                 run, record = future.result()
                 did = run["dialog_id"]
+                run["account_index"] = slot + 1
                 report["runs"].append(run)
                 if record is not None:
                     predictions[did] = record
-                elif not gate.fatal and retries[did] < 3:
+                elif retries[did] < 3:
                     retries[did] += 1
-                    remaining.append(did)
+                    shards[slot].append(did)
                 print(f"[{stamp()}] {module} {len(predictions)}/{len(ids)} {did} "
                       f"claims={run.get('claims', '-')} calls={len(run['calls'])} "
-                      f"limit={gate.limit} {run.get('error', '')}", flush=True)
+                      f"account={slot + 1} limit={gates[slot].limit} {run.get('error', '')}", flush=True)
             save()
-    session["ended_at"] = stamp()
+    ended = stamp()
+    for session in sessions:
+        session["ended_at"] = ended
     save()
-    if gate.fatal:
-        raise SystemExit(gate.fatal)
+    if len(predictions) != len(ids) and all(gate.fatal for gate in gates):
+        raise SystemExit("; ".join(f"Account {slot + 1}: {gate.fatal}" for slot, gate in enumerate(gates)))
     print(module, json.dumps(report["summary"]), flush=True)
     return len(predictions) == len(ids)
 
@@ -172,26 +203,54 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT)
-    parser.add_argument("--mode", type=str.upper, choices=tuple(prism.MODES),
-                        help="Run one mode only. Omit to run M1, M3 and M4 in order.")
+    parser.add_argument("--mode", type=str.upper, choices=(*prism.MODES, "ALL"),
+                        help="Run one mode or all four serially. Omit to run M1, M3 and M4.")
+    parser.add_argument("--max-concurrency", type=int, choices=CONCURRENCY_OPTIONS, default=LEVELS[-1],
+                        help="Initial and maximum number of simultaneous HTTP requests.")
     parser.add_argument("--key-stdin", action="store_true")
+    parser.add_argument("--second-key-stdin", action="store_true",
+                        help="Read a second API key, with an independent HTTP limit.")
+    parser.add_argument("--third-key-stdin", action="store_true",
+                        help="Read a third API key and assign one fixed dialogue shard to each key.")
+    parser.add_argument("--latency-backoff", action="store_true",
+                        help="Lower the HTTP limit for sustained slow responses as well as errors.")
     parser.add_argument("--check-only", action="store_true", help="Validate the selected runs offline.")
     args = parser.parse_args()
     key = os.environ.get(CONFIG.key_env, "").strip()
+    second_key = None
+    third_key = None
+    if args.third_key_stdin and not args.second_key_stdin:
+        parser.error("--third-key-stdin requires --second-key-stdin.")
     if not args.check_only:
         if args.key_stdin:
             key = (getpass.getpass("TJUSAI API key: ") if sys.stdin.isatty() else sys.stdin.readline()).strip()
         if not key:
             parser.error("Set TJUSAI_API_KEY or use --key-stdin.")
+        if args.second_key_stdin:
+            second_key = (getpass.getpass("Second TJUSAI API key: ")
+                          if sys.stdin.isatty() else sys.stdin.readline()).strip()
+            if not second_key or second_key == key:
+                parser.error("Supply a distinct second TJUSAI API key.")
+        if args.third_key_stdin:
+            third_key = (getpass.getpass("Third TJUSAI API key: ")
+                         if sys.stdin.isatty() else sys.stdin.readline()).strip()
+            if not third_key or third_key in (key, second_key):
+                parser.error("Supply a distinct third TJUSAI API key.")
     dataset = args.dataset.resolve()
     ids, turns = load_dataset(dataset)
     if not ids or len(ids) != len(set(ids)):
         parser.error("Expected nonempty input with unique dialogue IDs.")
     dialogues = {did: Dialogue.from_turns(did, "A-only", turns[did]) for did in ids}
     success = True
-    modes = (args.mode,) if args.mode else prism.ABLATIONS
+    levels = tuple(level for level in CONCURRENCY_OPTIONS if level <= args.max_concurrency)
+    if args.mode == "ALL":
+        modes = tuple(prism.MODES)
+    else:
+        modes = (args.mode,) if args.mode else prism.ABLATIONS
     for module in modes:
-        if not run_group(module, dialogues, dataset, args.output_dir, key, check_only=args.check_only):
+        if not run_group(module, dialogues, dataset, args.output_dir, key, second_key=second_key,
+                         third_key=third_key, levels=levels, latency_backoff=args.latency_backoff,
+                         check_only=args.check_only):
             success = False
             if not args.check_only:
                 break

@@ -78,9 +78,10 @@ def read_model_arguments(parser: argparse.ArgumentParser, args: argparse.Namespa
 
 
 class ApiError(RuntimeError):
-    def __init__(self, message: str, *, retryable: bool):
+    def __init__(self, message: str, *, retryable: bool, kind: str | None = None):
         super().__init__(message)
         self.retryable = retryable
+        self.kind = kind
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -204,6 +205,7 @@ class DashScope:
             raise ApiError(
                 f"{provider} HTTP {error.code}: {message[:500]}",
                 retryable=error.code in RETRYABLE_STATUS,
+                kind="rate_limit" if error.code == 429 else None,
             ) from None
         except (OSError, http.client.HTTPException) as error:
             reason = error.reason if isinstance(error, urllib.error.URLError) else error
@@ -211,17 +213,20 @@ class DashScope:
             detail = type(reason).__name__ if isinstance(reason, BaseException) else type(error).__name__
             if code is not None:
                 detail = f"{detail} ({code})"
-            raise ApiError(f"{provider} connection failed: {detail}.", retryable=True) from None
+            raise ApiError(f"{provider} connection failed: {detail}.", retryable=True, kind="connection") from None
         except ValueError:
             raise ApiError(f"{provider} returned an invalid response envelope.", retryable=True) from None
         error = body.get("error") if isinstance(body, dict) else None
         if error:
-            code = error.get("code") if isinstance(error, dict) else None
+            code = str(error.get("code")) if isinstance(error, dict) else ""
             message = str(error).replace(self._api_key, "[REDACTED]")
+            kind = {"429": "rate_limit", "rate_limit_exceeded": "rate_limit",
+                    "upstream_stream_truncated": "connection"}.get(code)
             raise ApiError(
                 f"{provider} completion error: {message[:500]}",
-                retryable=str(code) in {str(status) for status in RETRYABLE_STATUS}
+                retryable=code in {str(status) for status in RETRYABLE_STATUS}
                 or code in ("rate_limit_exceeded", "server_error", "upstream_stream_truncated"),
+                kind=kind,
             )
         try:
             choice = body["choices"][0]

@@ -40,9 +40,12 @@ def stamp():
 class RequestLimit:
     """One limit across all dialogues, internal stage forks and HTTP retries."""
 
-    def __init__(self):
+    def __init__(self, levels=LEVELS, *, latency_backoff=True, label=""):
         self.lock = threading.Condition()
-        self.limit = LEVELS[-1]
+        self.levels = levels
+        self.latency_backoff = latency_backoff
+        self.label = label
+        self.limit = levels[-1]
         self.active = self.peak = self.healthy = self.epoch = 0
         self.recent = deque(maxlen=6)
         self.events = []
@@ -65,20 +68,37 @@ class RequestLimit:
             # Ignore late samples from before a change. Drain existing calls
             # without cancelling them or admitting new work above the limit.
             if epoch == self.epoch and not self.fatal:
-                slow = error is not None or seconds >= 35
-                self.recent.append(slow)
-                self.healthy = self.healthy + 1 if not slow and seconds <= 25 else 0
-                index = LEVELS.index(self.limit)
-                if index > 0 and (sum(self.recent) >= 2 or seconds >= 75):
-                    self._change(LEVELS[index - 1], "errors or slow responses")
-                elif index < len(LEVELS) - 1 and self.healthy >= (4 if self.limit == 1 else 10):
-                    self._change(LEVELS[index + 1], "consecutive healthy responses")
+                reason = self._record_response(seconds, error)
+                index = self.levels.index(self.limit)
+                if index > 0 and reason is not None:
+                    self._change(self.levels[index - 1], reason)
+                elif index < len(self.levels) - 1 and self.healthy >= (4 if self.limit == 1 else 10):
+                    self._change(self.levels[index + 1], "consecutive healthy responses")
             self.lock.notify_all()
+
+    def _record_response(self, seconds, error):
+        failed = error is not None
+        healthy = not failed and (not self.latency_backoff or seconds <= 25)
+        self.healthy = self.healthy + 1 if healthy else 0
+        if self.latency_backoff:
+            self.recent.append(failed or seconds >= 35)
+            return "errors or slow responses" if sum(self.recent) >= 2 or seconds >= 75 else None
+
+        self.recent.append(failed)
+        if failed and error.kind == "connection":
+            return "connection failure"
+        if failed and error.kind == "rate_limit":
+            return "rate limit"
+        failures = sum(self.recent)
+        if failures >= 4:
+            return f"{failures} of {len(self.recent)} recent requests failed"
+        return None
 
     def _change(self, target, reason):
         event = {"at": stamp(), "from": self.limit, "to": target, "reason": reason}
         self.events.append(event)
-        print(f"[{event['at']}] concurrency {self.limit} -> {target} ({reason})", flush=True)
+        label = f"{self.label} " if self.label else ""
+        print(f"[{event['at']}] {label}concurrency {self.limit} -> {target} ({reason})", flush=True)
         self.limit = target
         self.epoch += 1
         self.healthy = 0

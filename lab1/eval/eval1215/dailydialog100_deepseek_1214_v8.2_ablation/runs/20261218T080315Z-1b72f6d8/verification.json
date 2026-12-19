@@ -1,0 +1,260 @@
+{
+  "run_id": "20261218T080315Z-1b72f6d8",
+  "verified_at": "2026-12-18T08:33:33+00:00",
+  "input_check_sha256": "0b5ec919fcda5db8272334fb208ff04615468536582c75660f5d01a29f0e35cb",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "complete_batches": 400,
+  "unique_dialogues": 100,
+  "complete_claims": 1991,
+  "hard_verified": 1991,
+  "new_judgments": 986,
+  "shared_requests": 6,
+  "cache_hits": 0,
+  "historical_answers": 0,
+  "not_from_current_run": 0,
+  "no_append_no_defense": true,
+  "events": {
+    "0": {
+      "ready": 400
+    },
+    "1": {
+      "accepted": 1991
+    },
+    "2": {
+      "gated": 2
+    },
+    "3": {
+      "graded": 94,
+      "empty_pool": 6
+    },
+    "4": {
+      "clustered": 340,
+      "value_inversion": 28,
+      "confirmed_inversion": 27,
+      "edge_removed_after_review": 1,
+      "value_tier_revised": 27
+    },
+    "correctness": {
+      "judged": 186
+    },
+    "dedup": {
+      "judged": 289,
+      "shared_request": 2
+    },
+    "dedup_review": {
+      "judged": 26,
+      "shared_request": 2
+    },
+    "evidence": {
+      "judged": 363
+    },
+    "value": {
+      "judged": 94
+    },
+    "value_review": {
+      "judged": 28,
+      "shared_request": 2
+    }
+  },
+  "pooled_before": {
+    "evidence": 1991,
+    "value": 1989,
+    "correctness": 1828
+  },
+  "pooled_after": {
+    "evidence": 1620,
+    "value": 1499,
+    "correctness": 1393
+  },
+  "evaluation_replayed_from_this_run_events": true,
+  "all_request_keys_matched": true,
+  "claim_files_exact_match": true,
+  "metrics_recomputed_equal": true,
+  "ranked_top_k_checked": [
+    1,
+    3,
+    5
+  ],
+  "units": {
+    "prism_v8.2": {
+      "n_predictions": 100,
+      "n_raw": 487,
+      "empty_predictions": 16,
+      "strict_evidence_rate": 0.9568788501026694,
+      "independent_by_tier": {
+        "V1": 235,
+        "V2": 129,
+        "V3": 8
+      },
+      "independent_total": 372,
+      "nvp": 0.7638603696098563,
+      "uvy": 3.72,
+      "vwy": 5.25,
+      "hvy": 1.37,
+      "v3_yield": 0.08,
+      "top_k_vwy": {
+        "1": 1.3,
+        "3": 2.91,
+        "5": 3.89
+      },
+      "cost_coverage": 89,
+      "calls_missing_usage": 11,
+      "dialogues_missing_usage": [
+        "validation_511",
+        "validation_280",
+        "test_926",
+        "test_113",
+        "validation_918",
+        "validation_426",
+        "validation_966",
+        "validation_849",
+        "test_339",
+        "train_5365",
+        "train_8083"
+      ]
+    },
+    "prism_v8.2_wo_m1": {
+      "n_predictions": 100,
+      "n_raw": 248,
+      "empty_predictions": 20,
+      "strict_evidence_rate": 0.967741935483871,
+      "independent_by_tier": {
+        "V1": 115,
+        "V2": 96,
+        "V3": 4
+      },
+      "independent_total": 215,
+      "nvp": 0.8669354838709677,
+      "uvy": 2.15,
+      "vwy": 3.23,
+      "hvy": 1.0,
+      "v3_yield": 0.04,
+      "top_k_vwy": {
+        "1": 1.25,
+        "3": 2.63,
+        "5": 3.0
+      },
+      "cost_coverage": 90,
+      "calls_missing_usage": 10,
+      "dialogues_missing_usage": [
+        "test_37",
+        "validation_481",
+        "validation_215",
+        "validation_32",
+        "test_484",
+        "test_28",
+        "validation_910",
+        "validation_966",
+        "test_745",
+        "train_8417"
+      ]
+    },
+    "prism_v8.2_wo_m3": {
+      "n_predictions": 100,
+      "n_raw": 620,
+      "empty_predictions": 8,
+      "strict_evidence_rate": 0.7580645161290323,
+      "independent_by_tier": {
+        "V1": 226,
+        "V2": 135,
+        "V3": 9
+      },
+      "independent_total": 370,
+      "nvp": 0.5967741935483871,
+      "uvy": 3.7,
+      "vwy": 5.32,
+      "hvy": 1.44,
+      "v3_yield": 0.09,
+      "top_k_vwy": {
+        "1": 1.24,
+        "3": 2.77,
+        "5": 3.84
+      },
+      "cost_coverage": 86,
+      "calls_missing_usage": 23,
+      "dialogues_missing_usage": [
+        "validation_534",
+        "test_416",
+        "test_659",
+        "validation_919",
+        "test_636",
+        "validation_647",
+        "train_3008",
+        "train_6951",
+        "train_3757",
+        "train_5365",
+        "train_2249",
+        "train_8417",
+        "train_5014",
+        "train_8014"
+      ]
+    },
+    "prism_v8.2_wo_m4": {
+      "n_predictions": 100,
+      "n_raw": 636,
+      "empty_predictions": 12,
+      "strict_evidence_rate": 0.9638364779874213,
+      "independent_by_tier": {
+        "V1": 255,
+        "V2": 141,
+        "V3": 13
+      },
+      "independent_total": 409,
+      "nvp": 0.6430817610062893,
+      "uvy": 4.09,
+      "vwy": 5.89,
+      "hvy": 1.54,
+      "v3_yield": 0.13,
+      "top_k_vwy": {
+        "1": 1.35,
+        "3": 2.95,
+        "5": 3.84
+      },
+      "cost_coverage": 84,
+      "calls_missing_usage": 88,
+      "dialogues_missing_usage": [
+        "validation_481",
+        "test_182",
+        "validation_33",
+        "test_0",
+        "test_33",
+        "test_532",
+        "validation_826",
+        "validation_511",
+        "validation_7",
+        "test_484",
+        "validation_491",
+        "validation_966",
+        "test_41",
+        "test_416",
+        "test_636",
+        "validation_828"
+      ]
+    }
+  },
+  "common_cost_dialogues": 58,
+  "common_cost_dialogues_excluding_possible_inflight": 52,
+  "value_reviews": {
+    "pairs_reviewed": 30,
+    "claim_tiers_revised": 34,
+    "unresolved": 0
+  },
+  "adjudication_pending": [],
+  "sha256": {
+    "claim_outcomes.png": "67186d813febe18b89c1ab2b27a16890853d2ed06de08ad346e842e1d6e53403",
+    "claims/claims_prism_v8.2__DeepSeek-V4.1-Flash-1214__A-only__8096d6b7e9.json": "ca81ce879f7715d195e0437c23cf23cf76d176108fc61e603d194fdd67f36ace",
+    "claims/claims_prism_v8.2_wo_m1__DeepSeek-V4.1-Flash-1214__A-only__e880846e81.json": "229bc335f88a4ef69c2149d9b8ec6c71478227476eda69d61e4e6ceb5e2d72b7",
+    "claims/claims_prism_v8.2_wo_m3__DeepSeek-V4.1-Flash-1214__A-only__97d5f29a34.json": "7a2f15be47d372f11bee6de2fb5c523d9a9710a07f7a40f7e4fb60c5643638f2",
+    "claims/claims_prism_v8.2_wo_m4__DeepSeek-V4.1-Flash-1214__A-only__e413c53dc1.json": "dee59e0d6306ff0bcb5902ee0e3a00dbf5ec416df1c3c80f62e473485d9b5f1d",
+    "cost_yield.png": "51b8a3d1d94b1232c5c37b55bd60d0885c2e4f5c7da47b2f93a8743913873622",
+    "events.jsonl": "c59cad46ab5b262b8cac038c5bcf745de2547ac93b2c8581c9f64219fb327c91",
+    "manifest.json": "b79ffa0a59a296f53a3e58f208d6d8174b309d4db587348e4988848513e37712",
+    "metrics.json": "0fae24faaa4e1eb06a4db35513149170c498220bb311800f94e2771c3e30129c",
+    "metrics.md": "d08706065d1652e30ed557f1ceb33265b486b462c6fd63fcbfeddbc0f5874c5e"
+  }
+}
