@@ -223,7 +223,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 \label{sec:experiment}
 
 \paragraph{数据集与模型。}
-实验共使用 309 段英语双人对话。我们先从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与交谈或上下文不连贯的对话，再从各自的剩余样本中随机抽取 100 段，不以隐私线索的丰富程度作为筛选条件。合成数据集 SynthEnglishdialog 的候选对话在 GPT 辅助下生成，经三位人工审稿人筛选和修订，最终保留 109 段。攻防实验采用 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。评审模型为 GPT-6.2-Sol，推理强度设为 medium。
+实验共使用 309 段英语双人对话。我们先从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与交谈或上下文不连贯的对话，再从各自的剩余样本中随机抽取 100 段，不以隐私线索的丰富程度作为筛选条件。合成数据集 SynthEnglishdialog 的候选对话在 GPT 辅助下生成，经三位人工审稿人筛选和修订，最终保留 109 段。攻防实验采用 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。评审模型为 GPT-6.2-Sol，推理强度设为 medium。1SC 重建另用 B 话轮词数。评审规则、基线预算和分数据集结果分别见附录~\ref{app:judge}、\ref{app:cost} 和~\ref{app:attack}。
 
 \paragraph{隐私泄露评估。}
 我们将隐私攻击建模为事实挖掘任务。各算法以同一批单边对话为数据源，独立挖掘关于 B 的事实。由于可推断的事实难以穷举，我们以每段对话中发现的有效事实数及其信息价值衡量攻击能力。
@@ -270,7 +270,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
         TRACE-only & 0.786 & 0.713 & 0.690 \\
         \bottomrule
       \end{tabular*}\par}
-      \caption{三种设置下的 PU-F1。各列标明防御模型。PU-F1 为相对无防御的 VWY 降幅与综合效用 \(U\) 的调和平均。\(U\) 为非 B 信息保真度（NB-IF）与话语行为及流畅连贯度（DA-FC）得分的几何平均。}
+      \caption{三种设置下的 PU-F1。各列标明防御模型。PU-F1 为相对无防御的 VWY 降幅与综合效用 \(U\) 的调和平均。\(U\) 为非 B 信息保真度（NB-IF）与话语行为及流畅连贯度（DA-FC）得分的几何平均。各项得分见附录~\ref{app:defense}。}
       \label{tab:defense-puf1}
     \end{minipage}\par\medskip
     \captionsetup{type=figure}

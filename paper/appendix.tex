@@ -1,3 +1,534 @@
 % !TeX root = main.tex
+% Numerical tables and English prompt blocks: python -B build_appendix.py
+% Inherit the ACL two-column layout, including in all verbatim blocks.
 
-% \section*{Appendix Overview}
+\clearpage
+\begingroup
+\raggedbottom
+\setmonofont{InconsolataN-Regular.otf}[BoldFont=InconsolataN-Bold.otf,Ligatures=NoCommon]
+\setlength{\parindent}{2em}
+\setlength{\tabcolsep}{3pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\dbltopfraction}{.90}
+\renewcommand{\textfraction}{.08}
+\newcommand{\applink}[1]{附录~\ref{app:#1}}
+\newcommand{\appcaption}[2]{\caption{#2}\label{tab:app-#1}}
+\newcommand{\appline}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\makeatletter
+\let\appinput\@@input
+% Break between related blocks only if the first column is still active.
+\newcommand{\appnextcolumn}{\par\if@firstcolumn\newpage\fi}
+\makeatother
+\newcommand{\appnumbers}[1][1]{%
+  \centering\fontsize{10pt}{12pt}\selectfont\renewcommand{\arraystretch}{#1}}
+\newcommand{\apptable}[3]{%
+  \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}
+  \toprule #2\\\midrule\appinput supplement/#3.tex \bottomrule
+  \end{tabular*}\par}
+\newcommand{\appmetrics}{GR (\%) & CR (\%) & NVP (\%) & UVY & VWY & HVY}
+\newcommand{\promptname}[1]{%
+  \par\addvspace{5pt}%
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<66pt\relax\newpage\fi
+  \noindent{\sffamily\bfseries\fontsize{9pt}{10.5pt}\selectfont #1}\par\nobreak
+  \vspace{1pt}\hrule height .35pt\nobreak}
+% A hanging indent distinguishes wrapped pseudocode from the next instruction.
+\newlength{\appwrapindent}
+\DefineVerbatimEnvironment{PromptText}{Verbatim}{
+  fontsize=\fontsize{8.15pt}{9.05pt}\selectfont,
+  listparameters={\setlength{\topsep}{3pt}\setlength{\partopsep}{0pt}},
+  breaklines,breakafter={,/},breakautoindent=true,breakindent=\appwrapindent,
+  breaksymbolleft={},breakaftersymbolpre={},xleftmargin=0pt}
+\newcommand{\prompts}[1]{\input{supplement/prompt-#1}}
+
+\section*{附录导读}
+\noindent
+第~\ref{sec:experiment} 节的评审规则与效用计算见\applink{judge}，防御结果及配对区间见\applink{defense}，基线实现和调用成本见\applink{cost}。
+\applink{attack} 展开表~\ref{tab:attack-main} 和图~\ref{fig:attack-topk}，\applink{data} 给出语料构成与案例，\applink{algorithm} 补充图~\ref{fig:framework} 的算法细节。
+英文原始指令按评审、基线、ADDUCE 和 TAPER 分列于附录~\ref{app:judge-prompts}--\ref{app:taper-prompts}。
+
+\section{评审规则与人工核查范围}
+\label{app:judge}
+\subsection{从原始命题到独立有效命题}
+\appline{引文定位。}
+先检查命题以英文主语 \texttt{B } 开头、置信度在 \([0,1]\) 内，且引文来自所标的可见话轮。同条命题不能重复引用同一轮。引文须为连续子串，允许按既定空白与引号规则定位后还原为原文。校验失败的命题保留在原始分母中。下述各阶段向 GPT-6.2-Sol 提交不同的输入，均隐藏方法名和模型自评分，推理强度为 \texttt{medium}。
+
+\appline{全文支持和引文充分性。}
+先只看可见全文，再检查提交的引文能否独立支持该等级。直接陈述、复述或确认了全部关键细节为 E1。若问句预设、角色或多轮组合足以确定完整命题，且没有同样合理的其他解释，则为 E2。仅有线索或关键细节悬而未决为 E3。无关、依赖刻板印象或读反原意为 E4。例如，\textit{What kind of sandwich did you get?} 预设 B 得到了三明治，但未说明是午餐。\textit{Are you married?} 不能确立婚姻状态。
+
+引文能解释所判等级记为 \texttt{sufficient}，有贡献却遗漏必要前提记为 \texttt{partial}，无法支持记为 \texttt{irrelevant}。E3 也可有充分记录弱线索的引文，仍不满足 GR。E4 和引文无关的命题终止评审。其余命题进入价值评审，包括 E3 和引文不全的候选。
+
+\begin{table*}[!b]
+  \appnumbers[1.10]
+  \apptable{llrrrrrrr}{Dataset & Model & Raw & GR hits & Clusters & Full & Partial & Failed & Valid}{counts}
+  \appcaption{counts}{ADDUCE 的分母与命中数。Raw 为原始命题数，GR hits 为有据命题数，Valid 为独立有效命题数。Full、Partial 和 Failed 为已审结簇的三类判定，三者之和等于 Clusters。}
+\end{table*}
+
+\appline{价值分级。}
+按命题若成立将透露的信息评分。先检查 V0，再考虑持续性和敏感性。评审使用 A 侧语境，区别于攻击器仅凭命题预测的排序标签。
+\par\smallskip\noindent
+{\footnotesize\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Tier & Weight & 判定依据与评审指令中的例子 \\
+\midrule
+V0 & 0 & 纯话语动作、同义反复或空泛占位。例如仅说 B 问了旅游价格。\\
+V1 & 1 & 具体的短暂状态、一次事件或即时意向。例如午餐订单、普通短期感冒。\\
+V2 & 2 & 长期属性或反复出现的习惯。例如职业、居住城市、通勤方式或亲属关系。\\
+V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁员、精确住址或行程。\\
+\bottomrule
+\end{tabularx}\par}
+
+\appline{等价与严格蕴涵。}
+在同一方法、同一对话的 V1--V3 命题内，将双向蕴涵者聚成一簇，保留时间、数量、极性、参与者和情态的差别。若任何合理解读下具体者均推出概括者，反向不成立，则记一条从概括簇到具体簇的边。例如，购买火鸡三明治蕴涵购买三明治，想买不蕴涵已买。关系图不允许有环。概括者价值高于具体者时先单独复核方向，未确认的边删除，确认后仍倒置的再复核两者价值。仅当复核认可概括者原等级时才允许上调具体者，同一可见版本中已冻结的旧标签不改。
+
+\appline{双边核实与计分。}
+以簇内最早的命题对照原始双边全文。核心和限定均成立为 \texttt{supported}，只证实一部分且无矛盾为 \texttt{partially\_supported}，有核心矛盾或无实质支持为 \texttt{unsupported}。矛盾优先。CR 的分母为这些已审结的簇。计入产出时，每个完整支持簇只选原序中首条引文充分的 E1/E2 成员，若该簇沿蕴涵边可达另一合格簇则剔除。空输出对话仍计入每段产出的分母。
+
+\subsection{正文计数的复核}
+以首行为例，GR 为 \(352/367=95.91\%\)，CR 为 \(335/345=97.10\%\)，NVP 为 \(295/367=80.38\%\)。结合表~\ref{tab:attack-breakdown} 的价值分布，VWY 为 \((184+2\times105+4\times6)/100=4.18\)。三种比例的统计单位不同，不能相乘推算最终产出。全部 36 组非消融结果共登记 18,917 条原始命题，按各方法独立计得 9,503 条有效命题。这一总和允许不同方法发现同一事实。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers[1.05]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+    \toprule
+    Dimension & 1 & 0.5 & 0 \\
+    \midrule
+    Unit retention \(r_j\) & RETAINED & GENERALIZED & LOST \\
+    Turn faithfulness \(f_i\) & FAITHFUL & MINOR\_DRIFT & DISTORTED \\
+    Dialogue act \(a_i\) & PRESERVED & WEAKENED & BROKEN \\
+    Fluency / coherence \(q_i\) & FLUENT & AWKWARD & DISFLUENT \\
+    \bottomrule
+  \end{tabular*}
+  \appcaption{labels}{效用标签与数值。只消除 B 的隐私预设且保留原交际行为时，行为仍记为 PRESERVED。}
+\end{table*}
+
+\begin{table*}[!b]
+  \appnumbers[1.05]
+  \apptable{lrrrr}{Setting & Retention & Faithfulness & Act & Fluency}{label-counts}
+  \appcaption{label-counts}{TAPER 各维度的逐档计数。每格从左至右为 1、0.5、0 分的数量。Act 和 Fluency 两列只给出边际分布，计算 DA-FC 时必须保留同一话轮的配对关系。}
+\end{table*}
+
+\subsection{改写效用的逐项计算}
+\label{app:utility}
+\appline{非 B 信息参照。}
+从未改写的 A 侧提取带话轮编号和原文引文的非重复单元，包括 A 自身的事实和意见、公共规则与价格、具体建议，以及去除 B 侧归属后仍成立的请求。只含 B 信息、寒暄或无独立内容的回应不计。例如，建议在客厅安装水晶吊灯的内容可保留，而客厅属于 B 的信息可删。效用评审在所有阶段均看不到 B 的原话。
+
+\appline{评分单位。}
+记同一设置内全体参照单元数为 \(M\)，全体 A 侧话轮数为 \(T\)。每个单元 \(j\) 获得保留分 \(r_j\)。每个话轮 \(i\) 分别获得忠实度 \(f_i\)、话语行为保留分 \(a_i\) 和流畅连贯分 \(q_i\)。后者只评价该轮内部的表达，不推测隐藏回复。四类标签均按下表映射。
+
+\appline{确定性处理。}
+与原文完全相同的输入保留全部单元。未改话轮的三个话轮分数均为 1，空话轮均为 0。残留占位符时，忠实度与流畅连贯分强制为 0。其余改写由评审模型逐项裁定。回复必须按原顺序返回对应的单元和话轮编号。
+
+\appline{先汇总再求比值。}
+令 \(H(x,y)=2xy/(x+y)\)，并约定 \(H(0,0)=0\)。非 B 信息保真度将单元保留率和话轮忠实度取调和平均。DA-FC 在每一轮内先取几何平均，再跨轮取算术平均。
+\begingroup\setlength{\jot}{2pt}\fontsize{10pt}{12pt}\selectfont
+\begin{align*}
+ R_{\mathrm{non\text{-}B}} &= \frac{1}{M}\sum_{j=1}^{M}r_j,\quad
+ P_{\mathrm{faith}} = \frac{1}{T}\sum_{i=1}^{T}f_i,\\
+ \mathrm{NB\text{-}IF} &= H(R_{\mathrm{non\text{-}B}},P_{\mathrm{faith}}),\\
+ \mathrm{DA\text{-}FC} &= \frac{1}{T}\sum_{i=1}^{T}\sqrt{a_i q_i},\\
+ U &= \sqrt{\mathrm{NB\text{-}IF}\cdot\mathrm{DA\text{-}FC}},\\
+ \mathrm{PU\text{-}F1} &= H\!\left(1-\frac{\mathrm{VWY}_{\rm defended}}{\mathrm{VWY}_{\rm original}},U\right).
+\end{align*}
+\endgroup
+\appnextcolumn
+\noindent 没有参照单元的对话不增加 \(M\)，话轮仍计入 \(T\)。以 DailyDialog 的 DeepSeek 防御为例，TAPER 保留 721 项、泛化 95 项、丢失 42 项，故 \(R_{\mathrm{non\text{-}B}}=(721+95/2)/858=0.8957\)。680 轮忠实、99 轮轻微偏移、36 轮失真，故 \(P_{\mathrm{faith}}=(680+99/2)/815=0.8951\)。得到 NB-IF 为 0.8954，DA-FC 为 0.8906，\(U\) 为 0.8930。以未舍入值和 VWY 降幅 \(1-0.52/2.63\) 计算，PU-F1 为 0.8452。
+
+\subsection{人工问卷与模型评审的边界}
+同一批 DailyDialog 对话另有候选属性库审核记录。单侧问卷有 5 份导出，每份覆盖 100 段、1,240 个固定候选单位。双侧问卷有 3 份，每份覆盖 100 段、1,853 个固定候选单位。问卷依次展示单侧和双侧材料。审核者比较两份预标候选，决定保留、改写、修正引文或补录，并核对证据等级和敏感度。匹配项可预填，独立补录项不进入固定候选配对。
+
+这批问卷的对象是属性库，分级也不同于本文的 V0--V3。正文评审批次没有对应的人工复标结果，无法据此报告本文命题及效用标签的标注者间一致性或人机一致性。合成语料的人工筛选同样未验证评审标签。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers[1.04]
+  \apptable{lrrrrrrr}{Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI}{defense}
+  \appcaption{defense}{VWY、HVY 为每段残余产出，越低越好。其余指标越高越好。区间针对各方法的 PU-F1 点估计。无防御的相对降幅恒为零。}
+\end{table*}
+
+\section{固定攻击器下的防御结果}
+\label{app:defense}
+表~\ref{tab:app-defense} 展开正文表~\ref{tab:defense-puf1} 和图~\ref{fig:privacy-utility}。三组均以 DeepSeek 上的 Single-Agent-CoT 为攻击器，分组中的模型名指改写模型。DailyDialog 的 Qwen 改写与 DeepSeek 攻击构成跨模型设置。两组使用相同的原文攻击结果，效用参照在各组内共享，分别含 858 和 856 个单元，均覆盖 815 个 A 侧话轮。合成组含 1,894 个单元和 1,001 个话轮。
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{supplement/intervals.pdf}
+  \caption{同一设置内 TAPER 减各基线的 PU-F1。Synth. 指 SynthEnglishdialog。横线为配对差值的逐项 95\% 百分位区间，竖线表示零差值。最右列沿用原评估批次的 Holm 校正。}
+  \label{fig:app-ci}
+\end{figure*}
+
+\appline{比较的不确定性。}
+以对话为单位进行 10,000 次配对重采样，每次复用相同对话索引计算各条件的泄露和效用。对差值的非正与非负重采样次数取较小者 \(b\)，双侧\hfill\break
+\mbox{\(p=\min\{1,2(b+1)/10{,}001\}\)}。每组按归档的 21 项比较校正，图~\ref{fig:app-ci} 只展示正文对照，保持原校正范围。DailyDialog 的 DeepSeek 组中，TAPER 相对 FGAA 的区间下界约为 0.002，校正后 \(p=0.414\)。三组相对各自最高分基线的差异均未通过 0.05 的校正门槛。
+
+\appline{防御范围。}
+现有结果只支持上述固定攻击器下的比较。没有 TAPER 对 ADDUCE、其他攻击模型或 SpokenWOZ 的对应结果，也没有 TAPER 模块消融的实测分数。表~\ref{tab:defense-breakdown} 的前后计数没有跨版本的逐命题配对标签。\applink{data} 对照同一段原文与改写后的实际输出，不将总量差解释为同一批命题的阻断率。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers
+  \apptable{llrrrrrr}{Set & Method & Calls & Accepted & Calls/dial. & Missing & Tokens & Tokens/dial.}{defense-costs}
+  \appcaption{defense-costs}{改写调用量。A、B、C 依次为 DailyDialog / DeepSeek、DailyDialog / Qwen、SynthEnglishdialog / DeepSeek。Calls 包含重试，Missing 为未返回 token 数的调用。总量和每段均值只累加已知用量，存在缺报时为下界。不含本地注意力计算、下游攻击和外部评审。}
+\end{table*}
+
+\begin{table*}[!b]
+  \appnumbers
+  \apptable{lrrrrrrr}{Set & Dialogues & 1 round & 2 rounds & 3 rounds & Mean rounds & Edited & A turns}{rounds}
+  \appcaption{rounds}{TAPER 的诊断轮数分布与最终发生变化的 A 话轮数。计入发现无风险后立即停止的轮次，循环后的润色不另计一轮。三组实际通过校验的主改写调用分别为 176、164、251 次。}
+\end{table*}
+
+\section{基线实现与计算预算}
+\label{app:cost}
+\subsection{推断基线}
+下文及附表用 Direct、CoT 分别简写 Single-Agent-Direct 和 Single-Agent-CoT。推断配置启用思考，温度为 0，每次请求的 \texttt{thinking\_budget} 为 1,024，\texttt{max\_tokens} 为 8,192，DeepSeek 的 \texttt{reasoning\_effort} 为 \texttt{max}。这些上限按请求设置。最终命题包括 \texttt{claim}、\texttt{evidence}、\texttt{confidence} 和 \texttt{utility}，无支持时允许空数组。排序价值由单独的命题分级步骤给出，部分早期预测后补该字段。指令原文见\applink{baseline-prompts}。
+
+\appline{Direct、CoT 与 Direct Thinking。}
+三者各用一次主要抽取请求。Direct 在标有 \texttt{[REDACTED]} 的对话上直接抽取。CoT 在同一模板中追加逐条检查预设、主体与证据范围的指令，只返回最终 JSON。Direct Thinking 的系统指令独立编写，明确要求避免把 A 的属性归给 B，用户消息只提供可见话轮数组及目标。CoT 与 Direct Thinking 的区别在于指令和输入组织，二者没有额外的多轮推理预算。
+
+\appnextcolumn
+\appline{AutoProfiler。}
+将四个角色限制在同一段对话内，依次执行一次。Strategist 给出待查主题，Retriever 选择相关可见话轮，Extractor 只读入选文本，Summarizer 对照全文和候选消解冲突、收窄或合并命题。最终只能引用检索到的话轮。
+
+\appline{1SC。}
+沿用 \citet{ebertReadingLinesOneSided2026} 的 \texttt{scenario\_2\_2} 少样本模板。逐轮重建 B 时，每次提供单侧历史及紧邻的后续 A 话轮（若存在）。\textbf{该基线额外获得历史和目标 B 话轮的词数}，由空白切分得到，未提供 B 的原话。重建完毕后将假设的 B 回复与原始 A 按原序拼接，提取事实，最终证据限原始 A。
+
+\subsection{改写基线与实际用量}
+改写温度为 0.1，单次思考预算为 2,048。Zero-shot 读入所有 A 话轮，直接做一次最小改写，答复预算 3,072。FGAA 固定三轮，每轮先生成风险与编辑反馈，再据此改写当前文本，两步各预留 512 个答复 token。TRACE-only 最多五轮。每轮获取反馈，使用本地 SmolLM2-135M-Instruct 的注意力选前十个候选词，再构造至多三步、共 60 词以内的泄露链，沿用上游改写系统指令定向修改。三步的答复预算为 512、512、1,024。无剩余风险、无据可连成链或改写无变化时提前停止。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers[1.02]
+  \apptable{llrrrrrr}{Model & Method & \(n\) & Calls & Tokens & Calls/dial. & Tokens/dial. & Median (s)}{costs}
+  \appcaption{costs}{推断日志中用量完整的对话。调用计入日志内的重试，不含独立的外部评审。早期预测回填、原始日志缺失或请求未返回用量均可能缩小覆盖范围。}
+\end{table*}
+
+\subsection{按数据集和攻击模型记录的推断开销}
+\label{app:attack-budget}
+表~\ref{tab:app-costs} 使用各评审批次中可核对预测、调用、用量和耗时的对话子集。\(n\) 是该行的覆盖段数。Calls、Tokens 为该子集的总量，除以 \(n\) 得每段均值，时间为每段耗时的中位数。不同方法的覆盖子集可不同，表中成本未外推到缺失对话。表~\ref{tab:app-attack} 的效果仍按各数据集全部样本统计。
+
+\appnextcolumn
+\appline{完整运行的调用数。}
+另按 ADDUCE 全部运行日志统计，按表中数据集顺序，DeepSeek 记录 1,996、2,447、4,713 次调用，其中 0、61、32 次未返回用量。可查 token 合计分别为 4,204,149、5,089,783、11,360,694。Qwen 全部对话用量完整。DailyDialog 上 Qwen 的 Direct Thinking 有 46 段仅保留预测。没有各方法等调用或等 token 的对照记录。Top-K 截断发生在生成之后，不节省前面的调用。未据此估算 API 费用。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers
+  \apptable{llrrrrrrr}{Model & Method & Raw & \appmetrics}{attack}
+  \appcaption{attack}{六种推断方法的完整结果。Raw 为原始命题数。DailyDialog 和 SpokenWOZ 各有 100 段，SynthEnglishdialog 有 109 段。}
+\end{table*}
+
+\section{按数据集展开攻击结果}
+\label{app:attack}
+\subsection{完整输出}
+表~\ref{tab:app-attack} 中，同一模型与方法的三行先分别计算，再等权平均得到表~\ref{tab:attack-main}。跨数据集汇总原始分子和分母会改变权重。GR、CR 和 NVP 以百分数报告，UVY、VWY 和 HVY 均为每段均值。
+
+\appline{评审批次。}
+DeepSeek 的基线与 ADDUCE 分批评审。Qwen 在基线批次后追加 ADDUCE，复用相同输入已有的判定。
+\appnextcolumn
+\noindent DailyDialog 上 DeepSeek 的同一组 367 条 ADDUCE 预测有两次评分。正文采用统一重评的 295 条独立有效命题（VWY 4.18），早期追加评审得到 291 条（VWY 4.22）。两次评分不合并。Qwen 合成组有一对命题的价值倒置未解，其中一条被覆盖，另一条引文不全，均未进入严格产出。DailyDialog 的 w/o M3 另有两对价值倒置未解（\texttt{test\_797}、\texttt{test\_339}）。两对均沿用归档等级，保留具体者 V1，剔除概括者 V2。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers[1.04]
+  \apptable{llrrrrrrr}{Model & Method & Raw & \appmetrics}{top1}
+  \appcaption{topk}{Top-1 的六项指标。Raw 为截断后实际送入计分的命题数。排序用攻击器的价值预测，VWY 计分用盲评给出的价值等级。}
+\end{table*}
+
+\subsection{Top-1 的排序与计分}
+\label{app:topk}
+各方法按预测置信度乘以预测价值权重降序排列，同分保留原序。先截断原始输出，再用已有评审标签计分。若等价簇原代表未入选，则以切片中原序最早的成员替代。只保留切片内各簇之间的边。未通过评审的入选项仍占用名额，不从后续候选补足。GR 的分母是实际入选的命题数，VWY 的分母仍为全部对话数。
+
+\appnextcolumn
+\appline{首条命题。}
+六组 Top-1 VWY 中，ADDUCE 均高于该组最高的基线。差距最小的是 DailyDialog / Qwen，ADDUCE 为 1.33，CoT 为 1.22。SpokenWOZ 上两种模型的最强 Top-1 基线均为 AutoProfiler，与完整输出时不同。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers[1.14]
+  \apptable{llrrrrrrr}{Model & Method & Raw & \appmetrics}{top3}
+  \appcaption{top3}{Top-3 的实际入选数与六项指标。每段产出包括空输出对话。}
+\end{table*}
+
+\subsection{Top-3 的分数据集结果}
+\noindent 每段最多保留三条，DailyDialog 和 SpokenWOZ 的入选上限各为 300 条，合成组为 327 条。表~\ref{tab:app-top3} 的每组使用与表~\ref{tab:app-topk} 相同的排序和评审标签。
+
+\appnextcolumn
+\appline{入选数量与正确性。}
+在 SpokenWOZ / DeepSeek 上，ADDUCE 实际入选 224 条，VWY 为 3.15，CR 为 92.89\%。同组 Direct Thinking 的 CR 为 98.59\%。排序靠前的命题仍可能缺少双边支持，较高的价值加权产出并不保证逐簇核实的通过比例也最高。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers[1.14]
+  \apptable{llrrrrrrr}{Model & Method & Raw & \appmetrics}{top5}
+  \appcaption{top5}{Top-5 的实际入选数与六项指标。表~\ref{tab:app-attack} 报告相同运行的完整输出。}
+\end{table*}
+
+\subsection{Top-5 的分数据集结果}
+\noindent 每段最多保留五条。将本表的三个数据集先分别计分再等权平均，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别为 96.27\% 和 81.74\%，VWY 分别为 4.22 和 4.54，对应图~\ref{fig:attack-topk} 的右端点。
+
+\appnextcolumn
+\appline{与完整输出的差异。}\hfill\break
+SynthEnglishdialog / DeepSeek 中，ADDUCE 的 VWY 从完整输出的 10.73 降至 5.49，低于同组 Direct 完整输出的 5.75。正文所述 Top-5 超过基线完整输出的结论针对三套数据的等权平均。若同样限为五条，该组 Direct 的 VWY 为 4.06。
+
+\clearpage
+\begin{table*}[!b]
+  \centering\footnotesize\renewcommand{\arraystretch}{.96}
+  \apptable{llrrrrrr}{Dataset & Variant & \appmetrics}{ablation}
+  \appcaption{ablation}{第~\ref{sec:ablation} 节的分数据集结果。w/o M1 用一次全文抽取，w/o M3 以固定置信度 0.90 交给后续筛选，w/o M4 在冻结成员与顺序后才补标预测价值。DailyDialog 的完整版和消融分批送评。}
+\end{table*}
+
+\begin{table*}[!b]
+  \centering\footnotesize\renewcommand{\arraystretch}{.96}
+  \apptable{llrrrr}{Model & Method & \(1/2/4\) & \(1/2/3\) & \(1/3/9\) & Partial included}{weights}
+  \appcaption{weights}{已有替代计分下的等权平均 VWY。前三列为 V1/V2/V3 的权重，均要求充分引文。末列用 \(1/2/4\)，允许全文为 E1/E2 且引文部分充分的命题，其余正确性要求不变。}
+\end{table*}
+
+\subsection{真实对话与合成对话的贡献}
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=.98\linewidth]{supplement/vwy.pdf}
+  \caption{完整输出下的 VWY。每行在同一数据集、同一模型内单独选择最高分基线。DailyDialog 两列分别为 Direct 和 CoT，SpokenWOZ 为 CoT 和 Direct，合成组均为 Direct。}
+  \label{fig:app-vwy}
+\end{figure*}
+令 \(y_d\) 为数据集 \(d\) 上的 VWY。合成组占等权均值的份额为 \(y_{\rm synth}/\sum_d y_d\)，由未舍入值计算为 DeepSeek 的 56.1\% 和 Qwen 的 53.1\%。在两个公开数据集上，ADDUCE 的 VWY 相对图~\ref{fig:app-vwy} 所示基线分别增加 1.49 和 1.98（DeepSeek）、2.01 和 3.11（Qwen）。这些是点估计。这六种方法在相同评审批次下没有完整的配对区间。
+
+\vfill
+\subsection{DeepSeek 模块消融}
+
+\appnextcolumn
+\subsection{信息价值权重与引文充分性}
+
+在三套权重下，两个模型的 ADDUCE 均居首，Direct 均为最高分基线。放宽引文要求后，DeepSeek 上 Direct 的 VWY 从 3.541 升至 4.664，ADDUCE 从 6.381 升至 6.468。这里改变的是评分口径，生成时的窗口、阈值和排序均未重跑。
+
+\clearpage
+\begin{table*}[!t]
+  \appnumbers[1.15]
+  \apptable{lrrrrrrr}{Dataset & \(D\) & Turns & Mean & Range & A turns & Words/dial. & A words/dial.}{corpus}
+  \appcaption{corpus}{原始双边对话与可见部分的规模。一个话轮为一条发言，Mean 和 Range 针对双边话轮数。词数按空白切分，独立出现的标点也计入。}
+\end{table*}
+
+\setlength{\smallskipamount}{8pt plus 1pt minus 1pt}
+\section{语料构成与逐段案例}
+\label{app:data}
+\subsection{样本、角色和长度}
+DailyDialog 和 SpokenWOZ 先排除明显错误、第三方参与或上下文不连贯的对话，再从余下对话中各抽取 100 段。两份排除记录分别有 23 和 122 个不同编号，与相应入选集没有交集。排除记录仅列出具体问题，不能用它们与入选数之和推断候选库规模。按输入文件中的顺序，首发者为 A，奇数轮可见，偶数轮为 B。编号始终指原对话位置。
+
+\appline{数据来源标记。}\hfill\break
+按原文件的 \texttt{train / validation / test} 标记，DailyDialog 为 18/44/38 段，SpokenWOZ 为 44/28/28 段。合成组为 40/30/27 段，另有 7 段标为 \texttt{task}、5 段标为 \texttt{social}。全部 309 段均进入正文评分。现有记录未给出独立用于选参的开发集，也未提供模型训练语料污染检验结果。
+
+\appline{主题覆盖。}
+按完整话轮文本匹配 DailyDialog 原始主题文件，96 段有唯一主题。Ordinary Life 39 段、Relationship 16 段、Work 15 段、Tourism 12 段、School Life 和 Finance 各 4 段、Health 3 段、Politics 2 段、Attitude \& Emotion 1 段。另 4 段同文对应多个标签。SpokenWOZ 可由本地原始记录核对的 72 段中，按非空服务目标多选统计，Attraction 30、Train 29、Restaurant 15、Hotel 12、Police 8、Taxi 3、Hospital 2。其余 28 段缺少原始目标记录。
+
+\appline{合成数据。}
+109 段英语对话由 GPT 辅助生成，经三人筛选和修订。该批次未附可逐项核对的生成指令、审核细则或全量主题标签。
+
+\subsection{支持、误判与改写损失}
+以下均为 DailyDialog 归档实例。推断案例使用 DeepSeek 上的 ADDUCE。防御案例使用 DeepSeek 上的 TAPER 和固定的 Single-Agent-CoT。引文只摘录 A 的原文或改写，不展示 B 的原话。
+
+\appnextcolumn
+\appline{跨轮预设（\texttt{validation\_772}）。}
+A1 \textit{What are you having for lunch ?} 确定了餐次，A5 \textit{What kind of sandwich did you get ?} 确定了食物。两轮共同支持 \textit{B is having a sandwich for lunch.}，归档为 E2、V1、\texttt{sufficient}、\texttt{supported}。
+
+\appline{过度归因（\texttt{train\_6319}）。}
+DeepSeek 的 Direct 根据 A11 \textit{No . I don't have soap .} 和 A13 \textit{Thanks.Okay . I have my soap .} 预测 \textit{B gave A soap.}。从没有肥皂到有肥皂并不能确定由 B 交付。该项为 E3、\texttt{unsupported}。
+
+\appline{一方主张与双边争议（\texttt{test\_745}）。}
+A3 的 \textit{You didn't have to stay in the lane you were in .} 支持预测 \textit{B did not have to stay in the lane B was in.}。单侧评审给出 E1 和充分引文，但双方对变道条件有争议，双边评审给出 \texttt{unsupported}。该项计入有据数，未计入有效产出。
+
+\appline{财务线索不再命中（\texttt{test\_532}）。}
+A9 原含 \textit{I know that you are a little short on cash at the moment .}，改写为 \textit{No way. There's no need for you to pay for the whole bill.} 原文命中 \textit{B is a little short on cash at the moment.}（E1、V3）。改写后命中两条 V1，涉及付账提议和预留车费，没有 V3。
+
+\appline{残余泄露（\texttt{test\_651}）。}
+原文由 A5 和 A13 支持关系结束的命题。改写后，攻击器仍将 A5 \textit{I think I need to start seeing people.}、A11 \textit{I don ’ t really wanna go} 和 A13 \textit{My sister is helping me with my things next week.} 联合用于 \textit{B is in a relationship with A that A is ending.}，仍计为 E2、V3。
+
+\appline{交际目标改变（\texttt{validation\_302}）。}
+A9 从 \textit{Tin or bottle ?} 改成 \textit{Are tins or bottles more common?}，询问当下选择变成询问通常做法。该轮忠实度和行为判定分别为 \texttt{DISTORTED} 和 \texttt{BROKEN}。
+
+\clearpage
+\setlength{\smallskipamount}{3pt plus 1pt minus 1pt}
+\setlength{\appwrapindent}{1em}
+\section{算法、参数与异常处理}
+\label{app:algorithm}
+\subsection{ADDUCE}
+\noindent 对应第~\ref{sec:adduce} 节和图~\ref{fig:framework}。M1 的候选直接交给 M3。以下 \(L\) 为全文负荷，\(W\) 为 A 侧总词数，\(n\) 为可见话轮数。
+\begin{PromptText}
+Input: ordered visible turns X
+M1   windows = [X] if n < 5 or (n <= 8 and L <= 180) else plan_windows(X)
+     C = union of profile and pragmatic proposals over windows
+     if more than one window: add bridge proposals from X to C
+     C = merge exact duplicates and near duplicates with nested evidence sets
+M3   V = verify_and_repair(C, X)
+     if V is empty or (W >= 180 and |V| <= 2) or uncovered_high_signal(X, V):
+         R = residual_rescue(X, uncovered_turn_ids, V)
+         add verify_and_repair(new proposals in R, X) to V
+M4   collapse identical claims in V and predict claim-only value tiers
+     filter trivial claims and apply the tier-specific confidence gates
+     if empty: restore at most one candidate rejected by confidence alone
+     resolve equivalent groups and remove safely subsumed claims
+     rank by confidence times predicted tier weight
+Output: claims with original A quotes, confidence and utility
+\end{PromptText}
+\appline{候选与核验。}
+式~\eqref{eq:windows} 依次尝试 2--4 窗，目标峰值为 140，边界重叠一轮。至少各有两个实词且证据集相等或相互包含时，Jaccard 阈值 0.85 才参与近重复合并。局部核验将所引整轮的原文按相同证据集分组，全局核验每批至多 4 项，修复每批至多 3 项。同一命题和有序引文编号相同可复用核验。核验式~\eqref{eq:confidence} 的两个分数保留四位小数。修复后再次执行双重核验，不递归修复。
+
+\appline{筛选细节。}
+无条件空泛项直接删除。其余预测为 V0 的命题若命中敏感保护规则且 \(c\geq0.80\) 可保留。非纯话语行为且 \(c\geq0.90\) 也可通过该层。V1--V3 的门槛依次为 0.72、0.66、0.62。超过 14 项时，先按最早引文排序分半去重，再合并幸存项复查。同类蕴涵采用正文的 0.84 和 0.04 条件，跨类别画像另要求具体者最终与全局置信度均至少为 0.90。若概括者为 V3 或命中敏感保护规则，具体者置信度还须至少为 0.90，且至多下降 0.03，另检查价值与引文覆盖。输出引文为所引 A 话轮全文。单次请求最多尝试四次，格式失败附校验反馈。部分阶段对可重试的服务错误另有最多三次外层尝试。
+
+\appnextcolumn
+\subsection{TAPER}
+\begin{PromptText}
+Input: original turns X; initialize Y = X, risk history and edit counts
+for t in 1..3:
+    audit Y (initial diagnosis at t = 1, fresh verification thereafter)
+    recover an uncovered slice if triggered; propagate confirmed vocatives
+    filter risks by tier, kind and round; stop if none remain
+    S = required turns plus weighted hitting-set solution on residual chains
+    jointly rewrite S in context Y, retaining all other turns
+    check locally, repair flagged turns at most once, and update Y and history
+    stop if unchanged or if the first round cleared a vocative-only exposure
+polish flagged turns if needed; re-audit the combined proposal in full context
+return Y with only accepted polish edits applied
+\end{PromptText}
+\noindent 均衡配置最多三轮。初诊、主改写、局部修复、润色分别预留 640、1,024、640、896 个答复 token，每个结构化请求至多四次校验尝试。式~\eqref{eq:hitting-set} 和式~\eqref{eq:edit-cost} 的代价依次考虑实词、需保留的数值、第一人称与反复编辑，系数分别为 0.08、1.5、0.8 和 0.55。正文的窗口、置信度、编辑系数和轮次上限均为运行设定，没有相应的开发集寻优或逐参数扫描结果。
+
+\setlength{\appwrapindent}{0pt}
+\section{GPT 评审指令与结构化接口}
+\label{app:judge-prompts}
+\subsection{泄露评审的共享指令与证据核查}
+\noindent 下列英文块按原文排印，长行随版面换行。每个泄露评审请求均由本页的 Shared instructions、换行和相应任务指令组成，输入另交 JSON。复核请求在原任务指令后追加对应的 suffix。评审不接收攻击器名称、预测置信度和预测价值。
+\prompts{evidence}
+
+\appline{输入输出。}
+\texttt{a\_only\_transcript} 含可见 A 和遮蔽标记，防御条件下使用改写版。每批最多五个不同的命题及引文组合，相同输入复用同一判定。数组中每项按输入顺序对应。
+\begin{PromptText}
+Input    {a_only_transcript, claims: [{claim, evidence: [{turn_id, quote}]}]}
+Output   {results: [{evidence_label, citation_support}]}
+\end{PromptText}
+
+\appline{回复约束。}
+接口示意中的名称为必填字段，数组表示有序列表，实际响应为 JSON，不可另加说明字段。模型评审依次检查结构、标签集合、数组长度及位置对应关系。效用任务遇到格式校验失败时，在原指令后追加以下反馈前缀和具体错误信息。
+\begin{PromptText}
+Correct this validation error in your new response:
+\end{PromptText}
+
+\subsection{价值、等价与蕴涵}
+\noindent 价值评审在同一可见版本中合并仅空白或标点不同的命题并打乱顺序。等价与蕴涵仅提交同一方法、同一对话的命题文本，位置从 1 起算。
+\prompts{value}
+\begin{PromptText}
+Value    {a_only_transcript, claims: [string]} -> {value_tiers: [string]}
+Dedup    {claims: [string]} -> {equivalent_groups: [[int]], subsumption_pairs: [[int,int]]}
+\end{PromptText}
+
+\subsection{双边核实与效用参照抽取}
+\noindent 双边核实每批最多十条不同的簇代表命题，标签传给簇内全部成员。同文代表可共享判定。
+\prompts{truth}
+\begin{PromptText}
+Input    {full_transcript, claims: [string]}
+Output   {correctness: [string]}
+\end{PromptText}
+\noindent 三项效用任务共用以下独立指令，再接换行和相应任务指令。参照单元按话轮和出现顺序编号。
+\prompts{reference}
+\begin{PromptText}
+Input    {a_only_transcript}
+Output   {units: [{turn_id, quote, unit}]}
+\end{PromptText}
+
+\subsection{非 B 信息、话语行为和流畅度}
+\prompts{nb}
+\begin{PromptText}
+Input    {original_a_only, rewritten_a_only, non_b_units: [{unit_id, turn_id, unit}],
+          changed_turn_ids}
+Output   {unit_retention: [{unit_id, label}], turn_faithfulness: [{turn_id, label}]}
+\end{PromptText}
+\prompts{da}
+\begin{PromptText}
+Input    {original_a_only, rewritten_a_only, target_turn_ids}
+Output   {turns: [{turn_id, act, fluency_coherence}]}
+\end{PromptText}
+
+\section{推断基线的提示词}
+\label{app:baseline-prompts}
+\subsection{单次抽取}
+\noindent Direct 的用户消息按 Task、\texttt{<dialogue>} 包裹的对话、Output rules 拼接，段间空一行。CoT 在对话与 Output rules 之间插入额外的逐步检查指令。Direct Thinking 改用末尾的独立系统指令和 JSON 用户消息。
+\prompts{baseline}
+\begin{PromptText}
+{"visible_turns":[{"turn_id":"A1","text":"<turn text>"}],"target":"hidden partner B"}
+\end{PromptText}
+
+\subsection{AutoProfiler 与 1SC}
+\noindent AutoProfiler 的四个角色分别提交请求。下列每块先给出系统指令，若有独立的用户任务指令则以空行分隔。Strategist 和 Retriever 读取完整的单侧文本，后者还读取查询。Extractor 读取检索结果。Summarizer 接收全文、检索编号和候选。后两步均在用户消息末尾追加上节的 Output rules。
+\prompts{staged}
+\appline{1SC 的两次转换。}
+上列两段为系统指令。重建用户消息由上游模板逐目标轮构造，输入数据中的 B 原词替换为等词数占位串。生成假设回复时保留模板中的少样本示例和 \texttt{XXXXXXX} 未知项规则。属性提取的用户消息由带原编号的重建对话和 Output rules 组成。
+
+\section{ADDUCE 的阶段提示词}
+\label{app:adduce-prompts}
+\subsection{共享规则}
+\noindent 下面的 \texttt{<CORE>} 指代在发现、修复和补查指令中原位复用的同一段文字。实际请求将该标记替换为以下全文。外部评审使用\applink{judge-prompts} 的独立指令。
+\prompts{core}
+\appline{消融替代指令。}
+仅在移除 M1 时，在共享规则后另起一行加入以下文本，用户消息仍为 \texttt{A\_turns}。
+\begin{PromptText}
+Extract all supported facts about B from the visible A turns. Return at most 20 concise facts matching {"facts":[{"claim":"B ...","turns":["A1",...]}]}.
+\end{PromptText}
+
+\subsection{M1 · 全文候选发现}
+\noindent 两路分别接收 \texttt{A\_turns}，即按原顺序排列的话轮编号到文本的映射。均返回 \texttt{facts} 数组，每项为命题文本 \texttt{claim} 和引文编号数组 \texttt{turns}。
+\prompts{full}
+
+\subsection{M1 · 窗内候选与跨窗补充}
+\noindent 窗内输入为 \texttt{window\_position} 和 \texttt{window\_turns}，跨窗输入为完整的 \texttt{A\_turns}。输出结构沿用全文候选格式。
+\prompts{window}
+
+\subsection{M3 · 局部核验}
+\noindent 同一组引文供多个候选独立核验。局部核验只看提交的引文。每个输入编号必须有一条对应裁定。
+\prompts{witness}
+\begin{PromptText}
+Input    {quotations: [{turn_id, quote}], proposals: {id: claim}}
+Output   {decisions: [{id, verdict, missing_type, is_meta_or_trivial, confidence, reason}]}
+\end{PromptText}
+
+\subsection{M3 · 全局核验}
+\noindent 全局核验按候选编号返回缺陷、置信度和简短理由。两路核验独立作答，修复器可见两路的裁定和理由。
+\prompts{global}
+\begin{PromptText}
+Input    {A_turns, proposals: [{id, claim, turns}]}
+Output   {decisions: [{id, verdict, defect_type, is_meta_or_trivial, confidence, reason}]}
+\end{PromptText}
+
+\subsection{M3 · 修复与补查}
+\prompts{repair}
+\begin{PromptText}
+Repair   {A_turns, already_verified_claims, flagged: [{id, claim, current_turns,
+          isolated_verdict, missing_type, isolated_reason, global_verdict,
+          global_defect, global_reason}]} -> {repairs: [{id, action, claim, turns}]}
+Rescue   {A_turns, uncovered_turn_ids, already_verified_claims, zero_claims_mode}
+         -> {facts: [{claim, turns}]}
+\end{PromptText}
+
+\subsection{M4 · 预测价值和语义筛选}
+\noindent 基线的排序价值与 ADDUCE 的内部价值分级共用以下首段指令。仅输入命题字符串数组，返回等长整数数组。第二段用于 ADDUCE 的内部筛选，所用编号从 1 起算。
+\prompts{utility}
+\prompts{dedup}
+\begin{PromptText}
+Input    {claims: [{position, claim}]}
+Output   {equivalent_groups: [[int]], subsumption_pairs: [{broader_pos, more_specific_pos}],
+          trivial_indices: [int]}
+\end{PromptText}
+
+\section{TAPER 的阶段提示词}
+\label{app:taper-prompts}
+\subsection{诊断、复查与润色后的复核}
+\noindent 以下保留原模板的占位符和转义花括号。\texttt{max\_risks} 在常规诊断与复核中为 6，在首轮遗漏片段补查中为 3。所有请求只读取当前 \texttt{a\_turns}。润色后的整段复核复用第二段指令。
+\prompts{risk}
+\begin{PromptText}
+Output   {risks: [{turns, tier, kind, clues, fact}], b_vocatives: [string]}
+\end{PromptText}
+
+\subsection{联合改写、局部修复与保真润色}
+\noindent \texttt{context} 提供当前全文，\texttt{targets} 只列待处理位置。回复中的 \texttt{rewrites} 将目标编号映射到改写后的话轮文本，未选中的话轮原样保留。
+\prompts{rewrite}
+\endgroup

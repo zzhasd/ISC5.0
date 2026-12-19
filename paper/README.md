@@ -8,19 +8,25 @@ latexmk -xelatex '-synctex=1' '-interaction=nonstopmode' -file-line-error -halt-
 
 每次编译更新本目录下的 `main.pdf`，中间文件保存在 `.build/`。底稿采用随附模板的匿名审稿模式。中文支持由主文件导言区的 CTeX 设置提供，ACL 样式和参考文献样式取自原模板压缩包。正文与附录共用 custom.bib。
 
-## 附录
+## 附录与离线导出
 
-附录源文件为 appendix.tex，由 main.tex 在参考文献之后载入，沿用 ACL 双栏排版。实验一的事实池来源敏感性分析以 ../isc113/agd_eval_20261106/scored_eval 的候选映射、冻结字段和逐事实命中复算。重采样实现见 ../isc113/agd_eval_20261106/agd_eval.py，全来源区间与 scored_eval/results/paired_differences_CI95.json 核对。
+`main.tex` 在参考文献后载入 `appendix.tex`。正文、附录段落、伪代码和英文提示词均采用 ACL 双栏排版，宽表和图片跨栏。A–C 是评审、防御与成本，D–F 是攻击结果、数据案例与算法，G–J 给出各阶段指令。
 
-案例的冻结事实与字段命中见 ../isc113/agd_eval_20261106/scored_eval/results/per_fact.csv 和 per_slot.csv。ELARA v1 的实际预测及分支见 ../isc113/runs/elara_append_v1/exports/dailydialog.json。Direct Thinking 的系统提示词定义在 ../isc113/prompts.py，并与归档请求逐字核对。
+编译使用 `supplement/` 中的 TeX 和 PDF 文件。若只改排版或说明，直接使用上面的命令。需要从本机归档更新数值或提示词时，在 `paper/` 运行下列命令。脚本依赖 Python 3.11 和 Matplotlib，仅做读取、核对、汇总和绘图。该步骤需要本地实验归档，其中有些目录未纳入 Git。
 
-## 图表来源
+~~~powershell
+python -B -X utf8 build_appendix.py
+~~~
 
-- 图 1 使用带英文说明的正方形场景示意图，源文件为 figures/motivation-en.svg。对话示例为虚构。
-- 图 2 使用 2:1 双栏英文方法框架图，源文件为 figures/methodology.svg。
-- 表 1(a) 对应 ../isc113/agd_append_1sc_20261123/work/results/combined_metrics.csv。历史方法的配对区间来自 ../isc113/agd_eval_20261106/scored_eval/results/paired_differences_CI95.csv。
-- 表 1(b) 对应 ../isc113/runs/elara_v1_ablation/agd/results/ablation_metrics.csv，实验设置见 ../isc113/run_ELARA_v1_ablation.py 和 ../isc113/evaluate_ELARA_v1_ablation.py。
-- 表 1(c) 对应 ../isc113/defense/order/results/metrics.csv，含 ../isc113/defense/results/metrics.csv 中的原文与两种脱敏条件。
-- 图 3 使用 ../isc113/dailydialog21_incremental/figures 中的全样本有效唯一恢复量图与首次发现量图。逐前缀数字与恢复量下降次数取自对应的 results/prefix_summary.csv 和 results/prefix_metrics.csv。
-- 图 4 与表 2 对应 ../isc113/identity_linkage/figure 中的单评审者图和逐样本表。生成流程以 15 份运行目录内的 design.json 为准。
-- 表 3 的语义保真度取自 ../isc113/defense/utility/privacy_adjusted/privacy_adjusted_summary.json，连贯性与 BERTScore 取自 ../isc113/defense/utility/position/utility_position_summary.json。
+- `supplement/attack-details.csv` 按数据集、模型、方法和输出上限保存 144 行结果。每行包括样本数、截断后的原始命题数及六项未按版面舍入的指标。
+- `supplement/vwy.pdf` 取各数据集和模型内的最高基线 VWY 与 ADDUCE 逐组比较。`supplement/intervals.pdf` 直接绘制已归档的配对区间和校正后 p 值。
+- 正文的两张性能图依赖 `../lab1/result/topk_tradeoff.pdf` 和 `../lab2/result/privacy_utility.pdf`。两张示意图使用 `figures/figure1.pdf` 和 `figures/frameworkv1.pdf`。
+
+## 归档对应关系
+
+- 攻击批次依据 `../lab1/result/attack_main_audit.md`、`../lab1/result/plot_topk_tradeoff.py` 和正文消融表注释。脚本中 `RUNS` 依次列出 DeepSeek 基线、完整版、消融和 Qwen 合并报告。每批读取 `../lab1/eval/eval1215/*/runs/*/metrics.json` 的 `strict`、`top_k`、`include_partial` 和 `cost.own_coverage`。
+- ADDUCE 采用 `../lab1/scripts/runners/prism_v8.1_ablation.py` 的 FULL，跳过原 1B 和 2。DailyDialog / DeepSeek 采用与 FULL 预测一致的历史标识 `prism_v8_wo_m2`，评分批次为 `20261218T001925Z-eeaa3b55`。正文只保留 M1、M3、M4。实际调用另查 `../lab1/outputs/` 的运行日志。
+- TAPER 对应 `../lab2/XDefense-v2.py` 的 balanced 配置。防御只选择 `no-defense`、`zero-shot`、`fgaa`、`trace-only` 和 `x-defense-v2`。按 `../lab2/result/plot_privacy_utility.py` 的三组设置读取 `../lab2/outputs/utility/*_joint/` 下的 `joint_scores.csv`、`pairwise.csv`、`metrics.json` 与 `privacy_index.json`，并在相应输出目录核对 `.run.json` 与 `.trace.json`。
+- 两套评审流程均按各自目录的 `eval_prompt*`、`eval_workflow*` 和 `eval_caculate*` 脚本核对。生成指令取自 `../lab1/scripts/runners/` 与 `../lab2/XDefense-v2.py`。共享段落在附录中只排印一次。
+- 人工问卷的流程见 `../lab1/review/README.md`，本地 `../temp/review_agreement_g_*.json` 只用于核对问卷份数及候选规模。问卷没有给正文评审标签提供校准分数。
+- 样本来自 `../data/` 的三份实验 JSONL。DailyDialog 主题按原始压缩包中的双边文本逐段匹配。SpokenWOZ 只统计本地可核对的 train 和 validation 目标。案例对应正文评分批次的 `claims/`、`strict.per_dialogue.counted_claims` 和改写日志。
