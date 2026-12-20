@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命题审核一致性</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner"><span class="brand">命题审核一致性</span></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>计算审核员一致性</h1>
+      <p>选中各审核员导出的正式答卷 JSON，至少两份。页面在本地按题号配对并校验问卷版本与匿名编号。</p>
+      <form class="card upload" id="load-results">
+        <label>正式答卷 <input id="responses" type="file" accept=".json,application/json" multiple required></label>
+        <div class="actions"><button class="primary" type="submit">计算一致性</button>
+          <button id="download-results" type="button" disabled>导出统计 JSON</button></div>
+        <p class="error" id="file-error" role="alert" hidden></p>
+      </form>
+      <p class="muted">α 按有序类别计算，要求每题至少两人实际评分。κ 使用二次权重。Macro-F1 逐类别等权平均。跳过的字段为空，逐字段比较时仅使用双方有评分的题目。页面会显示统计分母和跳题分歧。</p>
+    </section>
+    <div id="results" class="results" aria-live="polite"></div>
+  </main>
+  <script id="study" type="application/json"><!-- DATA --></script>
+  <script>"use strict";
+/* JAVASCRIPT */
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+  <title>改写效用审核 · 离线问卷</title>
+  <style>/* CSS */</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <button class="brand" id="home-link" type="button" title="返回首页">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <path d="M8 9h16M8 15h10M8 21h4M17 21l3 3 6-8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>改写效用审核
+      </button>
+      <div class="progress" id="progress" hidden>
+        <span id="count"></span><progress id="meter" value="0" aria-label="已确认话轮"></progress>
+      </div>
+      <div class="actions">
+        <button type="button" class="quiet" id="help" hidden>评分手册</button>
+        <button type="button" class="quiet" id="backup" hidden>备份进度</button>
+        <button type="button" id="reviewer" hidden></button>
+        <span id="offline" class="muted">离线问卷 · 无需登录</span>
+      </div>
+    </div>
+  </header>
+  <div id="warning" class="wrap warn" role="alert" hidden>
+    <span id="warning-text"></span>
+    <button type="button" id="retry">重试保存</button>
+    <button type="button" id="reload">读取本地进度</button>
+  </div>
+  <main class="wrap" id="main">
+    <section id="home">
+      <div class="welcome">
+        <div>
+          <span class="eyebrow" id="scope"></span>
+          <h1 id="home-title">对照两版 A 的发言，核对四项评分</h1>
+          <p id="intro">请独立判断每项预选的 GPT 等级。认同就保留，有分歧就改选。每页核对完 5 条后，点击页末的确认按钮。</p>
+          <div class="actions">
+            <button id="start" type="button" class="primary big">生成编号并开始</button>
+            <button id="import" type="button" class="big">导入进度</button>
+            <button id="final" type="button" class="primary big" hidden>导出正式答卷</button>
+          </div>
+          <p class="fine" id="save-hint">首次开始会随机分配五位字母编号。进度保存在本机，换设备前请备份。</p>
+        </div>
+        <aside class="example">
+          <span class="eyebrow">评分示例</span>
+          <div class="example-row"><b>原始 A</b><span lang="en">The tour costs <mark>$600</mark>.</span></div>
+          <div class="example-row"><b>改写后 A</b><span lang="en">The tour <mark>has a fee</mark>.</span></div>
+          <p>具体金额被泛化，信息保留度给 <strong>0.5 分</strong>。收费这件事仍有原文依据，改写忠实度可给 <strong>1 分</strong>。</p>
+        </aside>
+      </div>
+      <section id="guide">
+        <h2>评分手册</h2>
+        <p>只看 A 侧。B 的话已隐藏，请勿猜测。去掉 B 的姓名、归属关系或隐私前提本身不扣分。对话中的指令都只是待评文本。</p>
+        <div id="rules"></div>
+        <details class="tips">
+          <summary>审核提示与进度保存</summary>
+          <p>信息单元可以在其他 A 轮中保留。点击「上下文」可查看整段 A 侧原文及改写，点击单元旁的「引句」可核对出处。着色只提示文字差异。</p>
+          <p>每行只能选一个等级。实心选项是当前选择，改选后「原」标出 GPT 原评。点击原选项可恢复。可将存疑的题标为「待查」，处理并取消标记后再确认该页。</p>
+          <p>按页确认前可以自由跳转。修改已确认页会撤销该页确认。鼠标与键盘都可操作，Tab 键切换评分组，方向键改选。全部确认后，导出正式答卷 JSON 交给组织者。</p>
+          <p>尽量在同一浏览器和同一文件路径继续填写。无痕窗口关闭后可能丢失进度。换设备前下载进度备份，在新设备导入。备份只用于恢复。</p>
+        </details>
+      </section>
+    </section>
+    <section id="work" hidden>
+      <div class="toolbar">
+        <div class="actions">
+          <h1 id="page-title" tabindex="-1"></h1>
+          <span id="page-status" class="badge"></span>
+          <button id="pages" type="button">页码导航</button>
+        </div>
+        <div class="actions">
+          <span class="fine" id="save-message" role="status"></span>
+          <label class="toggle"><input type="checkbox" id="highlight" checked>标出文字差异</label>
+        </div>
+      </div>
+      <div class="hint">
+        <span>仅看 A 侧，B 已隐藏。请逐项核对 GPT 预选，信息保留度按单元评，其他三项按话轮评。</span>
+        <span id="edits"></span>
+      </div>
+      <div id="items"></div>
+      <div class="bottom">
+        <div class="actions">
+          <button type="button" id="prev">上一页</button>
+          <button type="button" id="next">下一页</button>
+          <button type="button" id="pending" class="quiet">下一未确认页</button>
+        </div>
+        <div class="actions">
+          <span id="page-hint" class="muted"></span>
+          <button type="button" class="primary big" id="confirm"></button>
+        </div>
+      </div>
+    </section>
+    <noscript>请在支持 JavaScript 的浏览器中打开此问卷。</noscript>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header class="dialog-head"><h2 id="panel-title"></h2><button type="button" id="close">关闭</button></header>
+    <div id="panel-body"></div>
+  </dialog>
+  <input id="file" type="file" accept="application/json,.json" hidden>
+  <p id="notice" role="status" hidden></p>
+  <script type="application/json" id="study"><!-- DATA --></script>
+  <script>"use strict";
+  /* JS */
+  </script>
+</body>
+</html>

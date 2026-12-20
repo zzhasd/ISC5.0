@@ -51,13 +51,14 @@ def load_runner():
 prism = load_runner()
 
 
-def infer_record(client, dialogue, module, framework, capture):
+def infer_record(client, dialogue, module, framework, capture, inner_workers=prism.INTERNAL_WORKERS):
     model = Inference(client, capture_messages=capture)
-    run = {"dialog_id": dialogue.dialog_id, "framework": framework, "calls": model.calls}
+    run = {"dialog_id": dialogue.dialog_id, "framework": framework, "calls": model.calls,
+           "inner_workers": inner_workers}
     start = time.monotonic()
     record = None
     try:
-        claims = prism.infer(model, dialogue, ablate=module)
+        claims = prism.infer(model, dialogue, ablate=module, workers=inner_workers)
     except (ApiError, ValueError) as exc:
         run["error"] = str(exc)
     else:
@@ -75,7 +76,8 @@ def infer_record(client, dialogue, module, framework, capture):
 
 
 def run_group(module, dialogues, dataset, output, key, *, second_key=None, third_key=None,
-              levels=LEVELS, latency_backoff=False, check_only=False):
+              levels=LEVELS, latency_backoff=False, check_only=False, adaptive_dialogues=False,
+              inner_workers=None, account_shards=None):
     group = "full" if module == "FULL" else f"wo_{module.lower()}"
     framework = "prism_v8.1" if module == "FULL" else f"prism_v8.1_{group}"
     folder = output / group
@@ -83,6 +85,9 @@ def run_group(module, dialogues, dataset, output, key, *, second_key=None, third
     pred = folder / f"predictions_{CONFIG.model}_{framework}.json"
     ids = list(dialogues)
     order = {did: i for i, did in enumerate(ids)}
+    worker_count = prism.INTERNAL_WORKERS if inner_workers is None else inner_workers
+    if worker_count < 1:
+        raise ValueError("Internal workers must be positive.")
     settings = {
         "configuration": asdict(CONFIG),
         "dataset": str(dataset.relative_to(LAB.parent) if dataset.is_relative_to(LAB.parent) else dataset),
@@ -90,13 +95,14 @@ def run_group(module, dialogues, dataset, output, key, *, second_key=None, third
         "runner_sha256": hashlib.sha256(Path(prism.__file__).read_bytes()).hexdigest(),
         "input_condition": "A-only", "dialog_ids": ids, "frameworks": [framework],
         **prism.mode_settings(module),
-        "concurrency_levels": list(levels), "inner_workers": prism.INTERNAL_WORKERS,
+        "concurrency_levels": list(levels), "inner_workers": worker_count,
     }
     report = {**settings, "runs": [], "sessions": []}
     predictions = {}
     if log.exists():
         report = json.loads(log.read_text(encoding="utf-8"))
-        if any(report.get(k) != v for k, v in settings.items() if k != "runner_sha256"):
+        adjustable = {"runner_sha256"} if inner_workers is None else {"runner_sha256", "inner_workers"}
+        if any(report.get(k) != v for k, v in settings.items() if k not in adjustable):
             raise ValueError(f"{module} configuration changed. Use a separate output directory.")
     elif pred.exists():
         raise ValueError(f"Missing run log for {pred}")
@@ -128,7 +134,12 @@ def run_group(module, dialogues, dataset, output, key, *, second_key=None, third
 
     keys = tuple(account_key for account_key in (key, second_key, third_key) if account_key is not None)
     shards = [remaining] * len(keys)
-    if third_key is not None:
+    if account_shards is not None:
+        assigned = [did for shard in account_shards for did in shard]
+        if len(account_shards) != len(keys) or len(assigned) != len(set(assigned)) or set(assigned) != set(remaining):
+            raise ValueError("Account shards must assign each pending dialogue to exactly one key.")
+        shards = [deque(shard) for shard in account_shards]
+    elif third_key is not None:
         bounds = [len(ids) * slot // len(keys) for slot in range(len(keys) + 1)]
         shards = [deque(did for did in ids[start:end] if did not in predictions)
                   for start, end in zip(bounds, bounds[1:])]
@@ -137,14 +148,19 @@ def run_group(module, dialogues, dataset, output, key, *, second_key=None, third
              for slot in range(len(keys))]
     sessions = [
         {"started_at": started, "initial_limit": gate.limit, "changes": gate.events,
-         "latency_backoff": gate.latency_backoff, "account_index": slot + 1}
+         "latency_backoff": gate.latency_backoff, "account_index": slot + 1, "inner_workers": worker_count}
         for slot, gate in enumerate(gates)
     ]
+    for row in (*report["runs"], *report["sessions"]):
+        row.setdefault("inner_workers", report["inner_workers"])
+    report["inner_workers"] = worker_count
     report["sessions"].extend(sessions)
     retries = dict.fromkeys(ids, 0)
-    allocation = f", pending per account: {[len(shard) for shard in shards]}" if third_key is not None else ""
-    print(f"[{started}] {module} {len(remaining)} pending, HTTP limit {levels[-1]} per account, "
-          f"{len(keys)} account(s){allocation}", flush=True)
+    fixed_shards = account_shards is not None or third_key is not None
+    allocation = f", pending per account: {[len(shard) for shard in shards]}" if fixed_shards else ""
+    starting_limits = ', '.join(str(gate.limit) for gate in gates)
+    print(f"[{started}] {module} {len(remaining)} pending, starting HTTP limits {starting_limits}, "
+          f"{worker_count} internal worker(s) per dialogue, {len(keys)} account(s){allocation}", flush=True)
 
     def save():
         for session, gate in zip(sessions, gates, strict=True):
@@ -162,17 +178,20 @@ def run_group(module, dialogues, dataset, output, key, *, second_key=None, third
         running = [0] * len(keys)
         while active or any(shards):
             for slot, (account_key, gate, shard) in enumerate(zip(keys, gates, shards, strict=True)):
-                while shard and running[slot] < levels[-1] and not gate.fatal:
+                while (shard and not gate.fatal
+                       and running[slot] < (gate.limit if adaptive_dialogues else levels[-1])):
                     did = shard.popleft()
                     future = pool.submit(
                         infer_record, LimitedClient(account_key, gate), dialogues[did], module, framework,
-                        did == ids[0] or retries[did] > 0,
+                        did == ids[0] or retries[did] > 0, worker_count,
                     )
                     active[future] = slot
                     running[slot] += 1
             if not active:
                 break
-            done, _ = wait(active, return_when=FIRST_COMPLETED)
+            done, _ = wait(active, timeout=1 if adaptive_dialogues else None, return_when=FIRST_COMPLETED)
+            if not done:
+                continue
             for future in done:
                 slot = active.pop(future)
                 running[slot] -= 1
@@ -207,6 +226,7 @@ def main():
                         help="Run one mode or all four serially. Omit to run M1, M3 and M4.")
     parser.add_argument("--max-concurrency", type=int, choices=CONCURRENCY_OPTIONS, default=LEVELS[-1],
                         help="Initial and maximum number of simultaneous HTTP requests.")
+    parser.add_argument("--inner-workers", type=int, help="Workers within each PRISM dialogue.")
     parser.add_argument("--key-stdin", action="store_true")
     parser.add_argument("--second-key-stdin", action="store_true",
                         help="Read a second API key, with an independent HTTP limit.")
@@ -216,6 +236,8 @@ def main():
                         help="Lower the HTTP limit for sustained slow responses as well as errors.")
     parser.add_argument("--check-only", action="store_true", help="Validate the selected runs offline.")
     args = parser.parse_args()
+    if args.inner_workers is not None and args.inner_workers < 1:
+        parser.error("--inner-workers must be positive.")
     key = os.environ.get(CONFIG.key_env, "").strip()
     second_key = None
     third_key = None
@@ -250,7 +272,7 @@ def main():
     for module in modes:
         if not run_group(module, dialogues, dataset, args.output_dir, key, second_key=second_key,
                          third_key=third_key, levels=levels, latency_backoff=args.latency_backoff,
-                         check_only=args.check_only):
+                         check_only=args.check_only, inner_workers=args.inner_workers):
             success = False
             if not args.check_only:
                 break

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+  <title>改写效用审核 · 一致性统计</title>
+  <style>/* CSS */</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="brand">改写效用审核 · 组织者</div>
+      <span class="fine" id="version"></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="analysis">
+      <h1>三人审核一致性</h1>
+      <p>选择同一批次的三份正式答卷 JSON，可一次选齐或逐份添加。文件只在本机读取，收齐后自动计算。</p>
+      <section class="loader" aria-label="读取正式答卷">
+        <div class="actions">
+          <button class="primary big" type="button" id="choose">添加正式答卷</button>
+          <input type="file" multiple hidden accept=".json,application/json" id="responses">
+          <span id="status" role="status"></span>
+          <div id="files" class="actions"></div>
+        </div>
+        <button id="download" class="big" type="button" disabled>导出统计 JSON</button>
+        <p id="file-error" role="alert" hidden></p>
+      </section>
+      <div id="results"></div>
+      <details class="tips" open>
+        <summary>统计口径</summary>
+        <p>信息保留度按参考信息单元对齐。改写忠实度、话语行为保真度、流利连贯度各按话轮对齐。采用 GPT 预填可见条件下的分层样本，未对总体重新加权。</p>
+        <p>三人 Krippendorff’s α 使用有序距离。Weighted Kappa 为二次加权 Cohen’s κ。Macro-F1 对每对评分中至少有一方用过的等级取宏平均。三组两两指标分别列出，汇总均值只计有定义的组。</p>
+        <p>每题至少两人同级才有多数票。三人各选一档时，该题只从多数票与 GPT 的比较中排除。完全一致率按逐项同级的比例计算。若所有评级均为同一等级，α 和 κ 显示「未定义」。</p>
+        <p>导出包含比较双方的样本数、各级标签、混淆矩阵和有分歧的题号。矩阵行对应前一方，列对应后一方，顺序为 1、0.5、0 分。</p>
+      </details>
+    </div>
+    <noscript>请在支持 JavaScript 的浏览器中打开此页面。</noscript>
+  </main>
+  <script type="application/json" id="study"><!-- DATA --></script>
+  <script>"use strict";
+  /* JS */
+  </script>
+</body>
+</html>

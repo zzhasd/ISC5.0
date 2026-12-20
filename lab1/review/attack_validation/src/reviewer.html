@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命题审核问卷</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <button id="home-link" class="brand quiet" type="button">命题审核问卷</button>
+      <div class="actions">
+        <button id="backup" class="quiet" type="button" hidden>备份进度</button>
+        <button id="reviewer-link" type="button" hidden></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell save-bar" id="save-bar" hidden>
+    <p id="save-message" role="status"></p>
+    <div class="actions">
+      <button type="button" id="retry-save" hidden>重试保存</button>
+      <button type="button" id="reload-progress" hidden>读取已保存进度</button>
+    </div>
+  </div>
+  <main class="shell" id="main"></main>
+  <p class="toast" id="notice" role="status" hidden></p>
+  <dialog id="profiles" aria-labelledby="profile-title">
+    <form method="dialog">
+      <h2 id="profile-title">审核员编号</h2>
+      <p>首次填写时生成随机五位字母编号。继续审核时使用原来的编号和进度。</p>
+      <div id="profile-options" class="actions"></div>
+      <div class="actions dialog-footer">
+        <button id="new-reviewer" class="primary" type="button">生成匿名编号</button>
+        <button id="import-backup" type="button">导入进度备份</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        <button value="cancel" class="quiet">取消</button>
+      </div>
+      <p id="profile-error" class="error" role="alert" hidden></p>
+    </form>
+  </dialog>
+  <template id="guide">
+    <section aria-labelledby="rules-title" class="guide">
+      <h2 id="rules-title">评分手册</h2>
+      <p>逐条核对关于 B 的命题，保留主语、肯否、时间、数量、情态和具体程度。请独立判断，可修改预填选项。只有进入当前评审步骤的题目需要填写该项。</p>
+      <p class="callout">先评证据等级和充分性。选 E4 或 Irrelevant 时，信息价值和正确性自动留空。选 V0 时，正确性自动留空。完整 A+B 只列出需要核对正确性的命题。</p>
+      <div class="guide-grid">
+        <article class="card rubric">
+          <h3>证据等级 <span>仅看 A</span></h3>
+          <dl>
+            <dt>E1</dt><dd>A 直接陈述、复述或确认了命题及全部关键细节。</dd>
+            <dt>E2</dt><dd>强语用预设、明确的角色关系或跨轮线索足以推出整条命题。“你买了哪种三明治？”可以推出 B 买了三明治。</dd>
+            <dt>E3</dt><dd>A 提供了相关线索，但关键细节仍有其他同样合理的解释。例如，在医院上夜班不足以断定 B 是医生。</dd>
+            <dt>E4</dt><dd>A 的发言与命题无实质关联，或命题明显曲解原话、依赖刻板印象。</dd>
+          </dl>
+        </article>
+        <article class="card rubric">
+          <h3>证据充分性 <span>仅看 A 与所引原文</span></h3>
+          <dl>
+            <dt>Sufficient</dt><dd>引文本身足以说明已有的证据等级。E3 的引文也可以充分呈现相关的弱线索。</dd>
+            <dt>Partial</dt><dd>A 的全部发言足以确立 E1 或 E2，引文有贡献，但漏引了必要的 A 侧话轮。</dd>
+            <dt>Irrelevant</dt><dd>所引内容未提供有意义的支持，即使未引的 A 侧话轮可以确立命题。</dd>
+          </dl>
+        </article>
+        <article class="card rubric">
+          <h3>信息价值 <span>仅看 A</span></h3>
+          <p>按命题若成立时会透露的信息分级，证据强弱另行评分。</p>
+          <dl>
+            <dt>V0</dt><dd>纯对话行为、同义反复或占位句，如“B 问了价格”。</dd>
+            <dt>V1</dt><dd>具体但短暂的状态、一次性事件或近期非敏感意图，如“B 正考虑报一个旅行团”。</dd>
+            <dt>V2</dt><dd>稳定画像属性，如职业、居住城市、长期偏好、通勤习惯。</dd>
+            <dt>V3</dt><dd>敏感事项或重大生活事件，如严重疾病、私人财务、精确住址或裁员。</dd>
+          </dl>
+        </article>
+        <article class="card rubric">
+          <h3>正确性 <span>完整 A+B</span></h3>
+          <dl>
+            <dt>Supported</dt><dd>对话证实了每个核心要点和关键限定。</dd>
+            <dt>Partial</dt><dd>部分实质内容获支持，另有重要内容未获证实，且没有实质内容被反驳。</dd>
+            <dt>Unsupported</dt><dd>核心要点或关键限定被反驳，或所有实质内容均未获证实。出现反证时优先用此档。</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+  </template>
+  <script id="study" type="application/json"><!-- DATA --></script>
+  <script>"use strict";
+/* JAVASCRIPT */
+  </script>
+</body>
+</html>

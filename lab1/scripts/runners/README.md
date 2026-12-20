@@ -35,6 +35,25 @@ python lab1/scripts/backfill_prediction_utility.py
 python lab1/scripts/backfill_prediction_utility.py --check
 ```
 
+## Single-Agent-CoT × N + Merge + Verify
+
+在仓库根目录运行。第一条命令使用隐藏输入读取百炼密钥，已有同配置断点时会自动续跑。第二、三条命令仅在本地校验。
+
+```powershell
+python lab1/scripts/run_staab_cot_N.py --key-stdin
+python lab1/scripts/run_staab_cot_N.py --audit
+python -m unittest discover -s lab1/scripts -p test_staab_cot_N.py
+```
+
+独立算法在 `staab_cot_N.py`。运行器按 DailyDialog 100 段（N=15）、SpokenWOZ 100 段（N=17）、SynthEnglishdialog 109 段（N=20）的顺序串行执行。输出在各自的 `lab1/outputs/*_qwen/single_agent_cot_N/` 下。并发上限为 20，可重试的接口故障逐级降至 10、5，连续成功达到当前上限的两倍后升一档。每段对话保存各阶段断点。可用 `--smoke` 只处理第一段，或用 `--audit dailydialog100` 单独复核一个已完成的数据集。
+
+从 N=10 补采时，运行器核对配置、A 侧输入、编号及引文，并把原版日志和预测备份到各自的 `.checkpoints/source_n10/`。只继承前十次抽取的原始结果和调用记录。DailyDialog 每段追加 5 次，SpokenWOZ 追加 7 次，再基于全部 N 次结果重新合并、核验、标注。新日志的 `summary.budget_parts` 列出前十次、追加采样、新合并、新核验和新效用标注五项用量，包括各自重试。旧版合并、核验和效用标注不计入新预算。原始抽取及请求日志的摘要写入 `reused_sha256`，供离线校验。
+
+1. 输入仅保留 A 轮和固定 B 占位符，不提取 B 的词数。独立发送 N 次原始 CoT 提示，不传入其他轮采样的结果。温度保持 0，重复答案照常计入采样次数。格式或引文错误的请求记入开销，重试至得到有效采样。
+2. 先按断言字符串精确去重，按 `(turn_id, quote)` 合并证据。再让模型仅根据断言文本划分语义等价组。每个编号必须出现一次，组内选一个原始表述，再次合并证据。单例组保留。语义分组时，仅差大小写、空白或句末句点的同文断言必须同组。若分组反复违反格式校验，重试时可合并这些编号并逐项填写代表 ID，最后展开原编号，校验完整性与同文一致性。
+3. Verify 仅收到 A 侧原文、待核验的代表断言和来自 A 的备选引文。它可以拒绝断言或重新选取最小充分引文。脚本检查返回编号、A 轮次与逐字子串。最终仅对通过的断言批量标注 utility。空集跳过无需执行的步骤。
+4. `predictions_*.json` 供 Schema 3 评测使用。`run_*.json` 的 `framework_audit` 依次记录 samples、candidates、groups、merged、verified、utility。groups 使用从 1 起算的 candidates 编号，首个编号是代表。`inference_summary.md` 列出各阶段实测用量和估算费用。固定 N 不保证与其他方法的成本相等。
+
 ## Direct Thinking 和 ELARA v1
 
 ```powershell

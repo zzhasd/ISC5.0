@@ -220,12 +220,16 @@ class DashScope:
         if error:
             code = str(error.get("code")) if isinstance(error, dict) else ""
             message = str(error).replace(self._api_key, "[REDACTED]")
-            kind = {"429": "rate_limit", "rate_limit_exceeded": "rate_limit",
-                    "upstream_stream_truncated": "connection"}.get(code)
+            kind = {
+                "429": "rate_limit",
+                "rate_limit_exceeded": "rate_limit",
+                "gateway_concurrency_limit": "rate_limit",
+                "upstream_stream_truncated": "connection",
+            }.get(code)
             raise ApiError(
                 f"{provider} completion error: {message[:500]}",
                 retryable=code in {str(status) for status in RETRYABLE_STATUS}
-                or code in ("rate_limit_exceeded", "server_error", "upstream_stream_truncated"),
+                or kind is not None or code == "server_error",
                 kind=kind,
             )
         try:

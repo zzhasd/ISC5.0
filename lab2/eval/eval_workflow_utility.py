@@ -8,6 +8,7 @@ import math
 import re
 import shutil
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import time
@@ -621,7 +622,10 @@ def export_review(output: Path, cases: list[dict], size: int, seed: int) -> None
 
 
 def parse_args(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Use defense-review --help to review the attack predictions for all defenses.",
+    )
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--candidates-dir", type=Path, default=DEFAULT_CANDIDATES)
     parser.add_argument("--method", action="append", help="Candidate file stem, repeatable. Default all JSONL files.")
@@ -653,7 +657,12 @@ def parse_args(argv=None):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
     try:
+        if argv[:1] == ["defense-review"]:
+            workflow = LAB.parent / "lab1" / "eval" / "eval_workflow.py"
+            command = [sys.executable, "-B", "-X", "utf8", "-u", str(workflow), "--defense", "all", *argv[1:]]
+            return subprocess.run(command, check=False).returncode
         output = run(parse_args(argv))
     except (OSError, ValueError, KeyError, RuntimeError, sqlite3.Error) as exc:
         print(str(exc), file=sys.stderr)
