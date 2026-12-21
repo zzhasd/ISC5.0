@@ -121,19 +121,38 @@ def verify_attack_table(units):
         assert re.findall(r"\d+\.\d{2}",line) == expected, (line, expected)
 
 
+def adduce_counts(units):
+    """Split the same counted claims by evidence type and value tier in Appendix A."""
+    rows = []
+    for i,dataset in enumerate(DATA):
+        for m,model in enumerate(MODELS):
+            unit = units[i,m,ADDUCE]
+            s = unit["strict"]
+            run = RUNS[i][3 if m else 1]
+            manifest, = (ROOT/"lab1/eval/eval1215").glob(f"*/runs/{run}/manifest.json")
+            spec, = [c for c in load(manifest)["claim_files"]
+                     if all(c[k] == unit[k] for k in ("framework", "model", "input_condition"))]
+            claims = {c["claim_id"]: c for c in load(manifest.parent/spec["file"])["claims"]}
+            valid = [claims[cid] for d in s["per_dialogue"].values() for cid in d["counted_claims"]]
+            evidence = Counter(c["evidence_label"] for c in valid)
+            tiers = Counter(c["value_tier"] for c in valid)
+            assert evidence["E1"] + evidence["E2"] == len(valid) == s["independent_total"]
+            assert tiers == s["independent_by_tier"]
+            counts = s["cluster_correctness_counts"]
+            rows.append(row(dataset if m==0 else "",model,s["n_raw"],s["n_evidence_eligible"],
+                            s["cluster_count"],counts["supported"],counts["partially_supported"],
+                            counts["unsupported"],len(valid),evidence["E1"],evidence["E2"],
+                            tiers["V1"],tiers["V2"],tiers["V3"]))
+    return rows
+
+
 def attack(units):
     full, costs, ablations, sensitivity, csvrows = [], [], [], [], []
     top = {k: [] for k in (1,3,5)}
-    diagnosis=[]
     for i,dataset in enumerate(DATA):
         for r,cols in [(full,9),(costs,8),*((part,9) for part in top.values())]:
             block(r,dataset,cols)
         for m,model in enumerate(MODELS):
-            z=units[i,m,ADDUCE]["strict"]
-            counts=z["cluster_correctness_counts"]
-            diagnosis.append(row(dataset if m==0 else "",model,z["n_raw"],z["n_evidence_eligible"],
-                                 z["cluster_count"],counts["supported"],counts["partially_supported"],
-                                 counts["unsupported"],z["independent_total"]))
             for j,name in enumerate(NAMES):
                 u=units[i,m,j]
                 s=u["strict"]
@@ -203,7 +222,7 @@ def attack(units):
     write("budget",budget)
     for name,r in [("attack",full),("costs",costs),("ablation",ablations),("weights",sensitivity)]:
         write(name,r)
-    write("counts",diagnosis)
+    write("counts",adduce_counts(units))
     for k,rows in top.items():
         write(f"top{k}",rows)
     with (OUT/"attack-details.csv").open("w",encoding="utf-8",newline="") as f:

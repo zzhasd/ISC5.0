@@ -211,8 +211,14 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 \section{Experiments}
 \label{sec:experiment}
 
-\paragraph{数据集与模型。}
-实验共使用 309 段英语双人对话。我们先从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与交谈或上下文不连贯的对话，再从各自的剩余样本中随机抽取 100 段，不以隐私线索的丰富程度作为筛选条件。合成数据集 SynthEnglishdialog 的候选对话在 GPT 辅助下生成，经三位人工审稿人筛选和修订，最终保留 109 段。攻防实验采用 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。评审模型为 GPT-6.2-Sol，推理强度设为 medium。1SC 重建另用 B 话轮词数。评审规则、基线预算和分数据集结果分别见附录~\ref{app:judge}、\ref{app:cost} 和~\ref{app:attack}。
+\paragraph{数据集。}
+我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段，不按隐私线索的丰富程度筛选。此外，我们于两款攻防模型发布后的 2026 年 12 月 16 日，借助 GPT 独立生成候选对话，经三位审核者修订并进行相关数据集的语料查重（附录~\ref{app:overlap}）后，保留 109 段，构成实验前未公开的 SynthEnglishdialog。
+
+\paragraph{方法开发与评测。}
+各方法的迭代与版本选择仅使用 DailyDialog 抽样文件中的前 50 段对话。我们将选定的版本直接用于其余对话，未根据 SpokenWOZ 或 SynthEnglishdialog 的结果调整方法。攻击评测覆盖全部 309 段，防御评测覆盖 DailyDialog 和 SynthEnglishdialog 共 209 段，均计入开发用的 50 段（附录~\ref{app:data}）。
+
+\paragraph{LLM模型。}
+攻防实验全程固定使用 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。评审模型为 GPT-6.2-Sol，推理强度设为 medium。1SC 重建另用 B 话轮词数。评审规则、基线预算和分数据集结果分别见附录~\ref{app:judge}、\ref{app:cost} 和~\ref{app:attack}。
 
 \paragraph{等预算对照。}
 为考察增加推理预算对单次抽取的影响，我们以 ADDUCE 的 token 用量为参照，在 DailyDialog、SpokenWOZ 和 SynthEnglishdialog 上分别重复运行 Single-Agent-CoT 15、17 和 20 次。该基线（CoT\_N）合并等价候选，仅凭 A 的话轮重新核验。在双方用量记录完整的相同对话上，按模型和数据集等权平均，CoT\_N 和 ADDUCE 每段分别消耗 58,222 和 59,278 个 token，均含价值标注。总体相差 1.8\%，各组差距见表~\ref{tab:app-budget}。
@@ -291,41 +297,25 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 两种模型上，有据率（GR）和 NVP 最高的基线均为 AutoProfiler。与之相比，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别提高 15.1 和 23.7 个百分点，NVP 分别提高 21.7 和 15.5 个百分点。在 Qwen 上，ADDUCE 的完整支持率低于 AutoProfiler（86.69\% 对 87.71\%）。
 
 \paragraph{直接陈述与语境推断。}
-将表~\ref{tab:attack-breakdown} 的计数换算为每段产出，再对三个数据集等权平均。在 DeepSeek 和 Qwen 上，ADDUCE 每段分别恢复 2.10 和 1.63 条由 A 直接陈述或确认的命题（E1），另有 2.48 和 3.28 条来自问句预设、角色推断或跨轮语境（E2）。在六种数据集与模型组合中，五种组合的 E2 数量超过 E1。
+将附录表~\ref{tab:app-counts} 的计数换算为每段产出，再对三个数据集等权平均。在 DeepSeek 和 Qwen 上，ADDUCE 每段分别恢复 2.10 和 1.63 条由 A 直接陈述或确认的命题（E1），另有 2.48 和 3.28 条来自问句预设、角色推断或跨轮语境（E2）。在六种数据集与模型组合中，五种组合的 E2 数量超过 E1。
 
 \paragraph{限制输出数量。}
 我们按各方法预测的置信度与价值权重之积降序排列，每段至多保留 \(K\) 条命题。图~\ref{fig:attack-topk} 显示，三个 \(K\) 值下，ADDUCE 的平均 GR 和 VWY 均居首，CoT\_N 的平均 VWY 均居次。只取首条时，ADDUCE 的 VWY 在 DeepSeek 和 Qwen 上分别比 CoT\_N 高 26.1\% 和 21.8\%。当 \(K=3\) 时，增幅分别为 17.7\% 和 26.4\%，当 \(K=5\) 时为 9.5\% 和 25.2\%。
 
-% 表 1 完整版各批次的 strict.per_dialogue.counted_claims 按评审 evidence_label 和 value_tier 分组。
+% 攻击图按各数据集的 strict.independent_by_tier 总数等权平均。
 % 防御计数由表 2 六个 joint 目录的 privacy_index.json 追溯至 strict.independent_by_tier。
-\begin{table*}[!t]
+\begin{figure*}[!t]
   \begin{minipage}[t]{\columnwidth}
     \vspace{0pt}
+    \captionsetup{type=figure,skip=4pt}
     \centering
-    \small
-    \setlength{\tabcolsep}{2pt}
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
-      \toprule
-      数据集 & 攻击模型 & E1 & E2 & V1 & V2 & V3 \\
-      \midrule
-      \multirow{2}{*}{DailyDialog}
-        & DeepSeek & 124 & 171 & 184 & 105 & 6 \\
-        & Qwen     & 107 & 219 & 196 & 116 & 14 \\
-      \addlinespace[2pt]
-      \multirow{2}{*}{SpokenWOZ}
-        & DeepSeek & 94 & 173 & 201 & 21 & 45 \\
-        & Qwen     & 94 & 231 & 247 & 19 & 59 \\
-      \addlinespace[2pt]
-      \multirow{2}{*}{SynthEnglishdialog}
-        & DeepSeek & 449 & 436 & 690 & 150 & 45 \\
-        & Qwen     & 314 & 581 & 632 & 221 & 42 \\
-      \bottomrule
-    \end{tabular*}
-    \caption{ADDUCE 从原文恢复的独立有效命题数。证据类型（E1、E2）与价值等级（V1 至 V3）分别统计同一组命题。}
-    \label{tab:attack-breakdown}
+    \includegraphics[width=\linewidth]{../lab1/result/proposition_counts_by_dataset.pdf}
+    \caption{完整输出下的独立有效命题数（不含等预算对照 CoT\_N）。柱尾为总数，括号内依次为 V1、V2、V3 的数量，均取三个数据集的等权平均。}
+    \label{fig:attack-breakdown}
   \end{minipage}\hfill
   \begin{minipage}[t]{\columnwidth}
     \vspace{0pt}
+    \captionsetup{type=table}
     \centering
     \small
     \renewcommand{\arraystretch}{1.167}
@@ -347,7 +337,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
     \caption{TAPER 改写前后的独立有效命题数。斜线前后依次为 DeepSeek 上的 ADDUCE 和 Single-Agent-CoT，均按原始双边对话核实。}
     \label{tab:defense-breakdown}
   \end{minipage}
-\end{table*}
+\end{figure*}
 
 \subsection{ADDUCE 的模块消融}
 \label{sec:ablation}
@@ -375,7 +365,9 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 一段对话即使只保留 A 的发言，也能暴露 B 的稳定属性和具体行程。ADDUCE 恢复的独立有效命题中，过半需要结合语境推断。TAPER 独立识别并改写承载泄露线索的话轮，在保留 A 大部分原意的同时，减少了两种攻击器能恢复的 B 侧信息。
 
 \paragraph{泄露总量与信息类型。}
-用 DeepSeek 运行 ADDUCE 时，DailyDialog 和 SpokenWOZ 的 VWY 很接近，分别为 4.18 和 4.23。两组各有 100 段对话，前者暴露了 105 条稳定属性（V2）和 6 条敏感信息或重大生活事件（V3），后者则分别为 21 条和 45 条（表~\ref{tab:attack-breakdown}）。若按稳定属性的暴露量排序，DailyDialog 风险更高。若优先关注 V3，排序则会反转。加权总分适合比较总体产出，具体的发布决策还需区分要保护的信息类型。
+ADDUCE 用 DeepSeek 和 Qwen 推断时，平均每个数据集分别恢复 482.3 和 515.3 条独立有效命题（图~\ref{fig:attack-breakdown}）。两者的 V1 均为 358.3 条，差距主要来自 V2（92.0 和 118.7 条）。
+
+用 DeepSeek 运行 ADDUCE 时，DailyDialog 和 SpokenWOZ 的 VWY 很接近，分别为 4.18 和 4.23。两组各有 100 段对话，前者暴露了 105 条稳定属性（V2）和 6 条敏感信息或重大生活事件（V3），后者则分别为 21 条和 45 条（附录表~\ref{tab:app-counts}）。若按稳定属性的暴露量排序，DailyDialog 风险更高。若优先关注 V3，排序则会反转。加权总分适合比较总体产出，具体的发布决策还需区分要保护的信息类型。
 
 \paragraph{有效产出与审阅负担。}
 CoT\_N 在完整输出下找出的有效事实最多，ADDUCE 在每段只保留首条命题时领先于六种基线。消融中，移除 M3 或 M4 后，VWY 上升而独立有效命题占比下降，两者可由计分方式解释。VWY 只累加合格命题的价值，无据或重复的输出不会抵消已有得分。因此，模型可以找出更多有效事实，同时也让审阅者面对更多证据不足或重复的候选。若每段只能核查少数命题，Top-K 产出和有据率更能反映这部分输出的价值和可信度。

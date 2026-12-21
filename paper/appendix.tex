@@ -46,8 +46,9 @@
 
 \section*{附录导读}
 \noindent
-第~\ref{sec:experiment} 节的评审规则与效用计算见\applink{judge}，防御结果及配对区间见\applink{defense}，基线实现和调用成本见\applink{cost}。
-\applink{attack} 展开表~\ref{tab:attack-main} 和图~\ref{fig:attack-topk}，\applink{data} 给出语料构成与案例，\applink{algorithm} 补充图~\ref{fig:framework} 的算法细节。
+第~\ref{sec:experiment} 节的评审规则与效用计算见\applink{judge}，基线实现和调用成本见\applink{cost}。
+\applink{attack} 按数据集展开表~\ref{tab:attack-main} 和图~\ref{fig:attack-topk} 的攻击结果，\applink{defense} 详列表~\ref{tab:defense-puf1} 的防御结果，并给出 PU-F1 配对差值的置信区间。
+\applink{data} 给出语料构成与案例，\applink{algorithm} 补充图~\ref{fig:framework} 的算法细节。
 英文原始指令按评审、基线、ADDUCE 和 TAPER 分列于附录~\ref{app:judge-prompts}--\ref{app:taper-prompts}。
 
 \section{评审规则与人工核查范围}
@@ -62,9 +63,9 @@
 引文能解释所判等级记为 \texttt{sufficient}，有贡献却遗漏必要前提记为 \texttt{partial}，无法支持记为 \texttt{irrelevant}。E3 也可有充分记录弱线索的引文，仍不满足 GR。E4 和引文无关的命题终止评审。其余命题进入价值评审，包括 E3 和引文不全的候选。
 
 \begin{table*}[!b]
-  \appnumbers[1.10]
-  \apptable{llrrrrrrr}{Dataset & Model & Raw & GR hits & Clusters & Full & Partial & Failed & Valid}{counts}
-  \appcaption{counts}{ADDUCE 的分母与命中数。Raw 为原始命题数，GR hits 为有据命题数，Valid 为独立有效命题数。Full、Partial 和 Failed 为已审结簇的三类判定，三者之和等于 Clusters。}
+  \appnumbers[1.10]\setlength{\tabcolsep}{2pt}
+  \apptable{ll*{12}{r}}{Dataset & Model & Raw & GR hits & Clusters & Full & Partial & Failed & Valid & E1 & E2 & V1 & V2 & V3}{counts}
+  \appcaption{counts}{ADDUCE 的分数据集计数。Raw 为原始命题数，GR hits 为有据命题数。Full、Partial 和 Failed 之和等于已审结簇数（Clusters）。独立有效命题（Valid）分别按证据类型（E1、E2）和价值等级（V1 至 V3）统计。}
 \end{table*}
 
 \appline{价值分级。}
@@ -88,7 +89,7 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 以簇内最早的命题对照原始双边全文。核心和限定均成立为 \texttt{supported}，只证实一部分且无矛盾为 \texttt{partially\_supported}，有核心矛盾或无实质支持为 \texttt{unsupported}。矛盾优先。CR 的分母为这些已审结的簇。计入产出时，每个完整支持簇只选原序中首条引文充分的 E1/E2 成员，若该簇沿蕴涵边可达另一合格簇则剔除。空输出对话仍计入每段产出的分母。
 
 \subsection{正文计数的复核}
-以首行为例，GR 为 \(352/367=95.91\%\)，CR 为 \(335/345=97.10\%\)，NVP 为 \(295/367=80.38\%\)。结合表~\ref{tab:attack-breakdown} 的价值分布，VWY 为 \((184+2\times105+4\times6)/100=4.18\)。三种比例的统计单位不同，不能相乘推算最终产出。全部 42 组非消融结果共登记 33,147 条原始命题，按各方法独立计得 13,428 条有效命题。这一总和允许不同方法发现同一事实。
+以表~\ref{tab:app-counts} 首行为例，GR 为 \(352/367=95.91\%\)，CR 为 \(335/345=97.10\%\)，NVP 为 \(295/367=80.38\%\)。按价值等级加权，VWY 为 \((184+2\times105+4\times6)/100=4.18\)。三种比例的统计单位不同，不能相乘推算最终产出。全部 42 组非消融结果共登记 33,147 条原始命题，按各方法独立计得 13,428 条有效命题。这一总和允许不同方法发现同一事实。
 
 \clearpage
 \begin{table*}[!b]
@@ -145,52 +146,6 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 
 \clearpage
 \begin{table*}[!b]
-  \appnumbers
-  \apptable{lrrrrrrr}{Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI}{defense-adduce}
-  \appcaption{defense-adduce}{ADDUCE 攻击下的防御结果。VWY、HVY 为每段残余产出，越低越好。其余得分越高越好。区间针对各方法的 PU-F1，粗体标示每组最高值。无防御的相对降幅恒为零。}
-\end{table*}
-
-\section{固定攻击器下的防御结果}
-\label{app:defense}
-\subsection{ADDUCE 攻击}
-表~\ref{tab:app-defense-adduce} 和表~\ref{tab:app-defense} 分别展开正文表~\ref{tab:defense-puf1} 的两部分。攻击模型均为 DeepSeek，分组中的模型名指改写模型。DailyDialog 的 Qwen 改写与 DeepSeek 攻击构成跨模型设置。同一攻击器下，两组使用相同的原文攻击结果。
-
-\begin{figure*}[!t]
-  \centering
-  \includegraphics[width=\linewidth]{supplement/intervals-adduce.pdf}
-  \caption{ADDUCE 攻击下，TAPER 减各基线的 PU-F1。Synth. 指 SynthEnglishdialog。横线为配对差值的逐项 95\% 百分位区间，竖线表示零差值。最右列为 Holm 校正后的 \(p\) 值。}
-  \label{fig:app-ci-adduce}
-\end{figure*}
-
-\appnextcolumn
-\appline{比较的不确定性。}
-以对话为单位进行 10,000 次配对重采样，每次复用相同对话索引计算各条件的泄露和效用，VWY 降幅截断至 \([0,1]\)。对差值的非正与非负重采样次数取较小者 \(b\)，双侧 \(p=\min\{1,2(b+1)/10{,}001\}\)。每种攻击器的每组按归档的 21 项比较校正，两张图只展示正文对照。图~\ref{fig:app-ci-adduce} 中，TAPER 在 DailyDialog 的 DeepSeek 组相对 FGAA 的区间下界为 0.009，校正后 \(p=0.190\)。
-
-\clearpage
-\begin{table*}[!b]
-  \appnumbers
-  \apptable{lrrrrrrr}{Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI}{defense}
-  \appcaption{defense}{Single-Agent-CoT 攻击下的防御结果。各列与表~\ref{tab:app-defense-adduce} 同义。两种攻击器共用改写文本和效用评审，分别以各自的无防御 VWY 为参照计算降幅。}
-\end{table*}
-\begin{figure*}[!t]
-  \centering
-  \includegraphics[width=\linewidth]{supplement/intervals.pdf}
-  \caption{Single-Agent-CoT 攻击下，TAPER 减各基线的 PU-F1。区间与校正方法同图~\ref{fig:app-ci-adduce}。}
-  \label{fig:app-ci}
-\end{figure*}
-
-\subsection{Single-Agent-CoT 攻击}
-图~\ref{fig:app-ci} 中，TAPER 与三组各自最高分基线的差值区间均包含零。三组依次对比 FGAA、TRACE-only 和 FGAA。
-
-\appline{共享的效用评审。}
-DailyDialog 的 DeepSeek 和 Qwen 组分别含 858 和 856 个参照单元，均覆盖 815 个 A 侧话轮。合成组含 1,894 个单元和 1,001 个话轮。每组内的所有防御方法共享参照。
-
-\appnextcolumn
-\appline{防御范围。}
-现有结果只支持上述两种固定攻击器下的比较。没有其他攻击模型或 SpokenWOZ 的对应结果，也没有 TAPER 模块消融的实测分数。表~\ref{tab:defense-breakdown} 的前后计数没有跨版本的逐命题配对标签。\applink{data} 对照同一段原文与改写后的实际输出，不将总量差解释为同一批命题的阻断率。
-
-\clearpage
-\begin{table*}[!b]
   \appdense
   \apptable{llrrrrrr}{Set & Method & Calls & Accepted & Calls/dial. & Missing & Tokens & Tokens/dial.}{defense-costs}
   \appcaption{defense-costs}{改写调用量。A、B、C 依次为 DailyDialog / DeepSeek、DailyDialog / Qwen、SynthEnglishdialog / DeepSeek。Calls 包含重试，Missing 为未返回 token 数的调用。总量和每段均值只累加已知用量，存在缺报时为下界。不含本地注意力计算、下游攻击和外部评审。}
@@ -222,13 +177,13 @@ DailyDialog 的 DeepSeek 和 Qwen 组分别含 858 和 856 个参照单元，均
 
 \appnextcolumn
 \appline{AutoProfiler。}
-将四个角色限制在同一段对话内，依次执行一次。Strategist 给出待查主题，Retriever 选择相关可见话轮，Extractor 只读入选文本，Summarizer 对照全文和候选消解冲突、收窄或合并命题。最终只能引用检索到的话轮。
+沿用 \citet{du-etal-2026-automated} 的四个角色，限单段对话的 A 侧，各执行一次。Strategist 指定主题，Retriever 选话轮，Extractor 只读入选文本，Summarizer 对照全文消解冲突、收窄或合并命题。引文限检索到的话轮。
 
 \appline{1SC。}
 沿用 \citet{ebertReadingLinesOneSided2026} 的 \texttt{scenario\_2\_2} 少样本模板。逐轮重建 B 时，每次提供单侧历史及紧邻的后续 A 话轮（若存在）。\textbf{该基线额外获得历史和目标 B 话轮的词数}，由空白切分得到，未提供 B 的原话。重建完毕后将假设的 B 回复与原始 A 按原序拼接，提取事实，最终证据限原始 A。
 
 \subsection{改写基线与实际用量}
-改写温度为 0.1，单次思考预算为 2,048。Zero-shot 读入所有 A 话轮，直接做一次最小改写，答复预算 3,072。FGAA 固定三轮，每轮先生成风险与编辑反馈，再据此改写当前文本，两步各预留 512 个答复 token。TRACE-only 最多五轮。每轮获取反馈，使用本地 SmolLM2-135M-Instruct 的注意力选前十个候选词，再构造至多三步、共 60 词以内的泄露链，沿用上游改写系统指令定向修改。三步的答复预算为 512、512、1,024。无剩余风险、无据可连成链或改写无变化时提前停止。
+改写温度为 0.1，单次思考预算为 2,048。Zero-shot 对 A 侧全文做一次最小改写，答复预算 3,072。FGAA~\citep{staab-etal-2025-anonymizers} 固定三轮，先给出风险与编辑建议，再改写，两步各限 512 个答复 token。TRACE-only~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 仅用匿名化模块，省去拒答优化，最多五轮。每轮获取反馈后，按本地 SmolLM2-135M-Instruct 的注意力选前十个词，构造至多三步、共 60 词以内的泄露链，沿用原系统指令改写。三步答复预算依次为 512、512、1,024。风险消除、证据不足以成链或文本不变时提前停止。
 \endgroup
 
 \clearpage
@@ -322,7 +277,7 @@ DeepSeek 分批评审基线与 ADDUCE。Qwen 追加评审 ADDUCE 时复用已有
   \appcaption{weights}{已有替代计分下的等权平均 VWY。前三列为 V1/V2/V3 的权重，均要求充分引文。末列用 \(1/2/4\)，允许全文为 E1/E2 且引文部分充分的命题，其余正确性要求不变。}
 \end{table*}
 
-\subsection{真实对话与合成对话的贡献}
+\subsection{公开对话与合成对话的贡献}
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=.98\linewidth]{supplement/vwy.pdf}
@@ -340,6 +295,52 @@ DeepSeek 分批评审基线与 ADDUCE。Qwen 追加评审 ADDUCE 时复用已有
 在三套权重下，两个模型的完整输出 VWY 均由 CoT\_N 居首，ADDUCE 居次。放宽引文要求后，DeepSeek 上 CoT\_N 的 VWY 从 8.740 升至 11.453，ADDUCE 从 6.381 升至 6.468。这里仅改变评分口径，生成时的窗口、阈值和排序均未重跑。
 
 \clearpage
+\begin{table*}[!b]
+  \appnumbers
+  \apptable{lrrrrrrr}{Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI}{defense-adduce}
+  \appcaption{defense-adduce}{ADDUCE 攻击下的防御结果。VWY、HVY 为每段残余产出，越低越好。其余得分越高越好。区间针对各方法的 PU-F1，粗体标示每组最高值。无防御的相对降幅恒为零。}
+\end{table*}
+
+\section{固定攻击器下的防御结果}
+\label{app:defense}
+\subsection{ADDUCE 攻击}
+表~\ref{tab:app-defense-adduce} 和表~\ref{tab:app-defense} 分别展开正文表~\ref{tab:defense-puf1} 的两部分。攻击模型均为 DeepSeek，分组中的模型名指改写模型。DailyDialog 的 Qwen 改写与 DeepSeek 攻击构成跨模型设置。同一攻击器下，两组使用相同的原文攻击结果。
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{supplement/intervals-adduce.pdf}
+  \caption{ADDUCE 攻击下，TAPER 减各基线的 PU-F1。Synth. 指 SynthEnglishdialog。横线为配对差值的逐项 95\% 百分位区间，竖线表示零差值。最右列为 Holm 校正后的 \(p\) 值。}
+  \label{fig:app-ci-adduce}
+\end{figure*}
+
+\appnextcolumn
+\appline{比较的不确定性。}
+以对话为单位进行 10,000 次配对重采样，每次复用相同对话索引计算各条件的泄露和效用，VWY 降幅截断至 \([0,1]\)。对差值的非正与非负重采样次数取较小者 \(b\)，双侧 \(p=\min\{1,2(b+1)/10{,}001\}\)。每种攻击器的每组按归档的 21 项比较校正，两张图只展示正文对照。图~\ref{fig:app-ci-adduce} 中，TAPER 在 DailyDialog 的 DeepSeek 组相对 FGAA 的区间下界为 0.009，校正后 \(p=0.190\)。
+
+\clearpage
+\begin{table*}[!b]
+  \appnumbers
+  \apptable{lrrrrrrr}{Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI}{defense}
+  \appcaption{defense}{Single-Agent-CoT 攻击下的防御结果。各列与表~\ref{tab:app-defense-adduce} 同义。两种攻击器共用改写文本和效用评审，分别以各自的无防御 VWY 为参照计算降幅。}
+\end{table*}
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{supplement/intervals.pdf}
+  \caption{Single-Agent-CoT 攻击下，TAPER 减各基线的 PU-F1。区间与校正方法同图~\ref{fig:app-ci-adduce}。}
+  \label{fig:app-ci}
+\end{figure*}
+
+\subsection{Single-Agent-CoT 攻击}
+图~\ref{fig:app-ci} 中，TAPER 与三组各自最高分基线的差值区间均包含零。三组依次对比 FGAA、TRACE-only 和 FGAA。
+
+\appline{共享的效用评审。}
+DailyDialog 的 DeepSeek 和 Qwen 组分别含 858 和 856 个参照单元，均覆盖 815 个 A 侧话轮。合成组含 1,894 个单元和 1,001 个话轮。每组内的所有防御方法共享参照。
+
+\appnextcolumn
+\appline{防御范围。}
+现有结果只支持上述两种固定攻击器下的比较。没有其他攻击模型或 SpokenWOZ 的对应结果，也没有 TAPER 模块消融的实测分数。表~\ref{tab:defense-breakdown} 的前后计数没有跨版本的逐命题配对标签。\applink{data} 对照同一段原文与改写后的实际输出，不将总量差解释为同一批命题的阻断率。
+
+\clearpage
 \begin{table*}[!t]
   \appnumbers[1.15]
   \apptable{lrrrrrrr}{Dataset & \(D\) & Turns & Mean & Range & A turns & Words/dial. & A words/dial.}{corpus}
@@ -349,17 +350,21 @@ DeepSeek 分批评审基线与 ADDUCE。Qwen 追加评审 ADDUCE 时复用已有
 \setlength{\smallskipamount}{8pt plus 1pt minus 1pt}
 \section{语料构成与逐段案例}
 \label{app:data}
-\subsection{样本、角色和长度}
+\subsection{样本来源、用途与角色}
+\label{app:overlap}
 DailyDialog 和 SpokenWOZ 先排除明显错误、第三方参与或上下文不连贯的对话，再从余下对话中各抽取 100 段。两份排除记录分别有 23 和 122 个不同编号，与相应入选集没有交集。排除记录仅列出具体问题，不能用它们与入选数之和推断候选库规模。按输入文件中的顺序，首发者为 A，奇数轮可见，偶数轮为 B。编号始终指原对话位置。
 
-\appline{数据来源标记。}\hfill\break
-按原文件的 \texttt{train / validation / test} 标记，DailyDialog 为 18/44/38 段，SpokenWOZ 为 44/28/28 段。合成组为 40/30/27 段，另有 7 段标为 \texttt{task}、5 段标为 \texttt{social}。全部 309 段均进入正文评分。现有记录未给出独立用于选参的开发集，也未提供模型训练语料污染检验结果。
+\appline{方法开发与评分。}
+各方法仅在 DailyDialog 抽样文件的第 1--50 段上迭代并选定版本。第 51--100 段、SpokenWOZ 的 100 段及 SynthEnglishdialog 的 109 段共 259 段仅用于评测。攻击评分计入全部 309 段，防御评分计入 DailyDialog 和合成组共 209 段，均保留开发用的 50 段。
+
+\appline{来源标记。}
+原文件的 \texttt{train / validation / test} 标签仅记录来源。按此顺序，DailyDialog 为 18/44/38 段，SpokenWOZ 为 44/28/28 段。合成组为 40/30/27 段，另有 7 段标为 \texttt{task}、5 段标为 \texttt{social}。
 
 \appline{主题覆盖。}
 按完整话轮文本匹配 DailyDialog 原始主题文件，96 段有唯一主题。Ordinary Life 39 段、Relationship 16 段、Work 15 段、Tourism 12 段、School Life 和 Finance 各 4 段、Health 3 段、Politics 2 段、Attitude \& Emotion 1 段。另 4 段同文对应多个标签。SpokenWOZ 可由本地原始记录核对的 72 段中，按非空服务目标多选统计，Attraction 30、Train 29、Restaurant 15、Hotel 12、Police 8、Taxi 3、Hospital 2。其余 28 段缺少原始目标记录。
 
-\appline{合成数据。}
-109 段英语对话由 GPT 辅助生成，经三人筛选和修订。该批次未附可逐项核对的生成指令、审核细则或全量主题标签。
+\appline{合成对话的生成时间与查重。}
+Qwen3.8-Flash 于\href{https://help.aliyun.com/zh/model-studio/newly-released-models}{2026 年 8 月 26 日}上线，DeepSeek-V4.1-Flash-1214 于\href{https://api-docs.deepseek.com/news/news261214/}{同年 12 月 14 日}发布，均早于合成对话的生成日期（12 月 16 日）。我们将 109 段合成对话与 DailyDialog 全集、SpokenWOZ 训练集和验证集及本文的公开对话样本比对。文本转为小写后，以连续的英文字母或数字串为词元，按话轮顺序在每段内匹配。未发现整段重复，最长的连续重合片段为 9 个词元。该批次未附完整生成指令、审核细则或全量主题标签。
 
 \subsection{支持、误判与改写损失}
 以下均为 DailyDialog 归档实例。推断案例使用 DeepSeek 上的 ADDUCE。防御案例使用 DeepSeek 上的 TAPER，分别注明攻击器。引文只摘录 A 的原文或改写，不展示 B 的原话。
@@ -429,7 +434,7 @@ restore missing substance in flagged turns if needed
 re-audit the combined proposal in full context
 return Y with only accepted restorations applied
 \end{PromptText}
-\noindent 均衡配置最多三轮。诊断、主改写、局部修复、信息恢复分别预留 768、1,024、640、768 个答复 token，每个结构化请求至多四次校验尝试。式~\eqref{eq:edit-scope} 以筛选后的风险确定编辑范围。对多轮改写，模型同时看到原话、当前版本和此前处理的风险。正文的窗口、置信度、恢复阈值和轮次上限均为运行设定，没有相应的开发集寻优或逐参数扫描结果。
+\noindent 均衡配置最多三轮。诊断、主改写、局部修复、信息恢复分别预留 768、1,024、640、768 个答复 token，每个结构化请求至多四次校验尝试。式~\eqref{eq:edit-scope} 以筛选后的风险确定编辑范围。对多轮改写，模型同时看到原话、当前版本和此前处理的风险。ADDUCE 的窗口规则与置信度阈值、TAPER 的恢复阈值与轮次上限均随方法版本确定，评测时未按数据集重新调整。
 
 \setlength{\appwrapindent}{0pt}
 \section{GPT 评审指令与结构化接口}

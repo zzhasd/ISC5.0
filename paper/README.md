@@ -10,19 +10,20 @@ latexmk -xelatex '-synctex=1' '-interaction=nonstopmode' -file-line-error -halt-
 
 ## 附录与离线导出
 
-`main.tex` 在参考文献后载入 `appendix.tex`。正文、附录段落、伪代码和英文提示词均采用 ACL 双栏排版，宽表和图片跨栏。A–C 是评审、防御与成本，D–F 是攻击结果、数据案例与算法，G–J 给出各阶段指令。
+`main.tex` 在参考文献后载入 `appendix.tex`。正文、附录段落、伪代码和英文提示词均采用 ACL 双栏排版，宽表和图片跨栏。A–B 介绍评审规则、基线实现与计算预算，C–D 依次给出攻击和防御结果，E–F 介绍语料、案例与算法，G–J 给出各阶段指令。
 
 编译使用 `supplement/` 中的 TeX 和 PDF 文件。若只改排版或说明，直接使用上面的命令。需要从本机归档更新数值或提示词时，在 `paper/` 运行下列命令。脚本依赖 Python 3.11 和 Matplotlib，仅做读取、核对、汇总和绘图。该步骤需要本地实验归档，其中有些目录未纳入 Git。
 
 ~~~powershell
 python -B -X utf8 ../lab1/result/plot_topk_tradeoff.py
+python -B -X utf8 ../lab1/result/plot_proposition_counts.py --refresh
 python -B -X utf8 ../lab2/result/plot_privacy_utility.py
 python -B -X utf8 build_appendix.py
 ~~~
 
 - `supplement/attack-details.csv` 按数据集、模型、方法和输出上限保存 168 行结果。每行包括样本数、截断后的原始命题数及六项未按版面舍入的指标。
 - `supplement/vwy.pdf` 取各数据集和模型内的最高基线 VWY 与 ADDUCE 逐组比较。`plot_pu_f1_forest.py` 由附录脚本调用，读取同组 21 项配对检验并复核 Holm 校正。`supplement/intervals-adduce.pdf` 和 `supplement/intervals.pdf` 分别展示 ADDUCE 和 Single-Agent-CoT 下 TAPER 相对三种基线的差值。
-- 正文的两张性能图依赖 `../lab1/result/topk_tradeoff.pdf` 和 `../lab2/result/privacy_utility_adduce.pdf`。两张示意图使用 `figures/figure1.pdf` 和 `figures/frameworkV5.pdf`。后者由 `../figures/frameworkV5/frameworkV5_editable.pptx` 导出并裁去白边。
+- 正文的三张结果图依赖 `../lab1/result/topk_tradeoff.pdf`、`../lab2/result/privacy_utility_adduce.pdf` 和 `../lab1/result/proposition_counts_by_dataset.pdf`。堆叠图按数据集等权平均 V1–V3 的独立有效命题总数。两张示意图使用 `figures/figure1.pdf` 和 `figures/frameworkV5.pdf`。后者由 `../figures/frameworkV5/frameworkV5_editable.pptx` 导出并裁去白边。
 
 ## 归档对应关系
 
