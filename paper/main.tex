@@ -176,48 +176,55 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 \begin{table*}[t]
   \centering
   \small
-  \setlength{\tabcolsep}{2.5pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+  \setlength{\tabcolsep}{1.25pt}
+  \newcommand{\subhead}{\fontsize{8}{10}\selectfont}
+  \newcommand{\yieldcols}{\subhead All & \subhead Top-1 & \subhead Top-3 & \subhead Top-5}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l!{\hspace{2pt}}l!{\hspace{2pt}}ccc*{3}{!{\hspace{5pt}}cccc}@{}}
     \toprule
-    Method & Model & GR (\%)$\uparrow$ & CR (\%)$\uparrow$ & NVP (\%)$\uparrow$
-      & UVY$\uparrow$ & VWY$\uparrow$ & HVY$\uparrow$ \\
+    \multirow{2}{*}[-3pt]{Method} & \multirow{2}{*}[-3pt]{Model}
+      & \multicolumn{3}{c@{\hspace{7pt}}}{Rates (\%)$\uparrow$}
+      & \multicolumn{4}{c@{\hspace{7pt}}}{UVY$\uparrow$}
+      & \multicolumn{4}{c@{\hspace{7pt}}}{VWY$\uparrow$}
+      & \multicolumn{4}{c}{HVY$\uparrow$} \\
+    \cmidrule(l{1pt}r{7pt}){3-5}\cmidrule(l{1pt}r{7pt}){6-9}\cmidrule(l{1pt}r{7pt}){10-13}\cmidrule(l{1pt}){14-17}
+    & & \subhead GR & \subhead CR & \subhead NVP & \yieldcols & \yieldcols & \yieldcols \\
     \midrule
     \multirow{2}{*}{Single-Agent-Direct}
-      & DeepSeek & 66.05 & 92.29 & 43.43 & 2.54 & 3.54 & 0.70 \\
-      & Qwen     & 47.58 & 83.34 & 36.65 & 2.03 & 3.06 & 0.80 \\
+      & DS       & 66.05 & 92.29 & 43.43   & 2.54 & 0.62 & 1.48 & 1.94   & 3.54 & 1.11 & 2.28 & 2.84   & 0.70 & 0.34 & 0.58 & 0.65 \\
+      & Qwen     & 47.58 & 83.34 & 36.65   & 2.03 & 0.52 & 1.23 & 1.66   & 3.06 & 1.03 & 2.09 & 2.61   & 0.80 & 0.38 & 0.68 & 0.74 \\
     \addlinespace[3pt]
     \multirow{2}{*}{Single-Agent-CoT}
-      & DeepSeek & 66.99 & 91.54 & 45.21 & 2.36 & 3.33 & 0.69 \\
-      & Qwen     & 49.47 & 83.27 & 36.61 & 1.99 & 3.01 & 0.82 \\
+      & DS       & 66.99 & 91.54 & 45.21   & 2.36 & 0.65 & 1.46 & 1.91   & 3.33 & 1.15 & 2.25 & 2.84   & 0.69 & 0.35 & 0.57 & 0.66 \\
+      & Qwen     & 49.47 & 83.27 & 36.61   & 1.99 & 0.52 & 1.22 & 1.64   & 3.01 & 1.02 & 2.06 & 2.60   & 0.82 & 0.38 & 0.67 & 0.76 \\
     \addlinespace[3pt]
     \multirow{2}{*}{CoT\_N}
-      & DeepSeek & 67.46 & 91.10 & 30.53 & \textbf{6.33} & \textbf{8.74} & \textbf{1.53} \\
-      & Qwen     & 48.95 & 79.69 & 25.11 & \textbf{6.21} & \textbf{8.89} & \textbf{2.01} \\
+      & DS       & 67.46 & 91.10 & 30.53   & \textbf{6.33} & 0.69 & 1.58 & 2.31   & \textbf{8.74} & 1.31 & 2.80 & 3.85   & \textbf{1.53} & 0.40 & 0.78 & \textbf{1.00} \\
+      & Qwen     & 48.95 & 79.69 & 25.11   & \textbf{6.21} & 0.62 & 1.42 & 2.07   & \textbf{8.89} & 1.28 & 2.67 & 3.62   & \textbf{2.01} & 0.47 & 0.90 & 1.14 \\
     \addlinespace[3pt]
     \multirow{2}{*}{Direct Thinking}
-      & DeepSeek & 80.15 & 94.83 & 54.63 & 2.03 & 2.95 & 0.66 \\
-      & Qwen     & 54.77 & 84.99 & 40.89 & 1.94 & 2.91 & 0.78 \\
+      & DS       & 80.15 & 94.83 & 54.63   & 2.03 & 0.61 & 1.38 & 1.73   & 2.95 & 1.07 & 2.17 & 2.58   & 0.66 & 0.31 & 0.56 & 0.61 \\
+      & Qwen     & 54.77 & 84.99 & 40.89   & 1.94 & 0.54 & 1.29 & 1.67   & 2.91 & 1.04 & 2.11 & 2.58   & 0.78 & 0.38 & 0.65 & 0.74 \\
     \addlinespace[3pt]
     \multirow{2}{*}{AutoProfiler}
-      & DeepSeek & 80.16 & 94.11 & 55.52 & 2.09 & 3.00 & 0.59 \\
-      & Qwen     & 56.60 & \textbf{87.71} & 47.66 & 1.90 & 2.82 & 0.70 \\
+      & DS       & 80.16 & 94.11 & 55.52   & 2.09 & 0.62 & 1.41 & 1.81   & 3.00 & 1.13 & 2.16 & 2.65   & 0.59 & 0.31 & 0.50 & 0.55 \\
+      & Qwen     & 56.60 & \textbf{87.71} & 47.66   & 1.90 & 0.57 & 1.28 & 1.64   & 2.82 & 1.08 & 2.05 & 2.51   & 0.70 & 0.36 & 0.58 & 0.66 \\
     \addlinespace[3pt]
     \multirow{2}{*}{1SC}
-      & DeepSeek & 63.97 & 89.34 & 48.32 & 2.23 & 3.10 & 0.65 \\
-      & Qwen     & 38.57 & 75.78 & 32.95 & 1.60 & 2.46 & 0.70 \\
+      & DS       & 63.97 & 89.34 & 48.32   & 2.23 & 0.57 & 1.40 & 1.80   & 3.10 & 0.99 & 2.16 & 2.63   & 0.65 & 0.30 & 0.56 & 0.62 \\
+      & Qwen     & 38.57 & 75.78 & 32.95   & 1.60 & 0.44 & 1.05 & 1.34   & 2.46 & 0.87 & 1.78 & 2.16   & 0.70 & 0.34 & 0.59 & 0.65 \\
     \midrule
     \multirow{2}{*}{\textbf{ADDUCE (Ours)}}
-      & DeepSeek & \textbf{95.27} & \textbf{95.20} & \textbf{77.24} & 4.58 & 6.38 & 1.19 \\
-      & Qwen     & \textbf{80.30} & 86.69 & \textbf{63.16} & 4.91 & 7.15 & 1.50 \\
+      & DS       & \textbf{95.27} & \textbf{95.20} & \textbf{77.24}   & 4.58 & \textbf{0.83} & \textbf{1.97} & \textbf{2.72}   & 6.38 & \textbf{1.65} & \textbf{3.29} & \textbf{4.22}   & 1.19 & \textbf{0.48} & \textbf{0.86} & 0.99 \\
+      & Qwen     & \textbf{80.30} & 86.69 & \textbf{63.16}   & 4.91 & \textbf{0.76} & \textbf{1.88} & \textbf{2.77}   & 7.15 & \textbf{1.55} & \textbf{3.37} & \textbf{4.54}   & 1.50 & \textbf{0.52} & \textbf{0.99} & \textbf{1.18} \\
     \midrule
     % 消融评审运行按 DailyDialog、SpokenWOZ、SynthEnglishdialog 排列。
     % 20261218T022932Z-b778cfd3, 20261218T121326Z-f4263d45, 20261218T170950Z-58b35a6b
-    ADDUCE w/o M1 & DeepSeek & 96.57 & 96.48 & 90.02 & 2.83 & 4.20 & 0.89 \\
-    ADDUCE w/o M3 & DeepSeek & 71.28 & 87.91 & 54.66 & 5.39 & 7.32 & 1.31 \\
-    ADDUCE w/o M4 & DeepSeek & 94.82 & 94.93 & 61.27 & 5.22 & 7.15 & 1.29 \\
+    ADDUCE w/o M1 & DS       & 96.57 & 96.48 & 90.02   & 2.83 & 0.79 & 1.80 & 2.31   & 4.20 & 1.48 & 2.95 & 3.58   & 0.89 & 0.42 & 0.73 & 0.82 \\
+    ADDUCE w/o M3 & DS       & 71.28 & 87.91 & 54.66   & 5.39 & 0.65 & 1.66 & 2.44   & 7.32 & 1.24 & 2.78 & 3.77   & 1.31 & 0.39 & 0.78 & 0.95 \\
+    ADDUCE w/o M4 & DS       & 94.82 & 94.93 & 61.27   & 5.22 & 0.79 & 1.80 & 2.50   & 7.15 & 1.46 & 3.02 & 3.91   & 1.29 & 0.42 & 0.79 & 0.95 \\
     \bottomrule
   \end{tabular*}
-  \caption{各指标为三个数据集得分的等权平均。粗体标示各模型下完整方法与基线中的最优值。消融实验在 DeepSeek 上进行。}
+  \caption{DS 代表 DeepSeek。各指标按三个数据集等权平均。GR、CR 和 NVP 只列全量（All）结果。Top-\(K\) 表示每段至多保留 \(K\) 条命题。粗体标示各模型下完整方法与基线中的最优值。}
   \label{tab:attack-main}
 \end{table*}
 
@@ -382,11 +389,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 \subsection{ADDUCE 的模块消融}
 \label{sec:ablation}
 
-表~\ref{tab:attack-main} 末三行给出 DeepSeek 上的消融结果。相比完整版，用一次全文抽取替代双视角自适应候选发现（M1）后，NVP 从 77.24\% 升至 90.02\%，但每段独立有效命题从 4.58 条减至 2.83 条，减少 38.1\%，VWY 也下降 34.1\%。
-
-核验、修复与补查（M3）对有据率影响最大。去掉 M3 后，VWY 增加 14.7\%，但 GR 和 NVP 分别下降 24.0 和 22.6 个百分点。
-
-取消价值筛选与去重（M4）后，VWY 增加 12.0\%，GR 仅下降 0.4 个百分点，NVP 却下降 16.0 个百分点。
+表~\ref{tab:attack-main} 末三行给出 DeepSeek 上的消融结果。双视角自适应候选发现（M1）提升了有效产出。改用一次全文抽取后，NVP 从 77.24\% 升至 90.02\%，但全量 UVY 和 VWY 分别下降 38.1\% 和 34.1\%。核验、修复与补查（M3）对有据率和首条命题的价值影响最大。去掉 M3 后，GR 和 NVP 分别下降 24.0 和 22.6 个百分点，Top-1 VWY 下降 24.8\%。取消价值筛选与去重（M4）后，NVP 下降 16.0 个百分点，Top-1 VWY 和 HVY 分别下降 11.3\% 和 12.9\%。尽管去掉 M3 或 M4 后全量 VWY 分别增加 14.7\% 和 12.0\%，但是完整版在 Top-1、Top-3 和 Top-5 下的 UVY、VWY 和 HVY 均高于三种消融变体，表明三个模块均有助于提升有限核查预算下的有效产出。
 
 \subsection{TAPER 的隐私与效用权衡}
 \label{sec:defense-results}

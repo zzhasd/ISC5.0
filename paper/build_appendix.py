@@ -109,16 +109,33 @@ def load_attack():
 
 
 def verify_attack_table(units):
-    # Verify the printed main table without writing back to it.
+    # Rates use all outputs. Each yield is ordered All, Top-1, Top-3, Top-5.
     table = read(HERE/"main.tex").split(r"\multirow{2}{*}{Single-Agent-Direct}")[1].split(r"\bottomrule")[0]
-    printed = [line for line in table.splitlines() if line.count("&") >= 6]
+    printed = [line for line in table.splitlines() if "&" in line]
     order = [(j,m) for j in range(len(NAMES)+len(ABL)) for m in range(2 if j<len(NAMES) else 1)]
+    values = {}
+    for j,m in order:
+        runs = [units[i,m,j] for i in range(len(DATA))]
+        full = [mean(xs) for xs in zip(*(metrics(u["strict"]) for u in runs))]
+        values[j,m] = full[:3]
+        for key, score in zip(("uvy", "vwy", "hvy"), full[3:], strict=True):
+            values[j,m].append(score)
+            values[j,m].extend(mean(u["top_k"][k][key] for u in runs) for k in ("1", "3", "5"))
+
+    # Compare unrounded means within each model, excluding ablations from the maxima.
+    best = {}
+    for m in range(len(MODELS)):
+        methods = [values[j,m] for j in range(len(NAMES))]
+        best[m] = [max(column) for column in zip(*methods)]
     for line,(j,m) in zip(printed, order, strict=True):
-        scores = [units[i,m,j]["strict"] for i in range(3)]
-        expected = [f"{mean(xs):.2f}" for xs in zip(*(metrics(s) for s in scores))]
-        assert line.count("&") == 7, line
-        assert line.split("&")[1].strip() == MODELS[m], line
-        assert re.findall(r"\d+\.\d{2}",line) == expected, (line, expected)
+        cells = [s.strip() for s in line.strip().removesuffix(r"\\").split("&")]
+        model_label = "DS" if MODELS[m] == "DeepSeek" else MODELS[m]
+        assert cells[1] == model_label, line
+        for cell, value, maximum in zip(cells[2:], values[j,m], best[m], strict=True):
+            expected = f"{value:.2f}"
+            if j < len(NAMES) and value == maximum:
+                expected = r"\textbf{" + expected + "}"
+            assert cell == expected, (line, cell, expected)
 
 
 def adduce_counts(units):
