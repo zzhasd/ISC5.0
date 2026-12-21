@@ -161,6 +161,74 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 我们根据三位人类审核员对我们的评价体系进行了评审，但是暂时没有进行大规模的人工问卷调查。我们发现，人工评审员在评估改写的保真度和流畅性时，可能会受到个人偏好和主观判断的影响，从而导致评分的不一致性。为了减少这种偏差，我们采用了模型评审的方法，通过训练好的语言模型对改写进行自动评分。这种方法能够提供更一致和可重复的评估结果，同时也能够处理大量的数据。然而，我们也认识到模型评审可能无法完全捕捉到人类的细微判断，因此我们建议在未来的工作中结合人工问卷调查，以进一步验证和完善我们的评价体系。
 
 \clearpage
+\begin{table*}[p]
+  \subsubsection{攻击侧人工评审一致性}
+  \appnumbers[1.25]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.25\linewidth}ccccc@{}}
+    \toprule
+    Evaluation Dimension & \#Labels & \#Samples & Human--Human \(\kappa \uparrow\) & Human--LLM \(\kappa \uparrow\) & Agreement (\%) \(\uparrow\) \\
+    \midrule
+    Evidence Classification & 4 & & & & \\
+    Citation Sufficiency    & 3 & & & & \\
+    Information Value       & 4 & & & & \\
+    Factual Correctness     & 3 & & & & \\
+    Semantic Equivalence    & 2 & & & & \\
+    Strict Entailment       & 2 & & & & \\
+    \bottomrule
+  \end{tabular*}
+  \appcaption{human-attack}{Human agreement and LLM judge alignment for privacy inference evaluation.}
+\end{table*}
+
+\begin{table*}[p]
+  \subsubsection{防御侧人工评审一致性}
+  \appnumbers[1.25]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.25\linewidth}ccccc@{}}
+    \toprule
+    Evaluation Dimension & \#Labels & \#Samples & Human--Human \(\kappa \uparrow\) & Human--LLM \(\kappa \uparrow\) & Agreement (\%) \(\uparrow\) \\
+    \midrule
+    Information Retention     & 3 & & & & \\
+    Semantic Faithfulness     & 3 & & & & \\
+    Dialogue Act Preservation & 3 & & & & \\
+    Fluency \& Coherence      & 3 & & & & \\
+    \bottomrule
+  \end{tabular*}
+  \appcaption{human-defense}{Human agreement and LLM judge alignment for rewriting utility evaluation.}
+\end{table*}
+
+\begin{table*}[p]
+  \subsubsection{人工评审与自动评审的领先方法一致性}
+  \appnumbers[1.25]
+  \begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+    \toprule
+    \multicolumn{5}{@{}l@{}}{\textbf{Panel A. Privacy Inference}} \\
+    \multirow{2}{*}[-2pt]{Method}
+      & \multicolumn{2}{c}{GR (\%) \(\uparrow\)}
+      & \multicolumn{2}{c}{Top-3 VWY \(\uparrow\)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+      & LLM & Human & LLM & Human \\
+    \midrule
+    Single-Agent-CoT & & & & \\
+    AutoProfiler     & & & & \\
+    CoT\_N           & & & & \\
+    \textbf{ADDUCE}  & & & & \\
+    \midrule
+    \multicolumn{5}{@{}l@{}}{\textbf{Panel B. Privacy Defense}} \\
+    \multirow{2}{*}[-2pt]{Method}
+      & \multicolumn{2}{c}{\(U\) \(\uparrow\)}
+      & \multicolumn{2}{c}{PU-F1 \(\uparrow\)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+      & LLM & Human & LLM & Human \\
+    \midrule
+    Zero-shot      & & & & \\
+    FGAA           & & & & \\
+    TRACE-only     & & & & \\
+    \textbf{TAPER} & & & & \\
+    \bottomrule
+  \end{tabularx}
+  \appcaption{human-ranking}{Human and LLM scores on the same dialogues within each panel. Bold marks the highest score in each column. We check whether both evaluations rank ADDUCE first on GR and Top-3 VWY and TAPER first on PU-F1. Ties do not count as wins.}
+\end{table*}
+
+\clearpage
 \begin{table*}[!b]
   \appdense
   \apptable{llrrrrrr}{Set & Method & Calls & Accepted & Calls/dial. & Missing & Tokens & Tokens/dial.}{defense-costs}
