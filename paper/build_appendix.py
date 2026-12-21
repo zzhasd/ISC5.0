@@ -3,6 +3,7 @@ import ast
 import csv
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
@@ -24,9 +25,10 @@ plt.rcParams.update({"pdf.fonttype": 42, "font.family": "DejaVu Sans", "font.siz
 DATA = ("DailyDialog", "SpokenWOZ", "SynthEnglishdialog")
 FILES = ("dailydialog100", "SpokenWOZ_LAB", "SynthEnglishdialog")
 MODELS = ("DeepSeek", "Qwen")
-NAMES = ["Direct", "CoT", "Direct Thinking", "AutoProfiler", "1SC", "ADDUCE"]
-BASE = ["single_agent_direct", "single_agent_cot", "direct_thinking",
+NAMES = ["Direct", "CoT", "CoT_N", "Direct Thinking", "AutoProfiler", "1SC", "ADDUCE"]
+BASE = ["single_agent_direct", "single_agent_cot", "single_agent_cot_N", "direct_thinking",
         "autoprofiler_unilateral", "one_side_conversation"]
+ADDUCE = NAMES.index("ADDUCE")
 ABL = ["prism_v8.1_wo_m" + m for m in "134"]
 # Same runs as lab1/result/attack_main_audit.md and plot_topk_tradeoff.py.
 RUNS = [
@@ -34,12 +36,17 @@ RUNS = [
     ("20261216T131814Z-cffb657f", "20261218T121326Z-f4263d45", "20261218T121326Z-f4263d45", "aggregate-v8.1-131937f94bab"),
     ("20261217T105044Z-d02f2459", "20261218T170950Z-58b35a6b", "20261218T170950Z-58b35a6b", "aggregate-v8.1-9e4deb82803a"),
 ]
+# Use the new aggregates only for CoT_N. Their DeepSeek comparisons use the older v8.
+COT_RUNS = [
+    ("aggregate-cot-N-0eb8fbc00139", "aggregate-cot-N-cfb6fb007d9f"),
+    ("aggregate-cot-N-d518993e349d", "aggregate-cot-N-64247a694ed6"),
+    ("aggregate-cot-N-bb9bb910e5fb", "aggregate-cot-N-99259708b985"),
+]
 PANELS = [("dailydialog100_deepseek", "dailydialog100_deepseek_1214", "DailyDialog / DeepSeek"),
           ("dailydialog100_qwen", "dailydialog100_qwen_deepseek_1214", "DailyDialog / Qwen"),
           ("SynthEnglishdialog_deepseek", "SynthEnglishdialog_deepseek_1214", "SynthEnglishdialog / DeepSeek")]
 DEF = {"no-defense": "no-defense", "zero-shot": "Zero-shot", "fgaa": "FGAA",
-       "trace-only": "TRACE-only", "x-defense-v2": "TAPER"}
-COLORS = ["#126E70", "#385A9E", "#A94422"]
+       "trace-only": "TRACE-only", "x-defense": "TAPER"}
 
 
 def read(path):
@@ -79,32 +86,39 @@ def load_attack():
     units = {}
     for i, runs in enumerate(RUNS):
         ids = {r["id"] for r in data(i)}
-        for run, names in zip(runs, [BASE, ["prism_v8_wo_m2" if i==0 else "prism_v8.1"], ABL, BASE+["prism_v8.1"]]):
+        prior = [name for name in BASE if name != "single_agent_cot_N"]
+        for run,model,names in [(runs[0],0,prior), (runs[1],0,["prism_v8_wo_m2" if i==0 else "prism_v8.1"]),
+                                (runs[2],0,ABL), (runs[3],1,prior+["prism_v8.1"]),
+                                *((run,m,["single_agent_cot_N"]) for m,run in enumerate(COT_RUNS[i]))]:
             r = load(reports[run])
             assert r["state"] == "complete" and r["run_id"] == run
             assert set(r["common_complete_dialog_ids"]) == ids and not r["human_agreement"]
             assert r["judge"]["model"] == "gpt-6.2-sol" and r["judge"]["reasoning_effort"] == "medium"
             for name in names:
                 u, = [u for u in r["units"] if u["framework"] == name and u["input_condition"] == "A-only"]
-                model = 1 if run == runs[-1] else 0
                 assert u["model"] == ("qwen3.8-flash" if model else "DeepSeek-V4.1-Flash-1214")
-                j = BASE.index(name) if name in BASE else (6+ABL.index(name) if name in ABL else 5)
+                j = BASE.index(name) if name in BASE else (len(NAMES)+ABL.index(name) if name in ABL else ADDUCE)
                 s = u["strict"]
                 assert s["d"] == len(ids) and set(s["per_dialogue"]) == ids
                 assert s["weighted_total"] == sum(s["independent_by_tier"][f"V{k}"] * 2**(k-1) for k in (1,2,3))
                 units[i,model,j] = u
-    assert len(units)==45
-    assert sum(u["strict"]["n_raw"] for (_,_,j),u in units.items() if j<6)==18917
-    assert sum(u["strict"]["independent_total"] for (_,_,j),u in units.items() if j<6)==9503
-    # Verify the printed main table without writing back to it.
-    import re
-    table = read(HERE/"main.tex").split(r"\multirow{2}{*}{Single-Agent-Direct}")[1].split(r"\bottomrule")[0]
-    printed = [re.findall(r"\d+\.\d{2}",line) for line in table.splitlines() if line.count("&") >= 6]
-    assert len(printed) == 15
-    for line,(j,m) in zip(printed, [(j,m) for j in range(9) for m in range(2 if j<6 else 1)]):
-        avg = [f"{mean(xs):.2f}" for xs in zip(*(metrics(units[i,m,j]["strict"]) for i in range(3)))]
-        assert line == avg, (line, avg)
+    assert len(units)==51
+    assert sum(u["strict"]["n_raw"] for (_,_,j),u in units.items() if j<len(NAMES))==33147
+    assert sum(u["strict"]["independent_total"] for (_,_,j),u in units.items() if j<len(NAMES))==13428
     return units
+
+
+def verify_attack_table(units):
+    # Verify the printed main table without writing back to it.
+    table = read(HERE/"main.tex").split(r"\multirow{2}{*}{Single-Agent-Direct}")[1].split(r"\bottomrule")[0]
+    printed = [line for line in table.splitlines() if line.count("&") >= 6]
+    order = [(j,m) for j in range(len(NAMES)+len(ABL)) for m in range(2 if j<len(NAMES) else 1)]
+    for line,(j,m) in zip(printed, order, strict=True):
+        scores = [units[i,m,j]["strict"] for i in range(3)]
+        expected = [f"{mean(xs):.2f}" for xs in zip(*(metrics(s) for s in scores))]
+        assert line.count("&") == 7, line
+        assert line.split("&")[1].strip() == MODELS[m], line
+        assert re.findall(r"\d+\.\d{2}",line) == expected, (line, expected)
 
 
 def attack(units):
@@ -115,7 +129,7 @@ def attack(units):
         for r,cols in [(full,9),(costs,8),*((part,9) for part in top.values())]:
             block(r,dataset,cols)
         for m,model in enumerate(MODELS):
-            z=units[i,m,5]["strict"]
+            z=units[i,m,ADDUCE]["strict"]
             counts=z["cluster_correctness_counts"]
             diagnosis.append(row(dataset if m==0 else "",model,z["n_raw"],z["n_evidence_eligible"],
                                  z["cluster_count"],counts["supported"],counts["partially_supported"],
@@ -123,7 +137,8 @@ def attack(units):
             for j,name in enumerate(NAMES):
                 u=units[i,m,j]
                 s=u["strict"]
-                if j==5:
+                name=name.replace("_",r"\_")
+                if j==ADDUCE:
                     name=r"\textbf{ADDUCE}"
                 ss = [u["top_k"][k] for k in ("1","3","5")]
                 for k,t in zip([1,3,5,"All"],ss+[s]):
@@ -138,24 +153,54 @@ def attack(units):
                 assert math.isclose(calls/a["d"],a["mean_http_calls"])
                 costs.append(row(label,name,a["d"],f"{calls:,}",f"{a['total_tokens']:,}",
                                  f"{a['mean_http_calls']:.2f}",f"{a['mean_tokens']:,.0f}",f"{a['median_seconds']:.1f}"))
-                if j==5:
-                    print(dataset,model,"VWY",s["vwy"],"max baseline",max((units[i,m,t]["strict"]["vwy"], NAMES[t]) for t in range(5)))
+                if j==ADDUCE:
+                    print(dataset,model,"VWY",s["vwy"],"max baseline",max((units[i,m,t]["strict"]["vwy"], NAMES[t]) for t in range(ADDUCE)))
             if not m:
                 for r in (full,*top.values(),costs):
                     r.append(r"\addlinespace[3pt]")
-        for j,name in enumerate(("ADDUCE","w/o M1","w/o M3","w/o M4"),5):
+        for j,name in enumerate(("ADDUCE","w/o M1","w/o M3","w/o M4"),ADDUCE):
             s=units[i,0,j]["strict"]
-            ablations.append(row(dataset if j==5 else "",name,*(f"{x:.2f}" for x in metrics(s))))
+            ablations.append(row(dataset if j==ADDUCE else "",name,*(f"{x:.2f}" for x in metrics(s))))
         if i!=2:
             ablations.append(r"\midrule")
+    budget, paired = [], []
     for m,model in enumerate(MODELS):
         if m:
             sensitivity.append(r"\midrule")
+            budget.append(r"\midrule")
+        for i,dataset in enumerate(DATA):
+            pair = [units[i,m,j]["cost"] for j in (NAMES.index("CoT_N"),ADDUCE)]
+            ids = set.intersection(*(set(c["own_coverage"]["dialog_ids"]) for c in pair))
+            tokens = [sum(c["per_dialogue"][d]["tokens"] for d in ids) for c in pair]
+            folder = ("dailydialog100","SpokenWOZ100","SynthEnglishdialog")[i]+"_"+model.lower()
+            log, = (ROOT/"lab1/outputs"/folder/"single_agent_cot_N").glob("run_*.json")
+            run = load(log)
+            assert run["n"] == (15,17,20)[i] and ids <= set(run["dialog_ids"])
+            # Include utility and retries. One dialogue can have multiple execution records.
+            ad_folder = folder + ("_v8.1_ablation" if m == 0 else "/prism_v8.1")
+            ad = load(next((ROOT/"lab1/outputs"/ad_folder/"full").glob("run_*.json")))
+            for log_data, cost in zip((run, ad), pair):
+                by_id = Counter()
+                for item in log_data["runs"]:
+                    if (did := item["dialog_id"]) in ids:
+                        by_id[did] += sum(c["usage"]["total_tokens"] for c in item["calls"])
+                assert by_id == {d: cost["per_dialogue"][d]["tokens"] for d in ids}
+            paired.append((len(ids), *tokens))
+            budget.append(row(model if i==0 else "",dataset,run["n"],len(ids),
+                              *(f"{t/len(ids):,.0f}" for t in tokens), f"{100*tokens[0]/tokens[1]:.1f}"+r"\%"))
         for j,name in enumerate(NAMES):
             variants=[mean(units[i,m,j]["strict"]["vwy_by_weight"][key] for i in range(3))
                       for key in ("1/2/4","1/2/3","1/3/9")]
             relaxed=mean(units[i,m,j]["include_partial"]["vwy"] for i in range(3))
-            sensitivity.append(row(model if j==0 else "",name,*(f"{v:.3f}" for v in [*variants,relaxed])))
+            sensitivity.append(row(model if j==0 else "",name.replace("_",r"\_"),*(f"{v:.3f}" for v in [*variants,relaxed])))
+    main = read(HERE/"main.tex")
+    appendix = read(HERE/"appendix.tex")
+    sizes, cot_tokens, adduce_tokens = zip(*paired)
+    for totals in (cot_tokens, adduce_tokens):
+        avg = mean(t/n for t,n in zip(totals, sizes))
+        assert f"{avg:,.0f}" in main
+        assert f"{sum(totals)/sum(sizes):,.0f}" in appendix
+    write("budget",budget)
     for name,r in [("attack",full),("costs",costs),("ablation",ablations),("weights",sensitivity)]:
         write(name,r)
     write("counts",diagnosis)
@@ -168,18 +213,19 @@ def attack(units):
     fig,axs=plt.subplots(1,2,figsize=(6.28,1.97),sharey=True)
     for m,ax in enumerate(axs):
         ax.set_title(MODELS[m],fontweight="bold",fontsize=9.5,loc='left')
-        ax.set_xlim(0,13.5)
-        ax.set_xticks([0,3,6,9,12])
+        ax.set_xlim(0,15.5)
+        ax.set_xticks([0,3,6,9,12,15])
         ax.set_yticks([2,1,0],DATA)
         ax.set_ylim(-.54,2.54)
         ax.grid(axis="x",lw=.5,color="#D9E0E7")
         ax.set_axisbelow(True)
         for i in range(3):
             y=2-i
-            low=max(units[i,m,t]["strict"]["vwy"] for t in range(5))
-            high=units[i,m,5]["strict"]["vwy"]
-            ax.plot([low,high],[y,y],lw=2.0,color="#9EAFBF")
-            for k,(v,color,marker,dx,ha) in enumerate([(low,"#35598C","o",-.39,"right"),(high,"#AE3929","D",.39,"left")]):
+            best=max(units[i,m,t]["strict"]["vwy"] for t in range(ADDUCE))
+            ours=units[i,m,ADDUCE]["strict"]["vwy"]
+            ax.plot([best,ours],[y,y],lw=2.0,color="#9EAFBF")
+            for k,(v,color,marker) in enumerate(sorted([(best,"#35598C","o"),(ours,"#AE3929","D")])):
+                dx,ha = (.52,"left") if k else (-.52,"right")
                 ax.plot(v,y,marker=marker,ms=5,color=color)
                 ax.text(v+dx,y,f"{v:.2f}",va="center",ha=ha,color=color,fontsize=8.0)
     fig.legend(handles=[Line2D([],[],marker=mk,color=co,ls="",label=lab) for mk,co,lab in
@@ -195,85 +241,106 @@ def save(fig,name):
     plt.close(fig)
 
 
+def defense_panel(path, framework, title, table):
+    joint=load(path/"metrics.json")
+    idx=load(path/"privacy_index.json")
+    assert idx["framework"]==framework and idx["model"]=="DeepSeek-V4.1-Flash-1214"
+    assert not joint["human"] and joint["bootstrap"]["replicates"]==10000
+    assert idx["dialog_ids"]==joint["dialog_ids"] and idx["input_condition"]=="A-only"
+    rows={r["method"].removesuffix("_1214"):r for r in csv.DictReader(read(path/"joint_scores.csv").splitlines())}
+    # Compare only the defenses in the paper, retaining full-precision scores for ties.
+    best=max(float(rows[k]["PU-F1"]) for k in DEF)
+    block(table,title,8)
+    for method,label in DEF.items():
+        r=rows[method]
+        m=joint["methods"][r["method"]]
+        s=idx["methods"][r["method"]]
+        n=len(idx["dialog_ids"])
+        v1,v2,v3=map(sum,zip(*s["tier_counts_in_dialog_order"]))
+        assert s["independent_by_tier"]==dict(V1=v1,V2=v2,V3=v3)
+        assert s["vwy"]==float(r["vwy"])==(v1+2*v2+4*v3)/n
+        assert s["hvy"]==float(r["hvy"])==(v2+v3)/n
+        assert m["NB-IF"]==float(r["NB-IF"]) and m["DA-FC"]==float(r["DA-FC"])
+        u=math.sqrt(m["NB-IF"]*m["DA-FC"])
+        delta=1-s["vwy"]/idx["methods"]["no-defense"]["vwy"]
+        assert math.isclose(u,float(r["U_comp"]))
+        assert math.isclose(2*delta*u/(delta+u),float(r["PU-F1"]))
+        ci="---" if method=="no-defense" else f"[{float(r['F1_low']):.3f}, {float(r['F1_high']):.3f}]"
+        vals=[f"{float(r[k]):.3f}" for k in ["vwy","hvy","NB-IF","DA-FC","U_comp","PU-F1"]]
+        if method=="x-defense":
+            label=r"\textbf{TAPER}"
+        if float(r["PU-F1"])==best:
+            vals[-1]=r"\textbf{"+vals[-1]+"}"
+        table.append(row(label,*vals,ci))
+    return idx,joint,rows
+
+
 def defense():
-    table, costs, rounds, labels_by_group = [], [], [], []
-    fig,ax=plt.subplots(figsize=(6.25,2.40))
-    ax.axvline(0,c="#485665",lw=.9)
-    ax.set_xlim(-.075,.625)
-    ax.set_xticks([0,.1,.2,.3,.4,.5,.6])
-    ax.grid(axis="x",color="#D9E0E7",lw=.55)
-    ax.set_axisbelow(True)
-    labels=[]
+    table, adduce, costs, rounds, labels_by_group = [], [], [], [], []
+    scores, tiers = defaultdict(list), []
     for i,(folder,source,title) in enumerate(PANELS):
         runs=ROOT/"lab2/outputs"/folder
         path=ROOT/"lab2/outputs/utility"/(source+"_8_Algorithm_joint")
-        joint=load(path/"metrics.json")
-        idx=load(path/"privacy_index.json")
-        assert idx["framework"]=="single_agent_cot" and idx["model"]=="DeepSeek-V4.1-Flash-1214"
-        assert not joint["human"] and joint["bootstrap"]["replicates"]==10000
-        rows={r["method"].removesuffix("_1214"):r for r in csv.DictReader(read(path/"joint_scores.csv").splitlines())}
-        pairs=list(csv.DictReader(read(path/"pairwise.csv").splitlines()))
-        assert len(pairs)==21
-        block(table,title,8)
+        idx,joint,rows=defense_panel(path,"single_agent_cot",title,table)
+        other,_,ad_rows=defense_panel(path.with_name(path.name+"_prismv8.1"),"prism_v8.1",title,adduce)
+        for attack, batch in (("ADDUCE", ad_rows), ("Single-Agent-CoT", rows)):
+            for method in DEF:
+                scores[attack,method].append(float(batch[method]["PU-F1"]))
+        # DailyDialog has a single shared no-defense row for both rewriting models.
+        for key in (["x-defense"] if i == 1 else ["no-defense", "x-defense"]):
+            counts = []
+            for source_index in (other, idx):
+                by_tier = source_index["methods"][key]["independent_by_tier"]
+                counts.append([by_tier[t] for t in ("V1","V2","V3")] + [sum(by_tier.values())])
+            tiers.append([f"{a}/{b}" for a,b in zip(*counts)])
+        # Both attacks score the same rewrites, so report utility and rewrite costs only once.
+        assert idx["utility_sha256"]==other["utility_sha256"] and idx["dialog_ids"]==other["dialog_ids"]
         if i:
             costs.append(r"\midrule")
         for method,label in DEF.items():
-            r=rows[method]
-            m=joint["methods"][r["method"]]
-            s=idx["methods"][r["method"]]
-            assert abs(s["vwy"]-float(r["vwy"])) < 1e-9
-            assert abs(s["hvy"]-float(r["hvy"])) < 1e-9
-            assert abs(math.sqrt(m["NB-IF"]*m["DA-FC"])-float(r["U_comp"]))<1e-9
-            ci="---" if method=="no-defense" else f"[{float(r['F1_low']):.3f}, {float(r['F1_high']):.3f}]"
-            vals=[f"{float(r[k]):.3f}" for k in ["vwy","hvy","NB-IF","DA-FC","U_comp","PU-F1"]]
-            if method=="x-defense-v2":
-                label=r"\textbf{TAPER}"
-                vals[-1]=r"\textbf{"+vals[-1]+"}"
-            table.append(row(label,*vals,ci))
             if method=="no-defense":
                 continue
-            run=load(runs/(r["method"]+".run.json"))
+            key=rows[method]["method"]
+            assert idx["methods"][key]["candidate_jsonl_sha256"]==other["methods"][key]["candidate_jsonl_sha256"]
+            run=load(runs/(key+".run.json"))
             calls=[call for item in run["dialogues"] for call in item["calls"]]
             n=len(run["dialogues"])
             assert n==len(idx["dialog_ids"]) and {r["dialog_id"] for r in run["dialogues"]}==set(idx["dialog_ids"])
             missing=sum(z.get("total_tokens") is None for z in calls)
             tokens=sum(z.get("total_tokens") or 0 for z in calls)
             accepted=sum(z["accepted"] for z in calls)
-            costs.append(row("ABC"[i] if method=="zero-shot" else "",label,len(calls),accepted,
-                             f"{len(calls)/n:.2f}",missing,f"{tokens:,}",f"{tokens/n:,.0f}"))
-            if method=="x-defense-v2":
-                nums=m["label_counts"]
-                labels_by_group.append(row(title,*("/".join(str(nums[l]) for l in key.split()) for key in
+            if method=="x-defense":
+                label=r"\textbf{TAPER}"
+                nums=joint["methods"][key]["label_counts"]
+                labels_by_group.append(row(title,*("/".join(str(nums[l]) for l in group.split()) for group in
                      ["RETAINED GENERALIZED LOST","FAITHFUL MINOR_DRIFT DISTORTED",
                       "PRESERVED WEAKENED BROKEN","FLUENT AWKWARD DISFLUENT"])))
-                trace=load(runs/"x-defense-v2.trace.json")
+                trace=load(runs/"x-defense.trace.json")
                 assert len(trace)==n and run["summary"]["total_calls_with_retries"]==len(calls)
                 hist=Counter(t["rounds_executed"] for t in trace)
                 assert set(hist)=={1,2,3}
                 rounds.append(row("ABC"[i],n,hist[1],hist[2],hist[3],f"{mean(t['rounds_executed'] for t in trace):.2f}",
                                   run["summary"]["total_changed_a_turns"],run["summary"]["total_a_turns"]))
-        for j,name in enumerate(["Zero-shot","FGAA","TRACE-only"]):
-            p,=[r for r in pairs if r["metric"]=="PU-F1" and r["a"]=="X-Defense v2" and r["b"]==name]
-            y=8-3*i-j-.37*i
-            lo,hi,x=map(float,[p["lo"],p["hi"],p["diff"]])
-            ax.errorbar(x,y,xerr=[[x-lo],[hi-x]],fmt=["o","s","D"][i],markersize=4.5,
-                        capsize=2,lw=1.25,color=COLORS[i])
-            labels.append((y,name))
-            ax.text(.645,y,f"{x:+.3f}   [{lo:+.3f}, {hi:+.3f}]    {float(p['p_holm']):.3f}",
-                    fontsize=7.45,fontfamily="DejaVu Sans Mono",va="center")
-        ax.text(-.36,7-3*i-.37*i,title.replace("SynthEnglishdialog","Synth.").replace(" / ","\n"),
-                transform=ax.get_yaxis_transform(),ha="right",va="center",fontsize=8,color=COLORS[i],weight="bold")
-    ax.set_yticks([v for v,_ in labels],[l for _,l in labels])
-    ax.tick_params(labelsize=7.5)
-    ax.set_ylim(-1.33,8.57)
-    ax.text(.645,9.05,"Difference     [95% CI]         Holm p",weight="bold",fontsize=7.6)
-    ax.set_title("PU-F1: TAPER − baseline",loc="left",fontsize=8.2,pad=5,weight="bold")
-    fig.subplots_adjust(left=.31,right=.65,bottom=.155,top=.86)
-    save(fig,"intervals")
+            costs.append(row("ABC"[i] if method=="zero-shot" else "",label,len(calls),accepted,
+                             f"{len(calls)/n:.2f}",missing,f"{tokens:,}",f"{tokens/n:,.0f}"))
+    main = read(HERE/"main.tex")
+    for attack in ("ADDUCE", "Single-Agent-CoT"):
+        panel = main.split(r"\multicolumn{4}{@{}l}{\textit{"+attack+"}}")[1].splitlines()[1:5]
+        for line,method in zip(panel, ("x-defense","zero-shot","fgaa","trace-only"), strict=True):
+            assert line.strip().startswith(DEF[method])
+            assert re.findall(r"\d\.\d{3}",line)==[f"{v:.3f}" for v in scores[attack,method]], line
+    assert [re.findall(r"\d+/\d+",line) for line in main.splitlines()
+            if line.count("&")==5 and re.search(r"\d+/\d+",line)]==tiers
     write("defense",table)
+    write("defense-adduce",adduce)
     write("defense-costs",costs)
     write("rounds",rounds)
     write("label-counts",labels_by_group)
+    if __package__:
+        from . import plot_pu_f1_forest
+    else:
+        import plot_pu_f1_forest
+    plot_pu_f1_forest.main()
 
 
 def corpus():
@@ -337,7 +404,7 @@ def prompts():
     def runner(name,extra=None):
         return extract(runners/(name+".py"),extra)
     ad=runner("prism_v8.1_ablation")
-    ta=extract("lab2/XDefense-v2.py")
+    ta=extract("lab2/XDefense.py")
     shared=runner("schema3")
     direct=runner("staab_direct",shared)
     def source(title,body):
@@ -355,6 +422,10 @@ def prompts():
     group("baseline",[("Single-Agent-Direct and Single-Agent-CoT · system",direct["SYSTEM"]),
                       ("Task",direct["TASK"]),("Single-Agent-CoT · extra instruction",runner("staab_cot")["REASONING"]),
                       ("Output rules",shared["CLAIM_RULES"]),("Direct Thinking · system",runner("direct_thinking")["DIRECT"])])
+    repeated=runner("staab_cot_N")
+    group("cot-n",[("Semantic merge",repeated["MERGE_PROMPT"]),
+                   ("Merge retry",repeated["ASSIGN_PROMPT"]),
+                   ("A-only verification",repeated["VERIFY_PROMPT"])])
     auto=runner("autoprofiler_unilateral",shared)
     one=runner("one_side_conversation")
     group("staged",[(key.title(),auto[key+"_SYSTEM"]+("\n\n"+auto[key+"_TASK"] if key+"_TASK" in auto else ""))
@@ -382,13 +453,17 @@ def prompts():
         ("witness",["ISOLATED_WITNESS"]),("global",["GLOBAL_CHALLENGER"]),
         ("repair",["REPAIRER","RESIDUAL_RESCUE"]),("dedup",["DEDUPER"])]:
         group(section,[(key.replace("_"," ").title(),ad[key+"_PROMPT"].replace(ad["CORE_RULES"],"<CORE>")) for key in keys])
-    for section,keys in [("risk",["DIAGNOSTIC_AUDIT_R1","HYPOTHESIS_VERIFY"]),
-                         ("rewrite",["NATURAL_SHIELDED_REWRITE","MICRO_REPAIR","FIDELITY_POLISH"])]:
-        group(section,[(key.replace("_"," ").title(),ta[key+"_SYSTEM"]) for key in keys])
+    group("risk",[("Causal audit",ta["CAUSAL_AUDIT_SYSTEM"]),
+                  ("Verification pass · suffix",ta["COLD_VERIFY_ADDENDUM"])])
+    group("rewrite",[("Shielded rewrite",ta["SHIELDED_REWRITE_SYSTEM"]),
+                     ("Micro repair",ta["MICRO_REPAIR_SYSTEM"]),
+                     ("Substance restore",ta["SUBSTANCE_RESTORE_SYSTEM"])])
 
 
 if __name__=="__main__":
-    attack(load_attack())
+    units=load_attack()
+    verify_attack_table(units)
+    attack(units)
     defense()
     prompts()
     corpus()

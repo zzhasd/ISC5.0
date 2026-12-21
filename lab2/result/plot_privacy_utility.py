@@ -22,13 +22,13 @@ DEFAULT_PANELS = (
     (UTILITY_DIR / "SynthEnglishdialog_deepseek_1214_8_Algorithm_joint", "SynthEnglishdialog", "DeepSeek"),
 )
 METHODS = {
-    "x-defense-v2": ("TAPER (Ours)", "*", "#C92530"),
+    "x-defense": ("TAPER (Ours)", "*", "#C92530"),
     "zero-shot": ("Zero-shot", "o", "#4F679D"),
     "no-defense": ("no-defense", "D", "#606C7B"),
     "fgaa": ("FGAA", "s", "#784C93"),
     "trace-only": ("TRACE-only", "X", "#AD5B16"),
 }
-OURS = "x-defense-v2"
+OURS = "x-defense"
 REFERENCE = "no-defense"
 PRIVACY_AXES = (
     ("delta_vwy", "Weighted leakage reduction (%)"),
@@ -178,16 +178,25 @@ def main():
                              "By default, plot the three archived joint runs.")
     parser.add_argument("--output-dir", type=Path, default=HERE, help="Directory for the PDF and PNG.")
     args = parser.parse_args()
+    # Keep the existing CoT figure and export its ADDUCE counterpart for the main text.
     selections = args.panel or DEFAULT_PANELS
+    if not args.panel:
+        adduce = [(folder.with_name(folder.name + "_prismv8.1"), dataset, model)
+                  for folder, dataset, model in DEFAULT_PANELS]
+        export(parser, adduce, args.output_dir, "privacy_utility_adduce")
+    export(parser, selections, args.output_dir, "privacy_utility")
+
+
+def export(parser, selections, output_dir, stem):
     try:
         panels = [(dataset, model, read_scores(folder)) for folder, dataset, model in selections]
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
     figure = draw_figure(panels)
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    pdf = args.output_dir / "privacy_utility.pdf"
-    png = args.output_dir / "privacy_utility.png"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    pdf = output_dir / f"{stem}.pdf"
+    png = output_dir / f"{stem}.png"
     figure.savefig(pdf, metadata={"Title": "Privacy and utility", "CreationDate": None})
     figure.savefig(png, dpi=400)
     plt.close(figure)

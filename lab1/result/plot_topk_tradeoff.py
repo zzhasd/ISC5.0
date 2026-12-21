@@ -20,6 +20,19 @@ TOP_K = (1, 3, 5)
 DATASETS = {"dailydialog100": 100, "SpokenWOZ100": 100, "SynthEnglishdialog": 109}
 MODEL_IDS = {"DeepSeek": "DeepSeek-V4.1-Flash-1214", "Qwen": "qwen3.8-flash"}
 
+COT_N_RUNS = {
+    "DeepSeek": {
+        "dailydialog100": "aggregate-cot-N-0eb8fbc00139",
+        "SpokenWOZ100": "aggregate-cot-N-d518993e349d",
+        "SynthEnglishdialog": "aggregate-cot-N-bb9bb910e5fb",
+    },
+    "Qwen": {
+        "dailydialog100": "aggregate-cot-N-cfb6fb007d9f",
+        "SpokenWOZ100": "aggregate-cot-N-64247a694ed6",
+        "SynthEnglishdialog": "aggregate-cot-N-99259708b985",
+    },
+}
+
 QWEN_AGGREGATES = {
     "dailydialog100": "aggregate-v8.1-7c2e3f78030a",
     "SpokenWOZ100": "aggregate-v8.1-131937f94bab",
@@ -51,6 +64,7 @@ STYLES = {
     "Direct Thinking": {"color": "#00856B", "marker": "P", "linestyle": (0, (4, 1.5))},
     "AutoProfiler": {"color": "#636972", "marker": "o", "linestyle": (0, (1, 1.35)), "open": True},
     "1SC": {"color": "#9E6C19", "marker": "^", "linestyle": (0, (3.5, 1.25, 1, 1.25))},
+    "CoT_N": {"color": "#1264BC", "marker": "*", "linestyle": (0, (5.2, 2.4))},
     OURS: {"color": "#C00000", "marker": "s", "linestyle": "-"},
 }
 
@@ -110,8 +124,14 @@ def load_curves(eval_root):
             ids = set(baselines["common_complete_dialog_ids"])
             if ids != set(adduce["common_complete_dialog_ids"]) or ids != dataset_ids.setdefault(dataset, ids):
                 raise ValueError(f"{dataset} / {model}: methods and models must use the same dialogues")
+            archive = eval_root / (dataset + ("_qwen" if model == "Qwen" else "_deepseek_1214"))
+            extended = read_complete_run(archive, COT_N_RUNS[model][dataset], n)
+            assert extended["requested_dialog_ids"] == baselines["requested_dialog_ids"]
             for method, framework in FRAMEWORKS.items():
-                by_method[method].append(top_k_scores(baselines, model_id, framework, n))
+                original = top_k_scores(baselines, model_id, framework, n)
+                assert top_k_scores(extended, model_id, framework, n) == original
+                by_method[method].append(original)
+            by_method["CoT_N"].append(top_k_scores(extended, model_id, "single_agent_cot_N", n))
             by_method[OURS].append(top_k_scores(adduce, model_id, adduce_framework, n))
         curves[model] = {
             method: {
@@ -159,6 +179,14 @@ def draw_figure(curves):
                     zorder=4 if method == OURS else 3,
                 )
                 handles.setdefault(method, line)
+            # Keep Direct Thinking visible where the two DeepSeek GR curves overlap.
+            style = STYLES["CoT_N"]
+            handles["CoT_N"], = ax.plot(
+                TOP_K, curves[model]["CoT_N"][metric], label="CoT_N", **style,
+                linewidth=1.02, markersize=4.8, markeredgecolor="white", markeredgewidth=0.23, zorder=3.5)
+            assert len(ax.lines) == 7
+            assert all(tuple(line.get_ydata()) == tuple(curves[model][line.get_label()][metric])
+                       for line in ax.lines)
             ax.set_xlim(0.65, 5.35)
             ax.set_xticks(TOP_K)
             ax.tick_params(axis="both", length=2.5, width=0.65, pad=2.1, labelsize=7.7)
@@ -172,12 +200,14 @@ def draw_figure(curves):
     fig.align_ylabels(axes[:, 0])
     fig.text((left + right) / 2, 0.034, "Top K", ha="center", fontsize=8.9)
 
-    # The shared legend is filled column by column.
-    legend_order = (OURS, "AutoProfiler", "Direct", "Direct Thinking", "CoT", "1SC")
-    fig.legend(handles=[handles[method] for method in legend_order], ncols=3,
-               loc="upper center", bbox_to_anchor=(0.5, 0.986), frameon=False,
-               fontsize=7.65, borderaxespad=0, borderpad=0.12, labelspacing=0.36,
-               handlelength=1.42, handletextpad=0.38, columnspacing=0.9)
+    for y, names in [
+        (0.986, (OURS, "Direct", "CoT", "CoT_N")),
+        (0.930, ("AutoProfiler", "Direct Thinking", "1SC")),
+    ]:
+        fig.legend(handles=[handles[m] for m in names], ncols=len(names), loc="upper left",
+                   bbox_to_anchor=(0.048, y, 0.904, 0), mode="expand", frameon=False,
+                   fontsize=7.65, borderaxespad=0, borderpad=0.12, handlelength=1.42,
+                   handletextpad=0.38, columnspacing=0.65)
     return fig
 
 
@@ -193,7 +223,7 @@ def main():
     figure = draw_figure(curves)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     pdf, png = (args.output_dir / f"topk_tradeoff.{suffix}" for suffix in ("pdf", "png"))
-    figure.savefig(pdf, metadata={"Title": "Top-K grounding and value-weighted yield", "CreationDate": None})
+    figure.savefig(pdf, metadata={"Title": "Top-K GR and VWY with CoT_N", "CreationDate": None})
     figure.savefig(png, dpi=450)
     plt.close(figure)
     print(pdf.resolve())
