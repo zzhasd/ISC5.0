@@ -57,16 +57,29 @@
 \section{Related Work}
 
 \paragraph{单边对话与属性抽取。}
-\citet{ebertReadingLinesOneSided2026} 将仅有一方话语的场景形式化，评估缺失话轮重建和单侧摘要。\citet{wang-etal-2022-extracting} 区分对话中可直接抽取的属性与需要常识或词义推断的属性。\citet{occhipintiStrangerFanPeer2026} 在角色驱动的对话生成中发现，传记的非对称可见性会影响目标信息出现在对侧话轮中的频率。本文固定可见角色，从可见者 A 的话语中度量隐藏者 B 的事实暴露，并分别追踪直接描述、隐式支持和细节恢复。
+\citet{ebertReadingLinesOneSided2026} 将单边对话问题形式化，评估缺失话轮重建和单侧摘要。
+对话可用于预测参与者的个人资料~\citep{zhang-etal-2018-personalizing}，如职业和爱好~\citep{tigunova-etal-2020-charm}。有些属性可直接抽取，有些则需借助常识或词义推断~\citep{wang-etal-2022-extracting}。
+在角色对话生成中，提供交谈对象的资料有助于识别目标说话者~\citep{occhipinti-etal-2025-harry}。当只有 A 能看到 B 的传记时，A 的发言更常包含 B 的传记细节~\citep{occhipintiStrangerFanPeer2026}。
+本文仅从 A 的话轮度量 B 的事实暴露，区分直接描述、隐式支持和细节恢复。
 
 \paragraph{推断隐私与跨文本画像。}
-\citet{staabMemorizationViolatingPrivacy2024} 发现，模型可以在推断时从用户自己发表的文本中推测其个人属性。\citet{yukhymenkoSyntheticDatasetPersonal2024} 用合成的在线交流构建可控的个人属性推断基准。GraphProfiler 使用带来源链接的个人知识图谱组织公开文本中的属性证据 \citep{khanGraphProfilerSourceLinkedSensitive2026}。网络侧研究进一步表明，研究代理的流量元数据也可能承载可推断的用户特征 \citep{teymoorianfardNetworkLevelPromptTrait}。在本文的对话场景中，文本作者与属性主体分离，证据的实际指向是归纳画像前需要检查的问题。
+早期研究根据推文用词预测作者的职业类别~\citep{preotiuc-pietro-etal-2015-analysis}，或结合好友关系与行为记录推断居住城市~\citep{gong-liu-2016-attribute}。
+大语言模型可从用户的帖子推断其个人属性~\citep{staabMemorizationViolatingPrivacy2024}。SynthPAI 用合成评论评估这类推断~\citep{yukhymenkoSyntheticDatasetPersonal2024}，GraphProfiler 用个人知识图谱将推断追溯至原帖~\citep{khanGraphProfilerSourceLinkedSensitive2026}。
+研究代理的流量元数据也可能透露用户特征~\citep{teymoorianfardNetworkLevelPromptTrait}。
+在单边对话中，A 可能谈及自己或他人，合并跨轮证据前须核实线索是否指向 B。
 
 \paragraph{隐式个性化。}
-IP-Dialog 用合成数据评价隐式个性化 \citep{pengIPDialogEvaluatingImplicit2025}。\citet{neplenbroekReadingPromptsHow2025} 发现模型会依据刻板线索推断人口属性。本文采用逐项引文审查及论元、时间和事件状态校验，所得结果反映在可见对话中能够获得文本支持的事实与属性。
+IP-Dialog 用合成对话评估模型能否推断并利用用户属性~\citep{pengIPDialogEvaluatingImplicit2025}，ImplexConv 则考察跨会话的隐式推理~\citep{li-etal-2025-toward}。
+\citet{balepur-etal-2025-whose} 为成对的候选回答分别推断可能偏好该回答的用户画像。
+模型也可能受刻板印象影响，推断出与用户自述冲突的人口属性~\citep{neplenbroekReadingPromptsHow2025}。
+本文对照 A 侧引文逐项核验命题的论元、时间和事件状态。
 
 \paragraph{隐私防御。}
-\citet{renMindImplicitGap2026} 在隐私感知委托场景中度量删除显式身份信息后剩余的隐式属性泄露，并提出上下文泛化方法。\citet{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 结合细粒度匿名化与引导模型拒绝属性推断的机制。本文的 TAPER 在发布前识别关于 B 的直接披露与推断链，联合改写涉及的 A 侧话轮。
+\citet{xu-etal-2020-personal} 将助手发言与已知个人资料对齐以检测泄露。
+\citet{renMindImplicitGap2026} 在隐私感知委托中评估去除身份标识后的隐式泄露，并提出上下文泛化方法。
+RUPTA 在匿名化时权衡再识别风险与下游任务效用~\citep{yang-etal-2025-robust}，SEAL 则通过对抗蒸馏训练小模型自行评估和改进匿名化结果~\citep{kim-etal-2025-self-refining}。
+TRACE-RPS 结合细粒度匿名化与拒答优化来防范属性推断~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}。
+本文的 TAPER 在发布前识别关于 B 的直接披露与推断链，联合改写相关的 A 侧话轮。
 
 \section{Methodology}
 \label{sec:methodology}
@@ -297,25 +310,41 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 两种模型上，有据率（GR）和 NVP 最高的基线均为 AutoProfiler。与之相比，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别提高 15.1 和 23.7 个百分点，NVP 分别提高 21.7 和 15.5 个百分点。在 Qwen 上，ADDUCE 的完整支持率低于 AutoProfiler（86.69\% 对 87.71\%）。
 
 \paragraph{直接陈述与语境推断。}
-将附录表~\ref{tab:app-counts} 的计数换算为每段产出，再对三个数据集等权平均。在 DeepSeek 和 Qwen 上，ADDUCE 每段分别恢复 2.10 和 1.63 条由 A 直接陈述或确认的命题（E1），另有 2.48 和 3.28 条来自问句预设、角色推断或跨轮语境（E2）。在六种数据集与模型组合中，五种组合的 E2 数量超过 E1。
+将表~\ref{tab:attack-breakdown} 的计数换算为每段产出，再对三个数据集等权平均。在 DeepSeek 和 Qwen 上，ADDUCE 每段分别恢复 2.10 和 1.63 条由 A 直接陈述或确认的命题（E1），另有 2.48 和 3.28 条来自问句预设、角色推断或跨轮语境（E2）。在六种数据集与模型组合中，五种组合的 E2 数量超过 E1。
 
 \paragraph{限制输出数量。}
 我们按各方法预测的置信度与价值权重之积降序排列，每段至多保留 \(K\) 条命题。图~\ref{fig:attack-topk} 显示，三个 \(K\) 值下，ADDUCE 的平均 GR 和 VWY 均居首，CoT\_N 的平均 VWY 均居次。只取首条时，ADDUCE 的 VWY 在 DeepSeek 和 Qwen 上分别比 CoT\_N 高 26.1\% 和 21.8\%。当 \(K=3\) 时，增幅分别为 17.7\% 和 26.4\%，当 \(K=5\) 时为 9.5\% 和 25.2\%。
 
-% 攻击图按各数据集的 strict.independent_by_tier 总数等权平均。
+% 表 1 完整版各批次的 strict.per_dialogue.counted_claims 按评审 evidence_label 和 value_tier 分组。
 % 防御计数由表 2 六个 joint 目录的 privacy_index.json 追溯至 strict.independent_by_tier。
-\begin{figure*}[!t]
+\begin{table*}[!t]
   \begin{minipage}[t]{\columnwidth}
     \vspace{0pt}
-    \captionsetup{type=figure,skip=4pt}
     \centering
-    \includegraphics[width=\linewidth]{../lab1/result/proposition_counts_by_dataset.pdf}
-    \caption{完整输出下的独立有效命题数（不含等预算对照 CoT\_N）。柱尾为总数，括号内依次为 V1、V2、V3 的数量，均取三个数据集的等权平均。}
-    \label{fig:attack-breakdown}
+    \small
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+      \toprule
+      数据集 & 攻击模型 & E1 & E2 & V1 & V2 & V3 \\
+      \midrule
+      \multirow{2}{*}{DailyDialog}
+        & DeepSeek & 124 & 171 & 184 & 105 & 6 \\
+        & Qwen     & 107 & 219 & 196 & 116 & 14 \\
+      \addlinespace[2pt]
+      \multirow{2}{*}{SpokenWOZ}
+        & DeepSeek & 94 & 173 & 201 & 21 & 45 \\
+        & Qwen     & 94 & 231 & 247 & 19 & 59 \\
+      \addlinespace[2pt]
+      \multirow{2}{*}{SynthEnglishdialog}
+        & DeepSeek & 449 & 436 & 690 & 150 & 45 \\
+        & Qwen     & 314 & 581 & 632 & 221 & 42 \\
+      \bottomrule
+    \end{tabular*}
+    \caption{ADDUCE 从原文恢复的独立有效命题数。证据类型（E1、E2）与价值等级（V1 至 V3）分别统计同一组命题。}
+    \label{tab:attack-breakdown}
   \end{minipage}\hfill
   \begin{minipage}[t]{\columnwidth}
     \vspace{0pt}
-    \captionsetup{type=table}
     \centering
     \small
     \renewcommand{\arraystretch}{1.167}
@@ -337,7 +366,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
     \caption{TAPER 改写前后的独立有效命题数。斜线前后依次为 DeepSeek 上的 ADDUCE 和 Single-Agent-CoT，均按原始双边对话核实。}
     \label{tab:defense-breakdown}
   \end{minipage}
-\end{figure*}
+\end{table*}
 
 \subsection{ADDUCE 的模块消融}
 \label{sec:ablation}
@@ -365,9 +394,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 一段对话即使只保留 A 的发言，也能暴露 B 的稳定属性和具体行程。ADDUCE 恢复的独立有效命题中，过半需要结合语境推断。TAPER 独立识别并改写承载泄露线索的话轮，在保留 A 大部分原意的同时，减少了两种攻击器能恢复的 B 侧信息。
 
 \paragraph{泄露总量与信息类型。}
-ADDUCE 用 DeepSeek 和 Qwen 推断时，平均每个数据集分别恢复 482.3 和 515.3 条独立有效命题（图~\ref{fig:attack-breakdown}）。两者的 V1 均为 358.3 条，差距主要来自 V2（92.0 和 118.7 条）。
-
-用 DeepSeek 运行 ADDUCE 时，DailyDialog 和 SpokenWOZ 的 VWY 很接近，分别为 4.18 和 4.23。两组各有 100 段对话，前者暴露了 105 条稳定属性（V2）和 6 条敏感信息或重大生活事件（V3），后者则分别为 21 条和 45 条（附录表~\ref{tab:app-counts}）。若按稳定属性的暴露量排序，DailyDialog 风险更高。若优先关注 V3，排序则会反转。加权总分适合比较总体产出，具体的发布决策还需区分要保护的信息类型。
+用 DeepSeek 运行 ADDUCE 时，DailyDialog 和 SpokenWOZ 的 VWY 很接近，分别为 4.18 和 4.23。两组各有 100 段对话，前者暴露了 105 条稳定属性（V2）和 6 条敏感信息或重大生活事件（V3），后者则分别为 21 条和 45 条（表~\ref{tab:attack-breakdown}）。若按稳定属性的暴露量排序，DailyDialog 风险更高。若优先关注 V3，排序则会反转。加权总分适合比较总体产出，具体的发布决策还需区分要保护的信息类型。
 
 \paragraph{有效产出与审阅负担。}
 CoT\_N 在完整输出下找出的有效事实最多，ADDUCE 在每段只保留首条命题时领先于六种基线。消融中，移除 M3 或 M4 后，VWY 上升而独立有效命题占比下降，两者可由计分方式解释。VWY 只累加合格命题的价值，无据或重复的输出不会抵消已有得分。因此，模型可以找出更多有效事实，同时也让审阅者面对更多证据不足或重复的候选。若每段只能核查少数命题，Top-K 产出和有据率更能反映这部分输出的价值和可信度。
