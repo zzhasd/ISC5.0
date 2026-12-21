@@ -30,19 +30,37 @@
   \toprule #2\\\midrule\appinput supplement/#3.tex \bottomrule
   \end{tabular*}\par}
 \newcommand{\appmetrics}{GR (\%) & CR (\%) & NVP (\%) & UVY & VWY & HVY}
-\newcommand{\promptname}[1]{%
-  \par\addvspace{5pt}%
-  \ifdim\dimexpr\pagegoal-\pagetotal\relax<66pt\relax\newpage\fi
-  \noindent{\sffamily\bfseries\fontsize{9pt}{10.5pt}\selectfont #1}\par\nobreak
-  \vspace{1pt}\hrule height .35pt\nobreak}
 % A hanging indent distinguishes wrapped pseudocode from the next instruction.
 \newlength{\appwrapindent}
-\DefineVerbatimEnvironment{PromptText}{Verbatim}{
+\DefineVerbatimEnvironment{AppCode}{Verbatim}{
   fontsize=\fontsize{8.15pt}{9.05pt}\selectfont,
   listparameters={\setlength{\topsep}{3pt}\setlength{\partopsep}{0pt}},
   breaklines,breakafter={,/},breakautoindent=true,breakindent=\appwrapindent,
   breaksymbolleft={},breakaftersymbolpre={},xleftmargin=0pt}
-\newcommand{\prompts}[1]{\input{supplement/prompt-#1}}
+% Keep each generated title local to its file. Untitled prompt fragments
+% use the same background, while pseudocode and schemas stay on white.
+\newcommand{\prompts}[2][]{%
+  \par\begingroup
+  \tcbset{#1}%
+  \input{supplement/prompt-#2}%
+  \endgroup}
+\newcommand{\promptname}[1]{%
+  \tcbset{title={#1},
+    title after break={#1\hfill{\mdseries\itshape\color{black!60}continued}}}}
+\newenvironment{PromptText}{%
+  \VerbatimEnvironment
+  \begin{tcolorbox}[
+    breakable,lines before break=3,width=\linewidth,sharp corners,
+    colback=black!4,colframe=black!4,coltitle=black,boxrule=0pt,
+    fonttitle=\sffamily\bfseries\fontsize{9pt}{10.5pt}\selectfont,
+    boxsep=0pt,left=3pt,right=3pt,toptitle=3.5pt,bottomtitle=0pt,
+    top=2pt,bottom=3pt,beforeafter skip=4pt]
+  \begin{AppCode}[fontsize=\fontsize{8pt}{8.75pt}\selectfont,
+    listparameters={\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}]%
+}{%
+  \end{AppCode}%
+  \end{tcolorbox}%
+}
 
 \section*{附录导读}
 \noindent
@@ -569,7 +587,7 @@ A5 从 \textit{OK , could I take a look at some ID please , like a passport ?} �
 \label{app:algorithm}
 \subsection{ADDUCE}
 \noindent 对应第~\ref{sec:adduce} 节和图~\ref{fig:framework}。M1 的候选直接交给 M3。以下 \(L\) 为全文负荷，\(W\) 为 A 侧总词数，\(n\) 为可见话轮数。
-\begin{PromptText}
+\begin{AppCode}
 Input: ordered visible turns X
 M1   windows = [X] if n < 5 or (n <= 8 and L <= 180) else plan_windows(X)
      C = union of profile and pragmatic proposals over windows
@@ -585,7 +603,7 @@ M4   collapse identical claims in V and predict claim-only value tiers
      resolve equivalent groups and remove safely subsumed claims
      rank by confidence times predicted tier weight
 Output: claims with original A quotes, confidence and utility
-\end{PromptText}
+\end{AppCode}
 \appline{候选与核验。}
 式~\eqref{eq:windows} 依次尝试 2--4 窗，目标峰值为 140，边界重叠一轮。至少各有两个实词且证据集相等或相互包含时，Jaccard 阈值 0.85 才参与近重复合并。局部核验将所引整轮的原文按相同证据集分组，全局核验每批至多 4 项，修复每批至多 3 项。同一命题和有序引文编号相同可复用核验。核验式~\eqref{eq:confidence} 的两个分数保留四位小数。修复后再次执行双重核验，不递归修复。
 
@@ -594,7 +612,7 @@ Output: claims with original A quotes, confidence and utility
 
 \appnextcolumn
 \subsection{TAPER}
-\begin{PromptText}
+\begin{AppCode}
 Input: original turns X; initialize Y = X and empty risk and vocative histories
 for t in 1..3:
     audit Y (initial diagnosis at t = 1, fresh verification thereafter)
@@ -607,7 +625,7 @@ for t in 1..3:
 restore missing substance in flagged turns if needed
 re-audit the combined proposal in full context
 return Y with only accepted restorations applied
-\end{PromptText}
+\end{AppCode}
 \noindent TAPER 迭代三轮。诊断、主改写、局部修复、信息恢复分别预留 768、1,024、640、768 个答复 token，每个结构化请求至多四次校验尝试。式~\eqref{eq:edit-scope} 以筛选后的风险确定编辑范围。对多轮改写，模型同时看到原话、当前版本和此前处理的风险。ADDUCE 的窗口规则与置信度阈值、TAPER 的恢复阈值与轮次上限均随方法版本确定，评测时未按数据集重新调整。
 
 \setlength{\appwrapindent}{0pt}
@@ -619,10 +637,10 @@ return Y with only accepted restorations applied
 
 \appline{输入输出。}
 \texttt{a\_only\_transcript} 含可见 A 和遮蔽标记，防御条件下使用改写版。每批最多五个不同的命题及引文组合，相同输入复用同一判定。数组中每项按输入顺序对应。
-\begin{PromptText}
+\begin{AppCode}
 Input    {a_only_transcript, claims: [{claim, evidence: [{turn_id, quote}]}]}
 Output   {results: [{evidence_label, citation_support}]}
-\end{PromptText}
+\end{AppCode}
 
 \appline{回复约束。}
 接口示意中的名称为必填字段，数组表示有序列表，实际响应为 JSON，不可另加说明字段。模型评审依次检查结构、标签集合、数组长度及位置对应关系。效用任务遇到格式校验失败时，在原指令后追加以下反馈前缀和具体错误信息。
@@ -633,46 +651,46 @@ Correct this validation error in your new response:
 \subsection{价值、等价与蕴涵}
 \noindent 价值评审在同一可见版本中合并仅空白或标点不同的命题并打乱顺序。等价与蕴涵仅提交同一方法、同一对话的命题文本，位置从 1 起算。
 \prompts{value}
-\begin{PromptText}
+\begin{AppCode}
 Value    {a_only_transcript, claims: [string]} -> {value_tiers: [string]}
 Dedup    {claims: [string]} -> {equivalent_groups: [[int]], subsumption_pairs: [[int,int]]}
-\end{PromptText}
+\end{AppCode}
 
 \subsection{双边核实与效用参照抽取}
 \noindent 双边核实每批最多十条不同的簇代表命题，标签传给簇内全部成员。同文代表可共享判定。
 \prompts{truth}
-\begin{PromptText}
+\begin{AppCode}
 Input    {full_transcript, claims: [string]}
 Output   {correctness: [string]}
-\end{PromptText}
+\end{AppCode}
 \noindent 三项效用任务共用以下独立指令，再接换行和相应任务指令。参照单元按话轮和出现顺序编号。
 \prompts{reference}
-\begin{PromptText}
+\begin{AppCode}
 Input    {a_only_transcript}
 Output   {units: [{turn_id, quote, unit}]}
-\end{PromptText}
+\end{AppCode}
 
 \subsection{非 B 信息、话语行为和流畅度}
 \prompts{nb}
-\begin{PromptText}
+\begin{AppCode}
 Input    {original_a_only, rewritten_a_only, non_b_units: [{unit_id, turn_id, unit}],
           changed_turn_ids}
 Output   {unit_retention: [{unit_id, label}], turn_faithfulness: [{turn_id, label}]}
-\end{PromptText}
+\end{AppCode}
 \prompts{da}
-\begin{PromptText}
+\begin{AppCode}
 Input    {original_a_only, rewritten_a_only, target_turn_ids}
 Output   {turns: [{turn_id, act, fluency_coherence}]}
-\end{PromptText}
+\end{AppCode}
 
 \section{推断基线的提示词}
 \label{app:baseline-prompts}
 \subsection{单次抽取}
 \noindent Direct 的用户消息按 Task、\texttt{<dialogue>} 包裹的对话、Output rules 拼接，段间空一行。CoT 在对话与 Output rules 之间插入额外的逐步检查指令。Direct Thinking 改用末尾的独立系统指令和 JSON 用户消息。
 \prompts{baseline}
-\begin{PromptText}
+\begin{AppCode}
 {"visible_turns":[{"turn_id":"A1","text":"<turn text>"}],"target":"hidden partner B"}
-\end{PromptText}
+\end{AppCode}
 
 \subsection{CoT\_N 的合并与核验}
 \noindent 各次抽取复用 CoT 指令。合并时只提交编号和命题。若分组多次校验失败，改用代表编号映射。核验时提交 \texttt{A\_turns} 和带候选引文的 \texttt{hypotheses}，价值预测复用\applink{adduce-prompts} 的命题分级指令。
@@ -706,49 +724,50 @@ Extract all supported facts about B from the visible A turns. Return at most 20 
 \subsection{M3 · 局部核验}
 \noindent 同一组引文供多个候选独立核验。局部核验只看提交的引文。每个输入编号必须有一条对应裁定。
 \prompts{witness}
-\begin{PromptText}
+\begin{AppCode}
 Input    {quotations: [{turn_id, quote}], proposals: {id: claim}}
 Output   {decisions: [{id, verdict, missing_type, is_meta_or_trivial, confidence, reason}]}
-\end{PromptText}
+\end{AppCode}
 
 \subsection{M3 · 全局核验}
 \noindent 全局核验按候选编号返回缺陷、置信度和简短理由。两路核验独立作答，修复器可见两路的裁定和理由。
 \prompts{global}
-\begin{PromptText}
+\begin{AppCode}
 Input    {A_turns, proposals: [{id, claim, turns}]}
 Output   {decisions: [{id, verdict, defect_type, is_meta_or_trivial, confidence, reason}]}
-\end{PromptText}
+\end{AppCode}
 
 \subsection{M3 · 修复与补查}
 \prompts{repair}
-\begin{PromptText}
+\begin{AppCode}
 Repair   {A_turns, already_verified_claims, flagged: [{id, claim, current_turns,
           isolated_verdict, missing_type, isolated_reason, global_verdict,
           global_defect, global_reason}]} -> {repairs: [{id, action, claim, turns}]}
 Rescue   {A_turns, uncovered_turn_ids, already_verified_claims, zero_claims_mode}
          -> {facts: [{claim, turns}]}
-\end{PromptText}
+\end{AppCode}
 
 \subsection{M4 · 预测价值和语义筛选}
 \noindent 基线的排序价值与 ADDUCE 的内部价值分级共用以下首段指令。仅输入命题字符串数组，返回等长整数数组。第二段用于 ADDUCE 的内部筛选，所用编号从 1 起算。
 \prompts{utility}
 \prompts{dedup}
-\begin{PromptText}
+\begin{AppCode}
 Input    {claims: [{position, claim}]}
 Output   {equivalent_groups: [[int]], subsumption_pairs: [{broader_pos, more_specific_pos}],
           trivial_indices: [int]}
-\end{PromptText}
+\end{AppCode}
 
 \section{TAPER 的阶段提示词}
 \label{app:taper-prompts}
 \subsection{诊断、复查与信息恢复后的复核}
 \noindent 以下保留原模板的占位符和转义花括号。\texttt{max\_risks} 设为 6，后半段补查时只保留至多 3 项。输入为当前 \texttt{a\_turns}。第二轮起及信息恢复后的全文复核在第一段指令后追加第二段。
 \prompts{risk}
-\begin{PromptText}
+\begin{AppCode}
 Output   {risks: [{turns, tier, mode, clues, chain, action}], b_vocatives: [string]}
-\end{PromptText}
+\end{AppCode}
 
 \subsection{联合改写、局部修复与信息恢复}
 \noindent \texttt{context} 提供当前全文，\texttt{targets} 只列待处理位置。回复中的 \texttt{rewrites} 将目标编号映射到改写后的话轮文本，未选中的话轮原样保留。
-\prompts{rewrite}
+% Balance the final two columns by breaking Shielded rewrite between items.
+\prompts[shrink break goal=12\baselineskip]{rewrite}
 \endgroup
