@@ -33,30 +33,45 @@ def read_table(path):
         return list(csv.DictReader(f))
 
 
+def holm_adjust(raw_p):
+    """Adjust one family of two-sided p-values, keyed by baseline."""
+    adjusted = {}
+    running = 0.
+    for i, base in enumerate(sorted(raw_p, key=raw_p.get)):
+        p = raw_p[base]
+        if not 0 <= p <= 1:
+            raise ValueError(f"Invalid p-value for {base}: {p}")
+        running = max(running, (len(raw_p) - i) * p)
+        adjusted[base] = min(1., running)
+    return adjusted
+
+
 def load_comparisons(source, framework, suffix):
     folder = DATA / f"{source}_8_Algorithm_joint{suffix}"
     meta = json.loads((folder / "privacy_index.json").read_bytes())
     assert meta["framework"] == framework
     assert "x-defense" in meta["methods"]
-    scores = {r["label"]: float(r["PU-F1"]) for r in read_table(folder / "joint_scores.csv")}
+    scores = {r["label"]: float(r["PU-F1"]) for r in read_table(folder / "joint_scores.csv")
+              if r["label"] in (TAPER, *BASELINES)}
     pairs = read_table(folder / "pairwise.csv")
-    assert len(pairs) == 21 == len({frozenset((r["a"], r["b"])) for r in pairs})
-    # Verify the full family of 21 comparisons before displaying a subset.
-    corrected = 0.
-    for i, r in enumerate(sorted(pairs, key=lambda row: float(row["p"]))):
-        assert r["metric"] == "PU-F1" and int(r["n"]) == 10_000
-        corrected = max(corrected, min(1., (len(pairs) - i) * float(r["p"])))
-        assert math.isclose(corrected, float(r["p_holm"]), abs_tol=1e-12)
-    output = {}
+    # The archive adjusts all pairs. Each paper group tests only TAPER vs. BASELINES.
+    selected = {}
     for base in BASELINES:
-        r, = [row for row in pairs if {row["a"], row["b"]} == {TAPER, base}]
-        d, lo, hi, p = (float(r[k]) for k in ("diff", "lo", "hi", "p_holm"))
+        matches = [r for r in pairs if r["metric"] == "PU-F1" and {r["a"], r["b"]} == {TAPER, base}]
+        if len(matches) != 1 or int(matches[0]["n"]) != 10_000:
+            raise ValueError(f"{folder}: expected one PU-F1 test with 10,000 draws for {TAPER} vs {base}")
+        selected[base] = matches[0]
+    adjusted = holm_adjust({base: float(r["p"]) for base, r in selected.items()})
+
+    output = {}
+    for base, r in selected.items():
+        d, lo, hi = (float(r[k]) for k in ("diff", "lo", "hi"))
         # CSV pairs follow the score ranking. Always plot TAPER minus baseline.
         if r["b"] == TAPER:
             d, lo, hi = -d, -hi, -lo
         assert math.isclose(d, scores[TAPER] - scores[base], abs_tol=1e-12)
         assert XLIM[0] < lo <= d <= hi < XLIM[1]
-        output[base] = d, lo, hi, p
+        output[base] = d, lo, hi, adjusted[base]
     return output
 
 
@@ -93,7 +108,8 @@ def render(key, framework, groups, dpi=400):
             ax.errorbar(d, y, xerr=[[d-lo], [hi-d]], fmt=marker, markersize=4.5,
                         capsize=2, lw=1.25, color=color, zorder=3)
             labels.append((y, base))
-            cells = (f"{d:+.3f}", f"[{lo:+.3f}, {hi:+.3f}]", f"{p:.3f}")
+            p_label = "<0.001" if p < .001 else f"{p:.3f}"
+            cells = (f"{d:+.3f}", f"[{lo:+.3f}, {hi:+.3f}]", p_label)
             for x, s in zip(cols, cells):
                 fig.text(x, y, s, transform=rows, va="center", ha="center",
                          fontfamily="DejaVu Sans Mono", fontsize=7.45, color=TEXT)

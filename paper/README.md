@@ -22,7 +22,9 @@ python -B -X utf8 build_appendix.py
 ~~~
 
 - `supplement/attack-details.csv` 按数据集、模型、方法和输出上限保存 168 行结果。每行包括样本数、截断后的原始命题数及六项未按版面舍入的指标。
-- `supplement/vwy.pdf` 取各数据集和模型内的最高基线 VWY 与 ADDUCE 逐组比较。`plot_pu_f1_forest.py` 由附录脚本调用，读取同组 21 项配对检验并复核 Holm 校正。`supplement/intervals-adduce.pdf` 和 `supplement/intervals.pdf` 分别展示 ADDUCE 和 Single-Agent-CoT 下 TAPER 相对三种基线的差值。
+- `supplement/vwy.pdf` 取各数据集和模型内的最高基线 VWY 与 ADDUCE 逐组比较。
+- `build_appendix.py` 调用 `plot_pu_f1_forest.py` 生成 ADDUCE 和 Single-Agent-CoT 的森林图（`supplement/intervals-adduce.pdf`、`supplement/intervals.pdf` 及同名 PNG）。也可单独运行 `python -B -X utf8 plot_pu_f1_forest.py`。
+- 归档 `pairwise.csv` 的 `p_holm` 覆盖 7 种防御的 21 项两两比较。论文按攻击器、数据集和改写模型分组，每组只取 TAPER（归档名 `X-Defense`）与 Zero-shot、FGAA、TRACE-only 的 3 个原始 `p` 值，分别在各组内做 Holm 校正。两图沿用归档的配对差值和逐项 95% 百分位区间，方向统一为 TAPER 减基线。
 - 正文的三张结果图依赖 `../lab1/result/topk_tradeoff.pdf`、`../lab2/result/privacy_utility_adduce.pdf` 和 `../lab1/result/proposition_counts_by_dataset.pdf`。堆叠图按数据集等权平均 V1–V3 的独立有效命题总数。两张示意图使用 `figures/figure1.pdf` 和 `figures/frameworkV5.pdf`。后者由 `../figures/frameworkV5/frameworkV5_editable.pptx` 导出并裁去白边。
 
 ## 归档对应关系
