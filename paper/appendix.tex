@@ -217,7 +217,7 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 表~\ref{tab:app-attack} 保留各数据集的原始断言总数（Raw）。将 Raw 除以对应的对话数，再对三个数据集等权平均，得到第~\ref{sec:attack-results} 节的每段平均断言数。表~\ref{tab:attack-main} 的六项指标同样按数据集等权平均。
 
 \appline{评审批次。}
-DeepSeek 分批评审基线与 ADDUCE。Qwen 追加评审 ADDUCE 时复用已有判定。CoT\_N 追加评审后，合成组两模型各新增 16 对未决价值倒置，DailyDialog 的 Qwen 组新增 3 对，均沿用归档等级。
+DeepSeek 分批参与评审的基线与 ADDUCE。Qwen 追加评审 ADDUCE 时复用已有判定。CoT\_N 追加评审后，合成组两模型各新增 16 对未决价值倒置，DailyDialog 的 Qwen 组新增 3 对，均沿用归档等级。
 \appnextcolumn
 \noindent DailyDialog 上 DeepSeek 的同一组 367 条 ADDUCE 预测有两次评分。正文采用统一重评的 295 条独立有效命题（VWY 4.18），早期追加评审得到 291 条（VWY 4.22）。原 Qwen 合成批次有一对命题的价值倒置未解，其中一条被覆盖，另一条引文不全，均未进入严格产出。DailyDialog 的 w/o M3 另有两对价值倒置未解（\texttt{test\_797}、\texttt{test\_339}）。两对均沿用归档等级，保留具体者 V1，剔除概括者 V2。
 

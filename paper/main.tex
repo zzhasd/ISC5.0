@@ -41,7 +41,7 @@
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth,pagebox=cropbox]{figures/figure1.pdf}
+  \includegraphics[width=\columnwidth,pagebox=cropbox]{figures/motivation-v2.pdf}
   \caption{单边隐私泄露。仅凭 A 的直接提及、隐式线索与跨轮语境，模型仍可推断 B 的社会关系、偏好、事件和位置等信息。}
   \label{fig:motivation}
 \end{figure}
@@ -415,7 +415,7 @@ CoT\_N 在完整输出下找出的有效事实最多，ADDUCE 在每段只保留
 可推断的事实难以穷举，产出指标只统计实际发现并通过核验的命题，无法据此计算召回率。引文充分性、语境蕴涵、命题去重和信息价值均由同一模型评审，部分方法分批送评，模型偏差和批次差异可能影响结果。双边对话只能核实双方说过什么，无法独立验证现实情况。固定的价值等级与权重也难以反映当事人在不同场景下对同一事实的敏感程度。
 
 \paragraph{攻防比较。}
-Top-K 只限制最终保留的命题数。CoT\_N 与 ADDUCE 的平均用量接近，各组仍有差距，且部分调用缺少用量记录。消融仅在 DeepSeek 上进行。防御实验只覆盖 DailyDialog 和 SynthEnglishdialog，两种攻击器均使用 DeepSeek，尚未检验对其他攻击模型或自适应攻击的防御效果。TAPER 的版本选择参考了这批实验的综合表现，得分差异仍需在独立样本上验证。综合效用衡量 A 侧信息、交际意图和表达质量的保留程度，实际下游任务的表现仍需单独评估。
+Top-K 只限制最终保留的命题数。CoT\_N 与 ADDUCE 的平均用量接近，各组仍有差距，且部分调用缺少用量记录。消融仅在 DeepSeek 上进行。防御实验只覆盖 DailyDialog 和 SynthEnglishdialog，两种攻击器均使用 DeepSeek，尚未检验对其他攻击模型或自适应攻击的防御效果。
 
 \section*{Ethical Considerations}
 
