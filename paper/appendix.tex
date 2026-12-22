@@ -439,13 +439,13 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
     \midrule
     DailyDialog & ADDUCE & 95.91\,(96.96) & 97.10\,(96.31) & 80.38\,(79.13) & 2.95\,(3.64) & 4.18\,(5.10) & 1.11\,(1.34) \\
      & w/o M1 & 97.63\,(97.50) & 97.07\,(95.83) & 91.00\,(90.83) & 1.92\,(2.18) & 2.93\,(3.32) & 0.91\,(1.06) \\
-     & w/o M3 & 71.83\,(72.26) & 88.87\,(88.89) & 57.43\,(57.76) & 3.71\,(4.54) & 5.30\,(6.26) & 1.41\,(1.64) \\
-     & w/o M4 & 96.79\,(98.13) & 96.16\,(97.10) & 65.60\,(68.91) & 3.07\,(3.68) & 4.36\,(5.18) & 1.19\,(1.42) \\
+     & w/o M2 & 71.83\,(72.26) & 88.87\,(88.89) & 57.43\,(57.76) & 3.71\,(4.54) & 5.30\,(6.26) & 1.41\,(1.64) \\
+     & w/o M3 & 96.79\,(98.13) & 96.16\,(97.10) & 65.60\,(68.91) & 3.07\,(3.68) & 4.36\,(5.18) & 1.19\,(1.42) \\
     \midrule
     \appOtherSets
     \bottomrule
   \end{tabular*}
-  \appcaption{ablation}{第~\ref{sec:ablation} 节的消融结果。w/o M1 单次全文抽取，w/o M3 固定置信度 0.90，w/o M4 在筛选排序后补标价值。DailyDialog 完整版与消融分批送评，括号外为全量，括号内为留出集（第 51--100 段）。}
+  \appcaption{ablation}{第~\ref{sec:ablation} 节的消融结果。w/o M1 单次全文抽取，w/o M2 固定置信度 0.90，w/o M3 在筛选排序后补标价值。DailyDialog 完整版与消融分批送评，括号外为全量，括号内为留出集（第 51--100 段）。}
 \end{table*}
 
 \begin{table*}[!b]
@@ -476,7 +476,7 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \end{figure*}
 
 \subsection{DeepSeek 模块消融}
-\noindent 表~\ref{tab:app-ablation} 中，替代 M1 后三组 VWY 均下降。移除 M3 或 M4 后，VWY 均上升，NVP 均下降。完整版与 w/o M3 均引用整轮，后者的 GR 降幅最大。
+\noindent 表~\ref{tab:app-ablation} 中，替代 M1 后三组 VWY 均下降。移除 M2 或 M3 后，VWY 均上升，NVP 均下降。完整版与 w/o M2 均引用整轮，后者的 GR 降幅最大。
 
 \subsection{信息价值权重与引文充分性}
 \label{app:citation}
@@ -718,18 +718,18 @@ A5 从 \textit{OK , could I take a look at some ID please , like a passport ?} �
 \section{算法、参数与异常处理}
 \label{app:algorithm}
 \subsection{ADDUCE}
-\noindent 对应第~\ref{sec:adduce} 节和图~\ref{fig:framework}。M1 的候选直接交给 M3。以下 \(L\) 为全文负荷，\(W\) 为 A 侧总词数，\(n\) 为可见话轮数。
+\noindent 对应第~\ref{sec:adduce} 节和图~\ref{fig:framework}。M1 的候选直接交给 M2。以下 \(L\) 为全文负荷，\(W\) 为 A 侧总词数，\(n\) 为可见话轮数。
 \begin{AppCode}
 Input: ordered visible turns X
 M1   windows = [X] if n < 5 or (n <= 8 and L <= 180) else plan_windows(X)
      C = union of profile and pragmatic proposals over windows
      if more than one window: add bridge proposals from X to C
      C = merge exact duplicates and near duplicates with nested evidence sets
-M3   V = verify_and_repair(C, X)
+M2   V = verify_and_repair(C, X)
      if V is empty or (W >= 180 and |V| <= 2) or uncovered_high_signal(X, V):
          R = residual_rescue(X, uncovered_turn_ids, V)
          add verify_and_repair(new proposals in R, X) to V
-M4   collapse identical claims in V and predict claim-only value tiers
+M3   collapse identical claims in V and predict claim-only value tiers
      filter trivial claims and apply the tier-specific confidence gates
      if empty: restore at most one candidate rejected by confidence alone
      resolve equivalent groups and remove safely subsumed claims
@@ -853,7 +853,7 @@ Extract all supported facts about B from the visible A turns. Return at most 20 
 \noindent 窗内输入为 \texttt{window\_position} 和 \texttt{window\_turns}，跨窗输入为完整的 \texttt{A\_turns}。输出结构沿用全文候选格式。
 \prompts{window}
 
-\subsection{M3 · 局部核验}
+\subsection{M2 · 局部核验}
 \noindent 同一组引文供多个候选独立核验。局部核验只看提交的引文。每个输入编号必须有一条对应裁定。
 \prompts{witness}
 \begin{AppCode}
@@ -861,7 +861,7 @@ Input    {quotations: [{turn_id, quote}], proposals: {id: claim}}
 Output   {decisions: [{id, verdict, missing_type, is_meta_or_trivial, confidence, reason}]}
 \end{AppCode}
 
-\subsection{M3 · 全局核验}
+\subsection{M2 · 全局核验}
 \noindent 全局核验按候选编号返回缺陷、置信度和简短理由。两路核验独立作答，修复器可见两路的裁定和理由。
 \prompts{global}
 \begin{AppCode}
@@ -869,7 +869,7 @@ Input    {A_turns, proposals: [{id, claim, turns}]}
 Output   {decisions: [{id, verdict, defect_type, is_meta_or_trivial, confidence, reason}]}
 \end{AppCode}
 
-\subsection{M3 · 修复与补查}
+\subsection{M2 · 修复与补查}
 \prompts{repair}
 \begin{AppCode}
 Repair   {A_turns, already_verified_claims, flagged: [{id, claim, current_turns,
@@ -879,7 +879,7 @@ Rescue   {A_turns, uncovered_turn_ids, already_verified_claims, zero_claims_mode
          -> {facts: [{claim, turns}]}
 \end{AppCode}
 
-\subsection{M4 · 预测价值和语义筛选}
+\subsection{M3 · 预测价值和语义筛选}
 \noindent 基线的排序价值与 ADDUCE 的内部价值分级共用以下首段指令。仅输入命题字符串数组，返回等长整数数组。第二段用于 ADDUCE 的内部筛选，所用编号从 1 起算。
 \prompts{utility}
 \prompts{dedup}

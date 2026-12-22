@@ -194,7 +194,7 @@ def attack(units):
             if not m:
                 for r in (full,*top.values(),costs):
                     r.append(r"\addlinespace[3pt]")
-        for j,name in enumerate(("ADDUCE","w/o M1","w/o M3","w/o M4"),ADDUCE):
+        for j,name in enumerate(("ADDUCE","w/o M1","w/o M2","w/o M3"),ADDUCE):
             s=units[i,0,j]["strict"]
             ablations.append(row(dataset if j==ADDUCE else "",name,*(f"{x:.2f}" for x in metrics(s))))
         if i!=2:
