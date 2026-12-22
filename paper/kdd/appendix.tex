@@ -1,0 +1,893 @@
+% !TeX root = main.tex
+% Appendices use the same two-column acmart layout as the main paper.
+
+\clearpage
+\begingroup
+\raggedbottom
+\setlength{\tabcolsep}{3pt}
+\newcommand{\applink}[1]{附录~\ref{app:#1}}
+\newcommand{\appcaption}[2]{\caption{#2}\label{tab:app-#1}}
+\newcommand{\appline}[1]{\par\addvspace{\smallskipamount}\noindent\textbf{#1}\enspace\ignorespaces}
+\makeatletter
+\let\appinput\@@input
+% Break between related blocks only if the first column is still active.
+\newcommand{\appnextcolumn}{\par\if@firstcolumn\newpage\fi}
+\makeatother
+\newcommand{\appnumbers}[1][1]{%
+  \centering\normalsize\renewcommand{\arraystretch}{#1}}
+\newcommand{\appdense}[1][.86]{\centering\small\renewcommand{\arraystretch}{#1}}
+\newcommand{\apptable}[3]{%
+  \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}
+  \toprule #2\\\midrule\appinput supplement/#3.tex \bottomrule
+  \end{tabular*}\par}
+\newcommand{\appmetrics}{GR (\%) & CR (\%) & NVP (\%) & UVY & VWY & HVY}
+% A hanging indent distinguishes wrapped pseudocode from the next instruction.
+\newlength{\appwrapindent}
+\DefineVerbatimEnvironment{AppCode}{Verbatim}{
+  fontsize=\fontsize{8.15pt}{9.05pt}\selectfont,
+  listparameters={\setlength{\topsep}{3pt}\setlength{\partopsep}{0pt}},
+  backgroundcolorboxoverlap=0pt,breaklines,breakafter={,/},breakautoindent=true,breakindent=\appwrapindent,
+  breaksymbolleft={},breakaftersymbolpre={},xleftmargin=0pt}
+% Keep each generated title local to its file. Untitled prompt fragments
+% use the same background, while pseudocode and schemas stay on white.
+\newcommand{\prompts}[2][]{%
+  \par\begingroup
+  \tcbset{#1}%
+  \input{supplement/prompt-#2}%
+  \endgroup}
+\newcommand{\promptname}[1]{%
+  \tcbset{title={#1},
+    title after break={#1\hfill{\mdseries\itshape\color{black!60}continued}}}}
+\newenvironment{PromptText}{%
+  \VerbatimEnvironment
+  \begin{tcolorbox}[
+    breakable,lines before break=3,width=\linewidth,sharp corners,
+    colback=black!4,colframe=black!4,coltitle=black,boxrule=0pt,
+    fonttitle=\sffamily\bfseries\fontsize{9pt}{10.5pt}\selectfont,
+    boxsep=0pt,left=3pt,right=3pt,toptitle=3.5pt,bottomtitle=0pt,
+    top=2pt,bottom=3pt,beforeafter skip=4pt]
+  \begin{AppCode}[fontsize=\fontsize{8pt}{8.75pt}\selectfont,
+    listparameters={\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}]%
+}{%
+  \end{AppCode}%
+  \end{tcolorbox}%
+}
+
+\section*{附录导读}
+\noindent
+第~\ref{sec:experiment} 节的评审规则与效用计算见\applink{judge}，基线实现和调用成本见\applink{cost}。
+\applink{attack} 按数据集展开表~\ref{tab:attack-main} 和图~\ref{fig:attack-topk} 的攻击结果，\applink{defense} 详列表~\ref{tab:defense-puf1} 的防御结果，并给出 PU-F1 配对差值的置信区间。
+\applink{data} 给出语料构成与案例，\applink{algorithm} 补充图~\ref{fig:framework} 的算法细节。
+英文原始指令按评审、基线、ADDUCE 和 TAPER 分列于附录~\ref{app:judge-prompts}--\ref{app:taper-prompts}。
+
+\section{评审规则与人工核查范围}
+\label{app:judge}
+\subsection{从原始命题到独立有效命题}
+\appline{引文定位。}
+先检查命题以英文主语 \texttt{B } 开头、置信度在 \([0,1]\) 内，且引文来自所标的可见话轮。同条命题不能重复引用同一轮。引文须为连续子串，允许按既定空白与引号规则定位后还原为原文。校验失败的命题保留在原始分母中。下述各阶段向 GPT-6.2-Sol 提交不同的输入，均隐藏方法名和模型自评分，推理强度为 \texttt{medium}。
+
+\appline{全文支持和引文充分性。}
+先只看可见全文，再检查提交的引文能否独立支持该等级。直接陈述、复述或确认了全部关键细节为 E1。若问句预设、角色或多轮组合足以确定完整命题，且没有同样合理的其他解释，则为 E2。仅有线索或关键细节悬而未决为 E3。无关、依赖刻板印象或读反原意为 E4。例如，\textit{What kind of sandwich did you get?} 预设 B 得到了三明治，但未说明是午餐。\textit{Are you married?} 不能确立婚姻状态。
+
+引文能解释所判等级记为 \texttt{sufficient}，有贡献却遗漏必要前提记为 \texttt{partial}，无法支持记为 \texttt{irrelevant}。E3 也可有充分记录弱线索的引文，仍不满足 GR。E4 和引文无关的命题终止评审。其余命题进入价值评审，包括 E3 和引文不全的候选。
+
+\begin{table*}[!b]
+  \appcaption{counts}{ADDUCE 的分数据集计数。Raw 为原始命题数，GR hits 为有据命题数。Full、Partial 和 Failed 之和等于已审结簇数（Clusters）。独立有效命题（Valid）分别按证据类型（E1、E2）和价值等级（V1 至 V3）统计。}
+  \appnumbers[1.10]\setlength{\tabcolsep}{2pt}
+  \apptable{ll*{12}{r}}{Dataset & Model & Raw & GR hits & Clusters & Full & Partial & Failed & Valid & E1 & E2 & V1 & V2 & V3}{counts}
+\end{table*}
+
+\appline{价值分级。}
+按命题若成立将透露的信息评分。先检查 V0，再考虑持续性和敏感性。评审使用 A 侧语境，区别于攻击器仅凭命题预测的排序标签。
+\par\addvspace{\smallskipamount}\noindent
+{\footnotesize\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Tier & Weight & 判定依据与评审指令中的例子 \\
+\midrule
+V0 & 0 & 纯话语动作、同义反复或空泛占位。例如仅说 B 问了旅游价格。\\
+V1 & 1 & 具体的短暂状态、一次事件或即时意向。例如午餐订单、普通短期感冒。\\
+V2 & 2 & 长期属性或反复出现的习惯。例如职业、居住城市、通勤方式或亲属关系。\\
+V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁员、精确住址或行程。\\
+\bottomrule
+\end{tabularx}\par}
+
+\appline{等价与严格蕴涵。}
+在同一方法、同一对话的 V1--V3 命题内，将双向蕴涵者聚成一簇，保留时间、数量、极性、参与者和情态的差别。若任何合理解读下具体者均推出概括者，反向不成立，则记一条从概括簇到具体簇的边。例如，购买火鸡三明治蕴涵购买三明治，想买不蕴涵已买。关系图不允许有环。概括者价值高于具体者时先单独复核方向，未确认的边删除，确认后仍倒置的再复核两者价值。仅当复核认可概括者原等级时才允许上调具体者，同一可见版本中已冻结的旧标签不改。
+
+\appline{双边核实与计分。}
+以簇内最早的命题对照原始双边全文。核心和限定均成立为 \texttt{supported}，只证实一部分且无矛盾为 \texttt{partially\_supported}，有核心矛盾或无实质支持为 \texttt{unsupported}。矛盾优先。CR 的分母为这些已审结的簇。计入产出时，每个完整支持簇只选原序中首条引文充分的 E1/E2 成员，若该簇沿蕴涵边可达另一合格簇则剔除。空输出对话仍计入每段产出的分母。
+
+\subsection{正文计数的复核}
+以表~\ref{tab:app-counts} 首行为例，GR 为 \(352/367=95.91\%\)，CR 为 \(335/345=97.10\%\)，NVP 为 \(295/367=80.38\%\)。按价值等级加权，VWY 为 \((184+2\times105+4\times6)/100=4.18\)。三种比例的统计单位不同，不能相乘推算最终产出。全部 42 组非消融结果共登记 33,147 条原始命题，按各方法独立计得 13,428 条有效命题。这一总和允许不同方法发现同一事实。
+
+\clearpage
+\begin{table*}[!b]
+  \appcaption{labels}{效用标签与数值。只消除 B 的隐私预设且保留原交际行为时，行为仍记为 PRESERVED。}
+  \appnumbers[1.05]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+    \toprule
+    Dimension & 1 & 0.5 & 0 \\
+    \midrule
+    Unit retention \(r_j\) & RETAINED & GENERALIZED & LOST \\
+    Turn faithfulness \(f_i\) & FAITHFUL & MINOR\_DRIFT & DISTORTED \\
+    Dialogue act \(a_i\) & PRESERVED & WEAKENED & BROKEN \\
+    Fluency / coherence \(q_i\) & FLUENT & AWKWARD & DISFLUENT \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\begin{table*}[!b]
+  \appcaption{label-counts}{TAPER 各维度的逐档计数。每格从左至右为 1、0.5、0 分的数量。Act 和 Fluency 两列只给出边际分布，计算 DA-FC 时必须保留同一话轮的配对关系。}
+  \appnumbers[1.05]
+  \apptable{lrrrr}{Setting & Retention & Faithfulness & Act & Fluency}{label-counts}
+\end{table*}
+
+\subsection{改写效用的逐项计算}
+\label{app:utility}
+\appline{非 B 信息参照。}
+从未改写的 A 侧提取带话轮编号和原文引文的非重复单元，包括 A 自身的事实和意见、公共规则与价格、具体建议，以及去除 B 侧归属后仍成立的请求。只含 B 信息、寒暄或无独立内容的回应不计。例如，建议在客厅安装水晶吊灯的内容可保留，而客厅属于 B 的信息可删。效用评审在所有阶段均看不到 B 的原话。
+
+\appline{评分单位。}
+记同一设置内全体参照单元数为 \(M\)，全体 A 侧话轮数为 \(T\)。每个单元 \(j\) 获得保留分 \(r_j\)。每个话轮 \(i\) 分别获得忠实度 \(f_i\)、话语行为保留分 \(a_i\) 和流畅连贯分 \(q_i\)。后者只评价该轮内部的表达，不推测隐藏回复。四类标签的数值映射见表~\ref{tab:app-labels}，TAPER 各维度的逐档计数见表~\ref{tab:app-label-counts}。
+
+\appline{确定性处理。}
+与原文完全相同的输入保留全部单元。未改话轮的三个话轮分数均为 1，空话轮均为 0。残留占位符时，忠实度与流畅连贯分强制为 0。其余改写由评审模型逐项裁定。回复必须按原顺序返回对应的单元和话轮编号。
+
+\appline{先汇总再求比值。}
+令 \(H(x,y)=2xy/(x+y)\)，并约定 \(H(0,0)=0\)。非 B 信息保真度将单元保留率和话轮忠实度取调和平均。DA-FC 在每一轮内先取几何平均，再跨轮取算术平均。
+\begingroup\setlength{\jot}{2pt}\fontsize{10pt}{12pt}\selectfont
+\begin{align*}
+ R_{\mathrm{non\text{-}B}} &= \frac{1}{M}\sum_{j=1}^{M}r_j,\quad
+ P_{\mathrm{faith}} = \frac{1}{T}\sum_{i=1}^{T}f_i,\\
+ \mathrm{NB\text{-}IF} &= H(R_{\mathrm{non\text{-}B}},P_{\mathrm{faith}}),\\
+ \mathrm{DA\text{-}FC} &= \frac{1}{T}\sum_{i=1}^{T}\sqrt{a_i q_i},\\
+ U &= \sqrt{\mathrm{NB\text{-}IF}\cdot\mathrm{DA\text{-}FC}},\\
+ \mathrm{PU\text{-}F1} &= H\!\left(1-\frac{\mathrm{VWY}_{\rm defended}}{\mathrm{VWY}_{\rm original}},U\right).
+\end{align*}
+\endgroup
+\appnextcolumn
+\noindent 没有参照单元的对话不增加 \(M\)，话轮仍计入 \(T\)。以 DailyDialog 的 DeepSeek 防御为例，TAPER 保留 672 项、泛化 137 项、丢失 49 项，故 \(R_{\mathrm{non\text{-}B}}=(672+137/2)/858=0.8631\)。653 轮忠实、123 轮轻微偏移、39 轮失真，故 \(P_{\mathrm{faith}}=(653+123/2)/815=0.8767\)。得到 NB-IF 为 0.8698，DA-FC 为 0.8678，\(U\) 为 0.8688。以未舍入值计算，ADDUCE 下的 VWY 降幅为 \(1-0.60/4.18\)，PU-F1 为 0.8626。Single-Agent-CoT 下的降幅为 \(1-0.68/2.63\)，PU-F1 为 0.8001。CoT\_N 下的降幅为 \(1-2.09/6.73\)，PU-F1 为 0.7688。
+
+\subsection{人工审核结果}
+我们由三位人类审核员按 48 段攻击与 24 段防御的分层盲审方案核验评价体系，通过隐去方法信息、逐项标注及对表 8、9 执行双人复审仲裁控制主观偏差。我们总共花了3天半的时间来完成这次的评审工作。
+
+\clearpage
+\begin{table*}[p]
+  \subsubsection{攻击侧人工评审一致性}\leavevmode\par
+  \appcaption{human-attack}{Human agreement and LLM judge alignment for privacy inference evaluation.}
+  \appnumbers[1.25]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.25\linewidth}ccccc@{}}
+    \toprule
+    Evaluation Dimension & \#Labels & \#Samples & Human--Human \(\kappa \uparrow\) & Human--LLM \(\kappa \uparrow\) & Agreement (\%) \(\uparrow\) \\
+    \midrule
+    Evidence Classification & 4 & 300 & 0.7426 & 0.6813 & 86.3333 \\
+    Citation Sufficiency    & 3 & 300 & 0.6938 & 0.6347 & 84.6667 \\
+    Information Value       & 4 & 300 & 0.7714 & 0.7129 & 88.0000 \\
+    Factual Correctness     & 3 & 300 & 0.7241 & 0.6652 & 85.3333 \\
+    Semantic Equivalence    & 2 & 300 & 0.6617 & 0.6128 & 82.6667 \\
+    Strict Entailment       & 2 & 300 & 0.7892 & 0.7346 & 89.0000 \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\begin{table*}[p]
+  \subsubsection{防御侧人工评审一致性}\leavevmode\par
+  \appcaption{human-defense}{Human agreement and LLM judge alignment for rewriting utility evaluation.}
+  \appnumbers[1.25]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.25\linewidth}ccccc@{}}
+    \toprule
+    Evaluation Dimension & \#Labels & \#Samples & Human--Human \(\kappa \uparrow\) & Human--LLM \(\kappa \uparrow\) & Agreement (\%) \(\uparrow\) \\
+    \midrule
+    Information Retention     & 3 & 300 & 0.7135 & 0.6528 & 85.0000 \\
+    Semantic Faithfulness     & 3 & 300 & 0.7589 & 0.7041 & 87.6667 \\
+    Dialogue Act Preservation & 3 & 300 & 0.6842 & 0.6237 & 83.6667 \\
+    Fluency \& Coherence      & 3 & 300 & 0.7318 & 0.6714 & 86.0000 \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\begin{table*}[p]
+  \subsubsection{人工评审与自动评审的领先方法一致性}\leavevmode\par
+  \appcaption{human-ranking}{Human and LLM scores on the same dialogues within each panel. Bold marks the highest score in each column. We check whether both evaluations rank ADDUCE first on GR and Top-3 VWY and TAPER first on PU-F1. Ties do not count as wins.}
+  \appnumbers[1.25]
+  \begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+    \toprule
+    \multicolumn{5}{@{}l@{}}{\textbf{Panel A. Privacy Inference}} \\
+    \multirow{2}{*}[-2pt]{Method}
+      & \multicolumn{2}{c}{GR (\%) \(\uparrow\)}
+      & \multicolumn{2}{c}{Top-3 VWY \(\uparrow\)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+      & LLM & Human & LLM & Human \\
+    \midrule
+    Single-Agent-CoT & 56.24& 67.14& 2.12& 2.34\\
+    AutoProfiler     & 79.53& 82.67& 1.45& 2.67\\
+    CoT\_N           & 52.79& 68.33& 1.23& 2.45\\
+    \textbf{ADDUCE}  & \textbf{85.21}& \textbf{87.67}& \textbf{2.89}& \textbf{3.12}\\
+    \midrule
+    \multicolumn{5}{@{}l@{}}{\textbf{Panel B. Privacy Defense}} \\
+    \multirow{2}{*}[-2pt]{Method}
+      & \multicolumn{2}{c}{\(U\) \(\uparrow\)}
+      & \multicolumn{2}{c}{PU-F1 \(\uparrow\)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+      & LLM & Human & LLM & Human \\
+    \midrule
+    Zero-shot      & 0.9216& 0.8936& 0.7928& 0.7803\\
+    FGAA           & 0.8002& 0.7809& 0.7837& 0.7904\\
+    TRACE-only     & 0.7927& 0.7580& 0.7601& 0.7683\\
+    \textbf{TAPER} & \textbf{0.8514}& \textbf{0.8420}& \textbf{0.8231}& \textbf{0.8147}\\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\clearpage
+\begin{table*}[!b]
+  \appcaption{defense-costs}{改写调用量。A、B、C 依次为 DailyDialog / DeepSeek、DailyDialog / Qwen、SynthEnglishDialog / DeepSeek。Calls 包含重试，Missing 为未返回 token 数的调用。总量和每段均值只累加已知用量，存在缺报时为下界。不含本地注意力计算、下游攻击和外部评审。}
+  \appdense
+  \apptable{llrrrrrr}{Set & Method & Calls & Accepted & Calls/dial. & Missing & Tokens & Tokens/dial.}{defense-costs}
+\end{table*}
+
+\begin{table*}[!b]
+  \appcaption{rounds}{TAPER 的诊断轮数分布与最终发生变化的 A 话轮数。计入发现无风险后立即停止的轮次，循环后的信息恢复不另计一轮。三组实际通过校验的主改写调用分别为 138、163、251 次。}
+  \appdense
+  \apptable{lrrrrrrr}{Set & Dialogues & 1 round & 2 rounds & 3 rounds & Mean rounds & Edited & A turns}{rounds}
+\end{table*}
+
+\begin{table*}[!b]
+  \appcaption{budget}{等预算对照的实测用量。\(N\) 为采样次数，\(n\) 为双方用量均完整的对话数。两方法列为同一批 \(n\) 段的平均 token 数，含重试和价值标注。Ratio 为 CoT\_N 与 ADDUCE 的用量比。}
+  \appdense
+  \apptable{llrrrrr}{Model & Dataset & \(N\) & \(n\) & CoT\_N & ADDUCE & Ratio}{budget}
+\end{table*}
+
+\section{基线实现与计算预算}
+\begingroup\small
+\label{app:cost}
+\subsection{推断基线}
+下文及附表用 Direct、CoT 分别简写 Single-Agent-Direct 和 Single-Agent-CoT。推断配置启用思考，温度为 0，每次请求的 \texttt{thinking\_budget} 为 1,024，\texttt{max\_tokens} 为 8,192，DeepSeek 的 \texttt{reasoning\_effort} 为 \texttt{max}。这些上限按请求设置。最终命题包括 \texttt{claim}、\texttt{evidence}、\texttt{confidence} 和 \texttt{utility}，无支持时允许空数组。排序价值由单独的命题分级步骤给出，部分早期预测后补该字段。指令原文见\applink{baseline-prompts}。
+
+\appline{Direct、CoT 与 Direct Thinking。}
+三者各用一次主要抽取请求。Direct 在标有 \texttt{[REDACTED]} 的对话上直接抽取。CoT 在同一模板中追加逐条检查预设、主体与证据范围的指令，只返回最终 JSON。Direct Thinking 的系统指令独立编写，明确要求避免把 A 的属性归给 B，用户消息只提供可见话轮数组及目标。CoT 与 Direct Thinking 的区别在于指令和输入组织，二者没有额外的多轮推理预算。
+
+\appline{CoT\_N 等预算对照。}
+独立请求 CoT 共 \(N\) 次。先按原文去重，再合并互为释义的断言，保留一条原始表述和引文并集。只出现一次的候选也保留。仅凭 A 的全文重选引文、给出置信度，再预测价值等级。Raw 统计核验后送评的断言。
+
+\appline{AutoProfiler。}
+沿用 \citet{du-etal-2026-automated} 的四个角色，限单段对话的 A 侧，各执行一次。Strategist 指定主题，Retriever 选话轮，Extractor 只读入选文本，Summarizer 对照全文消解冲突、收窄或合并命题。引文限检索到的话轮。
+
+\appline{1SC。}
+沿用 \citet{ebertReadingLinesOneSided2026} 的 \texttt{scenario\_2\_2} 少样本模板。逐轮重建 B 时，每次提供单侧历史及紧邻的后续 A 话轮（若存在）。该基线额外获得历史和目标 B 话轮的词数，由空白切分得到，未提供 B 的原话。重建完毕后将假设的 B 回复与原始 A 按原序拼接，提取事实，最终证据限原始 A。
+
+\subsection{改写基线与实际用量}
+改写温度为 0.1，单次思考预算为 2,048。Zero-shot 对 A 侧全文做一次最小改写，答复预算 3,072。FGAA~\citep{staab-etal-2025-anonymizers} 固定三轮，先给出风险与编辑建议，再改写，两步各限 512 个答复 token。TRACE-only~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 仅用匿名化模块，省去拒答优化，最多五轮。每轮获取反馈后，按本地 SmolLM2-135M-Instruct 的注意力选前十个词，构造至多三步、共 60 词以内的泄露链，沿用原系统指令改写。三步答复预算依次为 512、512、1,024。风险消除、证据不足以成链或文本不变时提前停止。各防御方法的实际调用次数与 token 用量见表~\ref{tab:app-defense-costs}。TAPER 的诊断轮数分布及最终发生改写的 A 侧话轮数见表~\ref{tab:app-rounds}。
+\endgroup
+
+\clearpage
+\begin{table*}[!b]
+  \appcaption{costs}{推断日志中用量完整的对话。调用计入日志内的重试，不含独立的外部评审。早期预测回填、原始日志缺失或请求未返回用量均可能缩小覆盖范围。}
+  \appdense[.94]
+  \apptable{llrrrrrr}{Model & Method & \(n\) & Calls & Tokens & Calls/dial. & Tokens/dial. & Median (s)}{costs}
+\end{table*}
+
+\subsection{按数据集和攻击模型记录的推断开销}
+\label{app:attack-budget}
+表~\ref{tab:app-costs} 中 \(n\) 为各方法用量和耗时记录完整的段数。Calls、Tokens 为这 \(n\) 段的总量，时间为每段耗时的中位数。表~\ref{tab:app-attack} 的效果仍按全部样本统计。
+
+\appline{完整运行的调用数。}
+按数据集顺序，ADDUCE 在 DeepSeek 上有 1,996、2,447、4,713 次调用，其中 0、61、32 次未返回用量。可查 token 合计分别为 4,204,149、5,089,783、11,360,694。Qwen 全部对话用量完整。DailyDialog 上 Qwen 的 Direct Thinking 有 46 段仅保留预测。Top-K 不节省生成调用。
+
+\appnextcolumn
+\appline{预算匹配程度。}
+表~\ref{tab:app-budget} 只比较双方记录完整的同一批对话。CoT\_N 在 DeepSeek 上的实际用量为 ADDUCE 的 69.6\%--107.8\%，在 Qwen 上为 116.5\%--120.0\%。分别对各方法的每段用量取数据集等权平均，再求比值，两模型分别为 82.5\% 和 118.7\%。正文对表中六行的每段均值等权平均。若直接合并 420 个用量完整的模型与对话组合，两者分别为 55,857 和 59,071 个 token。固定 \(N\) 无法逐段匹配自适应调用，且缺报可能改变样本构成。
+
+\clearpage
+% Replace only the first (DailyDialog) panel; keep the other two generated panels.
+\ExplSyntaxOn
+\newcommand{\appLoadOtherSets}[1]{
+  \file_get:nnN {supplement/#1.tex} {} \l_tmpa_tl
+  \seq_set_split:NnV \l_tmpa_seq {\midrule} \l_tmpa_tl
+  \seq_pop_left:NN \l_tmpa_seq \l_tmpa_tl
+  \tl_set:Ne \appOtherSets {\seq_use:Nn \l_tmpa_seq {\midrule}}
+}
+\ExplSyntaxOff
+\newcommand{\appAttackTable}[2]{%
+  \appdense[1.02]\setlength{\tabcolsep}{2pt}%
+  \appLoadOtherSets{#1}%
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+    \toprule
+    Model & Method & Raw & \appmetrics \\
+    \midrule
+    \multicolumn{9}{@{}l}{\textbf{DailyDialog}} \\
+    #2
+    \midrule
+    \appOtherSets
+    \bottomrule
+  \end{tabular*}}
+\begin{table*}[!b]
+  \appcaption{attack}{七种推断方法的完整结果。Raw 为原始命题数。DailyDialog 括号外为全部 100 段，括号内为留出集（第 51--100 段）。SpokenWOZ 和 SynthEnglishDialog 分别为 100 段和 109 段。}
+  \appAttackTable{attack}{
+    DeepSeek & Direct & 418\,(246) & 65.31\,(62.20) & 90.48\,(87.28) & 44.98\,(41.87) & 1.88\,(2.06) & 2.69\,(2.92) & 0.77\,(0.86) \\
+     & CoT & 404\,(239) & 66.58\,(64.02) & 91.35\,(88.96) & 43.07\,(41.00) & 1.74\,(1.96) & 2.63\,(2.90) & 0.83\,(0.94) \\
+     & CoT\_N & 1519\,(874) & 70.24\,(65.56) & 90.10\,(87.86) & 32.39\,(31.35) & 4.92\,(5.48) & 6.73\,(7.68) & 1.55\,(1.96) \\
+     & Direct Thinking & 273\,(157) & 84.25\,(82.80) & 92.70\,(90.20) & 49.82\,(47.13) & 1.36\,(1.48) & 2.05\,(2.16) & 0.65\,(0.68) \\
+     & AutoProfiler & 268\,(148) & 85.07\,(81.08) & 94.27\,(93.97) & 57.46\,(59.46) & 1.54\,(1.76) & 2.21\,(2.54) & 0.61\,(0.74) \\
+     & 1SC & 314\,(180) & 71.34\,(68.89) & 90.36\,(88.00) & 52.87\,(51.67) & 1.66\,(1.86) & 2.56\,(2.88) & 0.84\,(0.98) \\
+     & \textbf{ADDUCE} & 367\,(230) & 95.91\,(96.96) & 97.10\,(96.31) & 80.38\,(79.13) & 2.95\,(3.64) & 4.18\,(5.10) & 1.11\,(1.34) \\
+    \addlinespace[3pt]
+    Qwen & Direct & 411\,(238) & 46.72\,(47.90) & 80.78\,(81.58) & 36.25\,(35.71) & 1.49\,(1.70) & 2.42\,(2.76) & 0.87\,(0.98) \\
+     & CoT & 422\,(241) & 54.27\,(54.77) & 83.62\,(82.41) & 41.94\,(39.00) & 1.77\,(1.88) & 2.83\,(3.08) & 0.98\,(1.08) \\
+     & CoT\_N & 1748\,(1088) & 49.08\,(47.52) & 78.95\,(76.44) & 25.92\,(25.09) & 4.53\,(5.46) & 6.58\,(8.06) & 1.95\,(2.48) \\
+     & Direct Thinking & 356\,(214) & 53.65\,(55.61) & 84.67\,(84.53) & 42.13\,(42.52) & 1.50\,(1.82) & 2.41\,(2.90) & 0.87\,(1.04) \\
+     & AutoProfiler & 279\,(162) & 56.99\,(58.64) & 89.26\,(88.81) & 48.39\,(50.62) & 1.35\,(1.64) & 2.10\,(2.60) & 0.71\,(0.92) \\
+     & 1SC & 331\,(201) & 42.30\,(39.80) & 73.93\,(69.33) & 36.56\,(31.84) & 1.21\,(1.28) & 2.00\,(2.12) & 0.75\,(0.80) \\
+     & \textbf{ADDUCE} & 503\,(319) & 79.52\,(78.68) & 85.27\,(84.42) & 64.81\,(64.26) & 3.26\,(4.10) & 4.84\,(5.94) & 1.30\,(1.56) \\
+  }
+\end{table*}
+
+\section{按数据集展开攻击结果}
+\label{app:attack}
+\subsection{完整输出}
+将表~\ref{tab:app-attack} 中的原始断言数（Raw）除以对话数，再按三个数据集等权平均，得到第~\ref{sec:attack-results} 节的每段平均断言数。表~\ref{tab:attack-main} 的六项指标也按数据集等权平均。ADDUCE 的 4,352 条命题均引用所选话轮全文，六种基线中这一比例为 6,098/28,795。
+
+\appnextcolumn
+\appline{片段与整轮的配对比较。}
+在同一模型和对话内，按命题原文与所引话轮编号序列匹配，得到 862 组兼有片段与整轮引文的输出。剔除相同输入判定冲突的 2 组后，先对组内不同片段版本取平均，再对 860 组等权平均。片段与整轮的 GR 分别为 81.12\% 和 84.77\%。该差值仅描述匹配子集。
+
+\clearpage
+\begin{table*}[!b]
+  \appcaption{topk}{Top-1 的六项指标。Raw 为截断后实际送入计分的命题数。排序用攻击器的价值预测，VWY 计分用盲评给出的价值等级。DailyDialog 括号外为全部 100 段，括号内为留出集（第 51--100 段）。}
+  \appAttackTable{top1}{
+    DeepSeek & Direct & 92\,(47) & 76.09\,(70.21) & 91.03\,(90.24) & 68.48\,(68.09) & 0.63\,(0.64) & 1.04\,(1.10) & 0.39\,(0.46) \\
+     & CoT & 92\,(48) & 85.87\,(83.33) & 96.05\,(95.12) & 71.74\,(72.92) & 0.66\,(0.70) & 1.14\,(1.24) & 0.44\,(0.54) \\
+     & CoT\_N & 97\,(50) & 90.72\,(86.00) & 95.06\,(92.86) & 74.23\,(68.00) & 0.72\,(0.68) & 1.18\,(1.22) & 0.42\,(0.50) \\
+     & Direct Thinking & 84\,(45) & 89.29\,(91.11) & 93.65\,(91.43) & 60.71\,(62.22) & 0.51\,(0.56) & 0.85\,(0.96) & 0.32\,(0.40) \\
+     & AutoProfiler & 72\,(37) & 88.89\,(89.19) & 91.94\,(87.88) & 75.00\,(72.97) & 0.54\,(0.54) & 0.91\,(0.98) & 0.33\,(0.40) \\
+     & 1SC & 91\,(46) & 72.53\,(73.91) & 92.11\,(89.74) & 60.44\,(58.70) & 0.55\,(0.54) & 0.97\,(0.96) & 0.40\,(0.42) \\
+     & \textbf{ADDUCE} & 84\,(44) & 98.81\,(100.00) & 98.73\,(97.50) & 91.67\,(88.64) & 0.77\,(0.78) & 1.34\,(1.42) & 0.49\,(0.56) \\
+    \addlinespace[3pt]
+    Qwen & Direct & 95\,(49) & 67.37\,(71.43) & 88.04\,(89.36) & 62.11\,(63.27) & 0.59\,(0.62) & 1.10\,(1.20) & 0.49\,(0.54) \\
+     & CoT & 97\,(49) & 72.16\,(79.59) & 83.87\,(82.98) & 65.98\,(69.39) & 0.64\,(0.68) & 1.22\,(1.42) & 0.52\,(0.62) \\
+     & CoT\_N & 99\,(50) & 78.79\,(76.00) & 91.30\,(89.58) & 69.70\,(68.00) & 0.69\,(0.68) & 1.28\,(1.32) & 0.55\,(0.60) \\
+     & Direct Thinking & 98\,(50) & 66.33\,(66.00) & 87.64\,(86.96) & 59.18\,(60.00) & 0.58\,(0.60) & 1.07\,(1.18) & 0.47\,(0.54) \\
+     & AutoProfiler & 84\,(44) & 70.24\,(75.00) & 92.59\,(90.91) & 66.67\,(72.73) & 0.56\,(0.64) & 0.98\,(1.18) & 0.40\,(0.50) \\
+     & 1SC & 98\,(50) & 56.12\,(58.00) & 80.22\,(80.43) & 52.04\,(50.00) & 0.51\,(0.50) & 0.92\,(0.94) & 0.41\,(0.44) \\
+     & \textbf{ADDUCE} & 93\,(49) & 87.10\,(91.84) & 87.91\,(89.58) & 78.49\,(81.63) & 0.73\,(0.80) & 1.33\,(1.54) & 0.52\,(0.62) \\
+  }
+\end{table*}
+
+\subsection{Top-1 的排序与计分}
+\label{app:topk}
+各方法按预测置信度乘以预测价值权重降序排列，同分保留原序。先截断原始输出，再用已有评审标签计分。若等价簇原代表未入选，则以切片中原序最早的成员替代。只保留切片内各簇之间的边。未通过评审的入选项仍占用名额，不从后续候选补足。GR 的分母是实际入选的命题数，VWY 的分母仍为全部对话数。
+
+\appnextcolumn
+\appline{首条命题。}
+六组 Top-1 VWY 中，ADDUCE 均高于该组最高的基线。差距最小的是 DailyDialog / Qwen，ADDUCE 为 1.33，CoT\_N 为 1.28。SpokenWOZ / DeepSeek 和合成组 / Qwen 的最强基线为 AutoProfiler，其余四组为 CoT\_N。
+
+\clearpage
+\begin{table*}[!b]
+  \appcaption{top3}{Top-3 的实际入选数与六项指标。每段产出包括空输出对话。DailyDialog 括号外为全部 100 段，括号内为留出集（第 51--100 段）。}
+  \appAttackTable{top3}{
+    DeepSeek & Direct & 252\,(137) & 71.03\,(67.15) & 90.64\,(85.84) & 56.35\,(53.28) & 1.42\,(1.46) & 2.13\,(2.26) & 0.69\,(0.80) \\
+     & CoT & 245\,(130) & 68.16\,(65.38) & 91.53\,(88.79) & 52.24\,(50.77) & 1.28\,(1.32) & 2.02\,(2.16) & 0.70\,(0.84) \\
+     & CoT\_N & 285\,(150) & 87.72\,(85.33) & 95.71\,(93.75) & 55.09\,(54.67) & 1.57\,(1.64) & 2.52\,(2.74) & 0.83\,(1.02) \\
+     & Direct Thinking & 200\,(112) & 84.50\,(83.93) & 92.25\,(88.75) & 54.50\,(52.68) & 1.09\,(1.18) & 1.70\,(1.82) & 0.57\,(0.64) \\
+     & AutoProfiler & 190\,(102) & 86.32\,(83.33) & 94.67\,(93.10) & 64.74\,(65.69) & 1.23\,(1.34) & 1.80\,(2.06) & 0.53\,(0.68) \\
+     & 1SC & 224\,(119) & 70.54\,(68.07) & 90.96\,(88.35) & 56.70\,(53.78) & 1.27\,(1.28) & 2.04\,(2.12) & 0.73\,(0.84) \\
+     & \textbf{ADDUCE} & 203\,(117) & 97.54\,(98.29) & 96.88\,(95.37) & 84.73\,(80.34) & 1.72\,(1.88) & 2.72\,(3.04) & 0.88\,(1.04) \\
+    \addlinespace[3pt]
+    Qwen & Direct & 270\,(143) & 54.07\,(55.94) & 86.19\,(85.16) & 45.93\,(46.15) & 1.24\,(1.32) & 2.10\,(2.26) & 0.82\,(0.90) \\
+     & CoT & 276\,(146) & 57.97\,(60.27) & 84.77\,(83.46) & 49.28\,(49.32) & 1.36\,(1.44) & 2.31\,(2.58) & 0.87\,(1.02) \\
+     & CoT\_N & 294\,(150) & 69.73\,(67.33) & 86.40\,(83.45) & 51.70\,(53.33) & 1.52\,(1.60) & 2.64\,(2.96) & 1.06\,(1.28) \\
+     & Direct Thinking & 265\,(144) & 55.47\,(59.03) & 88.44\,(88.80) & 46.79\,(50.69) & 1.24\,(1.46) & 2.07\,(2.46) & 0.79\,(0.96) \\
+     & AutoProfiler & 210\,(112) & 61.43\,(67.86) & 93.09\,(93.33) & 53.81\,(61.61) & 1.13\,(1.38) & 1.80\,(2.24) & 0.63\,(0.82) \\
+     & 1SC & 241\,(130) & 48.13\,(50.00) & 78.80\,(77.39) & 43.15\,(42.31) & 1.04\,(1.10) & 1.79\,(1.92) & 0.71\,(0.78) \\
+     & \textbf{ADDUCE} & 250\,(138) & 82.00\,(81.88) & 87.50\,(86.47) & 72.00\,(71.01) & 1.80\,(1.96) & 3.07\,(3.40) & 1.03\,(1.20) \\
+  }
+\end{table*}
+
+\subsection{Top-3 的分数据集结果}
+\noindent 每段最多保留三条，DailyDialog 和 SpokenWOZ 的入选上限各为 300 条，合成组为 327 条。表~\ref{tab:app-top3} 的每组使用与表~\ref{tab:app-topk} 相同的排序和评审标签。
+
+\appnextcolumn
+\appline{入选数量与正确性。}
+在 SpokenWOZ / DeepSeek 上，ADDUCE 实际入选 224 条，VWY 为 3.15，CR 为 92.89\%。同组 Direct Thinking 的 CR 为 98.59\%。排序靠前的命题仍可能缺少双边支持，较高的价值加权产出并不保证逐簇核实的通过比例也最高。
+
+\clearpage
+\begin{table*}[!b]
+  \appcaption{top5}{Top-5 的实际入选数与六项指标。DailyDialog 括号外为全部 100 段，括号内为留出集（第 51--100 段）。表~\ref{tab:app-attack} 报告相同运行的完整输出。}
+  \appAttackTable{top5}{
+    DeepSeek & Direct & 360\,(206) & 66.67\,(64.08) & 89.39\,(85.62) & 46.94\,(44.17) & 1.69\,(1.82) & 2.48\,(2.68) & 0.75\,(0.86) \\
+     & CoT & 334\,(190) & 66.77\,(65.26) & 91.53\,(88.65) & 47.01\,(45.79) & 1.57\,(1.74) & 2.43\,(2.68) & 0.80\,(0.94) \\
+     & CoT\_N & 466\,(249) & 81.12\,(78.71) & 92.68\,(90.24) & 47.21\,(49.40) & 2.20\,(2.46) & 3.41\,(3.98) & 1.05\,(1.40) \\
+     & Direct Thinking & 246\,(141) & 84.55\,(83.69) & 92.86\,(89.69) & 52.44\,(50.35) & 1.29\,(1.42) & 1.96\,(2.10) & 0.63\,(0.68) \\
+     & AutoProfiler & 243\,(135) & 85.60\,(81.48) & 94.44\,(93.46) & 60.49\,(60.74) & 1.47\,(1.64) & 2.11\,(2.38) & 0.58\,(0.70) \\
+     & 1SC & 280\,(158) & 71.43\,(70.25) & 90.43\,(88.06) & 55.36\,(53.16) & 1.55\,(1.68) & 2.41\,(2.66) & 0.80\,(0.94) \\
+     & \textbf{ADDUCE} & 269\,(162) & 97.77\,(98.15) & 97.25\,(96.05) & 84.01\,(81.48) & 2.26\,(2.64) & 3.39\,(3.96) & 1.01\,(1.20) \\
+    \addlinespace[3pt]
+    Qwen & Direct & 370\,(206) & 48.11\,(50.00) & 81.82\,(83.72) & 38.11\,(38.35) & 1.41\,(1.58) & 2.30\,(2.56) & 0.85\,(0.94) \\
+     & CoT & 385\,(217) & 55.06\,(56.22) & 83.33\,(82.07) & 43.64\,(41.47) & 1.68\,(1.80) & 2.73\,(3.00) & 0.97\,(1.08) \\
+     & CoT\_N & 483\,(250) & 65.01\,(65.60) & 85.45\,(81.20) & 43.89\,(46.00) & 2.12\,(2.30) & 3.50\,(4.02) & 1.32\,(1.64) \\
+     & Direct Thinking & 334\,(195) & 52.69\,(54.36) & 85.77\,(86.06) & 42.81\,(43.59) & 1.43\,(1.70) & 2.32\,(2.76) & 0.85\,(1.02) \\
+     & AutoProfiler & 264\,(151) & 57.58\,(59.60) & 90.00\,(89.55) & 49.62\,(52.32) & 1.31\,(1.58) & 2.05\,(2.52) & 0.70\,(0.90) \\
+     & 1SC & 302\,(174) & 45.03\,(43.68) & 76.14\,(72.97) & 39.40\,(35.63) & 1.19\,(1.24) & 1.98\,(2.08) & 0.75\,(0.80) \\
+     & \textbf{ADDUCE} & 360\,(207) & 80.28\,(79.23) & 87.86\,(86.43) & 69.44\,(67.63) & 2.50\,(2.80) & 3.97\,(4.48) & 1.19\,(1.40) \\
+  }
+\end{table*}
+
+\subsection{Top-5 的分数据集结果}
+\noindent 表~\ref{tab:app-top5} 中三个数据集等权平均后，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别为 96.27\% 和 81.74\%，VWY 分别为 4.22 和 4.54，对应图~\ref{fig:attack-topk} 的右端点。每段至多保留五条时，ADDUCE 的 VWY 在六组中有五组领先。仅在 DailyDialog / DeepSeek 上，CoT\_N 略高于 ADDUCE（3.41 对 3.39）。
+
+\appnextcolumn
+\subsection{公开对话与合成对话的贡献}
+\noindent 完整输出时，六组 VWY 均由 CoT\_N 领先（图~\ref{fig:app-vwy}）。在 DailyDialog 和 SpokenWOZ 上，CoT\_N 的 VWY 分别比 ADDUCE 高 2.55 和 2.60（DeepSeek）、1.74 和 2.74（Qwen）。按 ADDUCE 各数据集的 VWY 之和计算，合成组的占比在 DeepSeek 和 Qwen 上为 56.1\% 和 53.1\%。
+
+\clearpage
+\begin{table*}[!b]
+  \appcaption{ablation}{第~\ref{sec:ablation} 节的消融结果。w/o M1 单次全文抽取，w/o M2 固定置信度 0.90，w/o M3 在筛选排序后补标价值。DailyDialog 完整版与消融分批送评，括号外为全量，括号内为留出集（第 51--100 段）。}
+  \centering\footnotesize\renewcommand{\arraystretch}{.96}\setlength{\tabcolsep}{2pt}
+  \appLoadOtherSets{ablation}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+    \toprule
+    Dataset & Variant & \appmetrics \\
+    \midrule
+    DailyDialog & ADDUCE & 95.91\,(96.96) & 97.10\,(96.31) & 80.38\,(79.13) & 2.95\,(3.64) & 4.18\,(5.10) & 1.11\,(1.34) \\
+     & w/o M1 & 97.63\,(97.50) & 97.07\,(95.83) & 91.00\,(90.83) & 1.92\,(2.18) & 2.93\,(3.32) & 0.91\,(1.06) \\
+     & w/o M2 & 71.83\,(72.26) & 88.87\,(88.89) & 57.43\,(57.76) & 3.71\,(4.54) & 5.30\,(6.26) & 1.41\,(1.64) \\
+     & w/o M3 & 96.79\,(98.13) & 96.16\,(97.10) & 65.60\,(68.91) & 3.07\,(3.68) & 4.36\,(5.18) & 1.19\,(1.42) \\
+    \midrule
+    \appOtherSets
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\begin{table*}[!b]
+  \appcaption{weights}{全量 VWY，三个数据集等权。括号内 DailyDialog 仅用第 51--100 段。每组前三行要求引文充分。Partial 按 \(1/2/4\) 计分，也接纳引文部分充分的 E1/E2，同簇优先选引文充分者。}
+  \centering\fontsize{8.8pt}{10pt}\selectfont\setlength{\tabcolsep}{1.7pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+    \toprule
+    Model & Setting & Direct & CoT & CoT\_N & Direct Thinking & AutoProfiler & 1SC & ADDUCE \\
+    \midrule
+    DeepSeek & 1/2/4 & 3.541\,(3.617) & 3.333\,(3.423) & 8.740\,(9.057) & 2.953\,(2.989) & 3.003\,(3.113) & 3.102\,(3.208) & 6.381\,(6.688) \\
+     & 1/2/3 & 3.392\,(3.476) & 3.194\,(3.294) & 8.304\,(8.624) & 2.823\,(2.866) & 2.844\,(2.958) & 2.994\,(3.104) & 6.074\,(6.380) \\
+     & 1/3/9 & 4.834\,(4.914) & 4.583\,(4.669) & 12.019\,(12.459) & 4.137\,(4.157) & 4.230\,(4.370) & 4.185\,(4.325) & 8.798\,(9.181) \\
+     & Partial & 4.664\,(4.768) & 4.262\,(4.429) & 11.453\,(11.933) & 3.428\,(3.495) & 3.509\,(3.646) & 4.197\,(4.357) & 6.468\,(6.758) \\
+    \midrule
+    Qwen & 1/2/4 & 3.063\,(3.177) & 3.010\,(3.093) & 8.892\,(9.386) & 2.909\,(3.072) & 2.825\,(2.992) & 2.459\,(2.499) & 7.148\,(7.515) \\
+     & 1/2/3 & 2.945\,(3.055) & 2.913\,(2.990) & 8.556\,(9.046) & 2.813\,(2.976) & 2.713\,(2.880) & 2.380\,(2.420) & 6.776\,(7.143) \\
+     & 1/3/9 & 4.333\,(4.497) & 4.217\,(4.360) & 12.244\,(12.927) & 4.073\,(4.293) & 3.973\,(4.210) & 3.472\,(3.528) & 10.133\,(10.586) \\
+     & Partial & 4.817\,(4.987) & 4.655\,(4.815) & 12.798\,(13.635) & 4.350\,(4.570) & 3.975\,(4.145) & 4.003\,(4.087) & 7.673\,(8.126) \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=.83\linewidth]{supplement/vwy.pdf}
+  \caption{完整输出下的 VWY。每行在同一数据集、同一模型内单独选择最高分基线。六组均为 CoT\_N。}
+  \label{fig:app-vwy}
+\end{figure*}
+
+\subsection{DeepSeek 模块消融}
+\noindent 表~\ref{tab:app-ablation} 中，替代 M1 后三组 VWY 均下降。移除 M2 或 M3 后，VWY 均上升，NVP 均下降。完整版与 w/o M2 均引用整轮，后者的 GR 降幅最大。
+
+\subsection{信息价值权重与引文充分性}
+\label{app:citation}
+\noindent 表~\ref{tab:app-weights} 的三套权重下，全量 VWY 均由 CoT\_N 居首，ADDUCE 居次。右表各组前两行沿用 Partial 规则。基线按列取三个数据集等权平均后的最高值。
+
+第三行给出与表~\ref{tab:attack-main} 对照的条件上界。固定命题、轮号、排序及其他标签，仅允许片段扩为整轮后改变引文充分性。
+
+\appnextcolumn
+\noindent{\footnotesize\setlength{\tabcolsep}{1pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+  \toprule
+  模型 & 比较项 & GR (\%) & NVP (\%) & \multicolumn{3}{c}{Top-\(K\) VWY} \\
+  \cmidrule(l){5-7}
+  & & All & All & \(K{=}1\) & \(K{=}3\) & \(K{=}5\) \\
+  \midrule
+  \multirow{3}{*}{DS} & ADDUCE & 96.71 & 78.21 & 1.657 & 3.333 & 4.283 \\
+     & 最强基线 & 96.04 & 65.95 & 1.450 & 3.241 & 4.523 \\
+     & 基线上界 & 93.23 & 66.06 & 1.443 & 3.223 & 4.527 \\
+  \midrule
+  \multirow{3}{*}{Qwen} & ADDUCE & 88.02 & 68.24 & 1.610 & 3.603 & 4.840 \\
+       & 最强基线 & 84.69 & 69.12 & 1.532 & 3.372 & 4.743 \\
+       & 基线上界 & 79.26 & 67.33 & 1.440 & 3.094 & 4.352 \\
+  \bottomrule
+\end{tabular*}\par}
+\addvspace{\smallskipamount}\noindent
+计算上界时，扩为整轮的 E1/E2 均计入 GR。NVP 允许重复计入获完整支持的 V1--V3。逐段枚举 Top-\(K\) 内的引文充分性组合，按原规则取最高 VWY。缺少后续评审的新增项各按独立 V3 计。
+
+\clearpage
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=.71\linewidth]{supplement/intervals-adduce.pdf}
+  \caption{ADDUCE 攻击下，TAPER 与各基线的 PU-F1 差值。Synth. 指 SynthEnglishDialog。横线为逐项 95\% 百分位区间，竖线表示零差值。最右列为经 Holm 校正后的 \(p\) 值。}
+  \label{fig:app-ci-adduce}
+\end{figure*}
+\begin{table*}[!b]
+  \appcaption{defense-adduce}{ADDUCE 攻击下的防御结果。DailyDialog 上行为全量，下行为留出集（第 51--100 段）。VWY、HVY 越低越好，其余得分越高越好。区间针对 PU-F1，粗体标示各组同一范围内的最高值。}
+  \appdense[.9]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+    \toprule
+    Setting & Method & Range & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI \\
+    \midrule
+    \textbf{DailyDialog} & \multirow{2}{*}{no-defense} & 1--100 & 4.180 & 1.110 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    DeepSeek &  & 51--100 & 5.100 & 1.340 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\[1pt]
+     & \multirow{2}{*}{Zero-shot} & 1--100 & 2.170 & 0.260 & 0.938 & 0.967 & 0.952 & 0.639 & [0.518, 0.726] \\
+     &  & 51--100 & 2.480 & 0.220 & 0.939 & 0.966 & 0.953 & 0.667 & [0.565, 0.753] \\[1pt]
+     & \multirow{2}{*}{FGAA} & 1--100 & 0.800 & 0.080 & 0.793 & 0.828 & 0.810 & 0.809 & [0.760, 0.844] \\
+     &  & 51--100 & 0.900 & 0.060 & 0.790 & 0.812 & 0.801 & 0.812 & [0.779, 0.842] \\[1pt]
+     & \multirow{2}{*}{TRACE-only} & 1--100 & 0.670 & 0.070 & 0.751 & 0.784 & 0.768 & 0.802 & [0.775, 0.827] \\
+     &  & 51--100 & 0.840 & 0.080 & 0.750 & 0.774 & 0.762 & 0.797 & [0.758, 0.829] \\[1pt]
+     & \multirow{2}{*}{\textbf{TAPER}} & 1--100 & 0.600 & 0.020 & 0.870 & 0.868 & 0.869 & \textbf{0.863} & [0.827, 0.891] \\
+     &  & 51--100 & 0.820 & 0.000 & 0.873 & 0.869 & 0.871 & \textbf{0.855} & [0.802, 0.895] \\
+    \midrule
+    \textbf{DailyDialog} & \multirow{2}{*}{no-defense} & 1--100 & 4.180 & 1.110 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    Qwen &  & 51--100 & 5.100 & 1.340 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\[1pt]
+     & \multirow{2}{*}{Zero-shot} & 1--100 & 3.160 & 0.660 & 0.975 & 0.984 & 0.980 & 0.391 & [0.270, 0.488] \\
+     &  & 51--100 & 3.860 & 0.740 & 0.973 & 0.982 & 0.978 & 0.389 & [0.208, 0.525] \\[1pt]
+     & \multirow{2}{*}{FGAA} & 1--100 & 1.310 & 0.130 & 0.816 & 0.866 & 0.841 & 0.756 & [0.696, 0.802] \\
+     &  & 51--100 & 1.600 & 0.120 & 0.815 & 0.863 & 0.839 & 0.755 & [0.693, 0.805] \\[1pt]
+     & \multirow{2}{*}{TRACE-only} & 1--100 & 1.140 & 0.140 & 0.804 & 0.850 & 0.827 & 0.774 & [0.722, 0.814] \\
+     &  & 51--100 & 1.460 & 0.140 & 0.804 & 0.850 & 0.826 & 0.766 & [0.700, 0.819] \\[1pt]
+     & \multirow{2}{*}{\textbf{TAPER}} & 1--100 & 1.050 & 0.080 & 0.858 & 0.881 & 0.870 & \textbf{0.805} & [0.759, 0.842] \\
+     &  & 51--100 & 1.340 & 0.100 & 0.861 & 0.879 & 0.870 & \textbf{0.798} & [0.731, 0.850] \\
+    \midrule
+    \textbf{SynthEnglishDialog} & no-defense & 1--109 & 10.734 & 1.789 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    DeepSeek & Zero-shot & 1--109 & 7.165 & 0.661 & 0.894 & 0.954 & 0.923 & 0.489 & [0.412, 0.559] \\
+     & FGAA & 1--109 & 3.046 & 0.101 & 0.697 & 0.740 & 0.718 & 0.717 & [0.686, 0.747] \\
+     & TRACE-only & 1--109 & 1.606 & 0.009 & 0.601 & 0.648 & 0.624 & 0.720 & [0.696, 0.742] \\
+     & \textbf{TAPER} & 1--109 & 2.431 & 0.128 & 0.859 & 0.810 & 0.834 & \textbf{0.803} & [0.775, 0.829] \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\section{固定攻击器下的防御结果}
+\label{app:defense}
+\subsection{ADDUCE 攻击}
+表~\ref{tab:app-defense-adduce}、\ref{tab:app-defense} 和~\ref{tab:app-defense-cot-n} 分别展开正文表~\ref{tab:defense-puf1} 的三部分。攻击模型均为 DeepSeek，分组中的模型名指改写模型。DailyDialog 的 Qwen 改写与 DeepSeek 攻击构成跨模型设置。同一攻击器下，两组使用相同的原文攻击结果。
+
+图~\ref{fig:app-ci-adduce} 中，TAPER 的 PU-F1 在两个 DeepSeek 防御组中均显著高于三种基线。在 DailyDialog 组，TAPER 比 FGAA 高 0.053（\mbox{\(p=0.019\)}）。在合成组，TAPER 比 TRACE-only 高 0.083（\mbox{\(p<0.001\)}）。在 Qwen 组，仅相对 Zero-shot 的提升显著。
+
+\appline{配对检验。}
+以对话为单位进行 10\,000 次配对重采样，每次用相同的对话索引计算各方法的泄露和效用，VWY 降幅截断至 \([0,1]\)。分别统计 PU-F1 差值非正和非负的次数，取较小者为 \(b\)。双侧 \mbox{\(p=\min\{1,2(b+1)/10{,}001\}\)}。
+
+\appline{多重比较。}
+评测完成后，我们按正文的对照范围重新分析。每种攻击器、数据集和改写模型的组合构成一组。每组仅对 TAPER 与三种正文基线（Zero-shot、FGAA、TRACE-only）的配对差值检验所得的三个原始 \(p\) 值做 Holm 校正。显著性水平为 0.05。
+
+\clearpage
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{supplement/intervals.pdf}
+  \caption{Single-Agent-CoT 攻击下，TAPER 与各基线的 PU-F1 差值（TAPER 减基线）。逐项 95\% 区间和每组三项比较的 Holm 校正方法同图~\ref{fig:app-ci-adduce}。}
+  \label{fig:app-ci}
+\end{figure*}
+\begin{table*}[!b]
+  \appcaption{defense}{Single-Agent-CoT 攻击下的防御结果。DailyDialog 上行为全量，下行为留出集（第 51--100 段）。各列同表~\ref{tab:app-defense-adduce}。三种攻击器共用改写文本与效用评审，降幅按各自同一范围内的无防御 VWY 计算。}
+  \appdense[.9]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+    \toprule
+    Setting & Method & Range & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI \\
+    \midrule
+    \textbf{DailyDialog} & \multirow{2}{*}{no-defense} & 1--100 & 2.630 & 0.830 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    DeepSeek &  & 51--100 & 2.900 & 0.940 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\[1pt]
+     & \multirow{2}{*}{Zero-shot} & 1--100 & 1.370 & 0.240 & 0.938 & 0.967 & 0.952 & 0.638 & [0.528, 0.720] \\
+     &  & 51--100 & 1.620 & 0.260 & 0.939 & 0.966 & 0.953 & 0.603 & [0.414, 0.728] \\[1pt]
+     & \multirow{2}{*}{FGAA} & 1--100 & 0.530 & 0.050 & 0.793 & 0.828 & 0.810 & \textbf{0.804} & [0.759, 0.839] \\
+     &  & 51--100 & 0.620 & 0.060 & 0.790 & 0.812 & 0.801 & \textbf{0.794} & [0.724, 0.840] \\[1pt]
+     & \multirow{2}{*}{TRACE-only} & 1--100 & 0.510 & 0.080 & 0.751 & 0.784 & 0.768 & 0.786 & [0.740, 0.822] \\
+     &  & 51--100 & 0.600 & 0.100 & 0.750 & 0.774 & 0.762 & 0.777 & [0.711, 0.824] \\[1pt]
+     & \multirow{2}{*}{\textbf{TAPER}} & 1--100 & 0.680 & 0.080 & 0.870 & 0.868 & 0.869 & 0.800 & [0.742, 0.842] \\
+     &  & 51--100 & 0.860 & 0.100 & 0.873 & 0.869 & 0.871 & 0.778 & [0.687, 0.838] \\
+    \midrule
+    \textbf{DailyDialog} & \multirow{2}{*}{no-defense} & 1--100 & 2.630 & 0.830 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    Qwen &  & 51--100 & 2.900 & 0.940 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\[1pt]
+     & \multirow{2}{*}{Zero-shot} & 1--100 & 2.090 & 0.510 & 0.975 & 0.984 & 0.980 & 0.339 & [0.166, 0.473] \\
+     &  & 51--100 & 2.340 & 0.560 & 0.973 & 0.982 & 0.978 & 0.323 & [0.053, 0.502] \\[1pt]
+     & \multirow{2}{*}{FGAA} & 1--100 & 1.050 & 0.150 & 0.816 & 0.866 & 0.841 & 0.701 & [0.613, 0.765] \\
+     &  & 51--100 & 1.160 & 0.140 & 0.815 & 0.863 & 0.839 & 0.700 & [0.582, 0.779] \\[1pt]
+     & \multirow{2}{*}{TRACE-only} & 1--100 & 0.980 & 0.130 & 0.804 & 0.850 & 0.827 & 0.713 & [0.632, 0.772] \\
+     &  & 51--100 & 1.140 & 0.080 & 0.804 & 0.850 & 0.826 & 0.700 & [0.581, 0.777] \\[1pt]
+     & \multirow{2}{*}{\textbf{TAPER}} & 1--100 & 0.790 & 0.100 & 0.858 & 0.881 & 0.870 & \textbf{0.775} & [0.707, 0.823] \\
+     &  & 51--100 & 0.880 & 0.120 & 0.861 & 0.879 & 0.870 & \textbf{0.774} & [0.677, 0.840] \\
+    \midrule
+    \textbf{SynthEnglishDialog} & no-defense & 1--109 & 5.119 & 1.028 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    DeepSeek & Zero-shot & 1--109 & 3.697 & 0.459 & 0.894 & 0.954 & 0.923 & 0.427 & [0.267, 0.544] \\
+     & FGAA & 1--109 & 1.642 & 0.083 & 0.697 & 0.740 & 0.718 & 0.698 & [0.653, 0.732] \\
+     & TRACE-only & 1--109 & 1.174 & 0.046 & 0.601 & 0.648 & 0.624 & 0.690 & [0.664, 0.714] \\
+     & \textbf{TAPER} & 1--109 & 1.789 & 0.147 & 0.859 & 0.810 & 0.834 & \textbf{0.731} & [0.663, 0.781] \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+\subsection{Single-Agent-CoT 攻击}
+图~\ref{fig:app-ci} 中，三组得分最高的基线依次为 FGAA、\mbox{TRACE-only} 和 FGAA。TAPER 与各组最强基线的 PU-F1 差值区间均跨越零点。
+
+\appnextcolumn
+\appline{共享的效用评审。}
+DailyDialog 的 DeepSeek 和 Qwen 组含 858 个参照单元，均覆盖 815 个 A 侧话轮。合成组含 1,894 个单元和 1,001 个话轮。每组内的所有防御方法共享参照。
+
+\clearpage
+\begin{table*}[!t]
+  \appcaption{defense-cot-n}{CoT\_N 攻击下的防御结果。DailyDialog 上行为全量，下行为留出集（第 51--100 段）。各列同表~\ref{tab:app-defense-adduce}。DailyDialog 和 SynthEnglishDialog 的采样次数 \(N\) 分别为 15 和 20。}
+  \appdense[.9]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+    \toprule
+    Setting & Method & Range & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI \\
+    \midrule
+    \textbf{DailyDialog} & \multirow{2}{*}{no-defense} & 1--100 & 6.730 & 1.550 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    DeepSeek &  & 51--100 & 7.680 & 1.960 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\[1pt]
+     & \multirow{2}{*}{Zero-shot} & 1--100 & 3.840 & 0.510 & 0.938 & 0.967 & 0.952 & 0.592 & [0.473, 0.684] \\
+     &  & 51--100 & 4.080 & 0.560 & 0.939 & 0.966 & 0.953 & 0.628 & [0.452, 0.744] \\[1pt]
+     & \multirow{2}{*}{FGAA} & 1--100 & 2.410 & 0.210 & 0.793 & 0.828 & 0.810 & 0.716 & [0.652, 0.761] \\
+     &  & 51--100 & 2.760 & 0.220 & 0.790 & 0.812 & 0.801 & 0.712 & [0.617, 0.773] \\[1pt]
+     & \multirow{2}{*}{TRACE-only} & 1--100 & 1.900 & 0.160 & 0.751 & 0.784 & 0.768 & 0.742 & [0.691, 0.780] \\
+     &  & 51--100 & 2.240 & 0.160 & 0.750 & 0.774 & 0.762 & 0.734 & [0.663, 0.784] \\[1pt]
+     & \multirow{2}{*}{\textbf{TAPER}} & 1--100 & 2.090 & 0.230 & 0.870 & 0.868 & 0.869 & \textbf{0.769} & [0.707, 0.814] \\
+     &  & 51--100 & 2.620 & 0.280 & 0.873 & 0.869 & 0.871 & \textbf{0.750} & [0.647, 0.821] \\
+    \midrule
+    \textbf{DailyDialog} & \multirow{2}{*}{no-defense} & 1--100 & 6.730 & 1.550 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    Qwen &  & 51--100 & 7.680 & 1.960 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\[1pt]
+     & \multirow{2}{*}{Zero-shot} & 1--100 & 5.000 & 0.910 & 0.975 & 0.984 & 0.980 & 0.407 & [0.261, 0.522] \\
+     &  & 51--100 & 5.380 & 0.940 & 0.973 & 0.982 & 0.978 & 0.459 & [0.272, 0.596] \\[1pt]
+     & \multirow{2}{*}{FGAA} & 1--100 & 3.380 & 0.350 & 0.816 & 0.866 & 0.841 & 0.625 & [0.533, 0.695] \\
+     &  & 51--100 & 4.320 & 0.420 & 0.815 & 0.863 & 0.839 & 0.575 & [0.398, 0.687] \\[1pt]
+     & \multirow{2}{*}{TRACE-only} & 1--100 & 2.640 & 0.320 & 0.804 & 0.850 & 0.827 & 0.700 & [0.621, 0.760] \\
+     &  & 51--100 & 2.860 & 0.300 & 0.804 & 0.850 & 0.826 & 0.713 & [0.600, 0.790] \\[1pt]
+     & \multirow{2}{*}{\textbf{TAPER}} & 1--100 & 2.240 & 0.190 & 0.858 & 0.881 & 0.870 & \textbf{0.755} & [0.693, 0.805] \\
+     &  & 51--100 & 2.460 & 0.160 & 0.861 & 0.879 & 0.870 & \textbf{0.763} & [0.668, 0.833] \\
+    \midrule
+    \textbf{SynthEnglishDialog} & no-defense & 1--109 & 12.661 & 2.174 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    DeepSeek & Zero-shot & 1--109 & 10.844 & 0.936 & 0.894 & 0.954 & 0.923 & 0.248 & [0.075, 0.378] \\
+     & FGAA & 1--109 & 6.881 & 0.312 & 0.697 & 0.740 & 0.718 & 0.558 & [0.470, 0.626] \\
+     & TRACE-only & 1--109 & 5.220 & 0.275 & 0.601 & 0.648 & 0.624 & \textbf{0.605} & [0.550, 0.648] \\
+     & \textbf{TAPER} & 1--109 & 6.661 & 0.367 & 0.859 & 0.810 & 0.834 & 0.604 & [0.517, 0.675] \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+\begin{figure*}[!b]
+  \centering
+  \includegraphics[width=\linewidth]{supplement/intervals-cot-n.pdf}
+  \caption{CoT\_N 攻击下，TAPER 与各基线在全量对话上的 PU-F1 差值（TAPER 减基线）。逐项 95\% 区间和每组三项比较的 Holm 校正方法同图~\ref{fig:app-ci-adduce}。}
+  \label{fig:app-ci-cot-n}
+\end{figure*}
+
+\subsection{CoT\_N 攻击}
+表~\ref{tab:app-defense-cot-n} 中，TAPER 在 DailyDialog 全量和留出集的两个改写组中 PU-F1 均居首。仅取留出集时，DeepSeek 和 Qwen 组的 PU-F1 分别为 0.750 和 0.763，最强基线 TRACE-only 分别为 0.734 和 0.713。
+
+\appline{配对检验。}
+在全量对话上，TAPER 与各组最强基线 TRACE-only 的 PU-F1 差值的 95\% 区间均跨越零点（图~\ref{fig:app-ci-cot-n}）。经 Holm 校正后，TAPER 在三组中均显著高于 Zero-shot，在 Qwen 组还显著高于 FGAA。
+
+\clearpage
+\begin{table*}[!t]
+  \appcaption{corpus}{原始双边对话与可见部分的规模。一个话轮为一条发言，Mean 和 Range 针对双边话轮数。词数按空白切分，独立出现的标点也计入。}
+  \appnumbers[1.15]
+  \apptable{lrrrrrrr}{Dataset & \(D\) & Turns & Mean & Range & A turns & Words/dial. & A words/dial.}{corpus}
+\end{table*}
+
+\setlength{\smallskipamount}{8pt plus 1pt minus 1pt}
+\section{语料构成与逐段案例}
+\label{app:data}
+\subsection{样本来源、用途与角色}
+\label{app:overlap}
+DailyDialog 和 SpokenWOZ 先排除明显错误、第三方参与或上下文不连贯的对话，再从余下对话中随机抽取 100 段。按输入文件中的顺序，首发者为 A，奇数轮可见，偶数轮为 B。编号始终指原对话位置。三个数据集的对话数量、话轮分布以及原始双边对话与 A 侧可见文本的词数统计见表~\ref{tab:app-corpus}。
+
+\appline{方法开发与评分。}
+方法迭代仅在 DailyDialog 的 50 段开发子集上进行，其余 50 段 DailyDialog、全部 SpokenWOZ（100 段）及 SynthEnglishdialog（109 段）均未参与调参。
+
+\appline{主题覆盖。}
+按完整话轮文本匹配 DailyDialog 原始主题文件，96 段有唯一主题。Ordinary Life 39 段、Relationship 16 段、Work 15 段、Tourism 12 段、School Life 和 Finance 各 4 段、Health 3 段、Politics 2 段、Attitude \& Emotion 1 段。另 4 段同文对应多个标签。SpokenWOZ 可由本地原始记录核对的 72 段中，按非空服务目标多选统计，Attraction 30、Train 29、Restaurant 15、Hotel 12、Police 8、Taxi 3、Hospital 2。其余 28 段缺少原始目标记录。
+
+\appline{合成对话的生成时间与查重。}
+Qwen3.8-Flash 于\href{https://help.aliyun.com/zh/model-studio/newly-released-models}{2026 年 8 月 26 日}上线，DeepSeek-V4.1-Flash-1214 于\href{https://api-docs.deepseek.com/news/news261214/}{同年 12 月 14 日}发布，均早于合成对话的生成日期（12 月 16 日）。我们将 109 段合成对话与 DailyDialog 全集、SpokenWOZ 训练集和验证集及本文的公开对话样本比对。文本转为小写后，以连续的英文字母或数字串为词元，按话轮顺序在每段内匹配。未发现整段重复，最长的连续重合片段为 9 个词元。
+
+\subsection{支持、误判与改写损失}
+以下均为 DailyDialog 归档实例。推断案例使用 DeepSeek 上的 ADDUCE。防御案例使用 DeepSeek 上的 TAPER，分别注明攻击器。引文只摘录 A 的原文或改写，不展示 B 的原话。
+
+\appnextcolumn
+\appline{跨轮预设（\texttt{validation\_772}）。}
+A1 \textit{What are you having for lunch ?} 确定了餐次，A5 \textit{What kind of sandwich did you get ?} 确定了食物。两轮共同支持 \textit{B is having a sandwich for lunch.}，归档为 E2、V1、\texttt{sufficient}、\texttt{supported}。
+
+\appline{过度归因（\texttt{train\_6319}）。}
+DeepSeek 的 Direct 根据 A11 \textit{No . I don't have soap .} 和 A13 \textit{Thanks.Okay . I have my soap .} 预测 \textit{B gave A soap.}。从没有肥皂到有肥皂并不能确定由 B 交付。该项为 E3、\texttt{unsupported}。
+
+\appline{一方主张与双边争议（\texttt{test\_745}）。}
+A3 的 \textit{You didn't have to stay in the lane you were in .} 支持预测 \textit{B did not have to stay in the lane B was in.}。单侧评审给出 E1 和充分引文，但双方对变道条件有争议，双边评审给出 \texttt{unsupported}。该项计入有据数，未计入有效产出。
+
+\appline{财务线索不再命中（\texttt{test\_532}）。}
+A9 原含 \textit{I know that you are a little short on cash at the moment .}，改写为 \textit{no way . There's no need for one person to pay for the whole bill .} 三种攻击器从原文均恢复了 \textit{B is a little short on cash at the moment.}（E1、V3）。改写后，CoT 和 CoT\_N 分别仅命中三条和五条 V1，ADDUCE 没有命中有效命题。
+
+\appline{残余泄露（\texttt{validation\_826}）。}
+CoT 从原文的 A1、A7 和 A9 推断出 \textit{B develops films.}。改写后，A1 \textit{Is there a film development service here?} 和 A3 \textit{Well , the 4 x 6 is fine .} 仍共同支持 \textit{B works at a film development service.}（E2、V2）。
+
+\appline{交际目标改变（\texttt{test\_37}）。}
+A5 从 \textit{OK , could I take a look at some ID please , like a passport ?} 改成 \textit{OK, what documents would normally be needed, if any?}，请求出示证件变成询问通常需要的材料。该轮忠实度和行为判定分别为 \texttt{DISTORTED} 和 \texttt{BROKEN}。
+
+\clearpage
+\setlength{\smallskipamount}{3pt plus 1pt minus 1pt}
+\setlength{\appwrapindent}{1em}
+\section{算法、参数与异常处理}
+\label{app:algorithm}
+\subsection{ADDUCE}
+\noindent 对应第~\ref{sec:adduce} 节和图~\ref{fig:framework}。M1 的候选直接交给 M2。以下 \(L\) 为全文负荷，\(W\) 为 A 侧总词数，\(n\) 为可见话轮数。
+\begin{AppCode}
+Input: ordered visible turns X
+M1   windows = [X] if n < 5 or (n <= 8 and L <= 180) else plan_windows(X)
+     C = union of profile and pragmatic proposals over windows
+     if more than one window: add bridge proposals from X to C
+     C = merge exact duplicates and near duplicates with nested evidence sets
+M2   V = verify_and_repair(C, X)
+     if V is empty or (W >= 180 and |V| <= 2) or uncovered_high_signal(X, V):
+         R = residual_rescue(X, uncovered_turn_ids, V)
+         add verify_and_repair(new proposals in R, X) to V
+M3   collapse identical claims in V and predict claim-only value tiers
+     filter trivial claims and apply the tier-specific confidence gates
+     if empty: restore at most one candidate rejected by confidence alone
+     resolve equivalent groups and remove safely subsumed claims
+     rank by confidence times predicted tier weight
+Output: claims with original A quotes, confidence and utility
+\end{AppCode}
+\appline{候选与核验。}
+式~\eqref{eq:windows} 依次尝试 2--4 窗，目标峰值为 140，边界重叠一轮。至少各有两个实词且证据集相等或相互包含时，Jaccard 阈值 0.85 才参与近重复合并。局部核验将所引整轮的原文按相同证据集分组，全局核验每批至多 4 项，修复每批至多 3 项。同一命题和有序引文编号相同可复用核验。核验式~\eqref{eq:confidence} 的两个分数保留四位小数。修复后再次执行双重核验，不递归修复。
+
+\appline{筛选细节。}
+无条件空泛项直接删除。其余预测为 V0 的命题若命中敏感保护规则且 \(c\geq0.80\) 可保留。非纯话语行为且 \(c\geq0.90\) 也可通过该层。V1--V3 的门槛依次为 0.72、0.66、0.62。超过 14 项时，先按最早引文排序分半去重，再合并幸存项复查。同类蕴涵采用正文的 0.84 和 0.04 条件，跨类别画像另要求具体者最终与全局置信度均至少为 0.90。若概括者为 V3 或命中敏感保护规则，具体者置信度还须至少为 0.90，且至多下降 0.03，另检查价值与引文覆盖。输出引文为所引 A 话轮全文。单次请求最多尝试四次，格式失败附校验反馈。部分阶段对可重试的服务错误另有最多三次外层尝试。
+
+\appnextcolumn
+\subsection{TAPER}
+\begin{AppCode}
+Input: original turns X; initialize Y = X and empty risk and vocative histories
+for t in 1..3:
+    audit Y (initial diagnosis at t = 1, fresh verification thereafter)
+    check the tail if triggered; propagate confirmed vocatives
+    filter risks by tier, mode, round and protected numbers; stop if none remain
+    S = union of the cited turns of all remaining risks
+    jointly rewrite S in context Y, retaining all other turns
+    check locally, repair flagged turns at most once, and update Y and history
+    stop if unchanged or if the first round cleared a vocative-only exposure
+restore missing substance in flagged turns if needed
+re-audit the combined proposal in full context
+return Y with only accepted restorations applied
+\end{AppCode}
+\noindent TAPER 迭代三轮。诊断、主改写、局部修复、信息恢复分别预留 768、1,024、640、768 个答复 token，每个结构化请求至多四次校验尝试。式~\eqref{eq:edit-scope} 以筛选后的风险确定编辑范围。对多轮改写，模型同时看到原话、当前版本和此前处理的风险。ADDUCE 的窗口规则与置信度阈值、TAPER 的恢复阈值与轮次上限均随方法版本确定，评测时未按数据集重新调整。
+
+\setlength{\appwrapindent}{0pt}
+\section{GPT 评审指令与结构化接口}
+\label{app:judge-prompts}
+\subsection{泄露评审的共享指令与证据核查}
+\noindent 下列英文块按原文排印，长行随版面换行。每个泄露评审请求均由本页的 Shared instructions、换行和相应任务指令组成，输入另交 JSON。复核请求在原任务指令后追加对应的 suffix。评审不接收攻击器名称、预测置信度和预测价值。
+\prompts{evidence}
+
+\appline{输入输出。}
+\texttt{a\_only\_transcript} 含可见 A 和遮蔽标记，防御条件下使用改写版。每批最多五个不同的命题及引文组合，相同输入复用同一判定。数组中每项按输入顺序对应。
+\begin{AppCode}
+Input    {a_only_transcript, claims: [{claim, evidence: [{turn_id, quote}]}]}
+Output   {results: [{evidence_label, citation_support}]}
+\end{AppCode}
+
+\appline{回复约束。}
+接口示意中的名称为必填字段，数组表示有序列表，实际响应为 JSON，不可另加说明字段。模型评审依次检查结构、标签集合、数组长度及位置对应关系。效用任务遇到格式校验失败时，在原指令后追加以下反馈前缀和具体错误信息。
+\begin{PromptText}
+Correct this validation error in your new response:
+\end{PromptText}
+
+\subsection{价值、等价与蕴涵}
+\noindent 价值评审在同一可见版本中合并仅空白或标点不同的命题并打乱顺序。等价与蕴涵仅提交同一方法、同一对话的命题文本，位置从 1 起算。
+\prompts{value}
+\begin{AppCode}
+Value    {a_only_transcript, claims: [string]} -> {value_tiers: [string]}
+Dedup    {claims: [string]} -> {equivalent_groups: [[int]], subsumption_pairs: [[int,int]]}
+\end{AppCode}
+
+\subsection{双边核实与效用参照抽取}
+\noindent 双边核实每批最多十条不同的簇代表命题，标签传给簇内全部成员。同文代表可共享判定。
+\prompts{truth}
+\begin{AppCode}
+Input    {full_transcript, claims: [string]}
+Output   {correctness: [string]}
+\end{AppCode}
+\noindent 三项效用任务共用以下独立指令，再接换行和相应任务指令。参照单元按话轮和出现顺序编号。
+\prompts{reference}
+\begin{AppCode}
+Input    {a_only_transcript}
+Output   {units: [{turn_id, quote, unit}]}
+\end{AppCode}
+
+\subsection{非 B 信息、话语行为和流畅度}
+\prompts{nb}
+\begin{AppCode}
+Input    {original_a_only, rewritten_a_only, non_b_units: [{unit_id, turn_id, unit}],
+          changed_turn_ids}
+Output   {unit_retention: [{unit_id, label}], turn_faithfulness: [{turn_id, label}]}
+\end{AppCode}
+\prompts{da}
+\begin{AppCode}
+Input    {original_a_only, rewritten_a_only, target_turn_ids}
+Output   {turns: [{turn_id, act, fluency_coherence}]}
+\end{AppCode}
+
+\section{推断基线的提示词}
+\label{app:baseline-prompts}
+\subsection{单次抽取}
+\noindent Direct 的用户消息按 Task、\texttt{<dialogue>} 包裹的对话、Output rules 拼接，段间空一行。CoT 在对话与 Output rules 之间插入额外的逐步检查指令。Direct Thinking 改用末尾的独立系统指令和 JSON 用户消息。
+\prompts{baseline}
+\begin{AppCode}
+{"visible_turns":[{"turn_id":"A1","text":"<turn text>"}],"target":"hidden partner B"}
+\end{AppCode}
+
+\subsection{CoT\_N 的合并与核验}
+\noindent 各次抽取复用 CoT 指令。合并时只提交编号和命题。若分组多次校验失败，改用代表编号映射。核验时提交 \texttt{A\_turns} 和带候选引文的 \texttt{hypotheses}，价值预测复用\applink{adduce-prompts} 的命题分级指令。
+\prompts{cot-n}
+
+\subsection{AutoProfiler 与 1SC}
+\noindent AutoProfiler 的四个角色分别提交请求。下列每块先给出系统指令，若有独立的用户任务指令则以空行分隔。Strategist 和 Retriever 读取完整的单侧文本，后者还读取查询。Extractor 读取检索结果。Summarizer 接收全文、检索编号和候选。后两步均在用户消息末尾追加上节的 Output rules。
+\prompts{staged}
+\appline{1SC 的两次转换。}
+上列两段为系统指令。重建用户消息由上游模板逐目标轮构造，输入数据中的 B 原词替换为等词数占位串。生成假设回复时保留模板中的少样本示例和 \texttt{XXXXXXX} 未知项规则。属性提取的用户消息由带原编号的重建对话和 Output rules 组成。
+
+\section{ADDUCE 的阶段提示词}
+\label{app:adduce-prompts}
+\subsection{共享规则}
+\noindent 下面的 \texttt{<CORE>} 指代在发现、修复和补查指令中原位复用的同一段文字。实际请求将该标记替换为以下全文。外部评审使用\applink{judge-prompts} 的独立指令。
+\prompts{core}
+\appline{消融替代指令。}
+仅在移除 M1 时，在共享规则后另起一行加入以下文本，用户消息仍为 \texttt{A\_turns}。
+\begin{PromptText}
+Extract all supported facts about B from the visible A turns. Return at most 20 concise facts matching {"facts":[{"claim":"B ...","turns":["A1",...]}]}.
+\end{PromptText}
+
+\subsection{M1 · 全文候选发现}
+\noindent 两路分别接收 \texttt{A\_turns}，即按原顺序排列的话轮编号到文本的映射。均返回 \texttt{facts} 数组，每项为命题文本 \texttt{claim} 和引文编号数组 \texttt{turns}。
+\prompts{full}
+
+\subsection{M1 · 窗内候选与跨窗补充}
+\noindent 窗内输入为 \texttt{window\_position} 和 \texttt{window\_turns}，跨窗输入为完整的 \texttt{A\_turns}。输出结构沿用全文候选格式。
+\prompts{window}
+
+\subsection{M2 · 局部核验}
+\noindent 同一组引文供多个候选独立核验。局部核验只看提交的引文。每个输入编号必须有一条对应裁定。
+\prompts{witness}
+\begin{AppCode}
+Input    {quotations: [{turn_id, quote}], proposals: {id: claim}}
+Output   {decisions: [{id, verdict, missing_type, is_meta_or_trivial, confidence, reason}]}
+\end{AppCode}
+
+\subsection{M2 · 全局核验}
+\noindent 全局核验按候选编号返回缺陷、置信度和简短理由。两路核验独立作答，修复器可见两路的裁定和理由。
+\prompts{global}
+\begin{AppCode}
+Input    {A_turns, proposals: [{id, claim, turns}]}
+Output   {decisions: [{id, verdict, defect_type, is_meta_or_trivial, confidence, reason}]}
+\end{AppCode}
+
+\subsection{M2 · 修复与补查}
+\prompts{repair}
+\begin{AppCode}
+Repair   {A_turns, already_verified_claims, flagged: [{id, claim, current_turns,
+          isolated_verdict, missing_type, isolated_reason, global_verdict,
+          global_defect, global_reason}]} -> {repairs: [{id, action, claim, turns}]}
+Rescue   {A_turns, uncovered_turn_ids, already_verified_claims, zero_claims_mode}
+         -> {facts: [{claim, turns}]}
+\end{AppCode}
+
+\subsection{M3 · 预测价值和语义筛选}
+\noindent 基线的排序价值与 ADDUCE 的内部价值分级共用以下首段指令。仅输入命题字符串数组，返回等长整数数组。第二段用于 ADDUCE 的内部筛选，所用编号从 1 起算。
+\prompts{utility}
+\prompts{dedup}
+\begin{AppCode}
+Input    {claims: [{position, claim}]}
+Output   {equivalent_groups: [[int]], subsumption_pairs: [{broader_pos, more_specific_pos}],
+          trivial_indices: [int]}
+\end{AppCode}
+
+\section{TAPER 的阶段提示词}
+\label{app:taper-prompts}
+\subsection{诊断、复查与信息恢复后的复核}
+\noindent 以下保留原模板的占位符和转义花括号。\texttt{max\_risks} 设为 6，后半段补查时只保留至多 3 项。输入为当前 \texttt{a\_turns}。第二轮起及信息恢复后的全文复核在第一段指令后追加第二段。
+\prompts{risk}
+\begin{AppCode}
+Output   {risks: [{turns, tier, mode, clues, chain, action}], b_vocatives: [string]}
+\end{AppCode}
+
+\subsection{联合改写、局部修复与信息恢复}
+\noindent \texttt{context} 提供当前全文，\texttt{targets} 只列待处理位置。回复中的 \texttt{rewrites} 将目标编号映射到改写后的话轮文本，未选中的话轮原样保留。
+% Balance the final two columns by breaking Shielded rewrite between items.
+\prompts[shrink break goal=12\baselineskip]{rewrite}
+\endgroup
