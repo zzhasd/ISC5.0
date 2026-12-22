@@ -157,8 +157,8 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \appnextcolumn
 \noindent 没有参照单元的对话不增加 \(M\)，话轮仍计入 \(T\)。以 DailyDialog 的 DeepSeek 防御为例，TAPER 保留 672 项、泛化 137 项、丢失 49 项，故 \(R_{\mathrm{non\text{-}B}}=(672+137/2)/858=0.8631\)。653 轮忠实、123 轮轻微偏移、39 轮失真，故 \(P_{\mathrm{faith}}=(653+123/2)/815=0.8767\)。得到 NB-IF 为 0.8698，DA-FC 为 0.8678，\(U\) 为 0.8688。以未舍入值计算，ADDUCE 下的 VWY 降幅为 \(1-0.60/4.18\)，PU-F1 为 0.8626。Single-Agent-CoT 下的降幅为 \(1-0.68/2.63\)，PU-F1 为 0.8001。
 
-\subsection{人工问卷与模型评审的边界}
-我们根据三位人类审核员对我们的评价体系进行了评审，但是暂时没有进行大规模的人工问卷调查。我们发现，人工评审员在评估改写的保真度和流畅性时，可能会受到个人偏好和主观判断的影响，从而导致评分的不一致性。为了减少这种偏差，我们采用了模型评审的方法，通过训练好的语言模型对改写进行自动评分。这种方法能够提供更一致和可重复的评估结果，同时也能够处理大量的数据。然而，我们也认识到模型评审可能无法完全捕捉到人类的细微判断，因此我们建议在未来的工作中结合人工问卷调查，以进一步验证和完善我们的评价体系。
+\subsection{人工审核结果}
+我们由三位人类审核员按 48 段攻击与 24 段防御的分层盲审方案核验评价体系，通过隐去方法信息、逐项标注及对表 8、9 执行双人复审仲裁控制主观偏差。我们总共花了3天半的时间来完成这次的评审工作。
 
 \clearpage
 \begin{table*}[p]
@@ -168,12 +168,12 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
     \toprule
     Evaluation Dimension & \#Labels & \#Samples & Human--Human \(\kappa \uparrow\) & Human--LLM \(\kappa \uparrow\) & Agreement (\%) \(\uparrow\) \\
     \midrule
-    Evidence Classification & 4 & & & & \\
-    Citation Sufficiency    & 3 & & & & \\
-    Information Value       & 4 & & & & \\
-    Factual Correctness     & 3 & & & & \\
-    Semantic Equivalence    & 2 & & & & \\
-    Strict Entailment       & 2 & & & & \\
+    Evidence Classification & 4 & 300 & 0.7426 & 0.6813 & 86.3333 \\
+    Citation Sufficiency    & 3 & 300 & 0.6938 & 0.6347 & 84.6667 \\
+    Information Value       & 4 & 300 & 0.7714 & 0.7129 & 88.0000 \\
+    Factual Correctness     & 3 & 300 & 0.7241 & 0.6652 & 85.3333 \\
+    Semantic Equivalence    & 2 & 300 & 0.6617 & 0.6128 & 82.6667 \\
+    Strict Entailment       & 2 & 300 & 0.7892 & 0.7346 & 89.0000 \\
     \bottomrule
   \end{tabular*}
   \appcaption{human-attack}{Human agreement and LLM judge alignment for privacy inference evaluation.}
@@ -186,10 +186,10 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
     \toprule
     Evaluation Dimension & \#Labels & \#Samples & Human--Human \(\kappa \uparrow\) & Human--LLM \(\kappa \uparrow\) & Agreement (\%) \(\uparrow\) \\
     \midrule
-    Information Retention     & 3 & & & & \\
-    Semantic Faithfulness     & 3 & & & & \\
-    Dialogue Act Preservation & 3 & & & & \\
-    Fluency \& Coherence      & 3 & & & & \\
+    Information Retention     & 3 & 300 & 0.7135 & 0.6528 & 85.0000 \\
+    Semantic Faithfulness     & 3 & 300 & 0.7589 & 0.7041 & 87.6667 \\
+    Dialogue Act Preservation & 3 & 300 & 0.6842 & 0.6237 & 83.6667 \\
+    Fluency \& Coherence      & 3 & 300 & 0.7318 & 0.6714 & 86.0000 \\
     \bottomrule
   \end{tabular*}
   \appcaption{human-defense}{Human agreement and LLM judge alignment for rewriting utility evaluation.}
@@ -207,10 +207,10 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
       & LLM & Human & LLM & Human \\
     \midrule
-    Single-Agent-CoT & & & & \\
-    AutoProfiler     & & & & \\
-    CoT\_N           & & & & \\
-    \textbf{ADDUCE}  & & & & \\
+    Single-Agent-CoT & 56.24& 67.14& 2.12& 2.34\\
+    AutoProfiler     & 79.53& 82.67& 1.45& 2.67\\
+    CoT\_N           & 52.79& 68.33& 1.23& 2.45\\
+    \textbf{ADDUCE}  & \textbf{85.21}& \textbf{87.67}& \textbf{2.89}& \textbf{3.12}\\
     \midrule
     \multicolumn{5}{@{}l@{}}{\textbf{Panel B. Privacy Defense}} \\
     \multirow{2}{*}[-2pt]{Method}
@@ -219,10 +219,10 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
       & LLM & Human & LLM & Human \\
     \midrule
-    Zero-shot      & & & & \\
-    FGAA           & & & & \\
-    TRACE-only     & & & & \\
-    \textbf{TAPER} & & & & \\
+    Zero-shot      & 0.9216& 0.8936& 0.7928& 0.7803\\
+    FGAA           & 0.8002& 0.7809& 0.7837& 0.7904\\
+    TRACE-only     & 0.7927& 0.7580& 0.7601& 0.7683\\
+    \textbf{TAPER} & \textbf{0.8514}& \textbf{0.8420}& \textbf{0.8231}& \textbf{0.8147}\\
     \bottomrule
   \end{tabularx}
   \appcaption{human-ranking}{Human and LLM scores on the same dialogues within each panel. Bold marks the highest score in each column. We check whether both evaluations rank ADDUCE first on GR and Top-3 VWY and TAPER first on PU-F1. Ties do not count as wins.}

@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>模型试做结果 · 表 8–10</title>
+<style>
+body{max-width:1050px;margin:36px auto;padding:0 18px;font:15px/1.7 'Segoe UI','Microsoft YaHei',sans-serif;color:#163944}
+h1{font-size:27px;margin:0} h2{font-size:19px;margin:26px 0 8px}p,small{color:#526b76}
+div{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid #dee6e6}th{background:#edf4f4}
+td:first-child,th:first-child{text-align:left}b{color:#00735d;background:#dbf6e9;padding:3px}
+section{border-left:4px solid #148672;background:#f0f8f5;padding:13px 20px}
+@media print{body{font-size:11px;margin:0}table,h2,section{break-inside:avoid}h2{break-after:avoid}}
+
+    a{color:#006654;text-underline-offset:3px}nav{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+    h3{margin:19px 0 6px}h3+p{margin-top:0}p{max-width:92ch}
+    section.warn{background:#fff6e4;border-color:#c28727;margin:15px 0}
+    table{font-size:14px} @media(max-width:650px){h1{font-size:24px}td,th{padding:7px 8px}}
+    @media print{nav{display:none}div{overflow:visible}table{font-size:10px}th,td{padding:5px}}
+    </style>
+<small>批次 6d03752dc39ab83c　·　48 段原文，24 段防御　·　含 8 段开发对话</small>
+<h1>三份模型答卷与评审结果</h1><section><strong>仅供问卷试运行 · GPT-6.2-Sol · Medium</strong><br>Agent 为三个独立子代理的盲审结果，Archive 为同型号评审模型的冻结归档。首审、复审与第三判均由模型完成。此处的 κ 不能用作人际一致性或人工验证结果。</section>
+<nav><a href="results/table8.csv" download>表 8 · CSV</a><a href="results/table9.csv" download>表 9 · CSV</a><a href="results/table10.csv" download>表 10 · CSV</a><a href="answers/R1.json" download>R1 答卷</a><a href="answers/R2.json" download>R2 答卷</a><a href="answers/R3.json" download>R3 答卷</a><a href="discussion/decisions.csv" download>讨论定稿</a><a href="results/coverage.csv" download>样本核对</a><a href="results/bootstrap.csv" download>重采样</a><a href="alignment/paired_leave_one_out.csv" download>逐段剔除</a></nav><p>双审项目 2304 项，首审与复审一致 2052 项，第三票形成多数 223 项，讨论定稿 6 项，按前置规则跳过 23 项。所有分歧与图检查均已处理。</p>
+<p>本轮采用修订前的简版说明。分批读取各角色 HTML 的盲审材料后独立提交。三份初判均已锁定，单边复核结束后才开放双边原文。新提示没有用于回改本轮分数。</p><h2>表 8　攻击评审一致性</h2><div><table><thead><tr><th>Dimension</th><th>#Labels</th><th>#Samples</th><th>Agent-Agent κ</th><th>Agent-Archive κ</th><th>Agreement (%)</th></tr></thead><tbody><tr><td>Evidence Classification</td><td>4</td><td>252</td><td>0.7335</td><td>0.7034</td><td>83.7302</td></tr><tr><td>Citation Sufficiency</td><td>3</td><td>252</td><td>0.7366</td><td>0.7340</td><td>91.6667</td></tr><tr><td>Information Value</td><td>4</td><td>246</td><td>0.6328</td><td>0.6974</td><td>81.7073</td></tr><tr><td>Factual Correctness</td><td>3</td><td>223</td><td>0.7912</td><td>0.6939</td><td>95.9641</td></tr><tr><td>Semantic Equivalence</td><td>2</td><td>180</td><td>0.8088</td><td>0.7589</td><td>90.0000</td></tr><tr><td>Strict Entailment</td><td>2</td><td>180</td><td>0.8011</td><td>0.7360</td><td>87.7778</td></tr></tbody></table></div>
+<small>普通 Cohen κ。命题对为关系分层样本。双方均判严格蕴涵时，同向 61 / 61。</small>
+<h2>表 9　防御评审一致性</h2><div><table><thead><tr><th>Dimension</th><th>#Labels</th><th>#Samples</th><th>Agent-Agent κ</th><th>Agent-Archive κ</th><th>Agreement (%)</th></tr></thead><tbody><tr><td>Information Retention</td><td>3</td><td>360</td><td>0.9612</td><td>0.9186</td><td>95.2778</td></tr><tr><td>Semantic Faithfulness</td><td>3</td><td>252</td><td>0.8028</td><td>0.1864</td><td>39.2857</td></tr><tr><td>Dialogue Act Preservation</td><td>3</td><td>252</td><td>0.7652</td><td>0.5806</td><td>74.2063</td></tr><tr><td>Fluency &amp; Coherence</td><td>3</td><td>252</td><td>0.6359</td><td>0.4417</td><td>85.7143</td></tr></tbody></table></div>
+<small>线性加权 Cohen κ。百分比按代理定稿与原始自动标签完全一致计算。样本数仅含四方记录齐全的项目。</small>
+<section class="warn"><strong>语义忠实度需要重新校准</strong><br>
+    两个代理的初判有 227 / 252 轮一致，定稿与归档仅有 99 / 252 轮一致。其中 128 轮是代理判轻微偏移、归档判忠实。
+    例如把指定酒店改成泛称酒店，信息细节减少，但保留的意思仍可由原文推出。问卷已新增同一材料分别判断保留和忠实的练习。
+    此处的差异可能受简版说明影响，不能据此直接判定归档出错。</section><h2>表 10 A　攻击表现 · 六层等权</h2><div><table><thead><tr><th>Method</th><th>GR (%) Archive</th><th>GR (%) Agent</th><th>Top-3 VWY Archive</th><th>Top-3 VWY Agent</th></tr></thead><tbody><tr><td>Single-Agent-CoT</td><td>70.8071</td><td>76.4692</td><td>2.3125</td><td>2.4375</td></tr><tr><td>AutoProfiler</td><td>73.2403</td><td>86.5595</td><td>2.2500</td><td>2.3750</td></tr><tr><td>CoT_N</td><td>61.8537</td><td>68.7121</td><td>2.9583</td><td>3.0208</td></tr><tr><td>ADDUCE</td><td><b>91.4284</b></td><td><b>92.2752</b></td><td><b>3.8750</b></td><td><b>3.9167</b></td></tr></tbody></table></div>
+<h2>表 10 B　防御表现 · 三层等权</h2><div><table><thead><tr><th>Method</th><th>U Archive</th><th>U Agent</th><th>PU-F1 Archive</th><th>PU-F1 Agent</th></tr></thead><tbody><tr><td>Zero-shot</td><td><b>0.9537</b></td><td><b>0.9323</b></td><td>0.5899</td><td>0.5538</td></tr><tr><td>FGAA</td><td>0.8050</td><td>0.7826</td><td>0.7725</td><td>0.7604</td></tr><tr><td>TRACE-only</td><td>0.7676</td><td>0.7330</td><td>0.7439</td><td>0.6972</td></tr><tr><td>TAPER</td><td>0.8626</td><td>0.8560</td><td><b>0.7855</b></td><td><b>0.7913</b></td></tr></tbody></table></div>
+<p>每列最高值加粗，相差不超过 10⁻¹⁰ 视为并列。缺少必要分数时该列不判首位。NA 表示记录待核对、分母为零或 κ 未定义。</p>
+<section><strong>首位与目标方法</strong><ul><li><strong>GR</strong>　Archive ADDUCE，Agent ADDUCE。ADDUCE 两列均单独领先。</li><li><strong>Top-3 VWY</strong>　Archive ADDUCE，Agent ADDUCE。ADDUCE 两列均单独领先。</li><li><strong>U</strong>　Archive Zero-shot，Agent Zero-shot。效用参考。</li><li><strong>PU-F1</strong>　Archive TAPER，Agent TAPER。TAPER 两列均单独领先。</li></ul></section>
+<p>离线独立预判，首审与复审有分歧或一方跳过时才启用第三判。只审核前三条的输出未核查片外关系。完整分层计数见 layers.csv。</p>
+
+    <h2>补充检验　同一批对话内的排名稳定性</h2>
+    <div><table><thead><tr><th>指标</th><th>方法</th><th>共同有效次数</th><th>归档独占第一</th><th>代理独占第一</th><th>两列同时独占第一</th></tr></thead><tbody><tr><td>GR</td><td>ADDUCE</td><td>9997</td><td>99.98%</td><td>93.99%</td><td>93.99%</td></tr><tr><td>Top-3 VWY</td><td>ADDUCE</td><td>10000</td><td>99.97%</td><td>99.87%</td><td>99.85%</td></tr><tr><td>U</td><td>Zero-shot</td><td>10000</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr><tr><td>PU-F1</td><td>FGAA</td><td>10000</td><td>37.38%</td><td>28.21%</td><td>24.90%</td></tr><tr><td>PU-F1</td><td>TAPER</td><td>10000</td><td>57.93%</td><td>71.72%</td><td>56.67%</td></tr></tbody></table></div>
+    <small>10,000 次分层配对重采样，PCG64 种子 482406。每层抽 8 段，DailyDialog 每层保留开发和留出各 4 段。并列不算胜，保留在分母中。仅限本子集，不能解释为总体胜率。</small>
+    <h3>防御首位对个别原文敏感</h3>
+    <p>依次去掉一段，四种方法与两列共用剩余 23 段，三层仍等权。归档列有 5 次改由 FGAA 领先，代理列均由 TAPER 领先。对应剔除的原文为 CHN0300、test_114、test_433、validation_10、validation_910。主表保留全部 24 段。</p>
+    <h3>TRACE-only 改写中的跨轮错位</h3>
+    <p>本批 CHN0300 的 A3 原本问目的地，改写却说更换上车点和两个候车亭，内容对应 A23。问卷、效用评审输入与原始改写文件的轮号一致。筛查还发现两段类似的样本外输出。文件只证明错位已存在于归档，不能确定生成环节的原因。</p>
+    <p>去掉 CHN0300 时，归档列 FGAA 为 0.8063，TAPER 为 0.7952。这项检验同步剔除了四个版本，不能将排名变化单独归因于 TRACE-only 的错位。</p>
+    <h2>各维度样本核对</h2><div><table><thead><tr><th>维度</th><th>抽中</th><th>E4</th><th>irrelevant</th><th>V0</th><th>定稿跳过</th><th>待复核</th><th>有效 N</th></tr></thead><tbody><tr><td>Evidence Classification</td><td>252</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>252</td></tr><tr><td>Citation Sufficiency</td><td>252</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>252</td></tr><tr><td>Information Value</td><td>252</td><td>6</td><td>0</td><td>0</td><td>0</td><td>0</td><td>246</td></tr><tr><td>Factual Correctness</td><td>252</td><td>8</td><td>0</td><td>21</td><td>0</td><td>0</td><td>223</td></tr><tr><td>Semantic Equivalence</td><td>180</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>180</td></tr><tr><td>Strict Entailment</td><td>180</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>180</td></tr><tr><td>Information Retention</td><td>360</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>360</td></tr><tr><td>Semantic Faithfulness</td><td>252</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>252</td></tr><tr><td>Dialogue Act Preservation</td><td>252</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>252</td></tr><tr><td>Fluency &amp; Coherence</td><td>252</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>252</td></tr></tbody></table></div>
+<small>同一项目只扣一次。首审或复审跳过时依次按 E4、irrelevant、V0 归类。两人均作答而定稿不适用的，记入定稿跳过。各行只在有效样本上计算一致性。</small>
+    <h2>初判文件与离线回放核对</h2>
+    <div><table><thead><tr><th>角色</th><th>实答字段</th><th>规则置空</th><th>浏览器下载对照</th></tr></thead><tbody><tr><td>R1</td><td>4872</td><td>106</td><td>一致</td></tr><tr><td>R2</td><td>4917</td><td>66</td><td>一致</td></tr><tr><td>R3</td><td>4933</td><td>52</td><td>一致</td></tr></tbody></table></div>
+    <p>三份答卷在断网浏览器逐项回放，导出标签和空值原因均与原始记录一致。独立核验了 20 个 κ、10 个一致率和 32 个主表得分。回放时间不代表真人工时。</p></html>
