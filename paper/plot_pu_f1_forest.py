@@ -1,4 +1,4 @@
-"""Render the two TAPER PU-F1 forest plots from the archived Lab 2 paired tests."""
+"""Render TAPER PU-F1 forest plots from the archived Lab 2 paired tests."""
 import csv
 import json
 import math
@@ -21,8 +21,8 @@ GROUPS = (
 FRAMEWORKS = (
     ("intervals", "CoT", "single_agent_cot", ""),
     ("intervals-adduce", "ADDUCE", "prism_v8.1", "_prismv8.1"),
+    ("intervals-cot-n", "CoT_N", "single_agent_cot_N", "_singleagentcot_N"),
 )
-TAPER = "X-Defense"  # x-defense (v1) in the archived paired tests
 BASELINES = ("Zero-shot", "FGAA", "TRACE-only")
 XLIM = (-.075, .625)
 TEXT = "#182B3D"
@@ -51,15 +51,17 @@ def load_comparisons(source, framework, suffix):
     meta = json.loads((folder / "privacy_index.json").read_bytes())
     assert meta["framework"] == framework
     assert "x-defense" in meta["methods"]
-    scores = {r["label"]: float(r["PU-F1"]) for r in read_table(folder / "joint_scores.csv")
-              if r["label"] in (TAPER, *BASELINES)}
+    rows = read_table(folder / "joint_scores.csv")
+    # The same method is labelled X-Defense in older runs and TAPER in CoT_N.
+    taper, = (r["label"] for r in rows if r["method"] == "x-defense")
+    scores = {r["label"]: float(r["PU-F1"]) for r in rows if r["label"] in (taper, *BASELINES)}
     pairs = read_table(folder / "pairwise.csv")
     # The archive adjusts all pairs. Each paper group tests only TAPER vs. BASELINES.
     selected = {}
     for base in BASELINES:
-        matches = [r for r in pairs if r["metric"] == "PU-F1" and {r["a"], r["b"]} == {TAPER, base}]
+        matches = [r for r in pairs if r["metric"] == "PU-F1" and {r["a"], r["b"]} == {taper, base}]
         if len(matches) != 1 or int(matches[0]["n"]) != 10_000:
-            raise ValueError(f"{folder}: expected one PU-F1 test with 10,000 draws for {TAPER} vs {base}")
+            raise ValueError(f"{folder}: expected one PU-F1 test with 10,000 draws for {taper} vs {base}")
         selected[base] = matches[0]
     adjusted = holm_adjust({base: float(r["p"]) for base, r in selected.items()})
 
@@ -67,10 +69,10 @@ def load_comparisons(source, framework, suffix):
     for base, r in selected.items():
         d, lo, hi = (float(r[k]) for k in ("diff", "lo", "hi"))
         # CSV pairs follow the score ranking. Always plot TAPER minus baseline.
-        if r["b"] == TAPER:
+        if r["b"] == taper:
             d, lo, hi = -d, -hi, -lo
-        assert math.isclose(d, scores[TAPER] - scores[base], abs_tol=1e-12)
-        assert XLIM[0] < lo <= d <= hi < XLIM[1]
+        assert math.isclose(d, scores[taper] - scores[base], abs_tol=1e-12)
+        assert math.isfinite(lo) and lo <= d <= hi and math.isfinite(hi)
         output[base] = d, lo, hi, adjusted[base]
     return output
 
@@ -78,7 +80,10 @@ def load_comparisons(source, framework, suffix):
 def render(key, framework, groups, dpi=400):
     fig = plt.figure(figsize=(6.25, 2.36), dpi=dpi, facecolor="white")
     ax = fig.add_axes([.262, .108, .354, .747])
-    ax.set_xlim(*XLIM)
+    # Keep the original scale unless a confidence interval needs more room.
+    intervals = [row for group in groups for row in group.values()]
+    ax.set_xlim(min(XLIM[0], min(r[1] for r in intervals) - .01),
+                max(XLIM[1], max(r[2] for r in intervals) + .01))
     ax.set_ylim(-1.33, 8.57)
     ax.set_xticks([0, .1, .2, .3, .4, .5, .6])
     ax.set_axisbelow(True)

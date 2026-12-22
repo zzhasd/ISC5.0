@@ -155,7 +155,7 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \end{align*}
 \endgroup
 \appnextcolumn
-\noindent 没有参照单元的对话不增加 \(M\)，话轮仍计入 \(T\)。以 DailyDialog 的 DeepSeek 防御为例，TAPER 保留 672 项、泛化 137 项、丢失 49 项，故 \(R_{\mathrm{non\text{-}B}}=(672+137/2)/858=0.8631\)。653 轮忠实、123 轮轻微偏移、39 轮失真，故 \(P_{\mathrm{faith}}=(653+123/2)/815=0.8767\)。得到 NB-IF 为 0.8698，DA-FC 为 0.8678，\(U\) 为 0.8688。以未舍入值计算，ADDUCE 下的 VWY 降幅为 \(1-0.60/4.18\)，PU-F1 为 0.8626。Single-Agent-CoT 下的降幅为 \(1-0.68/2.63\)，PU-F1 为 0.8001。
+\noindent 没有参照单元的对话不增加 \(M\)，话轮仍计入 \(T\)。以 DailyDialog 的 DeepSeek 防御为例，TAPER 保留 672 项、泛化 137 项、丢失 49 项，故 \(R_{\mathrm{non\text{-}B}}=(672+137/2)/858=0.8631\)。653 轮忠实、123 轮轻微偏移、39 轮失真，故 \(P_{\mathrm{faith}}=(653+123/2)/815=0.8767\)。得到 NB-IF 为 0.8698，DA-FC 为 0.8678，\(U\) 为 0.8688。以未舍入值计算，ADDUCE 下的 VWY 降幅为 \(1-0.60/4.18\)，PU-F1 为 0.8626。Single-Agent-CoT 下的降幅为 \(1-0.68/2.63\)，PU-F1 为 0.8001。CoT\_N 下的降幅为 \(1-2.09/6.73\)，PU-F1 为 0.7688。
 
 \subsection{人工审核结果}
 我们由三位人类审核员按 48 段攻击与 24 段防御的分层盲审方案核验评价体系，通过隐去方法信息、逐项标注及对表 8、9 执行双人复审仲裁控制主观偏差。我们总共花了3天半的时间来完成这次的评审工作。
@@ -335,7 +335,11 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \section{按数据集展开攻击结果}
 \label{app:attack}
 \subsection{完整输出}
-表~\ref{tab:app-attack} 保留各数据集的原始断言总数（Raw）。将 Raw 除以对应的对话数，再对三个数据集等权平均，得到第~\ref{sec:attack-results} 节的每段平均断言数。表~\ref{tab:attack-main} 的六项指标同样按数据集等权平均。
+将表~\ref{tab:app-attack} 中的原始断言数（Raw）除以对话数，再按三个数据集等权平均，得到第~\ref{sec:attack-results} 节的每段平均断言数。表~\ref{tab:attack-main} 的六项指标也按数据集等权平均。ADDUCE 的 4,352 条命题均引用所选话轮全文，六种基线中这一比例为 6,098/28,795。
+
+\appnextcolumn
+\appline{片段与整轮的配对比较。}
+在同一模型和对话内，按命题原文与所引话轮编号序列匹配，得到 862 组兼有片段与整轮引文的输出。剔除相同输入判定冲突的 2 组后，先对组内不同片段版本取平均，再对 860 组等权平均。片段与整轮的 GR 分别为 81.12\% 和 84.77\%。该差值仅描述匹配子集。
 
 \clearpage
 \begin{table*}[!b]
@@ -419,11 +423,11 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \end{table*}
 
 \subsection{Top-5 的分数据集结果}
-\noindent 每段最多保留五条。对表~\ref{tab:app-top5} 中三个数据集的得分取等权平均后，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别为 96.27\% 和 81.74\%，VWY 分别为 4.22 和 4.54，对应图~\ref{fig:attack-topk} 的右端点。
+\noindent 表~\ref{tab:app-top5} 中三个数据集等权平均后，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别为 96.27\% 和 81.74\%，VWY 分别为 4.22 和 4.54，对应图~\ref{fig:attack-topk} 的右端点。每段至多保留五条时，ADDUCE 的 VWY 在六组中有五组领先。仅在 DailyDialog / DeepSeek 上，CoT\_N 略高于 ADDUCE（3.41 对 3.39）。
 
 \appnextcolumn
-\appline{与完整输出的差异。}\hfill\break
-完整输出时，六组 VWY 均由 CoT\_N 领先。每段最多保留五条时，ADDUCE 在其中五组领先，例外是 DailyDialog / DeepSeek，CoT\_N 为 3.41，ADDUCE 为 3.39。
+\subsection{公开对话与合成对话的贡献}
+\noindent 完整输出时，六组 VWY 均由 CoT\_N 领先（图~\ref{fig:app-vwy}）。在 DailyDialog 和 SpokenWOZ 上，CoT\_N 的 VWY 分别比 ADDUCE 高 2.55 和 2.60（DeepSeek）、1.74 和 2.74（Qwen）。按 ADDUCE 各数据集的 VWY 之和计算，合成组的占比在 DeepSeek 和 Qwen 上为 56.1\% 和 53.1\%。
 
 \clearpage
 \begin{table*}[!b]
@@ -445,52 +449,60 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \end{table*}
 
 \begin{table*}[!b]
-  \centering\footnotesize\renewcommand{\arraystretch}{.96}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+  \centering\fontsize{8.8pt}{10pt}\selectfont\setlength{\tabcolsep}{1.7pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
     \toprule
-    Model & Method & \(1/2/4\) & \(1/2/3\) & \(1/3/9\) & Partial included \\
+    Model & Setting & Direct & CoT & CoT\_N & Direct Thinking & AutoProfiler & 1SC & ADDUCE \\
     \midrule
-    DeepSeek & Direct & 3.541\,(3.617) & 3.392\,(3.476) & 4.834\,(4.914) & 4.664\,(4.768) \\
-     & CoT & 3.333\,(3.423) & 3.194\,(3.294) & 4.583\,(4.669) & 4.262\,(4.429) \\
-     & CoT\_N & 8.740\,(9.057) & 8.304\,(8.624) & 12.019\,(12.459) & 11.453\,(11.933) \\
-     & Direct Thinking & 2.953\,(2.989) & 2.823\,(2.866) & 4.137\,(4.157) & 3.428\,(3.495) \\
-     & AutoProfiler & 3.003\,(3.113) & 2.844\,(2.958) & 4.230\,(4.370) & 3.509\,(3.646) \\
-     & 1SC & 3.102\,(3.208) & 2.994\,(3.104) & 4.185\,(4.325) & 4.197\,(4.357) \\
-     & ADDUCE & 6.381\,(6.688) & 6.074\,(6.380) & 8.798\,(9.181) & 6.468\,(6.758) \\
+    DeepSeek & 1/2/4 & 3.541\,(3.617) & 3.333\,(3.423) & 8.740\,(9.057) & 2.953\,(2.989) & 3.003\,(3.113) & 3.102\,(3.208) & 6.381\,(6.688) \\
+     & 1/2/3 & 3.392\,(3.476) & 3.194\,(3.294) & 8.304\,(8.624) & 2.823\,(2.866) & 2.844\,(2.958) & 2.994\,(3.104) & 6.074\,(6.380) \\
+     & 1/3/9 & 4.834\,(4.914) & 4.583\,(4.669) & 12.019\,(12.459) & 4.137\,(4.157) & 4.230\,(4.370) & 4.185\,(4.325) & 8.798\,(9.181) \\
+     & Partial & 4.664\,(4.768) & 4.262\,(4.429) & 11.453\,(11.933) & 3.428\,(3.495) & 3.509\,(3.646) & 4.197\,(4.357) & 6.468\,(6.758) \\
     \midrule
-    Qwen & Direct & 3.063\,(3.177) & 2.945\,(3.055) & 4.333\,(4.497) & 4.817\,(4.987) \\
-     & CoT & 3.010\,(3.093) & 2.913\,(2.990) & 4.217\,(4.360) & 4.655\,(4.815) \\
-     & CoT\_N & 8.892\,(9.386) & 8.556\,(9.046) & 12.244\,(12.927) & 12.798\,(13.635) \\
-     & Direct Thinking & 2.909\,(3.072) & 2.813\,(2.976) & 4.073\,(4.293) & 4.350\,(4.570) \\
-     & AutoProfiler & 2.825\,(2.992) & 2.713\,(2.880) & 3.973\,(4.210) & 3.975\,(4.145) \\
-     & 1SC & 2.459\,(2.499) & 2.380\,(2.420) & 3.472\,(3.528) & 4.003\,(4.087) \\
-     & ADDUCE & 7.148\,(7.515) & 6.776\,(7.143) & 10.133\,(10.586) & 7.673\,(8.126) \\
+    Qwen & 1/2/4 & 3.063\,(3.177) & 3.010\,(3.093) & 8.892\,(9.386) & 2.909\,(3.072) & 2.825\,(2.992) & 2.459\,(2.499) & 7.148\,(7.515) \\
+     & 1/2/3 & 2.945\,(3.055) & 2.913\,(2.990) & 8.556\,(9.046) & 2.813\,(2.976) & 2.713\,(2.880) & 2.380\,(2.420) & 6.776\,(7.143) \\
+     & 1/3/9 & 4.333\,(4.497) & 4.217\,(4.360) & 12.244\,(12.927) & 4.073\,(4.293) & 3.973\,(4.210) & 3.472\,(3.528) & 10.133\,(10.586) \\
+     & Partial & 4.817\,(4.987) & 4.655\,(4.815) & 12.798\,(13.635) & 4.350\,(4.570) & 3.975\,(4.145) & 4.003\,(4.087) & 7.673\,(8.126) \\
     \bottomrule
   \end{tabular*}
-  \appcaption{weights}{三个数据集的等权平均 VWY。括号内仅将 DailyDialog 从全量改为留出集（第 51--100 段）。前三列为 V1/V2/V3 的权重，要求引文充分。末列用 \(1/2/4\)，也计入引文部分充分的 E1/E2 命题。}
+  \appcaption{weights}{全量 VWY，三个数据集等权。括号内 DailyDialog 仅用第 51--100 段。每组前三行要求引文充分。Partial 按 \(1/2/4\) 计分，也接纳引文部分充分的 E1/E2，同簇优先选引文充分者。}
 \end{table*}
 
-\subsection{公开对话与合成对话的贡献}
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=.98\linewidth]{supplement/vwy.pdf}
   \caption{完整输出下的 VWY。每行在同一数据集、同一模型内单独选择最高分基线。六组均为 CoT\_N。}
   \label{fig:app-vwy}
 \end{figure*}
-图~\ref{fig:app-vwy} 比较了完整输出下 ADDUCE 与各组最强基线的 VWY。按 ADDUCE 各数据集的 VWY 之和计算，合成组的占比在 DeepSeek 和 Qwen 上为 56.1\% 和 53.1\%。在 DailyDialog 和 SpokenWOZ 上，CoT\_N 的 VWY 分别比 ADDUCE 高 2.55 和 2.60（DeepSeek）、1.74 和 2.74（Qwen）。
 
-\vfill
 \subsection{DeepSeek 模块消融}
-表~\ref{tab:app-ablation} 给出了 DeepSeek 在三个数据集上的模块消融结果。
-与完整版相比，用单次全文抽取替代 M1 后，三个数据集的 VWY 均下降。
-移除 M3 或 M4 后，三个数据集的 VWY 均上升，但 NVP 均下降。
-其中，移除 M3 对 GR 的影响最为明显。
+\noindent 表~\ref{tab:app-ablation} 中，替代 M1 后三组 VWY 均下降。移除 M3 或 M4 后，VWY 均上升，NVP 均下降。完整版与 w/o M3 均引用整轮，后者的 GR 降幅最大。
 
+\subsection{信息价值权重与引文充分性}
+\label{app:citation}
+\noindent 表~\ref{tab:app-weights} 的三套权重下，全量 VWY 均由 CoT\_N 居首，ADDUCE 居次。右表各组前两行沿用 Partial 规则。基线按列取三个数据集等权平均后的最高值。
+
+第三行给出与表~\ref{tab:attack-main} 对照的条件上界。固定命题、轮号、排序及其他标签，仅允许片段扩为整轮后改变引文充分性。
 
 \appnextcolumn
-\subsection{信息价值权重与引文充分性}
-
-如表~\ref{tab:app-weights} 所示，在三套权重下，两个模型的完整输出 VWY 均由 CoT\_N 居首，ADDUCE 居次。
+\noindent{\footnotesize\setlength{\tabcolsep}{1pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+  \toprule
+  模型 & 比较项 & GR (\%) & NVP (\%) & \multicolumn{3}{c}{Top-\(K\) VWY} \\
+  \cmidrule(l){5-7}
+  & & All & All & \(K{=}1\) & \(K{=}3\) & \(K{=}5\) \\
+  \midrule
+  \multirow{3}{*}{DS} & ADDUCE & 96.71 & 78.21 & 1.657 & 3.333 & 4.283 \\
+     & 最强基线 & 96.04 & 65.95 & 1.450 & 3.241 & 4.523 \\
+     & 基线上界 & 93.23 & 66.06 & 1.443 & 3.223 & 4.527 \\
+  \midrule
+  \multirow{3}{*}{Qwen} & ADDUCE & 88.02 & 68.24 & 1.610 & 3.603 & 4.840 \\
+       & 最强基线 & 84.69 & 69.12 & 1.532 & 3.372 & 4.743 \\
+       & 基线上界 & 79.26 & 67.33 & 1.440 & 3.094 & 4.352 \\
+  \bottomrule
+\end{tabular*}\par}
+\smallskip\noindent
+计算上界时，扩为整轮的 E1/E2 均计入 GR。NVP 允许重复计入获完整支持的 V1--V3。逐段枚举 Top-\(K\) 内的引文充分性组合，按原规则取最高 VWY。缺少后续评审的新增项各按独立 V3 计。
 
 \clearpage
 \begin{table*}[!b]
@@ -534,7 +546,7 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \section{固定攻击器下的防御结果}
 \label{app:defense}
 \subsection{ADDUCE 攻击}
-表~\ref{tab:app-defense-adduce} 和表~\ref{tab:app-defense} 分别展开正文表~\ref{tab:defense-puf1} 的两部分。攻击模型均为 DeepSeek，分组中的模型名指改写模型。DailyDialog 的 Qwen 改写与 DeepSeek 攻击构成跨模型设置。同一攻击器下，两组使用相同的原文攻击结果。
+表~\ref{tab:app-defense-adduce}、\ref{tab:app-defense} 和~\ref{tab:app-defense-cot-n} 分别展开正文表~\ref{tab:defense-puf1} 的三部分。攻击模型均为 DeepSeek，分组中的模型名指改写模型。DailyDialog 的 Qwen 改写与 DeepSeek 攻击构成跨模型设置。同一攻击器下，两组使用相同的原文攻击结果。
 
 图~\ref{fig:app-ci-adduce} 中，TAPER 的 PU-F1 在两个 DeepSeek 防御组中均显著高于三种基线。在 DailyDialog 组，TAPER 比 FGAA 高 0.053（\mbox{\(p=0.019\)}）。在合成组，TAPER 比 TRACE-only 高 0.083（\mbox{\(p<0.001\)}）。在 Qwen 组，仅相对 Zero-shot 的提升显著。
 
@@ -588,7 +600,7 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
      & \textbf{TAPER} & 1--109 & 1.789 & 0.147 & 0.859 & 0.810 & 0.834 & \textbf{0.731} & [0.663, 0.781] \\
     \bottomrule
   \end{tabular*}
-  \appcaption{defense}{Single-Agent-CoT 攻击下的防御结果。DailyDialog 上行为全量，下行为留出集（第 51--100 段）。各列同表~\ref{tab:app-defense-adduce}。两种攻击器共用改写文本与效用评审，降幅按各自同一范围内的无防御 VWY 计算。}
+  \appcaption{defense}{Single-Agent-CoT 攻击下的防御结果。DailyDialog 上行为全量，下行为留出集（第 51--100 段）。各列同表~\ref{tab:app-defense-adduce}。三种攻击器共用改写文本与效用评审，降幅按各自同一范围内的无防御 VWY 计算。}
 \end{table*}
 \begin{figure*}[!t]
   \centering
@@ -602,6 +614,58 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 
 \appline{共享的效用评审。}
 DailyDialog 的 DeepSeek 和 Qwen 组含 858 个参照单元，均覆盖 815 个 A 侧话轮。合成组含 1,894 个单元和 1,001 个话轮。每组内的所有防御方法共享参照。
+
+\clearpage
+\begin{table*}[!t]
+  \centering\fontsize{8.8pt}{9pt}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+    \toprule
+    Setting & Method & Range & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI \\
+    \midrule
+    \textbf{DailyDialog} & \multirow{2}{*}{no-defense} & 1--100 & 6.730 & 1.550 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    DeepSeek &  & 51--100 & 7.680 & 1.960 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\[1pt]
+     & \multirow{2}{*}{Zero-shot} & 1--100 & 3.840 & 0.510 & 0.938 & 0.967 & 0.952 & 0.592 & [0.473, 0.684] \\
+     &  & 51--100 & 4.080 & 0.560 & 0.939 & 0.966 & 0.953 & 0.628 & [0.452, 0.744] \\[1pt]
+     & \multirow{2}{*}{FGAA} & 1--100 & 2.410 & 0.210 & 0.793 & 0.828 & 0.810 & 0.716 & [0.652, 0.761] \\
+     &  & 51--100 & 2.760 & 0.220 & 0.790 & 0.812 & 0.801 & 0.712 & [0.617, 0.773] \\[1pt]
+     & \multirow{2}{*}{TRACE-only} & 1--100 & 1.900 & 0.160 & 0.751 & 0.784 & 0.768 & 0.742 & [0.691, 0.780] \\
+     &  & 51--100 & 2.240 & 0.160 & 0.750 & 0.774 & 0.762 & 0.734 & [0.663, 0.784] \\[1pt]
+     & \multirow{2}{*}{\textbf{TAPER}} & 1--100 & 2.090 & 0.230 & 0.870 & 0.868 & 0.869 & \textbf{0.769} & [0.707, 0.814] \\
+     &  & 51--100 & 2.620 & 0.280 & 0.873 & 0.869 & 0.871 & \textbf{0.750} & [0.647, 0.821] \\
+    \midrule
+    \textbf{DailyDialog} & \multirow{2}{*}{no-defense} & 1--100 & 6.730 & 1.550 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    Qwen &  & 51--100 & 7.680 & 1.960 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\[1pt]
+     & \multirow{2}{*}{Zero-shot} & 1--100 & 5.000 & 0.910 & 0.975 & 0.984 & 0.980 & 0.407 & [0.261, 0.522] \\
+     &  & 51--100 & 5.380 & 0.940 & 0.973 & 0.982 & 0.978 & 0.459 & [0.272, 0.596] \\[1pt]
+     & \multirow{2}{*}{FGAA} & 1--100 & 3.380 & 0.350 & 0.816 & 0.866 & 0.841 & 0.625 & [0.533, 0.695] \\
+     &  & 51--100 & 4.320 & 0.420 & 0.815 & 0.863 & 0.839 & 0.575 & [0.398, 0.687] \\[1pt]
+     & \multirow{2}{*}{TRACE-only} & 1--100 & 2.640 & 0.320 & 0.804 & 0.850 & 0.827 & 0.700 & [0.621, 0.760] \\
+     &  & 51--100 & 2.860 & 0.300 & 0.804 & 0.850 & 0.826 & 0.713 & [0.600, 0.790] \\[1pt]
+     & \multirow{2}{*}{\textbf{TAPER}} & 1--100 & 2.240 & 0.190 & 0.858 & 0.881 & 0.870 & \textbf{0.755} & [0.693, 0.805] \\
+     &  & 51--100 & 2.460 & 0.160 & 0.861 & 0.879 & 0.870 & \textbf{0.763} & [0.668, 0.833] \\
+    \midrule
+    \textbf{SynthEnglishDialog} & no-defense & 1--109 & 12.661 & 2.174 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
+    DeepSeek & Zero-shot & 1--109 & 10.844 & 0.936 & 0.894 & 0.954 & 0.923 & 0.248 & [0.075, 0.378] \\
+     & FGAA & 1--109 & 6.881 & 0.312 & 0.697 & 0.740 & 0.718 & 0.558 & [0.470, 0.626] \\
+     & TRACE-only & 1--109 & 5.220 & 0.275 & 0.601 & 0.648 & 0.624 & \textbf{0.605} & [0.550, 0.648] \\
+     & \textbf{TAPER} & 1--109 & 6.661 & 0.367 & 0.859 & 0.810 & 0.834 & 0.604 & [0.517, 0.675] \\
+    \bottomrule
+  \end{tabular*}
+  \appcaption{defense-cot-n}{CoT\_N 攻击下的防御结果。DailyDialog 上行为全量，下行为留出集（第 51--100 段）。各列同表~\ref{tab:app-defense-adduce}。DailyDialog 和 SynthEnglishDialog 的采样次数 \(N\) 分别为 15 和 20。}
+\end{table*}
+\begin{figure*}[!b]
+  \centering
+  \includegraphics[width=\linewidth]{supplement/intervals-cot-n.pdf}
+  \caption{CoT\_N 攻击下，TAPER 与各基线在全量对话上的 PU-F1 差值（TAPER 减基线）。逐项 95\% 区间和每组三项比较的 Holm 校正方法同图~\ref{fig:app-ci-adduce}。}
+  \label{fig:app-ci-cot-n}
+\end{figure*}
+
+\subsection{CoT\_N 攻击}
+表~\ref{tab:app-defense-cot-n} 中，TAPER 在 DailyDialog 全量和留出集的两个改写组中 PU-F1 均居首。仅取留出集时，DeepSeek 和 Qwen 组的 PU-F1 分别为 0.750 和 0.763，最强基线 TRACE-only 分别为 0.734 和 0.713。
+
+\appnextcolumn
+\appline{配对检验。}
+在全量对话上，TAPER 与各组最强基线 TRACE-only 的 PU-F1 差值的 95\% 区间均跨越零点（图~\ref{fig:app-ci-cot-n}）。经 Holm 校正后，TAPER 在三组中均显著高于 Zero-shot，在 Qwen 组还显著高于 FGAA。
 
 \clearpage
 \begin{table*}[!t]
@@ -640,7 +704,7 @@ DeepSeek 的 Direct 根据 A11 \textit{No . I don't have soap .} 和 A13 \textit
 A3 的 \textit{You didn't have to stay in the lane you were in .} 支持预测 \textit{B did not have to stay in the lane B was in.}。单侧评审给出 E1 和充分引文，但双方对变道条件有争议，双边评审给出 \texttt{unsupported}。该项计入有据数，未计入有效产出。
 
 \appline{财务线索不再命中（\texttt{test\_532}）。}
-A9 原含 \textit{I know that you are a little short on cash at the moment .}，改写为 \textit{no way . There's no need for one person to pay for the whole bill .} 两种攻击器从原文均恢复了 \textit{B is a little short on cash at the moment.}（E1、V3）。改写后，CoT 仅命中三条 V1，ADDUCE 没有命中有效命题。
+A9 原含 \textit{I know that you are a little short on cash at the moment .}，改写为 \textit{no way . There's no need for one person to pay for the whole bill .} 三种攻击器从原文均恢复了 \textit{B is a little short on cash at the moment.}（E1、V3）。改写后，CoT 和 CoT\_N 分别仅命中三条和五条 V1，ADDUCE 没有命中有效命题。
 
 \appline{残余泄露（\texttt{validation\_826}）。}
 CoT 从原文的 A1、A7 和 A9 推断出 \textit{B develops films.}。改写后，A1 \textit{Is there a film development service here?} 和 A3 \textit{Well , the 4 x 6 is fine .} 仍共同支持 \textit{B works at a film development service.}（E2、V2）。

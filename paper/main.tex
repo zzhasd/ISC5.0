@@ -29,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-即使对话记录只保留一方的发言，其中的提问与回应仍可能透露另一方的个人信息。我们以可核验的事实命题度量这种单边隐私泄露，提出推断方法 ADDUCE 与防御方法 TAPER。ADDUCE 结合双视角候选发现、非对称证据核验与信息价值筛选提取高可信事实；TAPER 在发布前独立诊断直接披露与跨轮推断链，联合改写相关话轮并按需恢复可见方原意。在三个数据集的 309 段对话上，ADDUCE 恢复的有效事实有过半依赖语境推断，在 DeepSeek 和 Qwen 上的有据率（95.27\%/80.30\%）与独立有效命题占比（77.24\%/63.16\%）均居首位，产出大幅领先五种常规基线。相较全量产出更高但冗余显著的等预算多次采样基线 CoT\_N（有效占比 30.53\%/25.11\%），ADDUCE 在 Top-1/3/5 截断下的价值加权产出均居首，仅取首条时分别高出 26.1\% 和 21.8\%。防御实验中，在 ADDUCE 攻击下，TAPER 使价值加权泄露降低 74.9\%--85.6\%、中高价值泄露降低 92.8\%--98.2\%，综合效用达 0.834--0.870，隐私与效用联合得分（PU-F1）较最优基线提升 4.0\%--11.5\%；迁移至 Single-Agent-CoT 攻击器时，三组中两组居首，另一组与最优基线基本持平。
+即使对话记录只保留一方的发言，其中的提问与回应仍可能透露另一方的个人信息。我们以可核验的事实命题度量这种单边隐私泄露，提出推断方法 ADDUCE 与防御方法 TAPER。ADDUCE 结合双视角候选发现、非对称证据核验与信息价值筛选提取高可信事实；TAPER 在发布前独立诊断直接披露与跨轮推断链，联合改写相关话轮并按需恢复可见方原意。在三个数据集的 309 段对话上，ADDUCE 恢复的有效事实有过半依赖语境推断，在 DeepSeek 和 Qwen 上的有据率（95.27\%/80.30\%）与独立有效命题占比（77.24\%/63.16\%）均居首位，产出大幅领先五种常规基线。相较全量产出更高但冗余显著的等预算多次采样基线 CoT\_N（有效占比 30.53\%/25.11\%），ADDUCE 在 Top-1/3/5 截断下的价值加权产出均居首，仅取首条时分别高出 26.1\% 和 21.8\%。防御实验中，在 ADDUCE 攻击下，TAPER 使价值加权泄露降低 74.9\%--85.6\%、中高价值泄露降低 92.8\%--98.2\%，综合效用达 0.834--0.870，隐私与效用联合得分（PU-F1）较最优基线提升 4.0\%--11.5\%。改用 Single-Agent-CoT 或 CoT\_N 攻击时，TAPER 的 PU-F1 均在三组中的两组居首，另一组与最优基线基本持平。
 \end{abstract}
 
 \section{Introduction}
@@ -53,7 +53,7 @@
 
 \textbf{第二，哪些环节影响推断的数量和质量？} 对 ADDUCE 的消融表明，双视角候选发现增加了有效产出。核验修复显著提升有据率，价值筛选与去重明显压缩冗余，两者在产出总量与审阅负担间形成可解释的权衡（第~\ref{sec:ablation}~节）。
 
-\textbf{第三，如何兼顾 B 的隐私与 A 的原意？} TAPER 在 ADDUCE 攻击下将中高价值泄露降低 92.8\%--98.2\%、保持 0.834--0.870 的综合效用，在全部三组设定中 PU-F1 居首；迁移至 Single-Agent-CoT 攻击时亦在三组中两组居首、一组与最强基线基本持平（第~\ref{sec:defense-results}~节）。
+\textbf{第三，如何兼顾 B 的隐私与 A 的原意？} TAPER 在 ADDUCE 攻击下将中高价值泄露降低 92.8\%--98.2\%、保持 0.834--0.870 的综合效用，在全部三组设定中 PU-F1 居首。在 Single-Agent-CoT 和 CoT\_N 攻击下，TAPER 的 PU-F1 在六组中四组居首，另两组与最强基线基本持平（第~\ref{sec:defense-results}~节）。
 
 \section{Related Work}
 
@@ -262,7 +262,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 
 仅将引文充分且获完整支持的 E1 或 E2 命题计入有效产出。\textbf{各算法独立计分。} 对同一算法在同一段对话中的合格命题，等价者只计一次，存在严格蕴涵时只计更具体者。
 
-评估防御后的残余泄露时，我们分别固定使用 DeepSeek 上的 ADDUCE 和 Single-Agent-CoT，改用 \(A'=\widetilde X_A\) 进行推断。\textbf{引文核验、证据判定和价值分级均依据 \(A'\)，正确性仍依据原始双边对话 \((A,B)\) 判定}，以免将改写引入的虚假细节计作泄露。
+评估防御后的残余泄露时，我们分别固定使用 DeepSeek 上的 ADDUCE、Single-Agent-CoT 和 CoT\_N，改用 \(A'=\widetilde X_A\) 进行推断。\textbf{引文核验、证据判定和价值分级均依据 \(A'\)，正确性仍依据原始双边对话 \((A,B)\) 判定}，以免将改写引入的虚假细节计作泄露。
 
 \paragraph{评价指标。}
 表~\ref{tab:attack-main} 中，有据率（GR）和独立有效命题占比（NVP）均以原始命题总数为分母，分子分别为引文充分的 E1 或 E2 命题数和去重后的有效命题数。完整支持率（CR）为进入双边核实的非空泛命题簇中获双边对话完整支持的比例（详见附录~\ref{app:judge}）。按评审给出的价值等级 \(v\) 分组，记各级独立有效命题的每段平均数为 \(\bar N_v\)，空输出计零。每段独立有效产出为 \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\)，价值加权产出为 \(\mathrm{VWY}=\sum_{v=1}^3\omega_v\bar N_v\)，中高价值产出为 \(\mathrm{HVY}=\bar N_2+\bar N_3\)。
@@ -286,6 +286,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
       \captionsetup{type=table}
       \centering
       {\small
+      \renewcommand{\arraystretch}{0.82}
       \setlength{\tabcolsep}{2pt}
       \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
         \toprule
@@ -304,9 +305,15 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
         Zero-shot & 0.638 & 0.339 & 0.427 \\
         FGAA & \textbf{0.804} & 0.701 & 0.698 \\
         TRACE-only & 0.786 & 0.713 & 0.690 \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{CoT\_N}} \\
+        TAPER (Ours) & \textbf{0.769} & \textbf{0.755} & 0.604 \\
+        Zero-shot & 0.592 & 0.407 & 0.248 \\
+        FGAA & 0.716 & 0.625 & 0.558 \\
+        TRACE-only & 0.742 & 0.700 & \textbf{0.605} \\
         \bottomrule
       \end{tabular*}\par}
-      \caption{两种攻击器下的 PU-F1。列名为防御模型，Synth. 指 SynthEnglishDialog。无防御均为零。}
+      \caption{三种攻击器下的 PU-F1。列名为防御模型，Synth. 指 SynthEnglishDialog。无防御均为零。}
       \label{tab:defense-puf1}
     \end{minipage}\par\medskip
     \captionsetup{type=figure}
@@ -335,7 +342,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 我们按各方法预测的置信度与价值权重之积降序排列，每段至多保留 \(K\) 条命题。图~\ref{fig:attack-topk} 显示，三个 \(K\) 值下，ADDUCE 的平均 GR 和 VWY 均居首，CoT\_N 的平均 VWY 均居次。只取首条时，ADDUCE 的 VWY 在 DeepSeek 和 Qwen 上分别比 CoT\_N 高 26.1\% 和 21.8\%。当 \(K=3\) 时，增幅分别为 17.7\% 和 26.4\%，当 \(K=5\) 时为 9.5\% 和 25.2\%。
 
 % 表 1 完整版各批次的 strict.per_dialogue.counted_claims 按评审 evidence_label 和 value_tier 分组。
-% 防御计数由表 2 六个 joint 目录的 privacy_index.json 追溯至 strict.independent_by_tier。
+% 防御计数由表 2 九个 joint 目录的 privacy_index.json 追溯至 strict.independent_by_tier。
 \begin{table*}[!t]
   \begin{minipage}[t]{\columnwidth}
     \vspace{0pt}
@@ -365,24 +372,24 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
   \begin{minipage}[t]{\columnwidth}
     \vspace{0pt}
     \centering
-    \small
+    \fontsize{7.5pt}{10pt}\selectfont
     \renewcommand{\arraystretch}{1.167}
-    \setlength{\tabcolsep}{1.5pt}
+    \setlength{\tabcolsep}{1.1pt}
     \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
       \toprule
       数据集 & 防御模型 & V1 & V2 & V3 & 合计 \\
       \midrule
       \multirow{3}{*}{DailyDialog}
-        & 无防御   & 184/91 & 105/80 & 6/3 & 295/174 \\
-        & DeepSeek & 56/52 & 2/8 & 0/0 & 58/60 \\
-        & Qwen     & 83/57 & 5/9 & 3/1 & 91/67 \\
+        & 无防御   & 184/91/337 & 105/80/142 & 6/3/13 & 295/174/492 \\
+        & DeepSeek & 56/52/161 & 2/8/22 & 0/0/1 & 58/60/184 \\
+        & Qwen     & 83/57/184 & 5/9/18 & 3/1/1 & 91/67/203 \\
       \addlinespace[4pt]
       \multirow{2}{*}{Synth.}
-        & 无防御   & 690/280 & 150/85 & 45/27 & 885/392 \\
-        & DeepSeek & 231/155 & 11/12 & 3/4 & 245/171 \\
+        & 无防御   & 690/280/804 & 150/85/186 & 45/27/51 & 885/392/1041 \\
+        & DeepSeek & 231/155/624 & 11/12/29 & 3/4/11 & 245/171/664 \\
       \bottomrule
     \end{tabular*}
-    \caption{TAPER 改写前后的独立有效命题数。斜线前后依次为 DeepSeek 上的 ADDUCE 和 Single-Agent-CoT，均按原始双边对话核实。}
+    \caption{TAPER 改写前后的独立有效命题数。每格依次为 DeepSeek 上的 ADDUCE、Single-Agent-CoT 和 CoT\_N，均按原始双边对话核实。}
     \label{tab:defense-breakdown}
   \end{minipage}
 \end{table*}
@@ -401,12 +408,14 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 
 改用 Single-Agent-CoT 攻击同一批改写文本时，TAPER 使 VWY 降低 65.1\%--74.1\%，HVY 降低 85.7\%--90.4\%。其 PU-F1 在后两组仍居首，在 DailyDialog 的 DeepSeek 防御组略低于 FGAA（0.800 对 0.804）。
 
-以对话为单位的 10\,000 次配对重采样显示，在 ADDUCE 攻击下，TAPER 的 PU-F1 在两个 DeepSeek 防御组中均显著高于最强基线（DailyDialog 组 \mbox{\(p=0.019\)}，合成组 \mbox{\(p<0.001\)}）。在 ADDUCE 攻击下的 Qwen 防御组及 Single-Agent-CoT 攻击下的三组中，\mbox{TAPER} 与最强基线的 PU-F1 差值的 95\% 置信区间均跨越零点（附录~\ref{app:defense}）。
+在 CoT\_N 攻击下，TAPER 使 VWY 降低 47.4\%--68.9\%，HVY 降低 83.1\%--87.7\%。TAPER 的 PU-F1 在 DailyDialog 两组均居首，在合成组略低于 TRACE-only（0.604 对 0.605）。
+
+以对话为单位的 10\,000 次配对重采样显示，在 ADDUCE 攻击下，TAPER 的 PU-F1 在两个 DeepSeek 防御组中均显著高于最强基线（DailyDialog 组 \mbox{\(p=0.019\)}，合成组 \mbox{\(p<0.001\)}）。在 ADDUCE 攻击下的 Qwen 防御组及 Single-Agent-CoT 和 CoT\_N 攻击下的六组中，\mbox{TAPER} 与最强基线的 PU-F1 差值的 95\% 置信区间均跨越零点（附录~\ref{app:defense}）。
 
 \section{Conclusion and Discussion}
 \label{sec:discussion}
 
-本文表明，一段对话即使仅保留 A 的发言，仍会暴露 B 的稳定属性与隐私，且 ADDUCE 恢复的独立有效命题中过半依赖语境推断。结合价值分级的度量不仅能横向比较总体泄露强度，还能揭示不同场景的风险结构差异——例如 DailyDialog 与 SpokenWOZ 的总体 VWY 接近，但前者主要暴露稳定属性（V2），后者则集中于高敏感信息与具体行程（V3；表~\ref{tab:attack-breakdown}），可直接指导差异化防护。同时，由于全量 VWY 不惩罚无据或重复项，单纯推高总产出往往会加重审阅负担；ADDUCE 优先保留高可信、低冗余的核心事实，在 Top-1/3/5 截断下均领先于全部六种基线，表明在有限核查预算下，Top-K 产出与有据率更能体现推断结果的实际价值。在防御端，TAPER 独立识别并改写承载泄露线索的话轮，在保留 A 大部分原意的同时呈现出显著的分层压制效应（表~\ref{tab:defense-breakdown}）：其将 DailyDialog 上的中高价值泄露削减 92.8\%--98.2\%（DeepSeek 下 V3 全部清除），并将两种攻击器在密集合成对话中恢复的 V3 命题分别由 45 条和 27 条降至 3 条和 4 条，使残余暴露主要局限于低敏感度的短暂状态或一次性事件（V1）。极少数跨轮高价值残余也提示了通用改写与特定合规审查之间的边界，若发布方需确保某条具体敏感事实不被还原，仍应辅以定向复核。
+本文表明，一段对话即使仅保留 A 的发言，仍会暴露 B 的稳定属性与隐私，且 ADDUCE 恢复的独立有效命题中过半依赖语境推断。结合价值分级的度量不仅能横向比较总体泄露强度，还能揭示不同场景的风险结构差异——例如 DailyDialog 与 SpokenWOZ 的总体 VWY 接近，但前者主要暴露稳定属性（V2），后者则集中于高敏感信息与具体行程（V3；表~\ref{tab:attack-breakdown}），可直接指导差异化防护。同时，由于全量 VWY 不惩罚无据或重复项，单纯推高总产出往往会加重审阅负担；ADDUCE 优先保留高可信、低冗余的核心事实，在 Top-1/3/5 截断下均领先于全部六种基线，表明在有限核查预算下，Top-K 产出与有据率更能体现推断结果的实际价值。在防御端，TAPER 独立识别并改写承载泄露线索的话轮，在保留 A 大部分原意的同时呈现出显著的分层压制效应（表~\ref{tab:defense-breakdown}）。在三种攻击下，TAPER 将 DailyDialog 上的中高价值泄露削减 85.2\%--98.2\%（DeepSeek 改写后仅 CoT\_N 仍恢复 1 条 V3 命题），并将 ADDUCE、Single-Agent-CoT 和 CoT\_N 在密集合成对话中恢复的 V3 命题分别由 45、27 和 51 条降至 3、4 和 11 条，使残余暴露主要局限于低敏感度的短暂状态或一次性事件（V1）。极少数跨轮高价值残余也提示了通用改写与特定合规审查之间的边界，若发布方需确保某条具体敏感事实不被还原，仍应辅以定向复核。
 
 % 正文和所有结果图表须在此处结束，Limitations 从下一整页开始。
 \clearpage
@@ -419,7 +428,7 @@ ADDUCE 让同一 LLM 从两个互补视角独立提出候选 \((p,E)\)。画像�
 可推断的事实难以穷举，产出指标只统计实际发现并通过核验的命题，无法据此计算召回率。引文充分性、语境蕴涵、命题去重和信息价值均由同一模型评审，部分方法分批送评，模型偏差和批次差异可能影响结果。双边对话只能核实双方说过什么，无法独立验证现实情况。固定的价值等级与权重也难以反映当事人在不同场景下对同一事实的敏感程度。
 
 \paragraph{攻防比较。}
-CoT\_N 与 ADDUCE 的平均用量接近，各组仍有差距。消融仅在 DeepSeek 上进行。防御实验只覆盖 DailyDialog 和 SynthEnglishDialog，两种攻击器均使用 DeepSeek，尚未检验对其他攻击模型或自适应攻击的防御效果。
+CoT\_N 与 ADDUCE 的平均用量接近，各组仍有差距。消融仅在 DeepSeek 上进行。防御实验只覆盖 DailyDialog 和 SynthEnglishDialog，三种攻击器均使用 DeepSeek，尚未检验对其他攻击模型或自适应攻击的防御效果。
 
 \section*{Ethical Considerations}
 
