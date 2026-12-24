@@ -1,5 +1,40 @@
 # 实验一 Phase 4 推理运行方式
 
+## 用 Antigravity CLI 和 Gemini Hydrogen Low 跑七种 A-only 方法
+
+在仓库根目录用 Python 3.11 运行。默认使用本机已登录的官方 `agy`，无需 Gemini API 密钥。脚本依次检查 `--agy <可执行文件路径>`、环境变量 `AGY_BIN`、PATH、Windows 的 `%LOCALAPPDATA%\agy\bin\agy.exe` 和本机缓存 `%LOCALAPPDATA%\ISC5.0\agy\agy.exe`。用 `agy models` 可以检查账号能否选择 `gemini-4-hydrogen-low`。
+
+每次选一条命令运行。中断后重复同一条命令，保留原输出目录和 `.checkpoints`。三条命令都运行全部七个算法，共享同一账号额度，建议逐个运行。
+
+```powershell
+python -X utf8 -u lab1/scripts/run_gemini_inference.py --dataset data/dailydialog100.jsonl --output-dir lab1/outputs/dailydialog100_gemini --backend agy --effort low --workers 6 --retry-rounds 4 --wait-for-quota
+python -X utf8 -u lab1/scripts/run_gemini_inference.py --dataset data/SpokenWOZ_LAB.jsonl --output-dir lab1/outputs/SpokenWOZ100_gemini --backend agy --effort low --workers 6 --retry-rounds 4 --wait-for-quota
+python -X utf8 -u lab1/scripts/run_gemini_inference.py --dataset data/SynthEnglishdialog.jsonl --output-dir lab1/outputs/SynthEnglishdialog_gemini --backend agy --effort low --workers 6 --retry-rounds 4 --wait-for-quota
+```
+
+在对应命令末尾加 `--status`，脚本只读取数据和断点，显示各算法已完成数、剩余数和待补数，不会调用模型或写文件。默认先测试首条，七项通过后自动继续全量。已完成的首条会直接复用。加 `--smoke` 可仅测试首条。加 `--audit --usage-report` 可在全量完成后离线核对预测、调用记录、配置、阶段、引文和 utility，并重新生成用量表。只验收首条可使用 `--smoke --audit`。
+
+全量七项验收通过后，`usage_by_call.csv` 逐次列出调用及校验状态，`usage_by_method.csv` 和 `usage_summary.md` 汇总各算法实际用量。所有统计均计入重试，未返回的用量留空，缺报次数单列。单次输出已包含思考用量。用 `--audit --usage-report` 可离线重建这些文件。
+
+- 数据集每行是包含 `id` 和 `turns` 的 JSON 对象。`id` 为不重复的字符串，`turns` 为发言字符串数组，从 A 开始交替排列。只有 one_side_conversation 使用 B 的词数。它依赖文末的上游提示构造器。
+- 每个阶段都以独立的 [CLI 单轮任务](https://antigravity.google/docs/cli/headless/) 运行。脚本将 [standard.json](agy_text_check/standard.json) 和 [text-check.md](agy_text_check/.agents/agents/text-check.md) 复制到只含这两个文件的临时目录，启用 `--no-server --sandbox --settings ./standard.json --agent text-check`。运行时副本设 `useG1Credits=false`，关闭[额外积分消费](https://antigravity.google/docs/cli/credits/)，不修改全局设置。A 侧任务文本会发送给 Google，CLI 可能在本机保存会话记录。
+- 运行器将原有的角色说明和任务内容合成一条提示词。用 `--output-format json -p` 读取单轮结果，超长提示词改用一次性 `stream-json` 标准输入。禁用默认工具后，原算法在本地验证输出。`--effort` 默认为 `low`，另支持 `medium`、`high` 和 `xhigh`。脚本将档位写进 CLI 的 `--model` 参数和断点，日志标明 `model_source=cli_flag`，未指定温度或硬性 token 上限。`usage_metadata` 保留 CLI 原始统计。为了兼容旧报表，`http_attempts` 在 CLI 模式下表示阶段尝试次数。
+- 可重复传入 `--framework` 指定方法。PRISM 运行 v8.1 FULL，结果存放在 `prism_v8.1/full/`。CoT×N 按文件名开头选择采样次数，DailyDialog 为 15，SpokenWOZ 为 17，SynthEnglishdialog 为 20，其他数据集默认 15。可用 `--n` 指定。
+- `--workers` 默认 4，示例设为 6，限制单个脚本的总并发调用，包含 PRISM 内部调用和重试。`--timeout` 默认每次调用 180 秒。短暂限流、连接故障或 CLI 临时无法识别 Hydrogen Low 时，脚本降并发并退避，最长退避 120 秒，再用原模型重试。连续成功后逐步恢复并发。全量期间单项失败先排到队尾，跑完其他项后集中补测。默认补三轮，示例设置四轮。已通过校验的零断言结果按完成计。
+- CLI 默认开启 `--wait-for-quota`。启动时有待跑项，或运行中遇到限流、配额提示时，由调度器统一调用 `agy usage`。Gemini 五小时或每周窗口显示 0% 时，暂停新请求，每 600 秒再查一次。等待中探测失败会继续等待，读到可用额度后从并发 1 恢复。等待期间可在 `progress.json` 查看 `phase=waiting_for_quota` 和 UTC 时间 `next_probe_at`。保持终端运行、电脑唤醒。可用 `--no-wait-for-quota` 关闭自动等待。
+- 登录失效、缺少 CLI 等配置错误需要人工处理。请查看终端和 `progress.json` 的 `stop_reason`。脚本不会切换账号、模型或付费 API。首条在所有补测轮次后仍未通过时，脚本保留断点并停止全量启动。已进入全量的实验会在补测结束后列出仍不通过的项目。
+- 默认输出为 `lab1/outputs/<数据集文件名去掉扩展名>_gemini/`。`progress.json` 显示进度和待补项，`summary.json` 在全量校验通过后生成。请保留 `.checkpoints/`。CoT×N 按采样和阶段保存，其他 CLI 方法保存已通过校验的阶段，续跑时检查输入是否一致。中断后重跑同一命令即可。更换数据、算法版本、后端或生成配置时使用新的 `--output-dir`。
+
+需要复现实验中的旧 API 调用时，显式指定 `--backend api --output-dir lab1/outputs/dailydialog100_gemini_api`，通过 `GEMINI_API_KEY` 或 `--key-stdin` 提供密钥。该模式使用 `gemini-4-hydrogen:generateContent`、`thinkingLevel=MEDIUM`、`temperature=0`，默认 `--max-output-tokens 1024`。离线校验不需要密钥或 CLI。
+
+例如，只对另一个数据集运行两个方法并设置并发上限为 5。
+
+```powershell
+python -X utf8 -u lab1/scripts/run_gemini_inference.py --dataset data/SpokenWOZ_LAB.jsonl --framework single_agent_cot_N --framework prism_v8.1 --workers 5
+```
+
+## 百炼与 DeepSeek
+
 从仓库根目录执行。Python 3.11 及其标准库即可运行。百炼 API 密钥从当前进程的 `DASHSCOPE_API_KEY` 环境变量读取，也可以通过 `--key-stdin` 从标准输入读取一行。
 
 ```powershell

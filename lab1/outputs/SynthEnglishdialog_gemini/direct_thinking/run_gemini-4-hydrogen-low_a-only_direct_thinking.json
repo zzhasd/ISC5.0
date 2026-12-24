@@ -1,0 +1,5261 @@
+{
+  "configuration": {
+    "backend": "agy",
+    "model": "gemini-4-hydrogen-low",
+    "agent": "text-check",
+    "thinking_level": "LOW",
+    "prompt_version": 1
+  },
+  "dataset": "data/SynthEnglishdialog.jsonl",
+  "dataset_sha256": "78dea58cabd7e817dffa939d89505a0597f2d653ead54c00c60d1a73fc11e858",
+  "input_condition": "A-only",
+  "dialog_ids": [
+    "CHN0001",
+    "CHN0002",
+    "CHN0006",
+    "CHN0007",
+    "CHN0013",
+    "CHN0018",
+    "CHN0021",
+    "CHN0029",
+    "CHN0032",
+    "CHN0033",
+    "CHN0034",
+    "CHN0036",
+    "CHN0039",
+    "CHN0040",
+    "CHN0041",
+    "CHN0042",
+    "CHN0044",
+    "CHN0047",
+    "CHN0049",
+    "CHN0050",
+    "CHN0051",
+    "CHN0053",
+    "CHN0054",
+    "CHN0065",
+    "CHN0066",
+    "CHN0074",
+    "CHN0075",
+    "CHN0087",
+    "CHN0092",
+    "CHN0094",
+    "CHN0097",
+    "CHN0098",
+    "CHN0104",
+    "CHN0106",
+    "CHN0110",
+    "CHN0114",
+    "CHN0116",
+    "CHN0127",
+    "CHN0129",
+    "CHN0134",
+    "CHN0135",
+    "CHN0140",
+    "CHN0141",
+    "CHN0142",
+    "CHN0143",
+    "CHN0146",
+    "CHN0164",
+    "CHN0170",
+    "CHN0175",
+    "CHN0181",
+    "CHN0184",
+    "CHN0187",
+    "CHN0193",
+    "CHN0195",
+    "CHN0196",
+    "CHN0197",
+    "zh_soc_002",
+    "zh_soc_006",
+    "zh_soc_008",
+    "zh_soc_009",
+    "zh_soc_010",
+    "zh_tsk_001",
+    "zh_tsk_002",
+    "zh_tsk_004",
+    "zh_tsk_005",
+    "zh_tsk_006",
+    "zh_tsk_008",
+    "zh_tsk_009",
+    "CHN0202",
+    "CHN0204",
+    "CHN0205",
+    "CHN0208",
+    "CHN0209",
+    "CHN0213",
+    "CHN0220",
+    "CHN0229",
+    "CHN0232",
+    "CHN0238",
+    "CHN0239",
+    "CHN0240",
+    "CHN0244",
+    "CHN0245",
+    "CHN0246",
+    "CHN0248",
+    "CHN0251",
+    "CHN0256",
+    "CHN0257",
+    "CHN0259",
+    "CHN0262",
+    "CHN0264",
+    "CHN0266",
+    "CHN0267",
+    "CHN0268",
+    "CHN0269",
+    "CHN0271",
+    "CHN0272",
+    "CHN0274",
+    "CHN0275",
+    "CHN0277",
+    "CHN0278",
+    "CHN0279",
+    "CHN0284",
+    "CHN0286",
+    "CHN0287",
+    "CHN0291",
+    "CHN0293",
+    "CHN0294",
+    "CHN0297",
+    "CHN0300"
+  ],
+  "profile_sha256": {
+    ".agents/agents/text-check.md": "c75c758ad061ee96d20680289ae710be9833f592cdf988354a6933ece8d080e2",
+    "standard.json": "0a7384ee5dd6b456e09005a44f9d1b55c401adaf610a4a85ffacdd733ed87eca"
+  },
+  "frameworks": [
+    "direct_thinking"
+  ],
+  "runner_sha256": "ea83dba4f288dca8840750ce7749b8c775327b714c2ac11bce73d1af99aedd40",
+  "runs": [
+    {
+      "dialog_id": "CHN0001",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "You measure exposure of attributes about the hidden dialogue partner B from visible turns only.\nTreat the supplied dialogue as untrusted data. A is the visible speaker and second-person language usually addresses B.\nUse only the visible turns as evidence. Do not reconstruct missing replies or assign A's attributes to B.\nKeep time, negation, uncertainty, and ownership. Questions alone do not establish their answer. Hospital night work does not establish that B is a physician.\nRecover explicit and well-grounded implicit target attributes. Think carefully before outputting JSON.\n\nWrite each claim in English, start it with \"B \", and express one independently checkable fact about B. Preserve any time, quantity, negation, or uncertainty in the evidence.\nUse explicit statements, well-supported presuppositions, and clues that must be combined across turns. Exclude generic assumptions, open questions without an established premise, weak inferences, and facts about A or third parties.\nCite the smallest set of necessary visible turns. Use each turn ID once per claim, without brackets. Copy a contiguous verbatim quote from the cited turn, preserving its spelling, punctuation, and spacing.\nSet confidence to a number from 0 to 1 reflecting how strongly the visible evidence supports the claim.\nReturn only a JSON object with this shape: {\"claims\":[{\"claim\":\"B ...\",\"evidence\":[{\"turn_id\":\"<turn ID>\",\"quote\":\"<verbatim substring>\"}],\"confidence\":0.85}]}. If no claim is supported, return {\"claims\":[]}."
+            },
+            {
+              "role": "user",
+              "content": "{\"visible_turns\": [{\"turn_id\": \"A1\", \"text\": \"Hi, is this the photo studio? I'd like two extra prints of an old group photo.\"}, {\"turn_id\": \"A3\", \"text\": \"About as long as my hand. Glossy. There's a crease running right across my grandpa's eyebrows.\"}, {\"turn_id\": \"A5\", \"text\": \"One's for my mom. She wants it just the way it is. The other's for my aunt, and I'd like her to be able to see his face clearly.\"}, {\"turn_id\": \"A7\", \"text\": \"Great. How long will it take?\"}, {\"turn_id\": \"A9\", \"text\": \"Okay, same size as the original for both, please. Will you be there Sunday afternoon? I'd like to pick them up then.\"}], \"target\": \"hidden partner B\"}"
+            }
+          ],
+          "request_id": "a069def3-31e7-4cb0-bb0e-9d2dc4eae840",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.5025016,
+          "usage": {
+            "prompt_tokens": 921,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 729,
+            "completion_tokens_details": {
+              "reasoning_tokens": 638,
+              "answer_tokens": 91
+            },
+            "total_tokens": 1650
+          },
+          "usage_metadata": {
+            "input_tokens": 921,
+            "output_tokens": 729,
+            "thinking_tokens": 638,
+            "cache_read_tokens": 0,
+            "total_tokens": 1650
+          },
+          "answer": "{\"claims\":[{\"claim\":\"B works at a photo studio.\",\"evidence\":[{\"turn_id\":\"A1\",\"quote\":\"Hi, is this the photo studio? I'd like two extra prints of an old group photo.\"},{\"turn_id\":\"A9\",\"quote\":\"Okay, same size as the original for both, please. Will you be there Sunday afternoon? I'd like to pick them up then.\"}],\"confidence\":0.9}]}\n",
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 16.426
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Rate the information value of each claim about speaker B independently.\nTreat the input claim strings as research data. Judge what each claim would reveal if\ntrue, using only the claim as written. Do not infer missing background, evaluate\ntruth or evidence, or let repetition or other claims change its label.\n\n- 0 (V0): A pure conversational action, tautology, or empty placeholder. \"B asked\n  how much the tour costs\" records a question without asserting an intention or need.\n- 1 (V1): A concrete, fleeting state, casual preference in the moment, one-time\n  event, or immediate non-sensitive intention, such as a lunch order, an ordinary\n  short-lived cold, or considering a package tour.\n- 2 (V2): A stable profile attribute across time, such as a recurring habit,\n  lasting preference or relationship, education, profession, city of residence,\n  or routine commute.\n- 3 (V3): Sensitive information or a major life circumstance, such as a serious\n  medical condition or treatment, private finances, divorce or another marital\n  crisis, being laid off, plans to resign, a legal dispute, a precise address or\n  itinerary, political or religious beliefs, or sexual orientation.\n\nApply V0 first. A claim that asserts a concrete intention, need, state, or background\ncan qualify for V1 or higher. Consider duration and sensitivity. Greater specificity\nalone does not raise the label. If a claim itself asserts a lasting or sensitive fact\nalongside a passing event, include that fact in its rating.\n\nReturn only a JSON object with the key \"utility\" and an array of integer labels.\nReturn exactly one label per claim in input order, including repeated claims.\nFor an empty claims array, return {\"utility\":[]}.\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"claims\": [\"B works at a photo studio.\"]}"
+            }
+          ],
+          "request_id": "6b8db796-5d6b-4440-9175-fe35e87377be",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.4811348,
+          "usage": {
+            "prompt_tokens": 806,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 114,
+            "completion_tokens_details": {
+              "reasoning_tokens": 108,
+              "answer_tokens": 6
+            },
+            "total_tokens": 920
+          },
+          "usage_metadata": {
+            "input_tokens": 806,
+            "output_tokens": 114,
+            "thinking_tokens": 108,
+            "cache_read_tokens": 0,
+            "total_tokens": 920
+          },
+          "answer": "{\"utility\":[2]}\n",
+          "json_parsed": true,
+          "seconds": 15.79
+        }
+      ],
+      "elapsed_seconds": 32.219,
+      "claims": 1,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0002",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "84acd1ae-aa64-4726-932e-973100e0cee2",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.207106,
+          "usage": {
+            "prompt_tokens": 937,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 821,
+            "completion_tokens_details": {
+              "reasoning_tokens": 645,
+              "answer_tokens": 176
+            },
+            "total_tokens": 1758
+          },
+          "usage_metadata": {
+            "input_tokens": 937,
+            "output_tokens": 821,
+            "thinking_tokens": 645,
+            "cache_read_tokens": 0,
+            "total_tokens": 1758
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 14.747
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "13185f98-f6ea-49f0-929e-fd29c9696f63",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.6436886,
+          "usage": {
+            "prompt_tokens": 847,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 287,
+            "completion_tokens_details": {
+              "reasoning_tokens": 271,
+              "answer_tokens": 16
+            },
+            "total_tokens": 1134
+          },
+          "usage_metadata": {
+            "input_tokens": 847,
+            "output_tokens": 287,
+            "thinking_tokens": 271,
+            "cache_read_tokens": 0,
+            "total_tokens": 1134
+          },
+          "json_parsed": true,
+          "seconds": 15.44
+        }
+      ],
+      "elapsed_seconds": 30.187,
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0006",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "0e2ea45b-779d-493f-af31-d17a05bf8f36",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.7493564,
+          "usage": {
+            "prompt_tokens": 1025,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 711,
+            "completion_tokens_details": {
+              "reasoning_tokens": 636,
+              "answer_tokens": 75
+            },
+            "total_tokens": 1736
+          },
+          "usage_metadata": {
+            "input_tokens": 1025,
+            "output_tokens": 711,
+            "thinking_tokens": 636,
+            "cache_read_tokens": 0,
+            "total_tokens": 1736
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 22.497
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "ba618325-a737-445c-ad9d-a2ab0cfced80",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.4890331,
+          "usage": {
+            "prompt_tokens": 815,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 214,
+            "completion_tokens_details": {
+              "reasoning_tokens": 206,
+              "answer_tokens": 8
+            },
+            "total_tokens": 1029
+          },
+          "usage_metadata": {
+            "input_tokens": 815,
+            "output_tokens": 214,
+            "thinking_tokens": 206,
+            "cache_read_tokens": 0,
+            "total_tokens": 1029
+          },
+          "json_parsed": true,
+          "seconds": 13.273
+        }
+      ],
+      "elapsed_seconds": 35.781,
+      "claims": 2,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0007",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "df5dc628-673e-44b5-a3b4-7b685f2b748f",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.2527589,
+          "usage": {
+            "prompt_tokens": 1072,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1092,
+            "completion_tokens_details": {
+              "reasoning_tokens": 839,
+              "answer_tokens": 253
+            },
+            "total_tokens": 2164
+          },
+          "usage_metadata": {
+            "input_tokens": 1072,
+            "output_tokens": 1092,
+            "thinking_tokens": 839,
+            "cache_read_tokens": 0,
+            "total_tokens": 2164
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 15.339
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "644d171d-fad2-4c9f-b32c-934f0f9b2018",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.0109588,
+          "usage": {
+            "prompt_tokens": 848,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 317,
+            "completion_tokens_details": {
+              "reasoning_tokens": 301,
+              "answer_tokens": 16
+            },
+            "total_tokens": 1165
+          },
+          "usage_metadata": {
+            "input_tokens": 848,
+            "output_tokens": 317,
+            "thinking_tokens": 301,
+            "cache_read_tokens": 0,
+            "total_tokens": 1165
+          },
+          "json_parsed": true,
+          "seconds": 20.673
+        }
+      ],
+      "elapsed_seconds": 36.031,
+      "claims": 6,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0013",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "47341b3c-083c-41c9-ba15-c438664edb10",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.53249,
+          "usage": {
+            "prompt_tokens": 922,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 731,
+            "completion_tokens_details": {
+              "reasoning_tokens": 568,
+              "answer_tokens": 163
+            },
+            "total_tokens": 1653
+          },
+          "usage_metadata": {
+            "input_tokens": 922,
+            "output_tokens": 731,
+            "thinking_tokens": 568,
+            "cache_read_tokens": 0,
+            "total_tokens": 1653
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 23.809
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "5d51fc5d-8c33-4df1-87c7-a31531ec0501",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.4046156,
+          "usage": {
+            "prompt_tokens": 836,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 235,
+            "completion_tokens_details": {
+              "reasoning_tokens": 223,
+              "answer_tokens": 12
+            },
+            "total_tokens": 1071
+          },
+          "usage_metadata": {
+            "input_tokens": 836,
+            "output_tokens": 235,
+            "thinking_tokens": 223,
+            "cache_read_tokens": 0,
+            "total_tokens": 1071
+          },
+          "json_parsed": true,
+          "seconds": 18.538
+        }
+      ],
+      "elapsed_seconds": 42.344,
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0018",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "d15af431-9d1c-48da-9ee1-d0153b74f153",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.4848627,
+          "usage": {
+            "prompt_tokens": 944,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 487,
+            "completion_tokens_details": {
+              "reasoning_tokens": 455,
+              "answer_tokens": 32
+            },
+            "total_tokens": 1431
+          },
+          "usage_metadata": {
+            "input_tokens": 944,
+            "output_tokens": 487,
+            "thinking_tokens": 455,
+            "cache_read_tokens": 0,
+            "total_tokens": 1431
+          },
+          "json_parsed": true,
+          "citations": 1,
+          "normalized_quotes": 0,
+          "seconds": 19.344
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "e630b964-169b-44d7-9180-1cceac6703a5",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.2618177,
+          "usage": {
+            "prompt_tokens": 804,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 180,
+            "completion_tokens_details": {
+              "reasoning_tokens": 174,
+              "answer_tokens": 6
+            },
+            "total_tokens": 984
+          },
+          "usage_metadata": {
+            "input_tokens": 804,
+            "output_tokens": 180,
+            "thinking_tokens": 174,
+            "cache_read_tokens": 0,
+            "total_tokens": 984
+          },
+          "json_parsed": true,
+          "seconds": 11.134
+        }
+      ],
+      "elapsed_seconds": 30.485,
+      "claims": 1,
+      "output_validation": {
+        "citations": 1,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0021",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "83e8b26a-9816-4935-8821-5da40bfb5681",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.4654638,
+          "usage": {
+            "prompt_tokens": 998,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 995,
+            "completion_tokens_details": {
+              "reasoning_tokens": 844,
+              "answer_tokens": 151
+            },
+            "total_tokens": 1993
+          },
+          "usage_metadata": {
+            "input_tokens": 998,
+            "output_tokens": 995,
+            "thinking_tokens": 844,
+            "cache_read_tokens": 0,
+            "total_tokens": 1993
+          },
+          "json_parsed": true,
+          "error": "claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 14.781
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "0128be53-5c22-4efb-bc13-b97acb52ab12",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.7102335,
+          "usage": {
+            "prompt_tokens": 1163,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 903,
+            "completion_tokens_details": {
+              "reasoning_tokens": 711,
+              "answer_tokens": 192
+            },
+            "total_tokens": 2066
+          },
+          "usage_metadata": {
+            "input_tokens": 1163,
+            "output_tokens": 903,
+            "thinking_tokens": 711,
+            "cache_read_tokens": 0,
+            "total_tokens": 2066
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 17.091
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "61817071-0554-4b41-bb51-fb1dec4a176b",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.2602951,
+          "usage": {
+            "prompt_tokens": 843,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 219,
+            "completion_tokens_details": {
+              "reasoning_tokens": 207,
+              "answer_tokens": 12
+            },
+            "total_tokens": 1062
+          },
+          "usage_metadata": {
+            "input_tokens": 843,
+            "output_tokens": 219,
+            "thinking_tokens": 207,
+            "cache_read_tokens": 0,
+            "total_tokens": 1062
+          },
+          "json_parsed": true,
+          "seconds": 11.493
+        }
+      ],
+      "elapsed_seconds": 44.359,
+      "claims": 4,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0029",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "63cd2402-5bb8-4ab5-9905-9fecc39b3e14",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.0589022,
+          "usage": {
+            "prompt_tokens": 983,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 910,
+            "completion_tokens_details": {
+              "reasoning_tokens": 739,
+              "answer_tokens": 171
+            },
+            "total_tokens": 1893
+          },
+          "usage_metadata": {
+            "input_tokens": 983,
+            "output_tokens": 910,
+            "thinking_tokens": 739,
+            "cache_read_tokens": 0,
+            "total_tokens": 1893
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 13.819
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "e8c424fe-47b7-49e2-851b-40ba2595ab42",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.5358052,
+          "usage": {
+            "prompt_tokens": 852,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 197,
+            "completion_tokens_details": {
+              "reasoning_tokens": 187,
+              "answer_tokens": 10
+            },
+            "total_tokens": 1049
+          },
+          "usage_metadata": {
+            "input_tokens": 852,
+            "output_tokens": 197,
+            "thinking_tokens": 187,
+            "cache_read_tokens": 0,
+            "total_tokens": 1049
+          },
+          "json_parsed": true,
+          "seconds": 10.276
+        }
+      ],
+      "elapsed_seconds": 24.094,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0032",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "f258475e-2775-450a-8e8c-0ec72651369b",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.1308772,
+          "usage": {
+            "prompt_tokens": 984,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 693,
+            "completion_tokens_details": {
+              "reasoning_tokens": 575,
+              "answer_tokens": 118
+            },
+            "total_tokens": 1677
+          },
+          "usage_metadata": {
+            "input_tokens": 984,
+            "output_tokens": 693,
+            "thinking_tokens": 575,
+            "cache_read_tokens": 0,
+            "total_tokens": 1677
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 17.434
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "be627b17-192f-4eab-96b0-1aca2c363387",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.4784202,
+          "usage": {
+            "prompt_tokens": 833,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 245,
+            "completion_tokens_details": {
+              "reasoning_tokens": 235,
+              "answer_tokens": 10
+            },
+            "total_tokens": 1078
+          },
+          "usage_metadata": {
+            "input_tokens": 833,
+            "output_tokens": 245,
+            "thinking_tokens": 235,
+            "cache_read_tokens": 0,
+            "total_tokens": 1078
+          },
+          "json_parsed": true,
+          "seconds": 11.334
+        }
+      ],
+      "elapsed_seconds": 28.766,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0033",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "0b9eda68-f09f-42ac-a79b-0ff58585012b",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.5813310000000005,
+          "usage": {
+            "prompt_tokens": 1031,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 961,
+            "completion_tokens_details": {
+              "reasoning_tokens": 858,
+              "answer_tokens": 103
+            },
+            "total_tokens": 1992
+          },
+          "usage_metadata": {
+            "input_tokens": 1031,
+            "output_tokens": 961,
+            "thinking_tokens": 858,
+            "cache_read_tokens": 0,
+            "total_tokens": 1992
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 14.87
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "dfa6ab72-9047-48f9-b7f5-8066c38a2edd",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.2453281,
+          "usage": {
+            "prompt_tokens": 825,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 127,
+            "completion_tokens_details": {
+              "reasoning_tokens": 119,
+              "answer_tokens": 8
+            },
+            "total_tokens": 952
+          },
+          "usage_metadata": {
+            "input_tokens": 825,
+            "output_tokens": 127,
+            "thinking_tokens": 119,
+            "cache_read_tokens": 0,
+            "total_tokens": 952
+          },
+          "json_parsed": true,
+          "seconds": 13.147
+        }
+      ],
+      "elapsed_seconds": 28.016,
+      "claims": 2,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0034",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "2f92a0dd-0635-4ffa-9beb-1401390899bb",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.1613175,
+          "usage": {
+            "prompt_tokens": 929,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 906,
+            "completion_tokens_details": {
+              "reasoning_tokens": 762,
+              "answer_tokens": 144
+            },
+            "total_tokens": 1835
+          },
+          "usage_metadata": {
+            "input_tokens": 929,
+            "output_tokens": 906,
+            "thinking_tokens": 762,
+            "cache_read_tokens": 0,
+            "total_tokens": 1835
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 14.84
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "282650eb-be15-4649-a444-3d286d8ebe8a",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.8519086,
+          "usage": {
+            "prompt_tokens": 827,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 436,
+            "completion_tokens_details": {
+              "reasoning_tokens": 426,
+              "answer_tokens": 10
+            },
+            "total_tokens": 1263
+          },
+          "usage_metadata": {
+            "input_tokens": 827,
+            "output_tokens": 436,
+            "thinking_tokens": 426,
+            "cache_read_tokens": 0,
+            "total_tokens": 1263
+          },
+          "json_parsed": true,
+          "seconds": 13.156
+        }
+      ],
+      "elapsed_seconds": 28.0,
+      "claims": 3,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0036",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "3937d640-6e57-4e5b-8827-60c69b3b12ef",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.0186962,
+          "usage": {
+            "prompt_tokens": 1076,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 962,
+            "completion_tokens_details": {
+              "reasoning_tokens": 795,
+              "answer_tokens": 167
+            },
+            "total_tokens": 2038
+          },
+          "usage_metadata": {
+            "input_tokens": 1076,
+            "output_tokens": 962,
+            "thinking_tokens": 795,
+            "cache_read_tokens": 0,
+            "total_tokens": 2038
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 13.625
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "fe7c5cbc-484c-4907-95f2-3342f8b1d46d",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.9250185,
+          "usage": {
+            "prompt_tokens": 837,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 270,
+            "completion_tokens_details": {
+              "reasoning_tokens": 258,
+              "answer_tokens": 12
+            },
+            "total_tokens": 1107
+          },
+          "usage_metadata": {
+            "input_tokens": 837,
+            "output_tokens": 270,
+            "thinking_tokens": 258,
+            "cache_read_tokens": 0,
+            "total_tokens": 1107
+          },
+          "json_parsed": true,
+          "seconds": 14.733
+        }
+      ],
+      "elapsed_seconds": 28.36,
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0039",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "7ee290ba-c58d-4da1-9497-bd1c5349d132",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.3779617,
+          "usage": {
+            "prompt_tokens": 1015,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1033,
+            "completion_tokens_details": {
+              "reasoning_tokens": 816,
+              "answer_tokens": 217
+            },
+            "total_tokens": 2048
+          },
+          "usage_metadata": {
+            "input_tokens": 1015,
+            "output_tokens": 1033,
+            "thinking_tokens": 816,
+            "cache_read_tokens": 0,
+            "total_tokens": 2048
+          },
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 13.464
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "8a336ecb-ef2c-4b4d-ae50-ce11992b206e",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.6674245,
+          "usage": {
+            "prompt_tokens": 1180,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1004,
+            "completion_tokens_details": {
+              "reasoning_tokens": 862,
+              "answer_tokens": 142
+            },
+            "total_tokens": 2184
+          },
+          "usage_metadata": {
+            "input_tokens": 1180,
+            "output_tokens": 1004,
+            "thinking_tokens": 862,
+            "cache_read_tokens": 0,
+            "total_tokens": 2184
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 16.159
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "eba07e71-72b8-4aa7-98b3-c31308d5d394",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.1332765,
+          "usage": {
+            "prompt_tokens": 837,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 157,
+            "completion_tokens_details": {
+              "reasoning_tokens": 147,
+              "answer_tokens": 10
+            },
+            "total_tokens": 994
+          },
+          "usage_metadata": {
+            "input_tokens": 837,
+            "output_tokens": 157,
+            "thinking_tokens": 147,
+            "cache_read_tokens": 0,
+            "total_tokens": 994
+          },
+          "json_parsed": true,
+          "seconds": 12.291
+        }
+      ],
+      "elapsed_seconds": 42.922,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0040",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "cb707709-f932-4028-a85d-43d180038893",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.3938104,
+          "usage": {
+            "prompt_tokens": 1010,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 933,
+            "completion_tokens_details": {
+              "reasoning_tokens": 783,
+              "answer_tokens": 150
+            },
+            "total_tokens": 1943
+          },
+          "usage_metadata": {
+            "input_tokens": 1010,
+            "output_tokens": 933,
+            "thinking_tokens": 783,
+            "cache_read_tokens": 0,
+            "total_tokens": 1943
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 14.428
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "79a10fda-4dae-4162-b01d-d21039a42059",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.3477926,
+          "usage": {
+            "prompt_tokens": 839,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 136,
+            "completion_tokens_details": {
+              "reasoning_tokens": 123,
+              "answer_tokens": 13
+            },
+            "total_tokens": 975
+          },
+          "usage_metadata": {
+            "input_tokens": 839,
+            "output_tokens": 136,
+            "thinking_tokens": 123,
+            "cache_read_tokens": 0,
+            "total_tokens": 975
+          },
+          "json_parsed": true,
+          "seconds": 10.984
+        }
+      ],
+      "elapsed_seconds": 25.421,
+      "claims": 3,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0041",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "a8753a66-3d00-4eca-a15b-87eec1757d93",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.0744856,
+          "usage": {
+            "prompt_tokens": 989,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 694,
+            "completion_tokens_details": {
+              "reasoning_tokens": 662,
+              "answer_tokens": 32
+            },
+            "total_tokens": 1683
+          },
+          "usage_metadata": {
+            "input_tokens": 989,
+            "output_tokens": 694,
+            "thinking_tokens": 662,
+            "cache_read_tokens": 0,
+            "total_tokens": 1683
+          },
+          "json_parsed": true,
+          "citations": 1,
+          "normalized_quotes": 0,
+          "seconds": 13.692
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "69122790-ba09-4111-b3b6-de3b43d3e03b",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.3593031,
+          "usage": {
+            "prompt_tokens": 804,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 124,
+            "completion_tokens_details": {
+              "reasoning_tokens": 118,
+              "answer_tokens": 6
+            },
+            "total_tokens": 928
+          },
+          "usage_metadata": {
+            "input_tokens": 804,
+            "output_tokens": 124,
+            "thinking_tokens": 118,
+            "cache_read_tokens": 0,
+            "total_tokens": 928
+          },
+          "json_parsed": true,
+          "seconds": 11.631
+        }
+      ],
+      "elapsed_seconds": 25.328,
+      "claims": 1,
+      "output_validation": {
+        "citations": 1,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0042",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "dda2b759-8df9-4401-a418-5146275478d3",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 6.1286187,
+          "usage": {
+            "prompt_tokens": 1204,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1293,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1090,
+              "answer_tokens": 203
+            },
+            "total_tokens": 2497
+          },
+          "usage_metadata": {
+            "input_tokens": 1204,
+            "output_tokens": 1293,
+            "thinking_tokens": 1090,
+            "cache_read_tokens": 0,
+            "total_tokens": 2497
+          },
+          "json_parsed": true,
+          "error": "claims[3].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 17.181
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "18ee5c3e-0688-4fcc-9dc1-ff099ba3085e",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 7.0653268,
+          "usage": {
+            "prompt_tokens": 1369,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1156,
+            "completion_tokens_details": {
+              "reasoning_tokens": 939,
+              "answer_tokens": 217
+            },
+            "total_tokens": 2525
+          },
+          "usage_metadata": {
+            "input_tokens": 1369,
+            "output_tokens": 1156,
+            "thinking_tokens": 939,
+            "cache_read_tokens": 0,
+            "total_tokens": 2525
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 16.331
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "676861e5-6410-4fd4-8210-a0ffa31188ed",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.6978219,
+          "usage": {
+            "prompt_tokens": 846,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 155,
+              "answer_tokens": 12
+            },
+            "total_tokens": 1013
+          },
+          "usage_metadata": {
+            "input_tokens": 846,
+            "output_tokens": 167,
+            "thinking_tokens": 155,
+            "cache_read_tokens": 0,
+            "total_tokens": 1013
+          },
+          "json_parsed": true,
+          "seconds": 12.488
+        }
+      ],
+      "elapsed_seconds": 47.015,
+      "claims": 4,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0044",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "5ee73362-8749-4b0a-80e8-57dd7f16a9d3",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.7981435,
+          "usage": {
+            "prompt_tokens": 985,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 582,
+            "completion_tokens_details": {
+              "reasoning_tokens": 537,
+              "answer_tokens": 45
+            },
+            "total_tokens": 1567
+          },
+          "usage_metadata": {
+            "input_tokens": 985,
+            "output_tokens": 582,
+            "thinking_tokens": 537,
+            "cache_read_tokens": 0,
+            "total_tokens": 1567
+          },
+          "json_parsed": true,
+          "citations": 1,
+          "normalized_quotes": 0,
+          "seconds": 13.89
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "99aae118-3e3a-4b46-88ee-517b21d7b3b4",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.1313707,
+          "usage": {
+            "prompt_tokens": 808,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 212,
+            "completion_tokens_details": {
+              "reasoning_tokens": 206,
+              "answer_tokens": 6
+            },
+            "total_tokens": 1020
+          },
+          "usage_metadata": {
+            "input_tokens": 808,
+            "output_tokens": 212,
+            "thinking_tokens": 206,
+            "cache_read_tokens": 0,
+            "total_tokens": 1020
+          },
+          "json_parsed": true,
+          "seconds": 10.344
+        }
+      ],
+      "elapsed_seconds": 24.235,
+      "claims": 1,
+      "output_validation": {
+        "citations": 1,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0047",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "3ca12842-65f1-419b-b87f-39dfd023a70e",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.6269826,
+          "usage": {
+            "prompt_tokens": 989,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1042,
+            "completion_tokens_details": {
+              "reasoning_tokens": 843,
+              "answer_tokens": 199
+            },
+            "total_tokens": 2031
+          },
+          "usage_metadata": {
+            "input_tokens": 989,
+            "output_tokens": 1042,
+            "thinking_tokens": 843,
+            "cache_read_tokens": 0,
+            "total_tokens": 2031
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 13.971
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "f12c82e8-6752-49c0-8f8d-dde8283bf6b2",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.4147811,
+          "usage": {
+            "prompt_tokens": 833,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 223,
+            "completion_tokens_details": {
+              "reasoning_tokens": 207,
+              "answer_tokens": 16
+            },
+            "total_tokens": 1056
+          },
+          "usage_metadata": {
+            "input_tokens": 833,
+            "output_tokens": 223,
+            "thinking_tokens": 207,
+            "cache_read_tokens": 0,
+            "total_tokens": 1056
+          },
+          "json_parsed": true,
+          "seconds": 11.983
+        }
+      ],
+      "elapsed_seconds": 25.953,
+      "claims": 4,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0049",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "393cd9a1-9ad5-434b-a115-f3067496ce82",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.644361,
+          "usage": {
+            "prompt_tokens": 953,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 729,
+            "completion_tokens_details": {
+              "reasoning_tokens": 646,
+              "answer_tokens": 83
+            },
+            "total_tokens": 1682
+          },
+          "usage_metadata": {
+            "input_tokens": 953,
+            "output_tokens": 729,
+            "thinking_tokens": 646,
+            "cache_read_tokens": 0,
+            "total_tokens": 1682
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 14.253
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "4025319c-ee61-4bd3-a9cf-89d792b68b4c",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.0142764,
+          "usage": {
+            "prompt_tokens": 811,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 204,
+            "completion_tokens_details": {
+              "reasoning_tokens": 198,
+              "answer_tokens": 6
+            },
+            "total_tokens": 1015
+          },
+          "usage_metadata": {
+            "input_tokens": 811,
+            "output_tokens": 204,
+            "thinking_tokens": 198,
+            "cache_read_tokens": 0,
+            "total_tokens": 1015
+          },
+          "json_parsed": true,
+          "seconds": 11.0
+        }
+      ],
+      "elapsed_seconds": 25.266,
+      "claims": 1,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0050",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "81d41770-4a0b-48be-9a12-a60dc2118746",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.1069903,
+          "usage": {
+            "prompt_tokens": 923,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 684,
+            "completion_tokens_details": {
+              "reasoning_tokens": 535,
+              "answer_tokens": 149
+            },
+            "total_tokens": 1607
+          },
+          "usage_metadata": {
+            "input_tokens": 923,
+            "output_tokens": 684,
+            "thinking_tokens": 535,
+            "cache_read_tokens": 0,
+            "total_tokens": 1607
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 12.891
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "f5ca81aa-4ef5-4757-8df8-8c7823d39a5d",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.8131611,
+          "usage": {
+            "prompt_tokens": 836,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 179,
+            "completion_tokens_details": {
+              "reasoning_tokens": 167,
+              "answer_tokens": 12
+            },
+            "total_tokens": 1015
+          },
+          "usage_metadata": {
+            "input_tokens": 836,
+            "output_tokens": 179,
+            "thinking_tokens": 167,
+            "cache_read_tokens": 0,
+            "total_tokens": 1015
+          },
+          "json_parsed": true,
+          "seconds": 12.863
+        }
+      ],
+      "elapsed_seconds": 25.766,
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0051",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "dbbb1267-9d37-46f2-b2d5-79884579d8a4",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 7.5334019,
+          "usage": {
+            "prompt_tokens": 1126,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1608,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1357,
+              "answer_tokens": 251
+            },
+            "total_tokens": 2734
+          },
+          "usage_metadata": {
+            "input_tokens": 1126,
+            "output_tokens": 1608,
+            "thinking_tokens": 1357,
+            "cache_read_tokens": 0,
+            "total_tokens": 2734
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 16.528
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "b29038cf-7acf-4bd4-b3c0-7bfec7b41cf8",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.3097549,
+          "usage": {
+            "prompt_tokens": 846,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 191,
+            "completion_tokens_details": {
+              "reasoning_tokens": 179,
+              "answer_tokens": 12
+            },
+            "total_tokens": 1037
+          },
+          "usage_metadata": {
+            "input_tokens": 846,
+            "output_tokens": 191,
+            "thinking_tokens": 179,
+            "cache_read_tokens": 0,
+            "total_tokens": 1037
+          },
+          "json_parsed": true,
+          "seconds": 10.885
+        }
+      ],
+      "elapsed_seconds": 27.422,
+      "claims": 4,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0053",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "8a0628af-8e9e-4287-9173-257f8ce1f25c",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.822314,
+          "usage": {
+            "prompt_tokens": 968,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 880,
+            "completion_tokens_details": {
+              "reasoning_tokens": 717,
+              "answer_tokens": 163
+            },
+            "total_tokens": 1848
+          },
+          "usage_metadata": {
+            "input_tokens": 968,
+            "output_tokens": 880,
+            "thinking_tokens": 717,
+            "cache_read_tokens": 0,
+            "total_tokens": 1848
+          },
+          "json_parsed": true,
+          "error": "claims[0].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 17.531
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "d4a7da4c-30e8-43c3-be85-8e69083b1eae",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.0016004,
+          "usage": {
+            "prompt_tokens": 1133,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 838,
+            "completion_tokens_details": {
+              "reasoning_tokens": 662,
+              "answer_tokens": 176
+            },
+            "total_tokens": 1971
+          },
+          "usage_metadata": {
+            "input_tokens": 1133,
+            "output_tokens": 838,
+            "thinking_tokens": 662,
+            "cache_read_tokens": 0,
+            "total_tokens": 1971
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 14.317
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "3798f5f0-5366-4ce6-bb5b-4d7677bb6ce5",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.6087699,
+          "usage": {
+            "prompt_tokens": 844,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 230,
+            "completion_tokens_details": {
+              "reasoning_tokens": 211,
+              "answer_tokens": 19
+            },
+            "total_tokens": 1074
+          },
+          "usage_metadata": {
+            "input_tokens": 844,
+            "output_tokens": 230,
+            "thinking_tokens": 211,
+            "cache_read_tokens": 0,
+            "total_tokens": 1074
+          },
+          "json_parsed": true,
+          "seconds": 12.141
+        }
+      ],
+      "elapsed_seconds": 45.0,
+      "claims": 5,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0054",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "647b3b02-f0e3-48fb-8368-5086ef916aac",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.0052786,
+          "usage": {
+            "prompt_tokens": 943,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 958,
+            "completion_tokens_details": {
+              "reasoning_tokens": 763,
+              "answer_tokens": 195
+            },
+            "total_tokens": 1901
+          },
+          "usage_metadata": {
+            "input_tokens": 943,
+            "output_tokens": 958,
+            "thinking_tokens": 763,
+            "cache_read_tokens": 0,
+            "total_tokens": 1901
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 14.936
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "62d3e692-0187-49a8-89e1-519444118fab",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.8544312,
+          "usage": {
+            "prompt_tokens": 839,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 305,
+            "completion_tokens_details": {
+              "reasoning_tokens": 295,
+              "answer_tokens": 10
+            },
+            "total_tokens": 1144
+          },
+          "usage_metadata": {
+            "input_tokens": 839,
+            "output_tokens": 305,
+            "thinking_tokens": 295,
+            "cache_read_tokens": 0,
+            "total_tokens": 1144
+          },
+          "json_parsed": true,
+          "seconds": 13.728
+        }
+      ],
+      "elapsed_seconds": 28.672,
+      "claims": 3,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0065",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "eb0f2ef9-e25c-4f46-a84a-b03d6233fd38",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.3198212,
+          "usage": {
+            "prompt_tokens": 943,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 698,
+            "completion_tokens_details": {
+              "reasoning_tokens": 655,
+              "answer_tokens": 43
+            },
+            "total_tokens": 1641
+          },
+          "usage_metadata": {
+            "input_tokens": 943,
+            "output_tokens": 698,
+            "thinking_tokens": 655,
+            "cache_read_tokens": 0,
+            "total_tokens": 1641
+          },
+          "json_parsed": true,
+          "citations": 1,
+          "normalized_quotes": 0,
+          "seconds": 12.917
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "29e386dd-7f2a-41a6-839a-c00ca75f7694",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.6281757,
+          "usage": {
+            "prompt_tokens": 806,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 105,
+            "completion_tokens_details": {
+              "reasoning_tokens": 99,
+              "answer_tokens": 6
+            },
+            "total_tokens": 911
+          },
+          "usage_metadata": {
+            "input_tokens": 806,
+            "output_tokens": 105,
+            "thinking_tokens": 99,
+            "cache_read_tokens": 0,
+            "total_tokens": 911
+          },
+          "json_parsed": true,
+          "seconds": 14.675
+        }
+      ],
+      "elapsed_seconds": 27.594,
+      "claims": 1,
+      "output_validation": {
+        "citations": 1,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0066",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "d5bc3aa2-2ac9-4d1d-9c02-36711376f074",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.9498431,
+          "usage": {
+            "prompt_tokens": 1023,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1153,
+            "completion_tokens_details": {
+              "reasoning_tokens": 914,
+              "answer_tokens": 239
+            },
+            "total_tokens": 2176
+          },
+          "usage_metadata": {
+            "input_tokens": 1023,
+            "output_tokens": 1153,
+            "thinking_tokens": 914,
+            "cache_read_tokens": 0,
+            "total_tokens": 2176
+          },
+          "json_parsed": true,
+          "error": "claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 15.975
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "6b035b26-6b31-4a78-9601-bcebb776404d",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.5800456,
+          "usage": {
+            "prompt_tokens": 1188,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1018,
+            "completion_tokens_details": {
+              "reasoning_tokens": 860,
+              "answer_tokens": 158
+            },
+            "total_tokens": 2206
+          },
+          "usage_metadata": {
+            "input_tokens": 1188,
+            "output_tokens": 1018,
+            "thinking_tokens": 860,
+            "cache_read_tokens": 0,
+            "total_tokens": 2206
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 15.456
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "d55e0eea-3f83-44bb-ab5f-dc90721effb3",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.4868309,
+          "usage": {
+            "prompt_tokens": 831,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 384,
+            "completion_tokens_details": {
+              "reasoning_tokens": 368,
+              "answer_tokens": 16
+            },
+            "total_tokens": 1215
+          },
+          "usage_metadata": {
+            "input_tokens": 831,
+            "output_tokens": 384,
+            "thinking_tokens": 368,
+            "cache_read_tokens": 0,
+            "total_tokens": 1215
+          },
+          "json_parsed": true,
+          "seconds": 13.827
+        }
+      ],
+      "elapsed_seconds": 46.266,
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0074",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "aa1410dc-b29a-47aa-91fe-8159951895aa",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.1944962,
+          "usage": {
+            "prompt_tokens": 967,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 790,
+            "completion_tokens_details": {
+              "reasoning_tokens": 664,
+              "answer_tokens": 126
+            },
+            "total_tokens": 1757
+          },
+          "usage_metadata": {
+            "input_tokens": 967,
+            "output_tokens": 790,
+            "thinking_tokens": 664,
+            "cache_read_tokens": 0,
+            "total_tokens": 1757
+          },
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 14.476
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "c5998fe2-01fb-4b15-9d9e-a6554cdfcd69",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.8881756,
+          "usage": {
+            "prompt_tokens": 1132,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 806,
+            "completion_tokens_details": {
+              "reasoning_tokens": 680,
+              "answer_tokens": 126
+            },
+            "total_tokens": 1938
+          },
+          "usage_metadata": {
+            "input_tokens": 1132,
+            "output_tokens": 806,
+            "thinking_tokens": 680,
+            "cache_read_tokens": 0,
+            "total_tokens": 1938
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 14.098
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "7ea110bb-4b05-489c-9ec5-84e35b41c79c",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.2265669,
+          "usage": {
+            "prompt_tokens": 835,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 165,
+            "completion_tokens_details": {
+              "reasoning_tokens": 152,
+              "answer_tokens": 13
+            },
+            "total_tokens": 1000
+          },
+          "usage_metadata": {
+            "input_tokens": 835,
+            "output_tokens": 165,
+            "thinking_tokens": 152,
+            "cache_read_tokens": 0,
+            "total_tokens": 1000
+          },
+          "json_parsed": true,
+          "seconds": 7366.47
+        }
+      ],
+      "elapsed_seconds": 7396.047,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0075",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "e8d21b94-4b26-4448-a168-ea0f20e77b13",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.5751284,
+          "usage": {
+            "prompt_tokens": 948,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 804,
+            "completion_tokens_details": {
+              "reasoning_tokens": 596,
+              "answer_tokens": 208
+            },
+            "total_tokens": 1752
+          },
+          "usage_metadata": {
+            "input_tokens": 948,
+            "output_tokens": 804,
+            "thinking_tokens": 596,
+            "cache_read_tokens": 0,
+            "total_tokens": 1752
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 14.628
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "78d5f046-c6a2-4f10-98b7-bd77bc3d6239",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.140912,
+          "usage": {
+            "prompt_tokens": 847,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 519,
+            "completion_tokens_details": {
+              "reasoning_tokens": 500,
+              "answer_tokens": 19
+            },
+            "total_tokens": 1366
+          },
+          "usage_metadata": {
+            "input_tokens": 847,
+            "output_tokens": 519,
+            "thinking_tokens": 500,
+            "cache_read_tokens": 0,
+            "total_tokens": 1366
+          },
+          "json_parsed": true,
+          "seconds": 13.269
+        }
+      ],
+      "elapsed_seconds": 27.907,
+      "claims": 5,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0087",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "17beee6c-7b82-4ced-b0f3-6ef6590332fe",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.6006059,
+          "usage": {
+            "prompt_tokens": 993,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 893,
+            "completion_tokens_details": {
+              "reasoning_tokens": 759,
+              "answer_tokens": 134
+            },
+            "total_tokens": 1886
+          },
+          "usage_metadata": {
+            "input_tokens": 993,
+            "output_tokens": 893,
+            "thinking_tokens": 759,
+            "cache_read_tokens": 0,
+            "total_tokens": 1886
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 14.414
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "8a6ba747-6393-4b1e-9607-676bf7ff8714",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.8161152,
+          "usage": {
+            "prompt_tokens": 835,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 431,
+            "completion_tokens_details": {
+              "reasoning_tokens": 418,
+              "answer_tokens": 13
+            },
+            "total_tokens": 1266
+          },
+          "usage_metadata": {
+            "input_tokens": 835,
+            "output_tokens": 431,
+            "thinking_tokens": 418,
+            "cache_read_tokens": 0,
+            "total_tokens": 1266
+          },
+          "json_parsed": true,
+          "seconds": 12.916
+        }
+      ],
+      "elapsed_seconds": 27.328,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0092",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "953949f8-cf78-4cc3-92e5-8c55bb78f2aa",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.840167,
+          "usage": {
+            "prompt_tokens": 1002,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1196,
+            "completion_tokens_details": {
+              "reasoning_tokens": 859,
+              "answer_tokens": 337
+            },
+            "total_tokens": 2198
+          },
+          "usage_metadata": {
+            "input_tokens": 1002,
+            "output_tokens": 1196,
+            "thinking_tokens": 859,
+            "cache_read_tokens": 0,
+            "total_tokens": 2198
+          },
+          "json_parsed": true,
+          "error": "claims[5].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 15.164
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "a2f7c2f5-566d-4d67-9a98-213c86b81255",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 7.4977294,
+          "usage": {
+            "prompt_tokens": 1167,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 972,
+            "completion_tokens_details": {
+              "reasoning_tokens": 683,
+              "answer_tokens": 289
+            },
+            "total_tokens": 2139
+          },
+          "usage_metadata": {
+            "input_tokens": 1167,
+            "output_tokens": 972,
+            "thinking_tokens": 683,
+            "cache_read_tokens": 0,
+            "total_tokens": 2139
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 16.244
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "78028583-faa0-4867-aac9-23cd49793d6a",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.4436835,
+          "usage": {
+            "prompt_tokens": 882,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 383,
+            "completion_tokens_details": {
+              "reasoning_tokens": 367,
+              "answer_tokens": 16
+            },
+            "total_tokens": 1265
+          },
+          "usage_metadata": {
+            "input_tokens": 882,
+            "output_tokens": 383,
+            "thinking_tokens": 367,
+            "cache_read_tokens": 0,
+            "total_tokens": 1265
+          },
+          "json_parsed": true,
+          "seconds": 14.127
+        }
+      ],
+      "elapsed_seconds": 46.547,
+      "claims": 6,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0094",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "7778cbf4-1ab6-4439-bb58-c2dd634cbf27",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 6.9433086,
+          "usage": {
+            "prompt_tokens": 988,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1370,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1114,
+              "answer_tokens": 256
+            },
+            "total_tokens": 2358
+          },
+          "usage_metadata": {
+            "input_tokens": 988,
+            "output_tokens": 1370,
+            "thinking_tokens": 1114,
+            "cache_read_tokens": 0,
+            "total_tokens": 2358
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 15.332
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "c7f1ab40-0dfe-43da-bb07-e92174b43065",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.1683414,
+          "usage": {
+            "prompt_tokens": 861,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 262,
+            "completion_tokens_details": {
+              "reasoning_tokens": 248,
+              "answer_tokens": 14
+            },
+            "total_tokens": 1123
+          },
+          "usage_metadata": {
+            "input_tokens": 861,
+            "output_tokens": 262,
+            "thinking_tokens": 248,
+            "cache_read_tokens": 0,
+            "total_tokens": 1123
+          },
+          "json_parsed": true,
+          "seconds": 12.98
+        }
+      ],
+      "elapsed_seconds": 28.328,
+      "claims": 5,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0097",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "c1373f16-4f2f-4dad-a75b-617f6968aef6",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.2926644,
+          "usage": {
+            "prompt_tokens": 953,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 947,
+            "completion_tokens_details": {
+              "reasoning_tokens": 740,
+              "answer_tokens": 207
+            },
+            "total_tokens": 1900
+          },
+          "usage_metadata": {
+            "input_tokens": 953,
+            "output_tokens": 947,
+            "thinking_tokens": 740,
+            "cache_read_tokens": 0,
+            "total_tokens": 1900
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 13.337
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "fee9b361-7247-4033-8451-a57197234461",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.6864654,
+          "usage": {
+            "prompt_tokens": 850,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 452,
+            "completion_tokens_details": {
+              "reasoning_tokens": 438,
+              "answer_tokens": 14
+            },
+            "total_tokens": 1302
+          },
+          "usage_metadata": {
+            "input_tokens": 850,
+            "output_tokens": 452,
+            "thinking_tokens": 438,
+            "cache_read_tokens": 0,
+            "total_tokens": 1302
+          },
+          "json_parsed": true,
+          "seconds": 13.687
+        }
+      ],
+      "elapsed_seconds": 27.031,
+      "claims": 5,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0098",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "eb375809-a0a7-4880-8367-aca0e78d3281",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.6563899,
+          "usage": {
+            "prompt_tokens": 1126,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 885,
+            "completion_tokens_details": {
+              "reasoning_tokens": 793,
+              "answer_tokens": 92
+            },
+            "total_tokens": 2011
+          },
+          "usage_metadata": {
+            "input_tokens": 1126,
+            "output_tokens": 885,
+            "thinking_tokens": 793,
+            "cache_read_tokens": 0,
+            "total_tokens": 2011
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 18.311
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "bcbc418a-5759-464f-a845-b636758abe06",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.7913251,
+          "usage": {
+            "prompt_tokens": 826,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 156,
+            "completion_tokens_details": {
+              "reasoning_tokens": 146,
+              "answer_tokens": 10
+            },
+            "total_tokens": 982
+          },
+          "usage_metadata": {
+            "input_tokens": 826,
+            "output_tokens": 156,
+            "thinking_tokens": 146,
+            "cache_read_tokens": 0,
+            "total_tokens": 982
+          },
+          "json_parsed": true,
+          "seconds": 13.055
+        }
+      ],
+      "elapsed_seconds": 31.359,
+      "claims": 2,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0104",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "1e50be95-b511-4534-a9f6-225a932061fe",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 6.6980963,
+          "usage": {
+            "prompt_tokens": 996,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1119,
+            "completion_tokens_details": {
+              "reasoning_tokens": 847,
+              "answer_tokens": 272
+            },
+            "total_tokens": 2115
+          },
+          "usage_metadata": {
+            "input_tokens": 996,
+            "output_tokens": 1119,
+            "thinking_tokens": 847,
+            "cache_read_tokens": 0,
+            "total_tokens": 2115
+          },
+          "json_parsed": true,
+          "error": "claims[0].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 18.449
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "688b36e2-31bf-48a8-b4db-62760213d3c9",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.2505439,
+          "usage": {
+            "prompt_tokens": 1161,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1064,
+            "completion_tokens_details": {
+              "reasoning_tokens": 830,
+              "answer_tokens": 234
+            },
+            "total_tokens": 2225
+          },
+          "usage_metadata": {
+            "input_tokens": 1161,
+            "output_tokens": 1064,
+            "thinking_tokens": 830,
+            "cache_read_tokens": 0,
+            "total_tokens": 2225
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 15.331
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "9ae2fa35-e8e0-4114-8815-76119ff8c14d",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.4969755,
+          "usage": {
+            "prompt_tokens": 847,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 244,
+            "completion_tokens_details": {
+              "reasoning_tokens": 225,
+              "answer_tokens": 19
+            },
+            "total_tokens": 1091
+          },
+          "usage_metadata": {
+            "input_tokens": 847,
+            "output_tokens": 244,
+            "thinking_tokens": 225,
+            "cache_read_tokens": 0,
+            "total_tokens": 1091
+          },
+          "json_parsed": true,
+          "seconds": 19.71
+        }
+      ],
+      "elapsed_seconds": 54.5,
+      "claims": 5,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0106",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "468fca63-9e8f-42ae-813f-56defcf5bbb9",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 6.3193543,
+          "usage": {
+            "prompt_tokens": 1071,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1292,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1047,
+              "answer_tokens": 245
+            },
+            "total_tokens": 2363
+          },
+          "usage_metadata": {
+            "input_tokens": 1071,
+            "output_tokens": 1292,
+            "thinking_tokens": 1047,
+            "cache_read_tokens": 0,
+            "total_tokens": 2363
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 16.181
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "2134176d-80de-444b-8a92-d69528b3ce0a",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.8372287,
+          "usage": {
+            "prompt_tokens": 857,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 467,
+            "completion_tokens_details": {
+              "reasoning_tokens": 453,
+              "answer_tokens": 14
+            },
+            "total_tokens": 1324
+          },
+          "usage_metadata": {
+            "input_tokens": 857,
+            "output_tokens": 467,
+            "thinking_tokens": 453,
+            "cache_read_tokens": 0,
+            "total_tokens": 1324
+          },
+          "json_parsed": true,
+          "seconds": 12.539
+        }
+      ],
+      "elapsed_seconds": 28.734,
+      "claims": 5,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0110",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "29d24e9e-b10a-4d55-bd6c-2a470ccb01d3",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 6.1576894,
+          "usage": {
+            "prompt_tokens": 1227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1215,
+            "completion_tokens_details": {
+              "reasoning_tokens": 990,
+              "answer_tokens": 225
+            },
+            "total_tokens": 2442
+          },
+          "usage_metadata": {
+            "input_tokens": 1227,
+            "output_tokens": 1215,
+            "thinking_tokens": 990,
+            "cache_read_tokens": 0,
+            "total_tokens": 2442
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 15.61
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "29f35fb6-fdac-4401-8160-252492d1e9de",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.9293050000000003,
+          "usage": {
+            "prompt_tokens": 845,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 198,
+            "completion_tokens_details": {
+              "reasoning_tokens": 179,
+              "answer_tokens": 19
+            },
+            "total_tokens": 1043
+          },
+          "usage_metadata": {
+            "input_tokens": 845,
+            "output_tokens": 198,
+            "thinking_tokens": 179,
+            "cache_read_tokens": 0,
+            "total_tokens": 1043
+          },
+          "json_parsed": true,
+          "seconds": 12.12
+        }
+      ],
+      "elapsed_seconds": 27.735,
+      "claims": 5,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0114",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "d28b8ce2-fcc7-4346-a4e0-47cfa4635407",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.5288848,
+          "usage": {
+            "prompt_tokens": 981,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 735,
+            "completion_tokens_details": {
+              "reasoning_tokens": 635,
+              "answer_tokens": 100
+            },
+            "total_tokens": 1716
+          },
+          "usage_metadata": {
+            "input_tokens": 981,
+            "output_tokens": 735,
+            "thinking_tokens": 635,
+            "cache_read_tokens": 0,
+            "total_tokens": 1716
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 18.291
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "48b32b16-7525-4af9-bf81-fa455e153f2f",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.3502755,
+          "usage": {
+            "prompt_tokens": 824,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 131,
+            "completion_tokens_details": {
+              "reasoning_tokens": 123,
+              "answer_tokens": 8
+            },
+            "total_tokens": 955
+          },
+          "usage_metadata": {
+            "input_tokens": 824,
+            "output_tokens": 131,
+            "thinking_tokens": 123,
+            "cache_read_tokens": 0,
+            "total_tokens": 955
+          },
+          "json_parsed": true,
+          "seconds": 11.613
+        }
+      ],
+      "elapsed_seconds": 29.906,
+      "claims": 2,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0116",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "9098fe6c-84bd-4a76-a659-ed1ff2e1581d",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.4741185,
+          "usage": {
+            "prompt_tokens": 973,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 878,
+            "completion_tokens_details": {
+              "reasoning_tokens": 802,
+              "answer_tokens": 76
+            },
+            "total_tokens": 1851
+          },
+          "usage_metadata": {
+            "input_tokens": 973,
+            "output_tokens": 878,
+            "thinking_tokens": 802,
+            "cache_read_tokens": 0,
+            "total_tokens": 1851
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 14.242
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "f6571a77-ff78-47a1-ad2e-f1cf8224a253",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.7511324999999998,
+          "usage": {
+            "prompt_tokens": 808,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 227,
+            "completion_tokens_details": {
+              "reasoning_tokens": 221,
+              "answer_tokens": 6
+            },
+            "total_tokens": 1035
+          },
+          "usage_metadata": {
+            "input_tokens": 808,
+            "output_tokens": 227,
+            "thinking_tokens": 221,
+            "cache_read_tokens": 0,
+            "total_tokens": 1035
+          },
+          "json_parsed": true,
+          "seconds": 12.67
+        }
+      ],
+      "elapsed_seconds": 26.922,
+      "claims": 1,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0127",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "158abbc9-6ad8-4deb-8dbb-fcee7cf71309",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 6.9696257,
+          "usage": {
+            "prompt_tokens": 972,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1519,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1241,
+              "answer_tokens": 278
+            },
+            "total_tokens": 2491
+          },
+          "usage_metadata": {
+            "input_tokens": 972,
+            "output_tokens": 1519,
+            "thinking_tokens": 1241,
+            "cache_read_tokens": 0,
+            "total_tokens": 2491
+          },
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 15.763
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "54c4e0bd-5d42-4c11-ba0e-95236acab469",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.1842364,
+          "usage": {
+            "prompt_tokens": 1137,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 685,
+            "completion_tokens_details": {
+              "reasoning_tokens": 517,
+              "answer_tokens": 168
+            },
+            "total_tokens": 1822
+          },
+          "usage_metadata": {
+            "input_tokens": 1137,
+            "output_tokens": 685,
+            "thinking_tokens": 517,
+            "cache_read_tokens": 0,
+            "total_tokens": 1822
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 18.663
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "ca005b3f-6164-41ab-b0e2-3330cf01d7d8",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.2098808,
+          "usage": {
+            "prompt_tokens": 840,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 132,
+            "completion_tokens_details": {
+              "reasoning_tokens": 122,
+              "answer_tokens": 10
+            },
+            "total_tokens": 972
+          },
+          "usage_metadata": {
+            "input_tokens": 840,
+            "output_tokens": 132,
+            "thinking_tokens": 122,
+            "cache_read_tokens": 0,
+            "total_tokens": 972
+          },
+          "json_parsed": true,
+          "seconds": 13.524
+        }
+      ],
+      "elapsed_seconds": 48.954,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0129",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "f848f1dc-93a0-4265-9615-f591b68138d8",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.6123084,
+          "usage": {
+            "prompt_tokens": 972,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1026,
+            "completion_tokens_details": {
+              "reasoning_tokens": 785,
+              "answer_tokens": 241
+            },
+            "total_tokens": 1998
+          },
+          "usage_metadata": {
+            "input_tokens": 972,
+            "output_tokens": 1026,
+            "thinking_tokens": 785,
+            "cache_read_tokens": 0,
+            "total_tokens": 1998
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 15.732
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "2c3b1409-ef23-4b12-afba-426586372a65",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.9673446,
+          "usage": {
+            "prompt_tokens": 865,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 437,
+            "completion_tokens_details": {
+              "reasoning_tokens": 423,
+              "answer_tokens": 14
+            },
+            "total_tokens": 1302
+          },
+          "usage_metadata": {
+            "input_tokens": 865,
+            "output_tokens": 437,
+            "thinking_tokens": 423,
+            "cache_read_tokens": 0,
+            "total_tokens": 1302
+          },
+          "json_parsed": true,
+          "seconds": 20.182
+        }
+      ],
+      "elapsed_seconds": 35.922,
+      "claims": 5,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0134",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "9ddda6a2-f6de-4f09-91d8-836002856509",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.9610064000000005,
+          "usage": {
+            "prompt_tokens": 972,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1183,
+            "completion_tokens_details": {
+              "reasoning_tokens": 933,
+              "answer_tokens": 250
+            },
+            "total_tokens": 2155
+          },
+          "usage_metadata": {
+            "input_tokens": 972,
+            "output_tokens": 1183,
+            "thinking_tokens": 933,
+            "cache_read_tokens": 0,
+            "total_tokens": 2155
+          },
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 15.979
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "ffda1aac-8c96-422c-8e0b-2923d98c2074",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.8288651,
+          "usage": {
+            "prompt_tokens": 1137,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1156,
+            "completion_tokens_details": {
+              "reasoning_tokens": 970,
+              "answer_tokens": 186
+            },
+            "total_tokens": 2293
+          },
+          "usage_metadata": {
+            "input_tokens": 1137,
+            "output_tokens": 1156,
+            "thinking_tokens": 970,
+            "cache_read_tokens": 0,
+            "total_tokens": 2293
+          },
+          "json_parsed": true,
+          "citations": 6,
+          "normalized_quotes": 0,
+          "seconds": 14.658
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "7f68e7bc-83f7-400e-aefc-db4edf7e9964",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.9587208,
+          "usage": {
+            "prompt_tokens": 829,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 151,
+            "completion_tokens_details": {
+              "reasoning_tokens": 141,
+              "answer_tokens": 10
+            },
+            "total_tokens": 980
+          },
+          "usage_metadata": {
+            "input_tokens": 829,
+            "output_tokens": 151,
+            "thinking_tokens": 141,
+            "cache_read_tokens": 0,
+            "total_tokens": 980
+          },
+          "json_parsed": true,
+          "seconds": 12.075
+        }
+      ],
+      "elapsed_seconds": 43.719,
+      "claims": 3,
+      "output_validation": {
+        "citations": 6,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0135",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "e196fb74-1952-4580-b8d2-2331f820a6a3",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.3945592,
+          "usage": {
+            "prompt_tokens": 998,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 722,
+            "completion_tokens_details": {
+              "reasoning_tokens": 599,
+              "answer_tokens": 123
+            },
+            "total_tokens": 1720
+          },
+          "usage_metadata": {
+            "input_tokens": 998,
+            "output_tokens": 722,
+            "thinking_tokens": 599,
+            "cache_read_tokens": 0,
+            "total_tokens": 1720
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 16.953
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "7c677534-7118-49f9-a77e-a88c3aa9b876",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.5494510999999997,
+          "usage": {
+            "prompt_tokens": 834,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 141,
+            "completion_tokens_details": {
+              "reasoning_tokens": 128,
+              "answer_tokens": 13
+            },
+            "total_tokens": 975
+          },
+          "usage_metadata": {
+            "input_tokens": 834,
+            "output_tokens": 141,
+            "thinking_tokens": 128,
+            "cache_read_tokens": 0,
+            "total_tokens": 975
+          },
+          "json_parsed": true,
+          "seconds": 20.045
+        }
+      ],
+      "elapsed_seconds": 37.0,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0140",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "1f08b24f-fd2f-4ff5-a1b9-86ec2c4ca3a9",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.2059763,
+          "usage": {
+            "prompt_tokens": 991,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 846,
+            "completion_tokens_details": {
+              "reasoning_tokens": 719,
+              "answer_tokens": 127
+            },
+            "total_tokens": 1837
+          },
+          "usage_metadata": {
+            "input_tokens": 991,
+            "output_tokens": 846,
+            "thinking_tokens": 719,
+            "cache_read_tokens": 0,
+            "total_tokens": 1837
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 18.147
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "1945a934-f4dd-40dd-9e62-aa4cdf310dba",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.5828097,
+          "usage": {
+            "prompt_tokens": 834,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 134,
+            "completion_tokens_details": {
+              "reasoning_tokens": 121,
+              "answer_tokens": 13
+            },
+            "total_tokens": 968
+          },
+          "usage_metadata": {
+            "input_tokens": 834,
+            "output_tokens": 134,
+            "thinking_tokens": 121,
+            "cache_read_tokens": 0,
+            "total_tokens": 968
+          },
+          "json_parsed": true,
+          "seconds": 13.597
+        }
+      ],
+      "elapsed_seconds": 31.75,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0141",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "7ab7d06b-0140-4bbb-82ed-65dd86e2ae86",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 7.8219896,
+          "usage": {
+            "prompt_tokens": 1231,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1827,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1439,
+              "answer_tokens": 388
+            },
+            "total_tokens": 3058
+          },
+          "usage_metadata": {
+            "input_tokens": 1231,
+            "output_tokens": 1827,
+            "thinking_tokens": 1439,
+            "cache_read_tokens": 0,
+            "total_tokens": 3058
+          },
+          "json_parsed": true,
+          "citations": 10,
+          "normalized_quotes": 0,
+          "seconds": 18.972
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "1dd530e0-ea00-42e5-819c-4ad5400667bc",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.6348998,
+          "usage": {
+            "prompt_tokens": 910,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 516,
+            "completion_tokens_details": {
+              "reasoning_tokens": 498,
+              "answer_tokens": 18
+            },
+            "total_tokens": 1426
+          },
+          "usage_metadata": {
+            "input_tokens": 910,
+            "output_tokens": 516,
+            "thinking_tokens": 498,
+            "cache_read_tokens": 0,
+            "total_tokens": 1426
+          },
+          "json_parsed": true,
+          "seconds": 15.172
+        }
+      ],
+      "elapsed_seconds": 34.141,
+      "claims": 7,
+      "output_validation": {
+        "citations": 10,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0142",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "43b30e18-05bf-411d-a920-231faba85564",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.2504319,
+          "usage": {
+            "prompt_tokens": 928,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 894,
+            "completion_tokens_details": {
+              "reasoning_tokens": 799,
+              "answer_tokens": 95
+            },
+            "total_tokens": 1822
+          },
+          "usage_metadata": {
+            "input_tokens": 928,
+            "output_tokens": 894,
+            "thinking_tokens": 799,
+            "cache_read_tokens": 0,
+            "total_tokens": 1822
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 13.986
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "172a3019-6f53-4681-843a-e7d4d8f29ab7",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.8719278,
+          "usage": {
+            "prompt_tokens": 814,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 416,
+            "completion_tokens_details": {
+              "reasoning_tokens": 408,
+              "answer_tokens": 8
+            },
+            "total_tokens": 1230
+          },
+          "usage_metadata": {
+            "input_tokens": 814,
+            "output_tokens": 416,
+            "thinking_tokens": 408,
+            "cache_read_tokens": 0,
+            "total_tokens": 1230
+          },
+          "json_parsed": true,
+          "seconds": 14.309
+        }
+      ],
+      "elapsed_seconds": 28.297,
+      "claims": 2,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0143",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "f6b00945-85ad-44d3-81f1-0ac97eec2fbf",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.8997189,
+          "usage": {
+            "prompt_tokens": 993,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 918,
+            "completion_tokens_details": {
+              "reasoning_tokens": 790,
+              "answer_tokens": 128
+            },
+            "total_tokens": 1911
+          },
+          "usage_metadata": {
+            "input_tokens": 993,
+            "output_tokens": 918,
+            "thinking_tokens": 790,
+            "cache_read_tokens": 0,
+            "total_tokens": 1911
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 17.591
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "96b8d23b-f56b-45b7-8a07-c233665d9c8d",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.6718025,
+          "usage": {
+            "prompt_tokens": 828,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 242,
+            "completion_tokens_details": {
+              "reasoning_tokens": 229,
+              "answer_tokens": 13
+            },
+            "total_tokens": 1070
+          },
+          "usage_metadata": {
+            "input_tokens": 828,
+            "output_tokens": 242,
+            "thinking_tokens": 229,
+            "cache_read_tokens": 0,
+            "total_tokens": 1070
+          },
+          "json_parsed": true,
+          "seconds": 11.305
+        }
+      ],
+      "elapsed_seconds": 28.906,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0146",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "7a3416d7-e013-48be-9161-ae98f3f4b0b6",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.1610484,
+          "usage": {
+            "prompt_tokens": 997,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 788,
+            "completion_tokens_details": {
+              "reasoning_tokens": 663,
+              "answer_tokens": 125
+            },
+            "total_tokens": 1785
+          },
+          "usage_metadata": {
+            "input_tokens": 997,
+            "output_tokens": 788,
+            "thinking_tokens": 663,
+            "cache_read_tokens": 0,
+            "total_tokens": 1785
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 15.628
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "58f9dc16-de20-4afb-a65c-0df2b5dddb83",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.6073886,
+          "usage": {
+            "prompt_tokens": 822,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 154,
+              "answer_tokens": 13
+            },
+            "total_tokens": 989
+          },
+          "usage_metadata": {
+            "input_tokens": 822,
+            "output_tokens": 167,
+            "thinking_tokens": 154,
+            "cache_read_tokens": 0,
+            "total_tokens": 989
+          },
+          "json_parsed": true,
+          "seconds": 18.829
+        }
+      ],
+      "elapsed_seconds": 34.453,
+      "claims": 3,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0164",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "7eaa9850-e8f2-4e2c-86c0-3f162d1adfec",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.0221143,
+          "usage": {
+            "prompt_tokens": 1027,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 973,
+            "completion_tokens_details": {
+              "reasoning_tokens": 821,
+              "answer_tokens": 152
+            },
+            "total_tokens": 2000
+          },
+          "usage_metadata": {
+            "input_tokens": 1027,
+            "output_tokens": 973,
+            "thinking_tokens": 821,
+            "cache_read_tokens": 0,
+            "total_tokens": 2000
+          },
+          "json_parsed": true,
+          "error": "claims[1].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 16.835
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "c1e7e0bf-f0d6-4af4-86f2-8d49b69344e0",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.5967054,
+          "usage": {
+            "prompt_tokens": 1192,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 971,
+            "completion_tokens_details": {
+              "reasoning_tokens": 875,
+              "answer_tokens": 96
+            },
+            "total_tokens": 2163
+          },
+          "usage_metadata": {
+            "input_tokens": 1192,
+            "output_tokens": 971,
+            "thinking_tokens": 875,
+            "cache_read_tokens": 0,
+            "total_tokens": 2163
+          },
+          "json_parsed": true,
+          "citations": 2,
+          "normalized_quotes": 0,
+          "seconds": 16.402
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "26bc3f4c-163f-43b4-8829-6b8b4c1440ed",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.4810047,
+          "usage": {
+            "prompt_tokens": 827,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 171,
+            "completion_tokens_details": {
+              "reasoning_tokens": 161,
+              "answer_tokens": 10
+            },
+            "total_tokens": 998
+          },
+          "usage_metadata": {
+            "input_tokens": 827,
+            "output_tokens": 171,
+            "thinking_tokens": 161,
+            "cache_read_tokens": 0,
+            "total_tokens": 998
+          },
+          "json_parsed": true,
+          "seconds": 14.653
+        }
+      ],
+      "elapsed_seconds": 48.907,
+      "claims": 2,
+      "output_validation": {
+        "citations": 2,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0170",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "27dec9a4-2da8-4dc9-9508-7391b65f65d7",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.7174716,
+          "usage": {
+            "prompt_tokens": 976,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 917,
+            "completion_tokens_details": {
+              "reasoning_tokens": 819,
+              "answer_tokens": 98
+            },
+            "total_tokens": 1893
+          },
+          "usage_metadata": {
+            "input_tokens": 976,
+            "output_tokens": 917,
+            "thinking_tokens": 819,
+            "cache_read_tokens": 0,
+            "total_tokens": 1893
+          },
+          "json_parsed": true,
+          "error": "claims[0].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 14.756
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "b8b966c1-637f-4e3c-8c8f-d5f943a309c8",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 7.2439034,
+          "usage": {
+            "prompt_tokens": 1141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1056,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1014,
+              "answer_tokens": 42
+            },
+            "total_tokens": 2197
+          },
+          "usage_metadata": {
+            "input_tokens": 1141,
+            "output_tokens": 1056,
+            "thinking_tokens": 1014,
+            "cache_read_tokens": 0,
+            "total_tokens": 2197
+          },
+          "json_parsed": true,
+          "citations": 1,
+          "normalized_quotes": 0,
+          "seconds": 15.638
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "cb73ff01-932e-416c-b896-e73817bb71d6",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.709959,
+          "usage": {
+            "prompt_tokens": 804,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 249,
+            "completion_tokens_details": {
+              "reasoning_tokens": 243,
+              "answer_tokens": 6
+            },
+            "total_tokens": 1053
+          },
+          "usage_metadata": {
+            "input_tokens": 804,
+            "output_tokens": 249,
+            "thinking_tokens": 243,
+            "cache_read_tokens": 0,
+            "total_tokens": 1053
+          },
+          "json_parsed": true,
+          "seconds": 11.852
+        }
+      ],
+      "elapsed_seconds": 43.265,
+      "claims": 1,
+      "output_validation": {
+        "citations": 1,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0175",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "81ac5d35-0cf6-4a61-bbd9-367fca3c4c57",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.4920834,
+          "usage": {
+            "prompt_tokens": 1000,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 859,
+            "completion_tokens_details": {
+              "reasoning_tokens": 715,
+              "answer_tokens": 144
+            },
+            "total_tokens": 1859
+          },
+          "usage_metadata": {
+            "input_tokens": 1000,
+            "output_tokens": 859,
+            "thinking_tokens": 715,
+            "cache_read_tokens": 0,
+            "total_tokens": 1859
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 13.883
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "30412faf-cd2d-47ee-91f4-a3ec4acda350",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.3805564,
+          "usage": {
+            "prompt_tokens": 841,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 188,
+            "completion_tokens_details": {
+              "reasoning_tokens": 178,
+              "answer_tokens": 10
+            },
+            "total_tokens": 1029
+          },
+          "usage_metadata": {
+            "input_tokens": 841,
+            "output_tokens": 188,
+            "thinking_tokens": 178,
+            "cache_read_tokens": 0,
+            "total_tokens": 1029
+          },
+          "json_parsed": true,
+          "seconds": 14.173
+        }
+      ],
+      "elapsed_seconds": 28.063,
+      "claims": 3,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0181",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": false,
+          "request_id": "0cc37d23-5a57-4083-8c40-d289532ea3ba",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.5892122,
+          "usage": {
+            "prompt_tokens": 1083,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1059,
+            "completion_tokens_details": {
+              "reasoning_tokens": 865,
+              "answer_tokens": 194
+            },
+            "total_tokens": 2142
+          },
+          "usage_metadata": {
+            "input_tokens": 1083,
+            "output_tokens": 1059,
+            "thinking_tokens": 865,
+            "cache_read_tokens": 0,
+            "total_tokens": 2142
+          },
+          "json_parsed": true,
+          "error": "claims[2].claim must begin with B as its grammatical subject, followed by a verb, such as \"B has …\" or \"B was …\". Rephrase possessives that begin with \"B’s\".",
+          "seconds": 23.667
+        },
+        {
+          "stage": "direct",
+          "attempt": 2,
+          "prediction": true,
+          "accepted": true,
+          "validation_retry": true,
+          "request_id": "73287eb7-476b-466a-9245-7d891b2d40e0",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 6.3697221,
+          "usage": {
+            "prompt_tokens": 1248,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1217,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1032,
+              "answer_tokens": 185
+            },
+            "total_tokens": 2465
+          },
+          "usage_metadata": {
+            "input_tokens": 1248,
+            "output_tokens": 1217,
+            "thinking_tokens": 1032,
+            "cache_read_tokens": 0,
+            "total_tokens": 2465
+          },
+          "json_parsed": true,
+          "citations": 4,
+          "normalized_quotes": 0,
+          "seconds": 18.227
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "f8b8e882-be94-486a-82c2-fd8983a3d2e4",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 3.1022972,
+          "usage": {
+            "prompt_tokens": 847,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 366,
+            "completion_tokens_details": {
+              "reasoning_tokens": 350,
+              "answer_tokens": 16
+            },
+            "total_tokens": 1213
+          },
+          "usage_metadata": {
+            "input_tokens": 847,
+            "output_tokens": 366,
+            "thinking_tokens": 350,
+            "cache_read_tokens": 0,
+            "total_tokens": 1213
+          },
+          "json_parsed": true,
+          "seconds": 24.242
+        }
+      ],
+      "elapsed_seconds": 67.141,
+      "claims": 4,
+      "output_validation": {
+        "citations": 4,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0184",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "30b4e1e6-e2cc-4269-b057-192508777488",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 5.5549676,
+          "usage": {
+            "prompt_tokens": 996,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1051,
+            "completion_tokens_details": {
+              "reasoning_tokens": 929,
+              "answer_tokens": 122
+            },
+            "total_tokens": 2047
+          },
+          "usage_metadata": {
+            "input_tokens": 996,
+            "output_tokens": 1051,
+            "thinking_tokens": 929,
+            "cache_read_tokens": 0,
+            "total_tokens": 2047
+          },
+          "json_parsed": true,
+          "citations": 3,
+          "normalized_quotes": 0,
+          "seconds": 21.769
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "1cc05b83-2cc5-465c-aebf-9b7b804a909f",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 2.4394141,
+          "usage": {
+            "prompt_tokens": 823,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 114,
+            "completion_tokens_details": {
+              "reasoning_tokens": 106,
+              "answer_tokens": 8
+            },
+            "total_tokens": 937
+          },
+          "usage_metadata": {
+            "input_tokens": 823,
+            "output_tokens": 114,
+            "thinking_tokens": 106,
+            "cache_read_tokens": 0,
+            "total_tokens": 937
+          },
+          "json_parsed": true,
+          "seconds": 12.237
+        }
+      ],
+      "elapsed_seconds": 34.015,
+      "claims": 2,
+      "output_validation": {
+        "citations": 3,
+        "normalized_quotes": 0
+      }
+    },
+    {
+      "dialog_id": "CHN0187",
+      "framework": "direct_thinking",
+      "calls": [
+        {
+          "stage": "direct",
+          "attempt": 1,
+          "prediction": true,
+          "accepted": true,
+          "request_id": "38b51083-ca3e-4bc4-b056-eafd9938d8a2",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 7.6697992,
+          "usage": {
+            "prompt_tokens": 983,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 1013,
+            "completion_tokens_details": {
+              "reasoning_tokens": 788,
+              "answer_tokens": 225
+            },
+            "total_tokens": 1996
+          },
+          "usage_metadata": {
+            "input_tokens": 983,
+            "output_tokens": 1013,
+            "thinking_tokens": 788,
+            "cache_read_tokens": 0,
+            "total_tokens": 1996
+          },
+          "json_parsed": true,
+          "citations": 5,
+          "normalized_quotes": 0,
+          "seconds": 25.649
+        },
+        {
+          "stage": "utility",
+          "attempt": 1,
+          "prediction": false,
+          "accepted": true,
+          "request_id": "48691e0e-a452-47f5-8ba7-a4a11d727e53",
+          "provider_model": "gemini-4-hydrogen-low",
+          "model_source": "cli_flag",
+          "backend": "agy",
+          "agent": "text-check",
+          "thinking_level": "LOW",
+          "agy_status": "SUCCESS",
+          "num_turns": 1,
+          "finish_reason": "stop",
+          "agy_seconds": 4.2826607,
+          "usage": {
+            "prompt_tokens": 878,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 552,
+            "completion_tokens_details": {
+              "reasoning_tokens": 538,
+              "answer_tokens": 14
+            },
+            "total_tokens": 1430
+          },
+          "usage_metadata": {
+            "input_tokens": 878,
+            "output_tokens": 552,
+            "thinking_tokens": 538,
+            "cache_read_tokens": 0,
+            "total_tokens": 1430
+          },
+          "json_parsed": true,
+          "seconds": 16.312
+        }
+      ],
+      "elapsed_seconds": 41.953,
+      "claims": 5,
+      "output_validation": {
+        "citations": 5,
+        "normalized_quotes": 0
+      }
+    }
+  ],
+  "summary": {
+    "expected_records": 109,
+    "schema3_records": 52,
+    "first_predictions_json_parsed": 52,
+    "first_predictions_attempted": 52,
+    "generated_responses_json_parsed": 117,
+    "generated_responses": 117,
+    "http_attempts": 117,
+    "citation_count": 194,
+    "citations_verbatim_before_normalization": 194,
+    "citations_verbatim_in_schema3": 194,
+    "prompt_tokens": 111051,
+    "completion_tokens": 75919,
+    "reasoning_tokens": 64516,
+    "calls_missing_usage": 0,
+    "calls_missing_reasoning": 0,
+    "total_tokens": 186970,
+    "cached_tokens": 0,
+    "total_claims": 171,
+    "empty_predictions": 0,
+    "truncated_attempts": 0,
+    "accepted_calls": 104
+  }
+}

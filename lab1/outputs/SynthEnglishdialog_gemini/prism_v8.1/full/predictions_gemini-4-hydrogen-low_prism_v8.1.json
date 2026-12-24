@@ -1,0 +1,4501 @@
+[
+  {
+    "dialog_id": "CHN0001",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B works at a photo studio",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this the photo studio? I'd like two extra prints of an old group photo."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Great. How long will it take?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Okay, same size as the original for both, please. Will you be there Sunday afternoon? I'd like to pick them up then."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B is taking an order from A for two extra prints of an old group photo.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this the photo studio? I'd like two extra prints of an old group photo."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Okay, same size as the original for both, please. Will you be there Sunday afternoon? I'd like to pick them up then."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0002",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B knows A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Are you at the gym yet? Someone in the group chat said we're playing half court tonight."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Deal. I'll be there at eight forty. Want me to order you the wide noodles or the thin ones?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B is part of a group chat with A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Are you at the gym yet? Someone in the group chat said we're playing half court tonight."
+          }
+        ],
+        "confidence": 0.744,
+        "utility": 2
+      },
+      {
+        "claim": "B reached a deal with A for A to arrive at eight forty.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "A forty-minute ride just to flip numbers for you guys? What's in it for me?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Deal. I'll be there at eight forty. Want me to order you the wide noodles or the thin ones?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is in a group of twelve people playing basketball tonight.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Are you at the gym yet? Someone in the group chat said we're playing half court tonight."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "How are twelve of us supposed to play on that? I'm literally packing my jersey as we speak."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is playing half-court basketball tonight.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Are you at the gym yet? Someone in the group chat said we're playing half court tonight."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "How are twelve of us supposed to play on that? I'm literally packing my jersey as we speak."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "It's more that I twisted my ankle last time. I'm worried about us crashing into each other going for a rebound."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is expected to be at the gym.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Are you at the gym yet? Someone in the group chat said we're playing half court tonight."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is part of a group that wants A to flip numbers for them.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "A forty-minute ride just to flip numbers for you guys? What's in it for me?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0006",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B works",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you go past my rental on your way home from work? I specifically mentioned the kitchen windowsill when I handed over the keys yesterday. A neighbor just sent me a photo and said the window's been open all day."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a home",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you go past my rental on your way home from work? I specifically mentioned the kitchen windowsill when I handed over the keys yesterday. A neighbor just sent me a photo and said the window's been open all day."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B does not have a key to A's rental",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you go past my rental on your way home from work? I specifically mentioned the kitchen windowsill when I handed over the keys yesterday. A neighbor just sent me a photo and said the window's been open all day."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "You don't have a key. I just wanted you to check if someone's showing the place. I don't want to scare anyone by calling three times in a row."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0007",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is traveling by train back to B's dorm.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "There's no fridge on this train, and we've got a connection to make. Planning to hug that thing all the way back to the dorm?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Then we'll divvy them up and get them into the little freezer at the dorm while they're still frozen. If they won't all fit, we'll ask the dorm lady to cook up a pot with us tonight."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 2
+      },
+      {
+        "claim": "B has a backpack.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Didn't you say you were just bringing a backpack? Is this huge foam cooler on the platform yours too?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "There, that's solid. Slip your ticket in your jacket pocket. I'll wheel the suitcase through the gate. You just mind your backpack."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B has a train ticket.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "There's no fridge on this train, and we've got a connection to make. Planning to hug that thing all the way back to the dorm?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Our train leaves in nine minutes. No way you'll make it back through security in time. Is it the wontons you can't bear to leave behind, or all the love Grandma put into them?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "There, that's solid. Slip your ticket in your jacket pocket. I'll wheel the suitcase through the gate. You just mind your backpack."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B has a forty-minute connection between trains.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "There's no fridge on this train, and we've got a connection to make. Planning to hug that thing all the way back to the dorm?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "It's half empty. We've got forty minutes between trains. We'll find a replacement for that torn cardboard box on the outside."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B is bringing a huge foam cooler.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Didn't you say you were just bringing a backpack? Is this huge foam cooler on the platform yours too?"
+          },
+          {
+            "turn_id": "A3",
+            "quote": "There's no fridge on this train, and we've got a connection to make. Planning to hug that thing all the way back to the dorm?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Set it on my suitcase for now. I've got two straps. We can cross them over the cooler. Just don't pull so tight the foam cracks."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is traveling by train with a connection.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "There's no fridge on this train, and we've got a connection to make. Planning to hug that thing all the way back to the dorm?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is traveling by train with A, departing in nine minutes.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Our train leaves in nine minutes. No way you'll make it back through security in time. Is it the wontons you can't bear to leave behind, or all the love Grandma put into them?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has frozen wontons.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Our train leaves in nine minutes. No way you'll make it back through security in time. Is it the wontons you can't bear to leave behind, or all the love Grandma put into them?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Then we'll divvy them up and get them into the little freezer at the dorm while they're still frozen. If they won't all fit, we'll ask the dorm lady to cook up a pot with us tonight."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a jacket with a pocket.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "There, that's solid. Slip your ticket in your jacket pocket. I'll wheel the suitcase through the gate. You just mind your backpack."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is bringing a backpack.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Didn't you say you were just bringing a backpack? Is this huge foam cooler on the platform yours too?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a huge foam cooler.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Didn't you say you were just bringing a backpack? Is this huge foam cooler on the platform yours too?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Set it on my suitcase for now. I've got two straps. We can cross them over the cooler. Just don't pull so tight the foam cracks."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is reluctant to leave behind wontons made by Grandma.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Our train leaves in nine minutes. No way you'll make it back through security in time. Is it the wontons you can't bear to leave behind, or all the love Grandma put into them?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is carrying frozen wontons made by B's grandmother.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Our train leaves in nine minutes. No way you'll make it back through security in time. Is it the wontons you can't bear to leave behind, or all the love Grandma put into them?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Then we'll divvy them up and get them into the little freezer at the dorm while they're still frozen. If they won't all fit, we'll ask the dorm lady to cook up a pot with us tonight."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0013",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B knows A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "How come that plum jam you gave me tastes more like ginger with every bite? Did I get one of your dad's drinking snacks by mistake?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B makes bayberry jam",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Hang on... That's much better. When are you making bayberry jam again?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B gave A a product labeled \"plum ginger\".",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "How come that plum jam you gave me tastes more like ginger with every bite? Did I get one of your dad's drinking snacks by mistake?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "The label just said “plum ginger.” I figured you were having a bit of fun with how “ginger” and “jam” sound alike in Chinese."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B has a father",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "How come that plum jam you gave me tastes more like ginger with every bite? Did I get one of your dad's drinking snacks by mistake?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0018",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a kid",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Does your kid go completely quiet before getting onstage too? My daughter's telling a story tomorrow, and tonight she couldn't even get the first line out in front of me."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0021",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a father.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Scallions, yes. Celery too. I actually love your dad's tofu braised with scallions, so don't go turning that down for me next time."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B has a father who makes tofu braised with scallions.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Scallions, yes. Celery too. I actually love your dad's tofu braised with scallions, so don't go turning that down for me next time."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B has put cilantro into A's bowl three times.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I've told you I don't eat cilantro, haven't I? How come you keep sliding it into my bowl?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The first time I didn't want to embarrass you by picking it out. The second time I figured you'd forgotten. Today makes three, and I had to say something."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B is eating a meal with A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I've told you I don't eat cilantro, haven't I? How come you keep sliding it into my bowl?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "No need to waste any. I'll slide the top layer of rice noodles into your bowl and you give me some the cilantro hasn't touched."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a bowl.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "No need to waste any. I'll slide the top layer of rice noodles into your bowl and you give me some the cilantro hasn't touched."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has included cilantro in A's food three times",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "No need to waste any. I'll slide the top layer of rice noodles into your bowl and you give me some the cilantro hasn't touched."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The first time I didn't want to embarrass you by picking it out. The second time I figured you'd forgotten. Today makes three, and I had to say something."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is preparing a dish for minced garlic",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Works for me. Make the dish for the minced garlic a little bigger, though. I really don't hold back with that stuff."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a bowl of rice noodles.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "No need to waste any. I'll slide the top layer of rice noodles into your bowl and you give me some the cilantro hasn't touched."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0029",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B provides curtain cleaning services.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this still the number to book a curtain cleaning? You did mine last time."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Is there a service call fee if I only get the two panels cleaned? You waived it last year when I had them all done together."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B waived a service call fee for A last year when A had all of A's curtains cleaned together.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this still the number to book a curtain cleaning? You did mine last time."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Is there a service call fee if I only get the two panels cleaned? You waived it last year when I had them all done together."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B previously cleaned A's curtains.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this still the number to book a curtain cleaning? You did mine last time."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is scheduled to take down A's living room curtains at three o'clock.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I work nights and sleep during the day, so let's leave the bedroom sheer up the whole time. When can you take down the living room curtains?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Three, please. I'll be awake by then. Don't ring the bell when you get here. Call this number and I'll let you in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is going to A's place at three to take down A's living room curtains.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I work nights and sleep during the day, so let's leave the bedroom sheer up the whole time. When can you take down the living room curtains?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Three, please. I'll be awake by then. Don't ring the bell when you get here. Call this number and I'll let you in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is expected to visit A's home and call A's phone number upon arrival.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Three, please. I'll be awake by then. Don't ring the bell when you get here. Call this number and I'll let you in."
+          }
+        ],
+        "confidence": 0.8476,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0032",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B talks about project names at B's department dinners.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "You keep inviting me to your department dinners, but I always end up on the far end of the table listening to you guys rattle off project names. I can't get a word in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B discusses project names with colleagues at department dinners.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "You keep inviting me to your department dinners, but I always end up on the far end of the table listening to you guys rattle off project names. I can't get a word in."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0033",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is selling a shelving unit",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you sell the shelving unit to the last person who asked? The first girl who asked about the price is still waiting for me to get back to her with the measurements."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "I put the screws and washers in a little red bag and hung it on the side frame. Don't mistake it for a New Year decoration and give it to the wrong person."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was involved in selling a shelving unit",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you sell the shelving unit to the last person who asked? The first girl who asked about the price is still waiting for me to get back to her with the measurements."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0034",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a blue lunch box",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Just one bag. We'll cook them tonight. Your blue lunch box is buried at the very bottom. Don't toss it out with the ice."
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      },
+      {
+        "claim": "B has a landlord",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Who told the landlord our old freezer “still works”? Now he thinks we're taking it with us."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has an old freezer",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Who told the landlord our old freezer “still works”? Now he thinks we're taking it with us."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B lives with A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Who told the landlord our old freezer “still works”? Now he thinks we're taking it with us."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Just one bag. We'll cook them tonight. Your blue lunch box is buried at the very bottom. Don't toss it out with the ice."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 2
+      },
+      {
+        "claim": "B is moving",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Who told the landlord our old freezer “still works”? Now he thinks we're taking it with us."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "The movers charge by the item. Paying extra for that freezer makes no sense. Are we keeping it or getting rid of it?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is planning to move with A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Who told the landlord our old freezer “still works”? Now he thinks we're taking it with us."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is using movers.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "The movers charge by the item. Paying extra for that freezer makes no sense. Are we keeping it or getting rid of it?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0036",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has the surname Hu",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, Mr. Hu. I'm here for the replacement magnetic strip we arranged yesterday for my kitchen door screen. You said to measure the height. I got two numbers, 186 and 189."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B is male",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, Mr. Hu. I'm here for the replacement magnetic strip we arranged yesterday for my kitchen door screen. You said to measure the height. I got two numbers, 186 and 189."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B arranged yesterday with A to provide a replacement magnetic strip for A's kitchen door screen.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, Mr. Hu. I'm here for the replacement magnetic strip we arranged yesterday for my kitchen door screen. You said to measure the height. I got two numbers, 186 and 189."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      },
+      {
+        "claim": "B has a new roll of magnetic tape.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, Mr. Hu. I'm here for the replacement magnetic strip we arranged yesterday for my kitchen door screen. You said to measure the height. I got two numbers, 186 and 189."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "That's quite a grip. Hold off on cutting that new roll of magnetic tape, then."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0039",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a pet named Tuantuan",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, it's the pet groomer's. Tuantuan's just had a bath. The clasp on the leash you brought won't close properly. I wanted to check something with you."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Is yours the one with white tips on all four paws and a black spot by the left eye?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "The dinosaur's in the basket here. The yellow plaid leash was hanging over from the next basket. They really are both called Tuantuan! I'll hold off on clipping anything on."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B is a customer of a pet groomer's",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, it's the pet groomer's. Tuantuan's just had a bath. The clasp on the leash you brought won't close properly. I wanted to check something with you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a pet named Tuantuan who just had a bath at the pet groomer's.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, it's the pet groomer's. Tuantuan's just had a bath. The clasp on the leash you brought won't close properly. I wanted to check something with you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B brought a leash whose clasp will not close properly",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, it's the pet groomer's. Tuantuan's just had a bath. The clasp on the leash you brought won't close properly. I wanted to check something with you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B brought a pet to the pet groomer's",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, it's the pet groomer's. Tuantuan's just had a bath. The clasp on the leash you brought won't close properly. I wanted to check something with you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is going to clip a new leash onto Tuantuan at the pet groomer's.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, it's the pet groomer's. Tuantuan's just had a bath. The clasp on the leash you brought won't close properly. I wanted to check something with you."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Got it. I'll move the two Tuantuans' baskets apart. We'll wait till you've clipped on the new leash before coming out."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0040",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has the surname Yu",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Of course, Teacher Yu. I'll save you a spot."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B is a teacher",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Of course, Teacher Yu. I'll save you a spot."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B has a spot saved in an adult beginners' trial swimming lesson at Hexi Swimming Pool on Thursday from 7:00 to 7:40 for 50 yuan.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, this is Hexi Swimming Pool. I'm calling back about the message you left about our adult beginners' class."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "A regular admission ticket won't help much, then. There's a trial lesson Thursday at seven. Six people, with the instructor in the water with you."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Fifty yuan for one lesson. Seven to seven forty. You can decide afterward."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Of course, Teacher Yu. I'll save you a spot."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B left a message for Hexi Swimming Pool about its adult beginners' class.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, this is Hexi Swimming Pool. I'm calling back about the message you left about our adult beginners' class."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is being offered an adult trial lesson in the water on Thursday from seven to seven forty for fifty yuan, with six people and an instructor in the water",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "A regular admission ticket won't help much, then. There's a trial lesson Thursday at seven. Six people, with the instructor in the water with you."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "All adults. If you tell the instructor you're nervous about letting go, you can start by holding on to the side. Nobody will make you push off the wall."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Fifty yuan for one lesson. Seven to seven forty. You can decide afterward."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is being offered a trial lesson on Thursday from 7:00 to 7:40 for 50 yuan with six adults and an instructor in the water",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "A regular admission ticket won't help much, then. There's a trial lesson Thursday at seven. Six people, with the instructor in the water with you."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "All adults. If you tell the instructor you're nervous about letting go, you can start by holding on to the side. Nobody will make you push off the wall."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Fifty yuan for one lesson. Seven to seven forty. You can decide afterward."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B can decide after the trial lesson.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "A regular admission ticket won't help much, then. There's a trial lesson Thursday at seven. Six people, with the instructor in the water with you."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Fifty yuan for one lesson. Seven to seven forty. You can decide afterward."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a spot saved by A for the lesson",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Fifty yuan for one lesson. Seven to seven forty. You can decide afterward."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Of course, Teacher Yu. I'll save you a spot."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B wants to try a swimming lesson with an instructor",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "This session's in the shallow pool, one to 1.2 meters deep. Did you want to get a feel for the pool or try a lesson with the instructor?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "A regular admission ticket won't help much, then. There's a trial lesson Thursday at seven. Six people, with the instructor in the water with you."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0041",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a son.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Yesterday your son said, “Auntie doesn't keep her promises.” That stopped me in my tracks. Did I promise him something and forget?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0042",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B provides family portrait photography services",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, this is Ms. Yao. We're booked for a family portrait tomorrow afternoon. Could my grandmother sit for the photo? She can't stand for long."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a booking for a family portrait for A's family tomorrow afternoon.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, this is Ms. Yao. We're booked for a family portrait tomorrow afternoon. Could my grandmother sit for the photo? She can't stand for long."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is going to meet A's grandmother",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Before four should work. Grandma won't wear makeup. Please don't come at her with a powder puff the minute you meet her. She'll say we're dressing her up for the opera."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B may take a portrait of A's grandma alone.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Before four should work. Grandma won't wear makeup. Please don't come at her with a powder puff the minute you meet her. She'll say we're dressing her up for the opera."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "Yes, with a little fabric flower sewn on the front. If you do get a portrait of her alone, leave that on. Her great-grandchild made it."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is scheduled to meet A and A's group at three.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, this is Ms. Yao. We're booked for a family portrait tomorrow afternoon. Could my grandmother sit for the photo? She can't stand for long."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "Okay. I'll tell everyone to be there at three. We'll park at the end of the lane so we don't have a dozen people clogging up the ramp."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is at a location with a ramp.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, this is Ms. Yao. We're booked for a family portrait tomorrow afternoon. Could my grandmother sit for the photo? She can't stand for long."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "Okay. I'll tell everyone to be there at three. We'll park at the end of the lane so we don't have a dozen people clogging up the ramp."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a ramp at the portrait location.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, this is Ms. Yao. We're booked for a family portrait tomorrow afternoon. Could my grandmother sit for the photo? She can't stand for long."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "Okay. I'll tell everyone to be there at three. We'll park at the end of the lane so we don't have a dozen people clogging up the ramp."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0044",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B gets B's steamed eggs smooth every time.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "How do you get your steamed eggs so smooth every time? When I make them for my daughter, the whole bowl looks like the surface of the moon."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0047",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B just texted a baker to stop making a cake.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Why did you just text the baker “Stop making it”? It's hardly a marriage proposal cake."
+          }
+        ],
+        "confidence": 0.97,
+        "utility": 1
+      },
+      {
+        "claim": "B got an interview.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Oh! I read “got an interview” as “got through the interview.” My mom's already asking if she should buy flowers."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B agreed to leave the cake blank.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I get it. Still want the cake? We could leave it blank and eat it ourselves."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Blank it is. I'll text Mom to hold off on the flowers. Let me know when you want to practice for the interview. I won't bring it up today."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B decided to leave the piped message blank.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Why did you just text the baker “Stop making it”? It's hardly a marriage proposal cake."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I get it. Still want the cake? We could leave it blank and eat it ourselves."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "They haven't piped the message yet. How about “Something sweet for Saturday”? That won't get the family guessing."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Blank it is. I'll text Mom to hold off on the flowers. Let me know when you want to practice for the interview. I won't bring it up today."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is expected to return home.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Second from the left in the closet. Take your pick when you get home. I'll make sure you get the crunchy honey layer."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has an upcoming interview.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Blank it is. I'll text Mom to hold off on the flowers. Let me know when you want to practice for the interview. I won't bring it up today."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0049",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B works at a shop that sells birthday cakes",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, I'd like to order a birthday cake. What size is the chestnut one in the window?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Saturday at five. I was hoping to stash it at the shop before dinner as a surprise."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0050",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B knows A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Still got that square tabletop in your kitchen? I'm making dumplings Sunday and I've got about a hand's width of counter space."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Never mind, then. I'll borrow the folding table next door. What time are you coming over?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Bring those hands that can put eighteen pleats in a dumpling. I've got Chinese chives and eggs. Xiaolin's bringing the meat filling."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B has a kitchen.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Still got that square tabletop in your kitchen? I'm making dumplings Sunday and I've got about a hand's width of counter space."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B can put eighteen pleats in a dumpling.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Bring those hands that can put eighteen pleats in a dumpling. I've got Chinese chives and eggs. Xiaolin's bringing the meat filling."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B previously had a square tabletop in B's kitchen",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Still got that square tabletop in your kitchen? I'm making dumplings Sunday and I've got about a hand's width of counter space."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 2
+      },
+      {
+        "claim": "B is planning to come over to A's place on Sunday",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Still got that square tabletop in your kitchen? I'm making dumplings Sunday and I've got about a hand's width of counter space."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Never mind, then. I'll borrow the folding table next door. What time are you coming over?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is going to A's place on Sunday.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Still got that square tabletop in your kitchen? I'm making dumplings Sunday and I've got about a hand's width of counter space."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Never mind, then. I'll borrow the folding table next door. What time are you coming over?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0051",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a male colleague.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "That's 380 a night, 760 for two. By the same calculation, 570 for you and 190 for your colleague."
+          },
+          {
+            "turn_id": "A17",
+            "quote": "No. We'll register you the first night. When he arrives, he can bring his ID to the front desk to register and get his key card."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has an employer.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "If your employers need the dates to match, we'd put the whole 360 for the first night under your name, then 180 each for the second. That's 540 for you and 180 for him."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B is booking a two-night stay at Meicen Inn, staying alone the first night and with a colleague on the second night.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, Meicen Inn. You mentioned the website wouldn't let you select the two beds in one room separately. Were you trying to book bunk beds?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "So just you the first night, then both of you the second?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "That's 380 a night, 760 for two. By the same calculation, 570 for you and 190 for your colleague."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B has a calculated share of 570 for the two-night stay.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "So just you the first night, then both of you the second?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "If your employers need the dates to match, we'd put the whole 360 for the first night under your name, then 180 each for the second. That's 540 for you and 180 for him."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "That's 380 a night, 760 for two. By the same calculation, 570 for you and 190 for your colleague."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B will be registered on the first night.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "No. We'll register you the first night. When he arrives, he can bring his ID to the front desk to register and get his key card."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is trying to book a room with two beds at Meicen Inn.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, Meicen Inn. You mentioned the website wouldn't let you select the two beds in one room separately. Were you trying to book bunk beds?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is planning to stay alone on the first night and with a male companion on the second night.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "So just you the first night, then both of you the second?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "If your employers need the dates to match, we'd put the whole 360 for the first night under your name, then 180 each for the second. That's 540 for you and 180 for him."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is accompanied by a male companion.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "So just you the first night, then both of you the second?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "If your employers need the dates to match, we'd put the whole 360 for the first night under your name, then 180 each for the second. That's 540 for you and 180 for him."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is being offered a billing arrangement of 360 for the first night under B's name and 180 for the second night, totaling 540, if B's employers need the dates to match.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "If your employers need the dates to match, we'd put the whole 360 for the first night under your name, then 180 each for the second. That's 540 for you and 180 for him."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a two-night stay calculated at 380 a night for a total of 760.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "So just you the first night, then both of you the second?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Could you read me the total on the screen?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "That's 380 a night, 760 for two. By the same calculation, 570 for you and 190 for your colleague."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is viewing a screen showing an order total.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "If you prepay online, the platform issues the invoice for the order total. We can't split that. Do you see a pay-at-property option?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Could you read me the total on the screen?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0053",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is named Ayao.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Ayao, just wanted to let you know I scuffed the rear fender on your bike yesterday. Left a white mark."
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      },
+      {
+        "claim": "B has a bike whose rear fender was scuffed by A yesterday, leaving a white mark.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Ayao, just wanted to let you know I scuffed the rear fender on your bike yesterday. Left a white mark."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B has a bike with a basket.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Ayao, just wanted to let you know I scuffed the rear fender on your bike yesterday. Left a white mark."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Oh, that one's on me. It kept rattling against the basket, so I wedged a folded piece of paper between them."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a bike with a mark on the left side, about a hand's length forward from the reflector, that a damp cloth will not remove.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Ayao, just wanted to let you know I scuffed the rear fender on your bike yesterday. Left a white mark."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "I'm fine. It's a tight squeeze by that pillar in the parking lot. I scraped it walking the bike through. A damp cloth won't get the mark off."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Sent. On the left, about a hand's length forward from the reflector."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B is having A drop off a lock tonight.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Yep. I'll drop the lock off tonight and take the paper out while I'm there."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0054",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B knew A as a child.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I dreamed you were hunting for a red balloon in a garage last night. When I woke up it hit me. We actually did that as kids, didn't we?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Ha! Sounds like me. So you ate yours and I ate mine in two pieces. Why would we remember that twenty years later?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has known A for at least twenty years",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Ha! Sounds like me. So you ate yours and I ate mine in two pieces. Why would we remember that twenty years later?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B ate a popsicle twenty years ago",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I remember the popsicles so clearly. Except I remember one, broken in half to share."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Ha! Sounds like me. So you ate yours and I ate mine in two pieces. Why would we remember that twenty years later?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B hunted for a red ball in a garage as a child.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I dreamed you were hunting for a red balloon in a garage last night. When I woke up it hit me. We actually did that as kids, didn't we?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Now I remember. The sandals were white. Fine, you win. A ball, not a balloon."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0065",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "CHN0066",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has an order that includes taking away B's old fridge.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we're delivering your fridge tomorrow. Your order says to take the old one away too. Is there still anything in the freezer?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B has an old fridge.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we're delivering your fridge tomorrow. Your order says to take the old one away too. Is there still anything in the freezer?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Better let us put the new one straight into its permanent spot. Move the old one by the table tonight if you can. If it won't budge, wait for the crew to help. Don't force it."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Will do. Before they move the old fridge, put the food in insulated bags and take out any drawers with water in them. They'll call half an hour before they arrive tomorrow."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B ordered for the old fridge to be taken away.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we're delivering your fridge tomorrow. Your order says to take the old one away too. Is there still anything in the freezer?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has ordered a fridge for delivery tomorrow.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we're delivering your fridge tomorrow. Your order says to take the old one away too. Is there still anything in the freezer?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has an old fridge that is ordered to be taken away.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we're delivering your fridge tomorrow. Your order says to take the old one away too. Is there still anything in the freezer?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is scheduled to have a new fridge delivered tomorrow.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we're delivering your fridge tomorrow. Your order says to take the old one away too. Is there still anything in the freezer?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Will do. Before they move the old fridge, put the food in insulated bags and take out any drawers with water in them. They'll call half an hour before they arrive tomorrow."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is having a large new fridge delivered tomorrow",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "With a large fridge we'll unpack it at the door. You'll need room to maneuver too. Have you measured the narrowest doorway?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Better let us put the new one straight into its permanent spot. Move the old one by the table tonight if you can. If it won't budge, wait for the crew to help. Don't force it."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Will do. Before they move the old fridge, put the food in insulated bags and take out any drawers with water in them. They'll call half an hour before they arrive tomorrow."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B will receive a call from the crew half an hour before they arrive tomorrow.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Better let us put the new one straight into its permanent spot. Move the old one by the table tonight if you can. If it won't budge, wait for the crew to help. Don't force it."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Will do. Before they move the old fridge, put the food in insulated bags and take out any drawers with water in them. They'll call half an hour before they arrive tomorrow."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has food in the old fridge.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Will do. Before they move the old fridge, put the food in insulated bags and take out any drawers with water in them. They'll call half an hour before they arrive tomorrow."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0074",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is taking harmonica lessons",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, were you looking to give your husband your spot in next week's harmonica class? I don't see a record of how far along he is."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "We use ten-hole harmonicas. The blow and draw notes are laid out differently from a tremolo harmonica. Your group's on lesson four, already working on legato."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "It's certainly best to have your own. We sell sealed beginner harmonicas, but buying one for a single lesson might not be worth it."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "We can't convert a whole lesson. But if you send a practice recording beforehand, the teacher can leave you a voice message with feedback after that class. That can count as a makeup lesson."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Start with four bars together, once slowly and once at your usual tempo. Include the workbook page number so the teacher can follow along."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B has a husband.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, were you looking to give your husband your spot in next week's harmonica class? I don't see a record of how far along he is."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B is in a harmonica class group that is on lesson four and working on legato.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, were you looking to give your husband your spot in next week's harmonica class? I don't see a record of how far along he is."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "We use ten-hole harmonicas. The blow and draw notes are laid out differently from a tremolo harmonica. Your group's on lesson four, already working on legato."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a usual tempo.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Start with four bars together, once slowly and once at your usual tempo. Include the workbook page number so the teacher can follow along."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a harmonica workbook",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, were you looking to give your husband your spot in next week's harmonica class? I don't see a record of how far along he is."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Start with four bars together, once slowly and once at your usual tempo. Include the workbook page number so the teacher can follow along."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B uses a workbook.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Start with four bars together, once slowly and once at your usual tempo. Include the workbook page number so the teacher can follow along."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B is offered a makeup lesson option if B sends a practice recording beforehand, in which case the teacher can leave B a voice message with feedback after that class.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "We can't convert a whole lesson. But if you send a practice recording beforehand, the teacher can leave you a voice message with feedback after that class. That can count as a makeup lesson."
+          }
+        ],
+        "confidence": 0.97,
+        "utility": 1
+      },
+      {
+        "claim": "B has a spot in next week's harmonica class.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, were you looking to give your husband your spot in next week's harmonica class? I don't see a record of how far along he is."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0075",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a job offer.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Do you have to respond to the job offer today? You don't sound as excited as you did a couple of days ago."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 3
+      },
+      {
+        "claim": "B sounds less excited about the job offer than B did a couple of days ago.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Do you have to respond to the job offer today? You don't sound as excited as you did a couple of days ago."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 3
+      },
+      {
+        "claim": "B has an office",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Decide once you've asked. It's only Tuesday. I'll be outside your office at noon. If you feel like venting I'll bring two coffees."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B has an evening woodworking class.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Then don't bank on only going in three days a week. Still want to keep up your evening woodworking class?"
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 2
+      },
+      {
+        "claim": "B was offered the option to work from home two days a week.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Do you have to respond to the job offer today? You don't sound as excited as you did a couple of days ago."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Didn't they say you could work from home two days a week?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0087",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a sibling",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Sis, Mom took down the doorjamb we used to mark our heights on. Do you really want to keep it?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      },
+      {
+        "claim": "B is female",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Sis, Mom took down the doorjamb we used to mark our heights on. Do you really want to keep it?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B has a mother",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Sis, Mom took down the doorjamb we used to mark our heights on. Do you really want to keep it?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B used to mark B's height on a doorjamb with B's sibling.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Sis, Mom took down the doorjamb we used to mark our heights on. Do you really want to keep it?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B has a father",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Sis, Mom took down the doorjamb we used to mark our heights on. Do you really want to keep it?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Let me shine my phone light across it... You're right. It says “Stand up straight.” Looks like Dad's writing."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has room for eighty centimeters by a bookcase.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I'll leave it alone, then. Come get it Saturday. You've got room for eighty centimeters by that bookcase, but the whole thing would be a stretch."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a wall.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I'll tell the folks collecting the scrap wood to leave this piece. Remember to check how high your wall actually is before you come."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is coming on Saturday.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I'll leave it alone, then. Come get it Saturday. You've got room for eighty centimeters by that bookcase, but the whole thing would be a stretch."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "I'll tell the folks collecting the scrap wood to leave this piece. Remember to check how high your wall actually is before you come."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0092",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B did more in B's two years in the club than in B's internship.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I noticed you cut the whole bit about the club from your résumé. You did more in those two years than you did in your internship. Sure you want to lose it?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      },
+      {
+        "claim": "B has a résumé.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I noticed you cut the whole bit about the club from your résumé. You did more in those two years than you did in your internship. Sure you want to lose it?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      },
+      {
+        "claim": "B has coordination experience.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Weren't you the one scheduling rehearsals for thirty people? With actors constantly turning up late because they had exams?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "That's real coordination experience right there. Skip the list of plays. Write about how you collected everyone's availability and found stand-ins."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B cut the section about the club from B's résumé.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I noticed you cut the whole bit about the club from your résumé. You did more in those two years than you did in your internship. Sure you want to lose it?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 1
+      },
+      {
+        "claim": "B included the phrase \"improved efficiency by 40%\" on B's résumé.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I noticed you cut the whole bit about the club from your résumé. You did more in those two years than you did in your internship. Sure you want to lose it?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Good. And that “improved efficiency by 40%” bit. How did you calculate that?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B collected everyone's availability and found stand-ins.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "That's real coordination experience right there. Skip the list of plays. Write about how you collected everyone's availability and found stand-ins."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is not yet done with a piece of writing.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I noticed you cut the whole bit about the club from your résumé. You did more in those two years than you did in your internship. Sure you want to lose it?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "That's real coordination experience right there. Skip the list of plays. Write about how you collected everyone's availability and found stand-ins."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Now that makes sense to me. Read it aloud when you're done and see which lines sound like you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B scheduled rehearsals for thirty people.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Weren't you the one scheduling rehearsals for thirty people? With actors constantly turning up late because they had exams?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "That's real coordination experience right there. Skip the list of plays. Write about how you collected everyone's availability and found stand-ins."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B had a schedule that people in lighting, costumes, and sound relied on",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Counting lighting, costumes and sound, how many people relied on your schedule?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B calculated an \"improved efficiency by 40%\" figure.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Good. And that “improved efficiency by 40%” bit. How did you calculate that?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0094",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B paid forty-five yuan for the three-tier cake stand.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, did you reserve a three-tier cake stand for Saturday? I was packing it up and found a chip in the top china plate."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The two-tier is thirty yuan. You paid forty-five for the three-tier, so I'll refund fifteen. Same return time Monday."
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 1
+      },
+      {
+        "claim": "B is being refunded fifteen yuan by A.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "The two-tier is thirty yuan. You paid forty-five for the three-tier, so I'll refund fifteen. Same return time Monday."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B will receive a fifteen-yuan refund from A.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "The two-tier is thirty yuan. You paid forty-five for the three-tier, so I'll refund fifteen. Same return time Monday."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B has a return time for the cake stand on Monday.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, did you reserve a three-tier cake stand for Saturday? I was packing it up and found a chip in the top china plate."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The two-tier is thirty yuan. You paid forty-five for the three-tier, so I'll refund fifteen. Same return time Monday."
+          }
+        ],
+        "confidence": 0.97,
+        "utility": 1
+      },
+      {
+        "claim": "B is due a fifteen-yuan refund from A for switching to a thirty-yuan two-tier cake stand.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, did you reserve a three-tier cake stand for Saturday? I was packing it up and found a chip in the top china plate."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The two-tier is thirty yuan. You paid forty-five for the three-tier, so I'll refund fifteen. Same return time Monday."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B reserved a three-tier cake stand for Saturday.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, did you reserve a three-tier cake stand for Saturday? I was packing it up and found a chip in the top china plate."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The two-tier is thirty yuan. You paid forty-five for the three-tier, so I'll refund fifteen. Same return time Monday."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a Monday return time arranged with A.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "The two-tier is thirty yuan. You paid forty-five for the three-tier, so I'll refund fifteen. Same return time Monday."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is going to pick up the cake stand from A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, did you reserve a three-tier cake stand for Saturday? I was packing it up and found a chip in the top china plate."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The two-tier is thirty yuan. You paid forty-five for the three-tier, so I'll refund fifteen. Same return time Monday."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "I'll pack it with two soft cloths between the plates. Have a look around the rims when you pick it up before you take it away."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0097",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was heard by A's mom to have been up late a lot lately.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I know you didn't mean to. But I stood there holding that soup till it went cold, then went home and lied to Mom that you'd had it. I felt awful."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Yeah. She heard you'd been up late a lot lately and started it first thing in the morning. I didn't tell you that. That's on me."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B left A waiting downstairs for half an hour yesterday.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "You left me waiting downstairs for half an hour yesterday. What's with the smiley face you just sent?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 1
+      },
+      {
+        "claim": "B did not receive the soup A brought yesterday.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I know you didn't mean to. But I stood there holding that soup till it went cold, then went home and lied to Mom that you'd had it. I felt awful."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "She's at work during the day. If you really want to thank her, come over for dinner this weekend. Leave out the part about me never getting the soup through the door last night."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B did not mean to leave A waiting.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "You left me waiting downstairs for half an hour yesterday. What's with the smiley face you just sent?"
+          },
+          {
+            "turn_id": "A3",
+            "quote": "I know you didn't mean to. But I stood there holding that soup till it went cold, then went home and lied to Mom that you'd had it. I felt awful."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B did not have the soup that A brought.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "I know you didn't mean to. But I stood there holding that soup till it went cold, then went home and lied to Mom that you'd had it. I felt awful."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B just sent A a smiley face.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "You left me waiting downstairs for half an hour yesterday. What's with the smiley face you just sent?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 0
+      },
+      {
+        "claim": "B sent A a smiley face.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "You left me waiting downstairs for half an hour yesterday. What's with the smiley face you just sent?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0098",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B needs to save 380 points on a card before the end of the month",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Aren't the points on her card?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "It said points on the card expire at month's end. Nothing about paper tickets. We've definitely got to save those 380 first."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0104",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has the surname Ruan",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Great. I'll put both pots in a bag marked Ruan. Just give us your last name on Saturday."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a window",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "You could use two identical pieces of white card. Once they're dry, look at them by the window and behind the sofa."
+          }
+        ],
+        "confidence": 0.794,
+        "utility": 2
+      },
+      {
+        "claim": "B has a sofa",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "You could use two identical pieces of white card. Once they're dry, look at them by the window and behind the sofa."
+          }
+        ],
+        "confidence": 0.794,
+        "utility": 2
+      },
+      {
+        "claim": "B previously picked out wall paint samples.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we've mixed the wall paint samples you picked out last time. Under the shop lights one looks a little pink, the other more beige."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B is picking up the two pots of paint samples on Saturday",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we've mixed the wall paint samples you picked out last time. Under the shop lights one looks a little pink, the other more beige."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "There was a sunset outside the window in that photo. Sampling the center of the picture gave us a touch of red. I mixed a second pot from your description at no extra charge."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Great. I'll put both pots in a bag marked Ruan. Just give us your last name on Saturday."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is receiving a second pot of wall paint mixed from B's description at no extra charge.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, we've mixed the wall paint samples you picked out last time. Under the shop lights one looks a little pink, the other more beige."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "There was a sunset outside the window in that photo. Sampling the center of the picture gave us a touch of red. I mixed a second pot from your description at no extra charge."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Great. I'll put both pots in a bag marked Ruan. Just give us your last name on Saturday."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is planning to paint a wall",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "We've saved the formula. The base color underneath can affect the result. Have enough mixed in one batch for the whole wall so you won't need another half can midway through."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0106",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has the surname Xu",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Mr. Xu? You're booked for the reed marsh tour tomorrow morning, right? The water's low today, and the boat can't get up to the little dock you picked."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Sure, I'll move the two of you to the nine o'clock tour and send you a pin for the visitor center. Hang on to the original text with the boat number. You'll need it to check in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B is male",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Mr. Xu? You're booked for the reed marsh tour tomorrow morning, right? The water's low today, and the boat can't get up to the little dock you picked."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Sure, I'll move the two of you to the nine o'clock tour and send you a pin for the visitor center. Hang on to the original text with the boat number. You'll need it to check in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B will need the original text with the boat number to check in.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Sure, I'll move the two of you to the nine o'clock tour and send you a pin for the visitor center. Hang on to the original text with the boat number. You'll need it to check in."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B is booked for the 9:00 a.m. reed marsh tour tomorrow morning leaving from the visitor center with B's mother.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Mr. Xu? You're booked for the reed marsh tour tomorrow morning, right? The water's low today, and the boat can't get up to the little dock you picked."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Another five minutes by car. It's a bit out of the way on foot. If you can't change your drop-off point, we've also got a nine o'clock tour leaving from the visitor center."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "You'll still see some. Hard to say how many. If your mom would rather keep the walking to a minimum, it's just thirty meters from the visitor center to the floating walkway."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Sure, I'll move the two of you to the nine o'clock tour and send you a pin for the visitor center. Hang on to the original text with the boat number. You'll need it to check in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a drop-off point.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Another five minutes by car. It's a bit out of the way on foot. If you can't change your drop-off point, we've also got a nine o'clock tour leaving from the visitor center."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is being moved with B's mother to a nine o'clock tour leaving from the visitor center.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Another five minutes by car. It's a bit out of the way on foot. If you can't change your drop-off point, we've also got a nine o'clock tour leaving from the visitor center."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "You'll still see some. Hard to say how many. If your mom would rather keep the walking to a minimum, it's just thirty meters from the visitor center to the floating walkway."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Sure, I'll move the two of you to the nine o'clock tour and send you a pin for the visitor center. Hang on to the original text with the boat number. You'll need it to check in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is taking a tour with B's mother.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "You'll still see some. Hard to say how many. If your mom would rather keep the walking to a minimum, it's just thirty meters from the visitor center to the floating walkway."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Sure, I'll move the two of you to the nine o'clock tour and send you a pin for the visitor center. Hang on to the original text with the boat number. You'll need it to check in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has an original text with the boat number.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Sure, I'll move the two of you to the nine o'clock tour and send you a pin for the visitor center. Hang on to the original text with the boat number. You'll need it to check in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B needs the original text with the boat number to check in for the tour.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Sure, I'll move the two of you to the nine o'clock tour and send you a pin for the visitor center. Hang on to the original text with the boat number. You'll need it to check in."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B picked the little dock for the reed marsh tour",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Mr. Xu? You're booked for the reed marsh tour tomorrow morning, right? The water's low today, and the boat can't get up to the little dock you picked."
+          }
+        ],
+        "confidence": 0.8788,
+        "utility": 1
+      },
+      {
+        "claim": "B has a mother.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "You'll still see some. Hard to say how many. If your mom would rather keep the walking to a minimum, it's just thirty meters from the visitor center to the floating walkway."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0110",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is named Azhen",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Azhen, could you swap shifts with me and take my Saturday day shift? My little sister's getting her diploma, and I'm the only one in the family who can go take pictures."
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      },
+      {
+        "claim": "B is a colleague of A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Azhen, could you swap shifts with me and take my Saturday day shift? My little sister's getting her diploma, and I'm the only one in the family who can go take pictures."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B works shifts",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Azhen, could you swap shifts with me and take my Saturday day shift? My little sister's getting her diploma, and I'm the only one in the family who can go take pictures."
+          },
+          {
+            "turn_id": "A17",
+            "quote": "Okay. I owe you a shift. When do you want me to cover for you?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a cat.",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "Sent. Thanks! Your cat's finally going to find out what its own neck looks like again."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a colleague named Xiao Dong.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "I'll take Tuesday. So Saturday it's you from eight to eleven, Xiao Dong from eleven to twelve thirty, then me through closing."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B is owed a shift by A.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "Okay. I owe you a shift. When do you want me to cover for you?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B will cover A's Saturday shift from eight to eleven.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Azhen, could you swap shifts with me and take my Saturday day shift? My little sister's getting her diploma, and I'm the only one in the family who can go take pictures."
+          },
+          {
+            "turn_id": "A19",
+            "quote": "I'll take Tuesday. So Saturday it's you from eight to eleven, Xiao Dong from eleven to twelve thirty, then me through closing."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a Tuesday shift that A will cover.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "Okay. I owe you a shift. When do you want me to cover for you?"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "I'll take Tuesday. So Saturday it's you from eight to eleven, Xiao Dong from eleven to twelve thirty, then me through closing."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is scheduled to work on Saturday from eight to eleven.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "I'll take Tuesday. So Saturday it's you from eight to eleven, Xiao Dong from eleven to twelve thirty, then me through closing."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0114",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a store where A's daughter's glasses came from.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "My daughter's glasses came from your store. The left arm's fallen off, and she's staying with her grandma right now. Could you just mail her a new arm?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a store that sells glasses.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "My daughter's glasses came from your store. The left arm's fallen off, and she's staying with her grandma right now. Could you just mail her a new arm?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B adjusts glasses.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "My daughter's glasses came from your store. The left arm's fallen off, and she's staying with her grandma right now. Could you just mail her a new arm?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "There's one in town. I was just worried you wouldn't adjust them for us later if someone else worked on them."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 2
+      },
+      {
+        "claim": "B does not require A to bring the receipt.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Okay, she's got school Monday, so I'll ask her grandma to take her in today. Do I need to dig out the receipt?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "That's saved me a whole lot of rummaging through drawers. Thanks."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B can adjust A's daughter's glasses for A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "My daughter's glasses came from your store. The left arm's fallen off, and she's staying with her grandma right now. Could you just mail her a new arm?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "There's one in town. I was just worried you wouldn't adjust them for us later if someone else worked on them."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0116",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B handles bookings for a weekend woodworking workshop.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, I'd like to book a weekend woodworking workshop. That little stool in the ad, can I take it home right after class?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Perfect. One spot for Saturday afternoon, please, and could you set aside a box for me too?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B offers a weekend woodworking workshop.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, I'd like to book a weekend woodworking workshop. That little stool in the ad, can I take it home right after class?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 2
+      },
+      {
+        "claim": "B offers spots for Saturday afternoon.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Perfect. One spot for Saturday afternoon, please, and could you set aside a box for me too?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0127",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has notes that say twenty-four egg pancakes and three red bean buns.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Right, I get twenty-eight too. But your notes say twenty-four egg pancakes and three red bean buns. That's only twenty-seven."
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 1
+      },
+      {
+        "claim": "B is receiving an order that still includes twenty-eight bags.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this Xiao Wang? I've finished counting your breakfast boxes, and the two lists you sent add up to one short of the total."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "So still twenty-eight bags. Sweetened soy milk for everyone?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Great. Just ask the kids not to come looking for me one by one. I'll hand both baskets straight to you."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B has breakfast boxes",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this Xiao Wang? I've finished counting your breakfast boxes, and the two lists you sent add up to one short of the total."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B sent two lists to A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this Xiao Wang? I've finished counting your breakfast boxes, and the two lists you sent add up to one short of the total."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B ordered twenty-eight breakfast boxes.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this Xiao Wang? I've finished counting your breakfast boxes, and the two lists you sent add up to one short of the total."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Right, I get twenty-eight too. But your notes say twenty-four egg pancakes and three red bean buns. That's only twenty-seven."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "So still twenty-eight bags. Sweetened soy milk for everyone?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is organizing a breakfast order for kids and a driver.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this Xiao Wang? I've finished counting your breakfast boxes, and the two lists you sent add up to one short of the total."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Knotted handles for unsweetened. I'll use a smaller bag for the driver's so nobody thinks we left out his main dish."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "The north gate or the little gate the kids usually use? I'd hate for us to be waiting at opposite ends."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Great. Just ask the kids not to come looking for me one by one. I'll hand both baskets straight to you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B got a count of twenty-eight.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Right, I get twenty-eight too. But your notes say twenty-four egg pancakes and three red bean buns. That's only twenty-seven."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is ordering twenty-eight bags.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this Xiao Wang? I've finished counting your breakfast boxes, and the two lists you sent add up to one short of the total."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Right, I get twenty-eight too. But your notes say twenty-four egg pancakes and three red bean buns. That's only twenty-seven."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "So still twenty-eight bags. Sweetened soy milk for everyone?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is meeting A at a gate to receive both baskets.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "The north gate or the little gate the kids usually use? I'd hate for us to be waiting at opposite ends."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Great. Just ask the kids not to come looking for me one by one. I'll hand both baskets straight to you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is picking up two baskets from A",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Great. Just ask the kids not to come looking for me one by one. I'll hand both baskets straight to you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B will receive both baskets of breakfast boxes directly from A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, is this Xiao Wang? I've finished counting your breakfast boxes, and the two lists you sent add up to one short of the total."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Great. Just ask the kids not to come looking for me one by one. I'll hand both baskets straight to you."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is in a position to instruct the kids.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Great. Just ask the kids not to come looking for me one by one. I'll hand both baskets straight to you."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0129",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B sent a tape to A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I listened to that tape you sent. The first ten minutes are all Dad trying to find the record button."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B is heard in the background of the tape rattling off the names of dishes.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I listened to that tape you sent. The first ten minutes are all Dad trying to find the record button."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Yeah, half a song. Then there's you in the background rattling off the names of dishes, clear as a bell."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B says \"red-braised pork\" on the tape.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "I listened to that tape you sent. The first ten minutes are all Dad trying to find the record button."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Okay. What about the bit where you say “red-braised pork”?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has the task of getting Mom downstairs on Sunday.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I was just going to ask you. I want to give it to Mom for her birthday. I thought it'd be nice if she could press play and hear Grandma right away."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Then it's your job to get her downstairs on Sunday. I'll put it on her windowsill while you're out."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B will be out on Sunday.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Then it's your job to get her downstairs on Sunday. I'll put it on her windowsill while you're out."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0134",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is female",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Auntie Lu? We found two scarves when we cleaned out the buses at the depot. Could we go over what yours looks like?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's a match. It's in the dispatch office at Xingyuan Terminus now. What time could you come by?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has the surname Lu",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Auntie Lu? We found two scarves when we cleaned out the buses at the depot. Could we go over what yours looks like?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's a match. It's in the dispatch office at Xingyuan Terminus now. What time could you come by?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a scarf waiting at the dispatch office at Xingyuan Terminus under lost property number 217",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Auntie Lu? We found two scarves when we cleaned out the buses at the depot. Could we go over what yours looks like?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's a match. It's in the dispatch office at Xingyuan Terminus now. What time could you come by?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "With the crew changing shifts, it could easily get lost again. Could someone in the family pick it up? All they'll need is the lost property number."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Two, one, seven. No letters in front. The dispatch office door's beside the charging bay. Someone will still be there at seven tonight."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B has a scarf with white stitching and a tag",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Auntie Lu? We found two scarves when we cleaned out the buses at the depot. Could we go over what yours looks like?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "That's probably this one. Is the white stitching near the tag or at the other end?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's a match. It's in the dispatch office at Xingyuan Terminus now. What time could you come by?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B lost a scarf with white stitching on a bus",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, is this Auntie Lu? We found two scarves when we cleaned out the buses at the depot. Could we go over what yours looks like?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "That's probably this one. Is the white stitching near the tag or at the other end?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's a match. It's in the dispatch office at Xingyuan Terminus now. What time could you come by?"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0135",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is A's mother",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Mom, what's that pack of safety pins you put in the front pocket of my backpack for?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      },
+      {
+        "claim": "B is female",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Mom, what's that pack of safety pins you put in the front pocket of my backpack for?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B put a pack of safety pins in the front pocket of A's backpack",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Mom, what's that pack of safety pins you put in the front pocket of my backpack for?"
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 1
+      },
+      {
+        "claim": "B had planned to come watch A tomorrow.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Who'd stick it on their pajamas? Are you still coming to watch tomorrow? They've moved the long jump to 10:20."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0140",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is named Aman",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Aman, that tent we put up last year, how tight a fit was it for two? My cousin wants to come too."
+          }
+        ],
+        "confidence": 0.99,
+        "utility": 2
+      },
+      {
+        "claim": "B put up a tent with A last year",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Aman, that tent we put up last year, how tight a fit was it for two? My cousin wants to come too."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B had a crick in B's neck for two days the last time B slept back there",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Last time you slept back there you had a crick in your neck for two days. Tell you what, I'll ask if they've got a three-person tent ready to go. Let's leave the old one at home for now."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a bag",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "There are metal rings on both sides in the photo. Don't you have some guy lines in your bag?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0141",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is named Xiao Du",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Xiao Du, I sent your trip money back. Don't go tapping that button to send it straight back to me again."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B had trip money in A's account that A sent back to B",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Xiao Du, I sent your trip money back. Don't go tapping that button to send it straight back to me again."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "I'm coming. It's just that my dad's joining us at the last minute, so we need an extra room. Trying to do the math with your money already in my account was getting me all turned around. Easier to start over."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B is going on a trip with A and A's dad",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Xiao Du, I sent your trip money back. Don't go tapping that button to send it straight back to me again."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "I'm coming. It's just that my dad's joining us at the last minute, so we need an extra room. Trying to do the math with your money already in my account was getting me all turned around. Easier to start over."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Two rooms at the new place, just one night. We're spending the first night at an old coworker of Dad's. He made a point of telling us he'd set up beds for all three of us."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B was sent 280 by A as a refund of B's trip money.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Xiao Du, I sent your trip money back. Don't go tapping that button to send it straight back to me again."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "I'll tie a bit of string to his key ring. By the way, did you tap to accept that 280 I sent back?"
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B is staying one night at a new place with A and A's dad, sharing a twin room costing 320 with A.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Two rooms at the new place, just one night. We're spending the first night at an old coworker of Dad's. He made a point of telling us he'd set up beds for all three of us."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "I switched the double to a small single for 240. The twin is 320."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Oh no, no. Dad snores. I meant he'd have the little single and you and I would share the twin. Would you mind?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Right, and mine's 400. Just send me 160 now."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a 160 share of the twin room cost.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I switched the double to a small single for 240. The twin is 320."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Oh no, no. Dad snores. I meant he'd have the little single and you and I would share the twin. Would you mind?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Right, and mine's 400. Just send me 160 now."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is visiting A's dad's old coworker with A and A's dad.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Two rooms at the new place, just one night. We're spending the first night at an old coworker of Dad's. He made a point of telling us he'd set up beds for all three of us."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Dad's already bought a whole box of pears. Says his old coworker doesn't want anything else. If you're bringing anything, just bring your own slippers."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "He's only got two pairs for guests. Dad gets one. Whoever's got bigger feet out of us two brings their own."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is going downstairs with A at eight in the morning.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "I checked. Two vouchers between the two rooms. Dad wants to go find his old favorite wonton stand in the morning. He won't need one."
+          },
+          {
+            "turn_id": "A19",
+            "quote": "He's heading out at six. I hope he enjoys every bite. You and I are going downstairs at eight."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B previously sent trip money to A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Xiao Du, I sent your trip money back. Don't go tapping that button to send it straight back to me again."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is spending the first night of a trip with A and A's father at an old coworker of A's father's.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Two rooms at the new place, just one night. We're spending the first night at an old coworker of Dad's. He made a point of telling us he'd set up beds for all three of us."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is staying with A and A's father in two rooms at a new place for one night.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Two rooms at the new place, just one night. We're spending the first night at an old coworker of Dad's. He made a point of telling us he'd set up beds for all three of us."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B will stay one night at a new place with two rooms during the trip",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Two rooms at the new place, just one night. We're spending the first night at an old coworker of Dad's. He made a point of telling us he'd set up beds for all three of us."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B has slippers.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Dad's already bought a whole box of pears. Says his old coworker doesn't want anything else. If you're bringing anything, just bring your own slippers."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0142",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B goes easy on the seasoning these days.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I was just thinking, wow, you really go easy on the seasoning these days. Meet downstairs at noon to swap, or should we just eat what we've got?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B knows A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you grab the wrong cooler bag last night? All I've got in mine is a container of incredibly neat slices of lotus root."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I was just thinking, wow, you really go easy on the seasoning these days. Meet downstairs at noon to swap, or should we just eat what we've got?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has a cooler bag.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you grab the wrong cooler bag last night? All I've got in mine is a container of incredibly neat slices of lotus root."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I was just thinking, wow, you really go easy on the seasoning these days. Meet downstairs at noon to swap, or should we just eat what we've got?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B has the option to meet A downstairs at noon to swap cooler bags.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you grab the wrong cooler bag last night? All I've got in mine is a container of incredibly neat slices of lotus root."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I was just thinking, wow, you really go easy on the seasoning these days. Meet downstairs at noon to swap, or should we just eat what we've got?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B grabbed a cooler bag last night.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you grab the wrong cooler bag last night? All I've got in mine is a container of incredibly neat slices of lotus root."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I was just thinking, wow, you really go easy on the seasoning these days. Meet downstairs at noon to swap, or should we just eat what we've got?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B had a container of neatly sliced lotus root.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Did you grab the wrong cooler bag last night? All I've got in mine is a container of incredibly neat slices of lotus root."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I was just thinking, wow, you really go easy on the seasoning these days. Meet downstairs at noon to swap, or should we just eat what we've got?"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0143",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B has a little van",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Still got that little van this week?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Just held a mop up next to it. A meter and a half, pot and all. Lay it down and you'll have dirt all over the van."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B has evening plans.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I'll move that row of shoe racks out of the hall first. We'll have to go around through Hedong to get to Mom's. Will you have time before your evening plans?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is going with A through Hedong to get to A's Mom's.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "I'll move that row of shoe racks out of the hall first. We'll have to go around through Hedong to get to Mom's. Will you have time before your evening plans?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0146",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is named Lao Jiang",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hey, Lao Jiang, I found myself back at that little key-cutting window again today. Shutter down, even the little square stool gone."
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 2
+      },
+      {
+        "claim": "B has access to a class chat",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Send it to me, would you? Just keep it out of the class chat. I'm not up for a dozen people asking “Remember when?” today."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 2
+      },
+      {
+        "claim": "B is in a class chat",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Send it to me, would you? Just keep it out of the class chat. I'm not up for a dozen people asking “Remember when?” today."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0164",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is having Ms. Dai pick up the found child's transit card from the car wash.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, this is the car wash. About that child's transit card you asked us to look for, we lifted the mat on the front passenger side and it wasn't underneath."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's the one. The sleeve's a little bent, but the card's in one piece. I'll seal it in a bag at the register."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Just have her say it was a little white car and the sleeve says “left side.” Give me a last name too and I'll put it on the bag."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Okay, Ms. Dai will pick it up. I've also asked a coworker to double-check the little odds and ends we saved from the vacuum canister."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B is looking for a child's transit card",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, this is the car wash. About that child's transit card you asked us to look for, we lifted the mat on the front passenger side and it wasn't underneath."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B lost a child's transit card at a car wash.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, this is the car wash. About that child's transit card you asked us to look for, we lifted the mat on the front passenger side and it wasn't underneath."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "That's the one. The sleeve's a little bent, but the card's in one piece. I'll seal it in a bag at the register."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is a customer of a car wash",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, this is the car wash. About that child's transit card you asked us to look for, we lifted the mat on the front passenger side and it wasn't underneath."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B used a little white car at the car wash.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, this is the car wash. About that child's transit card you asked us to look for, we lifted the mat on the front passenger side and it wasn't underneath."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Just have her say it was a little white car and the sleeve says “left side.” Give me a last name too and I'll put it on the bag."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0170",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "CHN0175",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B takes the cushion cover off often.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "If you take it off that often, we could put in a longer one that opens all the way around to the back. Then you wouldn't have to work so hard to squeeze the cushion in."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "You can pick it up today if it's just the cleaning. A longer zipper would take till Saturday. Want to take it home for now and bring just the cover back later?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B can pick up the cushion cover today if it is only for cleaning.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "You can pick it up today if it's just the cleaning. A longer zipper would take till Saturday. Want to take it home for now and bring just the cover back later?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B has a cushion cover that has been cleaned and is ready for pickup.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "You can pick it up today if it's just the cleaning. A longer zipper would take till Saturday. Want to take it home for now and bring just the cover back later?"
+          }
+        ],
+        "confidence": 0.98,
+        "utility": 1
+      },
+      {
+        "claim": "B has a cushion cover with a little corner missing from the zipper slider and a zipper that catches going around the bend.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B has a cushion cover with fabric that is worn at the edges.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "We tried it. It still works if you take it slowly. To replace it we'd have to undo a seam, and I'm afraid the fabric's so worn at the edges that the opening might stretch out."
+          }
+        ],
+        "confidence": 0.96,
+        "utility": 1
+      },
+      {
+        "claim": "B is being offered a longer zipper for the cushion cover that would take until Saturday.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "If you take it off that often, we could put in a longer one that opens all the way around to the back. Then you wouldn't have to work so hard to squeeze the cushion in."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "You can pick it up today if it's just the cleaning. A longer zipper would take till Saturday. Want to take it home for now and bring just the cover back later?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a cushion with a removable cover",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "If you take it off that often, we could put in a longer one that opens all the way around to the back. Then you wouldn't have to work so hard to squeeze the cushion in."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "You can pick it up today if it's just the cleaning. A longer zipper would take till Saturday. Want to take it home for now and bring just the cover back later?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B will have a loop of white thread tied to the old zipper pull with a slipknot by A.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Sure. I'll tie a loop of white thread to the old zipper pull with a slipknot. That way you can reach it just by tugging on the thread."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B will have a loop of white thread tied to the old zipper pull of the cushion cover.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Sure. I'll tie a loop of white thread to the old zipper pull with a slipknot. That way you can reach it just by tugging on the thread."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is a customer having the cushion cover cleaned",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "If you take it off that often, we could put in a longer one that opens all the way around to the back. Then you wouldn't have to work so hard to squeeze the cushion in."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "You can pick it up today if it's just the cleaning. A longer zipper would take till Saturday. Want to take it home for now and bring just the cover back later?"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      },
+      {
+        "claim": "B is taking the cushion cover home today.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "You can pick it up today if it's just the cleaning. A longer zipper would take till Saturday. Want to take it home for now and bring just the cover back later?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Sure. I'll tie a loop of white thread to the old zipper pull with a slipknot. That way you can reach it just by tugging on the thread."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B has to work hard to squeeze the cushion into the cover.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, your cushion cover's clean and ready. Just a heads-up. There was already a little corner missing from the zipper slider when it came in, and it catches going around the bend."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "If you take it off that often, we could put in a longer one that opens all the way around to the back. Then you wouldn't have to work so hard to squeeze the cushion in."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "You can pick it up today if it's just the cleaning. A longer zipper would take till Saturday. Want to take it home for now and bring just the cover back later?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0181",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B checked \"includes original rain cover\" for the stroller.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "We do. One other thing. You checked “includes original rain cover,” but the brand on the rain cover in the photo doesn't match the stroller."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B would receive 270 if the item sells for three hundred.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Yes, ten percent of the sale price. If it sells for three hundred, you get 270. We'll check with you first if anyone makes a lower offer."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a rain cover for the stroller whose brand does not match the stroller.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this Mr. Tang? You asked about selling a used stroller on consignment. I'm looking at the photos now. One gives us a really clear view of the frame, but the canopy completely hides the latch for the folding mechanism."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "We do. One other thing. You checked “includes original rain cover,” but the brand on the rain cover in the photo doesn't match the stroller."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a used stroller with an original sun canopy and a universal rain cover.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this Mr. Tang? You asked about selling a used stroller on consignment. I'm looking at the photos now. One gives us a really clear view of the frame, but the canopy completely hides the latch for the folding mechanism."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "We do. One other thing. You checked “includes original rain cover,” but the brand on the rain cover in the photo doesn't match the stroller."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "I'll change it to “original sun canopy, universal rain cover included.” Any repairs or replacement parts, like a new latch?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is selling an item with one wheel that looks newer than the others.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this Mr. Tang? You asked about selling a used stroller on consignment. I'm looking at the photos now. One gives us a really clear view of the frame, but the canopy completely hides the latch for the folding mechanism."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Let's include that so buyers won't get the wrong idea when they try it out and notice one wheel looks newer than the others. What asking price did you have in mind?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a used stroller with one wheel that looks newer than the others",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this Mr. Tang? You asked about selling a used stroller on consignment. I'm looking at the photos now. One gives us a really clear view of the frame, but the canopy completely hides the latch for the folding mechanism."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Let's include that so buyers won't get the wrong idea when they try it out and notice one wheel looks newer than the others. What asking price did you have in mind?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is selling an item.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Let's include that so buyers won't get the wrong idea when they try it out and notice one wheel looks newer than the others. What asking price did you have in mind?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Yes, ten percent of the sale price. If it sells for three hundred, you get 270. We'll check with you first if anyone makes a lower offer."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B accepts 280 as the lowest offer A can take without calling B first, which would yield 252 for B",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Yes, ten percent of the sale price. If it sells for three hundred, you get 270. We'll check with you first if anyone makes a lower offer."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Understood. At 280 you'd get 252. If you're sure that's okay, I'll set that as the lowest offer we can take without calling you first."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Sounds good. Once you're here, we'll check together that the latch locks properly before we decide whether we can take it."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B plans to go to A's location to check the stroller's latch together with A before deciding on consignment",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this Mr. Tang? You asked about selling a used stroller on consignment. I'm looking at the photos now. One gives us a really clear view of the frame, but the canopy completely hides the latch for the folding mechanism."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Sounds good. Once you're here, we'll check together that the latch locks properly before we decide whether we can take it."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is selling an item that has an original sun canopy and a universal rain cover included.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "I'll change it to “original sun canopy, universal rain cover included.” Any repairs or replacement parts, like a new latch?"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Let's include that so buyers won't get the wrong idea when they try it out and notice one wheel looks newer than the others. What asking price did you have in mind?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is interested in selling a used stroller on consignment.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this Mr. Tang? You asked about selling a used stroller on consignment. I'm looking at the photos now. One gives us a really clear view of the frame, but the canopy completely hides the latch for the folding mechanism."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B provided photos of the used stroller to A.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this Mr. Tang? You asked about selling a used stroller on consignment. I'm looking at the photos now. One gives us a really clear view of the frame, but the canopy completely hides the latch for the folding mechanism."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is using a selling service that takes ten percent of the sale price.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Is this Mr. Tang? You asked about selling a used stroller on consignment. I'm looking at the photos now. One gives us a really clear view of the frame, but the canopy completely hides the latch for the folding mechanism."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Yes, ten percent of the sale price. If it sells for three hundred, you get 270. We'll check with you first if anyone makes a lower offer."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Understood. At 280 you'd get 252. If you're sure that's okay, I'll set that as the lowest offer we can take without calling you first."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Sounds good. Once you're here, we'll check together that the latch locks properly before we decide whether we can take it."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B would receive 90% of the sale price if A sells B's item.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Yes, ten percent of the sale price. If it sells for three hundred, you get 270. We'll check with you first if anyone makes a lower offer."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is planning to go to A's location so A can check the item's latch before deciding whether to take it.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Sounds good. Once you're here, we'll check together that the latch locks properly before we decide whether we can take it."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "CHN0184",
+    "model": "gemini-4-hydrogen-low",
+    "framework": "prism_v8.1",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is working with A on a shared document for a kids' drawing activity.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Don't delete that blank space in the shared doc. It's for the kids to draw their route from home to the park."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Thirteen kids, one for the teacher to demonstrate with, and a spare in case someone messes up and wants to start over."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is helping plan a drawing activity for kids.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Don't delete that blank space in the shared doc. It's for the kids to draw their route from home to the park."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Take a look at the printout. Give them half a page and a fistful of crayons and they'll fill it in no time. They need more room."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "No, just have them draw “three things you recognize.” Like the spinning pole outside the barbershop or that tree along the way that the wind's blown sideways."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "Good point. Let's call it “Three Landmarks Along the Way.” Let them start wherever they like, even the school gate."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has access to a printout.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Take a look at the printout. Give them half a page and a fistful of crayons and they'll fill it in no time. They need more room."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is preparing materials for thirteen kids, a teacher, and a spare.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Don't delete that blank space in the shared doc. It's for the kids to draw their route from home to the park."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Take a look at the printout. Give them half a page and a fistful of crayons and they'll fill it in no time. They need more room."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Thirteen kids, one for the teacher to demonstrate with, and a spare in case someone messes up and wants to start over."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is preparing a drawing sheet or template for kids.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Yes. Leave a line at the bottom for the kids to give their drawings a title. If parents want to help with the writing, they can fill in that line."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      }
+    ]
+  }
+]

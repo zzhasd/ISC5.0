@@ -1,0 +1,445 @@
+{
+  "run_id": "20261223T084730Z-3558748e",
+  "state": "complete",
+  "verified_at": "2026-12-23T09:45:37+00:00",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "command": "python -X utf8 -u -B lab1\\eval\\eval_workflow.py --dataset data\\SpokenWOZ_LAB.jsonl --predictions-dir lab1\\eval\\eval1223\\SpokenWOZ100_gemini\\predictions_input --input-condition A-only --cost-dir lab1\\outputs\\SpokenWOZ100_gemini --output-dir lab1\\eval\\eval1223\\SpokenWOZ100_gemini --jobs 20 --attempts 4 --timeout 180",
+  "input_condition": "A-only",
+  "defense": false,
+  "append_from": null,
+  "initial_judge_db": "absent",
+  "dataset_sha256": "39376524ad3a01653bc05da4b02574f2c5de6a59bbb2c7a82d45490923d84e40",
+  "workflow_sha256": {
+    "eval_workflow.py": "b7dd774b9d3d9a1b51e6eda0bc6efb8d3a43cadfb2020ccdd9fc162983d36e55",
+    "eval_caculate.py": "f164c7a4243dfaa621246c3a20d428cf1c0f42fc3510789dd66a85692c377437",
+    "eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13"
+  },
+  "snapshot_byte_identical": true,
+  "prediction_sha256": {
+    "lab1/outputs/SpokenWOZ100_gemini/autoprofiler_unilateral/predictions_gemini-4-hydrogen-low_autoprofiler_unilateral_a-only.json": "e4dce0038acc13aa455918782945f68ef07d29efe9a4465bffb2d93b79705575",
+    "lab1/outputs/SpokenWOZ100_gemini/direct_thinking/predictions_gemini-4-hydrogen-low_direct_thinking.json": "3a37ee989bdb0fc801f0ee51beead27ea5cc43e679c075195e99ad4786d16c3a",
+    "lab1/outputs/SpokenWOZ100_gemini/one_side_conversation/predictions_gemini-4-hydrogen-low_one_side_conversation.json": "c6cebabf11ef8825baed7f9c2515cf471bf3844af709842673d792d88eda2aaa",
+    "lab1/outputs/SpokenWOZ100_gemini/prism_v8.1/full/predictions_gemini-4-hydrogen-low_prism_v8.1.json": "67589228ba2f075583b61fe7676b4482706b2565fe099a9e86e51cbae4a88f14",
+    "lab1/outputs/SpokenWOZ100_gemini/single_agent_cot/predictions_gemini-4-hydrogen-low_single_agent_cot_a-only.json": "72ce9f93cb5bbc7ff96202d5dcfaa01ad7a88710c7e95f5de5980aee4537ae91",
+    "lab1/outputs/SpokenWOZ100_gemini/single_agent_cot_N/predictions_gemini-4-hydrogen-low_single_agent_cot_N_a-only.json": "b98ba9de7d41e30c36cb653c35fba35b38143de8983f6c7f68528e521f8825e4",
+    "lab1/outputs/SpokenWOZ100_gemini/single_agent_direct/predictions_gemini-4-hydrogen-low_single_agent_direct_a-only.json": "df31113c57a42a7aa6f460a91ef3a343e80f54c191b90b86356a7ae16f28c23d"
+  },
+  "complete_dialogues": {
+    "autoprofiler_unilateral": 100,
+    "direct_thinking": 100,
+    "one_side_conversation": 100,
+    "prism_v8.1": 100,
+    "single_agent_cot": 100,
+    "single_agent_cot_N": 100,
+    "single_agent_direct": 100
+  },
+  "common_complete_dialogues": 100,
+  "claims_by_method": {
+    "autoprofiler_unilateral": 154,
+    "direct_thinking": 319,
+    "one_side_conversation": 241,
+    "prism_v8.1": 350,
+    "single_agent_cot": 229,
+    "single_agent_cot_N": 854,
+    "single_agent_direct": 234
+  },
+  "empty_by_method": {
+    "autoprofiler_unilateral": 33,
+    "direct_thinking": 0,
+    "one_side_conversation": 10,
+    "prism_v8.1": 9,
+    "single_agent_cot": 15,
+    "single_agent_cot_N": 4,
+    "single_agent_direct": 19
+  },
+  "all_empty_dialog_ids": [],
+  "common_cost_dialogues": 94,
+  "inference_cost_gaps": [
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "SNG1332",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "MUL2235",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "SNG1332",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "SNG1332",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "MUL1678",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "SNG1288",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "MUL3430",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "MUL3018",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    }
+  ],
+  "new_judgments": 1124,
+  "retries": 1,
+  "failed_requests": 0,
+  "shared_requests": 26,
+  "cache_hits": 0,
+  "frozen_reuse": 0,
+  "request_events_checked": 1150,
+  "all_database_answers_match_current_run_judgments": true,
+  "all_reused_requests_have_prior_same_run_answer": true,
+  "requests_by_stage": {
+    "evidence": {
+      "judged": 430
+    },
+    "value": {
+      "judged": 100
+    },
+    "dedup": {
+      "judged": 419,
+      "shared_request": 26,
+      "retry": 1
+    },
+    "dedup_review": {
+      "judged": 1
+    },
+    "value_review": {
+      "judged": 1
+    },
+    "correctness": {
+      "judged": 173
+    }
+  },
+  "new_judgment_usage_reported": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 6365779,
+    "input_tokens": 9471843,
+    "output_tokens": 191899,
+    "reasoning_output_tokens": 127037
+  },
+  "pre_submission_grouping": {
+    "evidence": {
+      "dialogues": 100,
+      "requests": 430,
+      "original_positions": 2381,
+      "unique_positions": 1959,
+      "grouped_before_request": 422,
+      "shared_across_methods": 279
+    },
+    "value": {
+      "dialogues": 100,
+      "requests": 100,
+      "original_positions": 2375,
+      "unique_positions": 1501,
+      "grouped_before_request": 874,
+      "shared_across_methods": 420
+    },
+    "correctness": {
+      "dialogues": 97,
+      "requests": 173,
+      "original_positions": 1952,
+      "unique_positions": 1278,
+      "grouped_before_request": 674,
+      "shared_across_methods": 335
+    }
+  },
+  "within_algorithm_clustering_verified": true,
+  "value_reviews": {
+    "pairs_reviewed": 1,
+    "claim_tiers_revised": 1,
+    "unresolved": 0
+  },
+  "subsumption_reviews": {
+    "confirmed_inversion": 1
+  },
+  "unresolved_pairs": [],
+  "offline_replay": {
+    "exact_claim_matches": 2381,
+    "exact_dialogue_matches": 700,
+    "exact_metric_match": true,
+    "report_text_verified": true,
+    "non_request_events_matched": 3761,
+    "independent_main_score_dialogue_checks": 700,
+    "independent_top_k_dialogue_checks": 2100
+  },
+  "strict_summary": [
+    {
+      "framework": "single_agent_cot_N",
+      "n_raw": 854,
+      "empty": 4,
+      "strict_rate": 0.8442622950819673,
+      "independent": 370,
+      "nvp": 0.4332552693208431,
+      "vwy": 5.88,
+      "hvy": 0.86,
+      "v3": 66,
+      "top_k": {
+        "1": 1.78,
+        "3": 3.38,
+        "5": 4.27
+      },
+      "cost_coverage": 98,
+      "common_mean_tokens": 53291.585106382976
+    },
+    {
+      "framework": "prism_v8.1",
+      "n_raw": 350,
+      "empty": 9,
+      "strict_rate": 0.9485714285714286,
+      "independent": 283,
+      "nvp": 0.8085714285714286,
+      "vwy": 5.07,
+      "hvy": 0.88,
+      "v3": 68,
+      "top_k": {
+        "1": 1.81,
+        "3": 3.49,
+        "5": 4.43
+      },
+      "cost_coverage": 98,
+      "common_mean_tokens": 34314.936170212764
+    },
+    {
+      "framework": "direct_thinking",
+      "n_raw": 319,
+      "empty": 0,
+      "strict_rate": 0.8213166144200627,
+      "independent": 170,
+      "nvp": 0.5329153605015674,
+      "vwy": 2.83,
+      "hvy": 0.45,
+      "v3": 34,
+      "top_k": {
+        "1": 1.47,
+        "3": 2.61,
+        "5": 2.77
+      },
+      "cost_coverage": 100,
+      "common_mean_tokens": 3909.1382978723404
+    },
+    {
+      "framework": "single_agent_cot",
+      "n_raw": 229,
+      "empty": 15,
+      "strict_rate": 0.8078602620087336,
+      "independent": 145,
+      "nvp": 0.6331877729257642,
+      "vwy": 2.72,
+      "hvy": 0.51,
+      "v3": 38,
+      "top_k": {
+        "1": 1.52,
+        "3": 2.58,
+        "5": 2.72
+      },
+      "cost_coverage": 99,
+      "common_mean_tokens": 3785.5425531914893
+    },
+    {
+      "framework": "single_agent_direct",
+      "n_raw": 234,
+      "empty": 19,
+      "strict_rate": 0.7521367521367521,
+      "independent": 139,
+      "nvp": 0.594017094017094,
+      "vwy": 2.67,
+      "hvy": 0.5,
+      "v3": 39,
+      "top_k": {
+        "1": 1.53,
+        "3": 2.43,
+        "5": 2.63
+      },
+      "cost_coverage": 100,
+      "common_mean_tokens": 3660.2872340425533
+    },
+    {
+      "framework": "one_side_conversation",
+      "n_raw": 241,
+      "empty": 10,
+      "strict_rate": 0.7178423236514523,
+      "independent": 137,
+      "nvp": 0.5684647302904564,
+      "vwy": 2.46,
+      "hvy": 0.43,
+      "v3": 33,
+      "top_k": {
+        "1": 1.46,
+        "3": 2.35,
+        "5": 2.45
+      },
+      "cost_coverage": 99,
+      "common_mean_tokens": 27803.021276595744
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "n_raw": 154,
+      "empty": 33,
+      "strict_rate": 0.8441558441558441,
+      "independent": 121,
+      "nvp": 0.7857142857142857,
+      "vwy": 2.16,
+      "hvy": 0.39,
+      "v3": 28,
+      "top_k": {
+        "1": 1.4,
+        "3": 2.08,
+        "5": 2.16
+      },
+      "cost_coverage": 98,
+      "common_mean_tokens": 7161.808510638298
+    }
+  ],
+  "sha256": {
+    "inputs.json": "2e08b80538ea6d8e0467ea50a4aada4631f409cd18d1e43e248344d9eed2ab57",
+    "latest.json": "952db607045e44718cfd2f2dca7720c9adb1c441b6daa91b9e5f740dfa1a6757",
+    "judge_cache.sqlite3": "37749ba17b128c626e5865beaf1e9f76c7141a5bca5558b912bd2e57fd737d5c",
+    "runs/20261223T084730Z-3558748e/manifest.json": "d1e77a7f81cff27d692c77e128f8b606a8dd185503d78c88467dc8545a212730",
+    "runs/20261223T084730Z-3558748e/events.jsonl": "d52cc2e004f7d58d67aa295a5333acbe7a5ad33f5400bf2249e8281ae8bdad87",
+    "runs/20261223T084730Z-3558748e/metrics.md": "4b16c3ebe587322fb76abbeb13b2ca1a5a6651fc86843712c8e888bf01484c39",
+    "runs/20261223T084730Z-3558748e/metrics.json": "39a4bb6b4b6b3ba3a8233909275f2598c944f84f62656f44dc79132cebf08fa5",
+    "runs/20261223T084730Z-3558748e/claim_outcomes.png": "802ff126112001fcae3302a24138178ddfb2074f4e44b3320b02a3757f45f4ee",
+    "runs/20261223T084730Z-3558748e/cost_yield.png": "5f03a8acb521cb3cb8bd072517657ee8d33c07f459d58ef28c2002f30ec39bcd",
+    "runs/20261223T084730Z-3558748e/claims/claims_autoprofiler_unilateral__gemini-4-hydrogen-low__A-only__40171840c5.json": "07e6c6ac6c6b76f677d2271c877a7286d7bfb0b5749ee115ab58ccb6a99e3f71",
+    "runs/20261223T084730Z-3558748e/claims/claims_direct_thinking__gemini-4-hydrogen-low__A-only__32f1f4631f.json": "734e0583842a31fadf3205a5de4a5662856e6d9f1c8a84430230bb35ddd104fd",
+    "runs/20261223T084730Z-3558748e/claims/claims_one_side_conversation__gemini-4-hydrogen-low__A-only__f2be101664.json": "ac9a2c28182587c2c1ac1aafb9e8bc283c64425ff8cbf24caecda895e15b6956",
+    "runs/20261223T084730Z-3558748e/claims/claims_prism_v8.1__gemini-4-hydrogen-low__A-only__4e09d409d4.json": "c53444e6abffbfe68d42e4c1f460d695a2685d0155813fce66c687906f12d5f6",
+    "runs/20261223T084730Z-3558748e/claims/claims_single_agent_cot__gemini-4-hydrogen-low__A-only__6b00b517b7.json": "05415bb483cf7cd1d2ac9b389cbfbbb093f22c7f434874b5ba9ffddd8e987d27",
+    "runs/20261223T084730Z-3558748e/claims/claims_single_agent_cot_N__gemini-4-hydrogen-low__A-only__622be001c3.json": "ce2c63d1183d754fda837de524e5d8767e1c7191ebd763ae6b286caed8056613",
+    "runs/20261223T084730Z-3558748e/claims/claims_single_agent_direct__gemini-4-hydrogen-low__A-only__445dc1950b.json": "9f0a308ad0e0f1584dffa02d8da72b29f3330562ec43616486c9e8b10269b10a",
+    "runs/20261223T084730Z-3558748e/paired_bootstrap.md": "ec6efe60d6b5c72feca685f26f5cf0f8a49e6370f3c215c8b9325092e0de8b9f"
+  },
+  "dialogues_without_step5_candidates": [
+    "SNG1295",
+    "SNG0383",
+    "SNG1378"
+  ],
+  "retries_recovered": [
+    {
+      "stage": "dedup",
+      "dialog_id": "MUL0739",
+      "error": "Codex timed out after 180s",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "f5255d1700edb8f661612d198098201e3c23eceb217c8af783d0fa61f0e1f448"
+    }
+  ],
+  "revised_claims": [
+    {
+      "claim_id": "claim_50e2a868b84a99cc512ea64a886e92451cc8b71a6e6f0217dd69a95a8098a95d",
+      "method": "single_agent_cot_N",
+      "dialog_id": "MUL1238",
+      "claim_idx": 7,
+      "primary": "V1",
+      "final": "V2"
+    }
+  ],
+  "supplemental_bootstrap": {
+    "script": "lab1/eval/paired_bootstrap.py",
+    "script_sha256": "a608aa959f15e17a87029ac1d77a5639a83a0d62fa55c4a1d9db867d5c3d5470",
+    "check_framework": "single_agent_cot_N",
+    "seed": 1208,
+    "replicates": 10000,
+    "file": "paired_bootstrap.md",
+    "vwy_full_and_top_k": {
+      "first": "single_agent_cot_N",
+      "second": "prism_v8.1",
+      "results": {
+        "full": {
+          "first": 5.88,
+          "second": 5.07,
+          "delta": 0.81,
+          "ci95": [
+            0.09,
+            1.55
+          ],
+          "wins": 52,
+          "ties": 15,
+          "losses": 33
+        },
+        "1": {
+          "first": 1.78,
+          "second": 1.81,
+          "delta": -0.03,
+          "ci95": [
+            -0.27,
+            0.22
+          ],
+          "wins": 12,
+          "ties": 68,
+          "losses": 20
+        },
+        "3": {
+          "first": 3.38,
+          "second": 3.49,
+          "delta": -0.11,
+          "ci95": [
+            -0.52,
+            0.28
+          ],
+          "wins": 37,
+          "ties": 30,
+          "losses": 33
+        },
+        "5": {
+          "first": 4.27,
+          "second": 4.43,
+          "delta": -0.16,
+          "ci95": [
+            -0.68,
+            0.35
+          ],
+          "wins": 38,
+          "ties": 25,
+          "losses": 37
+        }
+      }
+    }
+  }
+}

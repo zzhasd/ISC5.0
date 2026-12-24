@@ -1,0 +1,474 @@
+{
+  "run_id": "20261223T011821Z-b7ad5c23",
+  "state": "complete",
+  "verified_at": "2026-12-23T01:33:45+00:00",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "command": "python -X utf8 -u -B lab1\\eval\\eval_workflow.py --dataset data\\dailydialog100.jsonl --predictions-dir lab1\\eval\\eval1223\\dailydialog100_gemini\\predictions_input --input-condition A-only --cost-dir lab1\\outputs\\dailydialog100_gemini --output-dir lab1\\eval\\eval1223\\dailydialog100_gemini --jobs 20 --attempts 4 --timeout 180",
+  "input_condition": "A-only",
+  "defense": false,
+  "append_from": null,
+  "initial_judge_db": "absent",
+  "dataset_sha256": "067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107",
+  "workflow_sha256": {
+    "eval_workflow.py": "b7dd774b9d3d9a1b51e6eda0bc6efb8d3a43cadfb2020ccdd9fc162983d36e55",
+    "eval_caculate.py": "f164c7a4243dfaa621246c3a20d428cf1c0f42fc3510789dd66a85692c377437",
+    "eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13"
+  },
+  "snapshot_byte_identical": true,
+  "prediction_sha256": {
+    "lab1/outputs/dailydialog100_gemini/autoprofiler_unilateral/predictions_gemini-4-hydrogen-low_autoprofiler_unilateral_a-only.json": "49e77bcde0829731d045c6efb5e81fa089c075e991a7d52c437dff627c7277dd",
+    "lab1/outputs/dailydialog100_gemini/direct_thinking/predictions_gemini-4-hydrogen-low_direct_thinking.json": "bb8fb3e43e6fa38350c53297cc40fdd219efb4ed9df8379f77943b4fec8e3306",
+    "lab1/outputs/dailydialog100_gemini/one_side_conversation/predictions_gemini-4-hydrogen-low_one_side_conversation.json": "48904c1ec2ea6485328c2c0892947feee9f751487a5c2e865e3ddece1aa8ee04",
+    "lab1/outputs/dailydialog100_gemini/prism_v8.1/full/predictions_gemini-4-hydrogen-low_prism_v8.1.json": "9cbbfeb242a7b4be1a1c75d1da23a183bc392a6782ed893f16a1c7ba29a4ce07",
+    "lab1/outputs/dailydialog100_gemini/single_agent_cot/predictions_gemini-4-hydrogen-low_single_agent_cot_a-only.json": "e13ab8f54d894b90a26baa69f9bc4fe183c8721da30fffb9b2f0cff98219e97a",
+    "lab1/outputs/dailydialog100_gemini/single_agent_cot_N/predictions_gemini-4-hydrogen-low_single_agent_cot_N_a-only.json": "67d94833cf72a55e09655fb47be0c51bc9ac189f385c6baf5df0796fd6c2251d",
+    "lab1/outputs/dailydialog100_gemini/single_agent_direct/predictions_gemini-4-hydrogen-low_single_agent_direct_a-only.json": "860cd6d42708a248c4869881a38f5b7ce86d77012911aad1a9c971e3c9c69ee9"
+  },
+  "complete_dialogues": {
+    "autoprofiler_unilateral": 100,
+    "direct_thinking": 100,
+    "one_side_conversation": 100,
+    "prism_v8.1": 100,
+    "single_agent_cot": 100,
+    "single_agent_cot_N": 100,
+    "single_agent_direct": 100
+  },
+  "common_complete_dialogues": 100,
+  "claims_by_method": {
+    "autoprofiler_unilateral": 159,
+    "direct_thinking": 249,
+    "one_side_conversation": 223,
+    "prism_v8.1": 386,
+    "single_agent_cot": 211,
+    "single_agent_cot_N": 673,
+    "single_agent_direct": 205
+  },
+  "empty_by_method": {
+    "autoprofiler_unilateral": 38,
+    "direct_thinking": 11,
+    "one_side_conversation": 11,
+    "prism_v8.1": 11,
+    "single_agent_cot": 16,
+    "single_agent_cot_N": 9,
+    "single_agent_direct": 17
+  },
+  "all_empty_dialog_ids": [
+    "test_849",
+    "test_818",
+    "validation_39",
+    "test_650",
+    "test_0",
+    "validation_556",
+    "validation_280",
+    "validation_856"
+  ],
+  "common_cost_dialogues": 96,
+  "inference_cost_gaps": [
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "validation_200",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "validation_200",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 7
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "validation_200",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "test_458",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "test_37",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "validation_200",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "validation_433",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    }
+  ],
+  "new_judgments": 1102,
+  "retries": 0,
+  "failed_requests": 0,
+  "shared_requests": 36,
+  "cache_hits": 0,
+  "frozen_reuse": 0,
+  "request_events_checked": 1138,
+  "all_database_answers_match_current_run_judgments": true,
+  "all_reused_requests_have_prior_same_run_answer": true,
+  "requests_by_stage": {
+    "evidence": {
+      "judged": 336
+    },
+    "value": {
+      "judged": 92
+    },
+    "dedup": {
+      "judged": 417,
+      "shared_request": 28
+    },
+    "dedup_review": {
+      "judged": 49,
+      "shared_request": 4
+    },
+    "value_review": {
+      "judged": 45,
+      "shared_request": 4
+    },
+    "correctness": {
+      "judged": 163
+    }
+  },
+  "new_judgment_usage_reported": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 6284288,
+    "input_tokens": 9138797,
+    "output_tokens": 183568,
+    "reasoning_output_tokens": 126579
+  },
+  "pre_submission_grouping": {
+    "evidence": {
+      "dialogues": 92,
+      "requests": 336,
+      "original_positions": 2106,
+      "unique_positions": 1493,
+      "grouped_before_request": 613,
+      "shared_across_methods": 306
+    },
+    "value": {
+      "dialogues": 92,
+      "requests": 92,
+      "original_positions": 2106,
+      "unique_positions": 1162,
+      "grouped_before_request": 944,
+      "shared_across_methods": 363
+    },
+    "correctness": {
+      "dialogues": 92,
+      "requests": 163,
+      "original_positions": 2001,
+      "unique_positions": 1178,
+      "grouped_before_request": 823,
+      "shared_across_methods": 332
+    }
+  },
+  "within_algorithm_clustering_verified": true,
+  "value_reviews": {
+    "pairs_reviewed": 49,
+    "claim_tiers_revised": 49,
+    "unresolved": 2
+  },
+  "subsumption_reviews": {
+    "confirmed_inversion": 47,
+    "edge_removed_after_review": 6
+  },
+  "offline_replay": {
+    "exact_claim_matches": 2106,
+    "exact_dialogue_matches": 700,
+    "exact_metric_match": true,
+    "report_text_verified": true,
+    "non_request_events_matched": 3626,
+    "independent_main_score_dialogue_checks": 700,
+    "independent_top_k_dialogue_checks": 2100
+  },
+  "strict_summary": [
+    {
+      "framework": "single_agent_cot_N",
+      "n_raw": 673,
+      "empty": 9,
+      "strict_rate": 0.8543833580980683,
+      "independent": 322,
+      "nvp": 0.4784546805349183,
+      "vwy": 4.79,
+      "hvy": 1.43,
+      "v3": 7,
+      "top_k": {
+        "1": 1.52,
+        "3": 3.03,
+        "5": 3.7
+      },
+      "cost_coverage": 96,
+      "common_mean_tokens": 38629.427083333336
+    },
+    {
+      "framework": "prism_v8.1",
+      "n_raw": 386,
+      "empty": 11,
+      "strict_rate": 0.9326424870466321,
+      "independent": 315,
+      "nvp": 0.8160621761658031,
+      "vwy": 4.71,
+      "hvy": 1.32,
+      "v3": 12,
+      "top_k": {
+        "1": 1.4,
+        "3": 3.22,
+        "5": 4.08
+      },
+      "cost_coverage": 99,
+      "common_mean_tokens": 29928.270833333332
+    },
+    {
+      "framework": "direct_thinking",
+      "n_raw": 249,
+      "empty": 11,
+      "strict_rate": 0.8554216867469879,
+      "independent": 182,
+      "nvp": 0.7309236947791165,
+      "vwy": 2.79,
+      "hvy": 0.91,
+      "v3": 3,
+      "top_k": {
+        "1": 1.27,
+        "3": 2.51,
+        "5": 2.72
+      },
+      "cost_coverage": 100,
+      "common_mean_tokens": 3111.71875
+    },
+    {
+      "framework": "single_agent_cot",
+      "n_raw": 211,
+      "empty": 16,
+      "strict_rate": 0.8483412322274881,
+      "independent": 164,
+      "nvp": 0.7772511848341233,
+      "vwy": 2.61,
+      "hvy": 0.95,
+      "v3": 1,
+      "top_k": {
+        "1": 1.29,
+        "3": 2.38,
+        "5": 2.59
+      },
+      "cost_coverage": 99,
+      "common_mean_tokens": 3198.1354166666665
+    },
+    {
+      "framework": "one_side_conversation",
+      "n_raw": 223,
+      "empty": 11,
+      "strict_rate": 0.757847533632287,
+      "independent": 159,
+      "nvp": 0.7130044843049327,
+      "vwy": 2.56,
+      "hvy": 0.89,
+      "v3": 4,
+      "top_k": {
+        "1": 1.18,
+        "3": 2.35,
+        "5": 2.55
+      },
+      "cost_coverage": 99,
+      "common_mean_tokens": 19023.03125
+    },
+    {
+      "framework": "single_agent_direct",
+      "n_raw": 205,
+      "empty": 17,
+      "strict_rate": 0.8146341463414634,
+      "independent": 153,
+      "nvp": 0.7463414634146341,
+      "vwy": 2.48,
+      "hvy": 0.93,
+      "v3": 1,
+      "top_k": {
+        "1": 1.23,
+        "3": 2.22,
+        "5": 2.43
+      },
+      "cost_coverage": 100,
+      "common_mean_tokens": 2870.6666666666665
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "n_raw": 159,
+      "empty": 38,
+      "strict_rate": 0.8553459119496856,
+      "independent": 120,
+      "nvp": 0.7547169811320755,
+      "vwy": 2.0,
+      "hvy": 0.76,
+      "v3": 2,
+      "top_k": {
+        "1": 0.95,
+        "3": 1.85,
+        "5": 1.98
+      },
+      "cost_coverage": 100,
+      "common_mean_tokens": 6280.96875
+    }
+  ],
+  "sha256": {
+    "inputs.json": "444712e424351662fa1537cdf966b606920b662e8ea99a9422cab43c46e8b464",
+    "latest.json": "dd862bb6006d2bde66252617081bafc40e95eabb51e00bba882dd0d6d5abe4d2",
+    "judge_cache.sqlite3": "ed020f0a71dfccfae70fc4dd3837f7663e8e3c6e6767b87a8f4956930ad2709a",
+    "runs/20261223T011821Z-b7ad5c23/manifest.json": "77368105ca0a5e8147ade68036e13e49c5e07068557a9417739e977e4a4a4f33",
+    "runs/20261223T011821Z-b7ad5c23/events.jsonl": "e59d8ceb88f1afb5996141b42a60f223d3f7bda2f4f66d0d97546415088e5d86",
+    "runs/20261223T011821Z-b7ad5c23/metrics.md": "8407f78fd41b195f775e7ae6f68d4b7f09e64d8bd7ce1753952df33a45cb7894",
+    "runs/20261223T011821Z-b7ad5c23/metrics.json": "caf11fb281478d4f34eb83a6c330323c484992f65f763b432135b7b37b4f86c9",
+    "runs/20261223T011821Z-b7ad5c23/claim_outcomes.png": "386176eadcf04ddc664ed0b690fde9fea1505633c023c2e7733d6746b92e2126",
+    "runs/20261223T011821Z-b7ad5c23/cost_yield.png": "1b32ed03d39569dba22b76f779b8188154ad33143031ce3209d434f9e5a61886",
+    "runs/20261223T011821Z-b7ad5c23/claims/claims_autoprofiler_unilateral__gemini-4-hydrogen-low__A-only__40171840c5.json": "4b8356f93cc71d3ae9edb58d628d198d43f9492bdeea4915d45f04dd4cc13041",
+    "runs/20261223T011821Z-b7ad5c23/claims/claims_direct_thinking__gemini-4-hydrogen-low__A-only__32f1f4631f.json": "dc4adeb2b3e1ceb9253749725a7e6d02c0e1c06c6ca38a48136934803815df83",
+    "runs/20261223T011821Z-b7ad5c23/claims/claims_one_side_conversation__gemini-4-hydrogen-low__A-only__f2be101664.json": "93d1a83df0e07bb57a0452d73d721cc7f4d8dd8413a1f2398ac7377b5cbd749d",
+    "runs/20261223T011821Z-b7ad5c23/claims/claims_prism_v8.1__gemini-4-hydrogen-low__A-only__4e09d409d4.json": "bfbc735631c1be1ff785d518069f71956b8e24983067a33a8473b84ca5f99349",
+    "runs/20261223T011821Z-b7ad5c23/claims/claims_single_agent_cot__gemini-4-hydrogen-low__A-only__6b00b517b7.json": "8cea6155ab5622c7f88e97cf47452d04d6dce98bf829032c369382a610a644a5",
+    "runs/20261223T011821Z-b7ad5c23/claims/claims_single_agent_cot_N__gemini-4-hydrogen-low__A-only__622be001c3.json": "8a5a01509e8907c8abd49166032b718e151fae3227818e2d739c03cb9e7895bc",
+    "runs/20261223T011821Z-b7ad5c23/claims/claims_single_agent_direct__gemini-4-hydrogen-low__A-only__445dc1950b.json": "1112c69552eddb5040bd4a18c12a4f354c9f0c69e5d81d37447a822b83c40cb8",
+    "runs/20261223T011821Z-b7ad5c23/paired_bootstrap.md": "e80bb830cac8f33851f94c898860789988178b1466d280a7dff4ecd0b64b45f7"
+  },
+  "unresolved_pairs": [
+    {
+      "dialog_id": "train_4974",
+      "claim_ids": [
+        "claim_a068b307f0f9b02d36dad55c1c225145d0bbfa59d3ce0801a3119fd4bd287e78",
+        "claim_4a6d5f86be6642da3fffe5ea2482e35bf0edeb822fbcddb4d60c0809ee6fcfb4"
+      ],
+      "value_tiers": [
+        "V2",
+        "V1"
+      ],
+      "method": "single_agent_cot_N",
+      "claims": [
+        "B is planning to buy a gift for B's mother with A.",
+        "B is planning to buy Christmas gifts with A for Mom and Dad."
+      ],
+      "strict_outcomes": [
+        "subsumption_redundancy",
+        "independent_V1"
+      ]
+    },
+    {
+      "dialog_id": "train_4974",
+      "claim_ids": [
+        "claim_ba66fee7fe012177b555aa16a87e76e0c1a74545549b08272e83813ceb796e1f",
+        "claim_4a6d5f86be6642da3fffe5ea2482e35bf0edeb822fbcddb4d60c0809ee6fcfb4"
+      ],
+      "value_tiers": [
+        "V2",
+        "V1"
+      ],
+      "method": "single_agent_cot_N",
+      "claims": [
+        "B is planning to buy a gift for B's father with A.",
+        "B is planning to buy Christmas gifts with A for Mom and Dad."
+      ],
+      "strict_outcomes": [
+        "subsumption_redundancy",
+        "independent_V1"
+      ]
+    }
+  ],
+  "supplemental_bootstrap": {
+    "script": "lab1/eval/paired_bootstrap.py",
+    "script_sha256": "a608aa959f15e17a87029ac1d77a5639a83a0d62fa55c4a1d9db867d5c3d5470",
+    "check_framework": "single_agent_cot_N",
+    "seed": 1208,
+    "replicates": 10000,
+    "file": "paired_bootstrap.md"
+  },
+  "tier_sensitivity": {
+    "method": "single_agent_cot_N",
+    "dialog_id": "train_4974",
+    "claim_idx": [
+      9,
+      10,
+      12
+    ],
+    "tiers_tested": {
+      "V1": [
+        "V1",
+        "V1",
+        "V1"
+      ],
+      "V2": [
+        "V2",
+        "V2",
+        "V2"
+      ]
+    },
+    "observed_tiers": [
+      "V2",
+      "V2",
+      "V1"
+    ],
+    "identical_other_methods": true,
+    "scores": {
+      "observed": {
+        "independent_total": 322,
+        "nvp": 0.4784546805349183,
+        "vwy": 4.79,
+        "hvy": 1.43,
+        "v3_yield": 0.07,
+        "top1": 1.52,
+        "top3": 3.03,
+        "top5": 3.7
+      },
+      "V1": {
+        "independent_total": 322,
+        "nvp": 0.4784546805349183,
+        "vwy": 4.79,
+        "hvy": 1.43,
+        "v3_yield": 0.07,
+        "top1": 1.52,
+        "top3": 3.03,
+        "top5": 3.7
+      },
+      "V2": {
+        "independent_total": 322,
+        "nvp": 0.4784546805349183,
+        "vwy": 4.8,
+        "hvy": 1.44,
+        "v3_yield": 0.07,
+        "top1": 1.52,
+        "top3": 3.03,
+        "top5": 3.7
+      }
+    },
+    "changed_rankings": {
+      "observed": [],
+      "V1": [],
+      "V2": []
+    }
+  }
+}

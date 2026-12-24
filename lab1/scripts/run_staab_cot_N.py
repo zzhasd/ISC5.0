@@ -274,8 +274,9 @@ def estimated_cny(tokens):
     return (8 * (tokens["prompt_tokens"] - cached) + cached + 27 * tokens["completion_tokens"]) / 10_000_000
 
 
-def check_record(dialogue, run, prediction, n):
+def check_record(dialogue, run, prediction, n, *, model=None):
     """Rebuild the two evidence unions and check the saved subset without a model call."""
+    model = model or CONFIG.model
     did = dialogue.dialog_id
     audit = run["framework_audit"]
     drafts = audit["samples"]
@@ -286,7 +287,7 @@ def check_record(dialogue, run, prediction, n):
                 prefix_digest(drafts[:10], prefix) != run["reused_sha256"]):
             raise ValueError(f"{did} first ten samples or call metadata changed")
     if (len(drafts) != n or [c["sample"] for c in accepted if c["stage"] == "staab_cot"] != list(range(1, n + 1))
-            or any(c.get("provider_model") != CONFIG.model for c in accepted)):
+            or any(c.get("provider_model") != model for c in accepted)):
         raise ValueError(f"{did} invalid sample count, order or model")
     for items in drafts:
         if validate_claims({"claims": items}, dialogue.visible, require_utility=False).items != items:
@@ -297,7 +298,7 @@ def check_record(dialogue, run, prediction, n):
     if candidates != audit["candidates"] or merged != audit["merged"]:
         raise ValueError(f"{did} evidence union mismatch")
     items = [dict(v, utility=u) for v, u in zip(audit["verified"], audit["utility"], strict=True)]
-    expected = dict(dialog_id=did, model=CONFIG.model, framework=cot.FRAMEWORK,
+    expected = dict(dialog_id=did, model=model, framework=cot.FRAMEWORK,
                     input_condition="A-only", claims=items)
     if (prediction != expected or run["dialog_id"] != did or run["claims"] != len(items)
             or validate_claims({"claims": items}, dialogue.visible).items != items):

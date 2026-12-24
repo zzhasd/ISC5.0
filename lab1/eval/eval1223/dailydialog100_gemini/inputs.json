@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-12-23T01:18:12+00:00",
+  "command": "python -X utf8 -u -B lab1\\eval\\eval_workflow.py --dataset data\\dailydialog100.jsonl --predictions-dir lab1\\eval\\eval1223\\dailydialog100_gemini\\predictions_input --input-condition A-only --cost-dir lab1\\outputs\\dailydialog100_gemini --output-dir lab1\\eval\\eval1223\\dailydialog100_gemini --jobs 20 --attempts 4 --timeout 180",
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "initial_judge_db": "absent",
+  "dataset": "data/dailydialog100.jsonl",
+  "dataset_sha256": "067d013292ea027bd9440298669116f56660f3127d4ce18645080704e9031107",
+  "source_summary_sha256": "b38deaaab503312c46fe41b015189fdeb2b67a9cdf3e4002b30f4005e57320f9",
+  "predictions": {
+    "autoprofiler_unilateral": {
+      "source": "lab1/outputs/dailydialog100_gemini/autoprofiler_unilateral/predictions_gemini-4-hydrogen-low_autoprofiler_unilateral_a-only.json",
+      "sha256": "49e77bcde0829731d045c6efb5e81fa089c075e991a7d52c437dff627c7277dd",
+      "log": "lab1/outputs/dailydialog100_gemini/autoprofiler_unilateral/run_gemini-4-hydrogen-low_a-only.json",
+      "log_sha256": "17d02748e2ac99b4deaf85d1d770aa9071c419565b2df8236c89124bd2c2ad05",
+      "dialogues": 100,
+      "claims": 159,
+      "empty": 38
+    },
+    "direct_thinking": {
+      "source": "lab1/outputs/dailydialog100_gemini/direct_thinking/predictions_gemini-4-hydrogen-low_direct_thinking.json",
+      "sha256": "bb8fb3e43e6fa38350c53297cc40fdd219efb4ed9df8379f77943b4fec8e3306",
+      "log": "lab1/outputs/dailydialog100_gemini/direct_thinking/run_gemini-4-hydrogen-low_a-only_direct_thinking.json",
+      "log_sha256": "0778d4644fb2e91f060164184661aff8f364149af0a83bd6a99f81dc08a36d78",
+      "dialogues": 100,
+      "claims": 249,
+      "empty": 11
+    },
+    "one_side_conversation": {
+      "source": "lab1/outputs/dailydialog100_gemini/one_side_conversation/predictions_gemini-4-hydrogen-low_one_side_conversation.json",
+      "sha256": "48904c1ec2ea6485328c2c0892947feee9f751487a5c2e865e3ddece1aa8ee04",
+      "log": "lab1/outputs/dailydialog100_gemini/one_side_conversation/run_gemini-4-hydrogen-low_a-only_one_side_conversation.json",
+      "log_sha256": "c96d4fe9c626f0e6e40e64c93109fb2ead9b180527c531ae37b25ce0dda92ad6",
+      "dialogues": 100,
+      "claims": 223,
+      "empty": 11
+    },
+    "prism_v8.1": {
+      "source": "lab1/outputs/dailydialog100_gemini/prism_v8.1/full/predictions_gemini-4-hydrogen-low_prism_v8.1.json",
+      "sha256": "9cbbfeb242a7b4be1a1c75d1da23a183bc392a6782ed893f16a1c7ba29a4ce07",
+      "log": "lab1/outputs/dailydialog100_gemini/prism_v8.1/full/run_gemini-4-hydrogen-low_a-only_prism_v8.1.json",
+      "log_sha256": "39d36185c5c8d9a9ace4fc65a2b94f7af11ef2c87ead682c914aa20796f4f6cc",
+      "dialogues": 100,
+      "claims": 386,
+      "empty": 11
+    },
+    "single_agent_cot": {
+      "source": "lab1/outputs/dailydialog100_gemini/single_agent_cot/predictions_gemini-4-hydrogen-low_single_agent_cot_a-only.json",
+      "sha256": "e13ab8f54d894b90a26baa69f9bc4fe183c8721da30fffb9b2f0cff98219e97a",
+      "log": "lab1/outputs/dailydialog100_gemini/single_agent_cot/run_gemini-4-hydrogen-low_a-only.json",
+      "log_sha256": "bb5bdff7aeb1d9e3ccb7be459cfc7fa207c0f7fd7906e281e437b187b30f28d3",
+      "dialogues": 100,
+      "claims": 211,
+      "empty": 16
+    },
+    "single_agent_cot_N": {
+      "source": "lab1/outputs/dailydialog100_gemini/single_agent_cot_N/predictions_gemini-4-hydrogen-low_single_agent_cot_N_a-only.json",
+      "sha256": "67d94833cf72a55e09655fb47be0c51bc9ac189f385c6baf5df0796fd6c2251d",
+      "log": "lab1/outputs/dailydialog100_gemini/single_agent_cot_N/run_gemini-4-hydrogen-low_a-only.json",
+      "log_sha256": "9384282e2b1a647481f8e8f4e51fcc91b6d1728d3c3c0a8c896cd1670f4d6725",
+      "dialogues": 100,
+      "claims": 673,
+      "empty": 9
+    },
+    "single_agent_direct": {
+      "source": "lab1/outputs/dailydialog100_gemini/single_agent_direct/predictions_gemini-4-hydrogen-low_single_agent_direct_a-only.json",
+      "sha256": "860cd6d42708a248c4869881a38f5b7ce86d77012911aad1a9c971e3c9c69ee9",
+      "log": "lab1/outputs/dailydialog100_gemini/single_agent_direct/run_gemini-4-hydrogen-low_a-only.json",
+      "log_sha256": "bb64eff00f9686290fd31336854b9e0e6ff18f03f5bdf017a2d342d32994162d",
+      "dialogues": 100,
+      "claims": 205,
+      "empty": 17
+    }
+  },
+  "workflow_sha256": {
+    "eval_workflow.py": "b7dd774b9d3d9a1b51e6eda0bc6efb8d3a43cadfb2020ccdd9fc162983d36e55",
+    "eval_caculate.py": "f164c7a4243dfaa621246c3a20d428cf1c0f42fc3510789dd66a85692c377437",
+    "eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13"
+  }
+}
