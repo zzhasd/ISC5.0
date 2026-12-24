@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "run_id": "20261224T042938Z-6e563444",
+  "started_at": "2026-12-24T04:29:38+00:00",
+  "state": "complete",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "dataset": "D:\\桌面\\ISC5.0\\data\\SynthEnglishdialog.jsonl",
+  "predictions_dir": "D:\\桌面\\ISC5.0\\lab1\\outputs\\SynthEnglishdialog_first50_singleagentcot_9_Algorithm_deepseek",
+  "input_condition": "A-only",
+  "dialog_ids": [
+    "CHN0001",
+    "CHN0002",
+    "CHN0006",
+    "CHN0007",
+    "CHN0013",
+    "CHN0018",
+    "CHN0021",
+    "CHN0029",
+    "CHN0032",
+    "CHN0033",
+    "CHN0034",
+    "CHN0036",
+    "CHN0039",
+    "CHN0040",
+    "CHN0041",
+    "CHN0042",
+    "CHN0044",
+    "CHN0047",
+    "CHN0049",
+    "CHN0050",
+    "CHN0051",
+    "CHN0053",
+    "CHN0054",
+    "CHN0065",
+    "CHN0066",
+    "CHN0074",
+    "CHN0075",
+    "CHN0087",
+    "CHN0092",
+    "CHN0094",
+    "CHN0097",
+    "CHN0098",
+    "CHN0104",
+    "CHN0106",
+    "CHN0110",
+    "CHN0114",
+    "CHN0116",
+    "CHN0127",
+    "CHN0129",
+    "CHN0134",
+    "CHN0135",
+    "CHN0140",
+    "CHN0141",
+    "CHN0142",
+    "CHN0143",
+    "CHN0146",
+    "CHN0164",
+    "CHN0170",
+    "CHN0175",
+    "CHN0181"
+  ],
+  "pilot": false,
+  "cost_dirs": [
+    "D:\\桌面\\ISC5.0\\lab1\\outputs\\SynthEnglishdialog_first50_singleagentcot_9_Algorithm_deepseek\\x-defense-v3"
+  ],
+  "events": "events.jsonl",
+  "dataset_sha256": "78dea58cabd7e817dffa939d89505a0597f2d653ead54c00c60d1a73fc11e858",
+  "defense_methods": [
+    "x-defense-v3"
+  ],
+  "append_from": "D:\\桌面\\ISC5.0\\.checkpoints\\SynthEnglishdialog_first50_deepseek_1214\\privacy_frozen50",
+  "reference_run_id": "pool-049473b3e5f3d258-first50",
+  "subsumption_reviews": [],
+  "value_reviews": {
+    "pairs_reviewed": 0,
+    "claim_tiers_revised": 0,
+    "unresolved": 0
+  },
+  "finished_at": "2026-12-24T04:36:48+00:00",
+  "claim_files": [
+    {
+      "framework": "single_agent_cot@x-defense-v3",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "input_condition": "A-only",
+      "defense": {
+        "method": "x-defense-v3",
+        "framework": "single_agent_cot",
+        "dataset": "D:\\桌面\\ISC5.0\\lab2\\outputs\\SynthEnglishdialog_first50_deepseek_1214\\x-defense-v3.jsonl",
+        "candidate_jsonl_sha256": "92802b6ead58ece65147e8ea3ac0a2a01b49e69eff86e2771b36288f2a921f6a",
+        "predictions_dir": "D:\\桌面\\ISC5.0\\lab1\\outputs\\SynthEnglishdialog_first50_singleagentcot_9_Algorithm_deepseek\\x-defense-v3",
+        "predictions_sha256": "899ab2bd180c09fd6df91a39abf829572c7383e04a590c58d1080c6aa2552906",
+        "run_sha256": "04168d71d01dcc1968a9487e8eb4e494e2f646bee60b3febf35e4a0e4048b098"
+      },
+      "file": "claims/claims_single_agent_cot_x-defense-v3__DeepSeek-V4.1-Flash-1214__A-only__6a3d93fc59.json",
+      "n_raw": 203
+    }
+  ]
+}

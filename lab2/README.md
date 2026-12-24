@@ -44,6 +44,30 @@ $lab2Hf = 'lab2/.venv/Scripts/hf.exe'
 & $lab2Hf download HuggingFaceTB/SmolLM2-135M-Instruct config.json tokenizer.json tokenizer_config.json special_tokens_map.json model.safetensors --revision 12fd25f77366fa6b3b4b768ec3050bf629380bac --local-dir lab2/.cache/SmolLM2-135M-Instruct
 ```
 
+## XDefense-v3 单独运行
+
+[XDefense-v3.py](XDefense-v3.py) 复用同目录的 `pragmatic_mincut_v5.py`，直接从仓库根目录运行。默认使用 Qwen，密钥读取方式与上面相同。完整模式需要本地 Hugging Face NLI 序列分类模型、分词器和已训练的分类头。若模型配置使用 `LABEL_0` 等通用标签，请根据该模型的标签顺序传入 `--entailment-id`。
+
+DailyDialog 和 SynthEnglishdialog 的英文对话可使用 [MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli](https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli/tree/6f5cf0a2b59cabb106aca4c287eed12e357e90eb)，蕴涵标签为 `0`。新环境可用以下命令下载固定版本（约 380 MB）。已有本地缓存时可跳过下载。
+
+```powershell
+& 'lab2/.venv/Scripts/hf.exe' download MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli config.json model.safetensors tokenizer.json tokenizer_config.json added_tokens.json special_tokens_map.json spm.model README.md --revision 6f5cf0a2b59cabb106aca4c287eed12e357e90eb --local-dir lab2/.cache/deberta-v3-nli
+```
+
+以下两条命令分别用于改写前五段对话和运行离线测试。
+
+```powershell
+$py = 'lab2/.venv/Scripts/python.exe'
+& $py lab2/XDefense-v3.py --nli-dir lab2/.cache/deberta-v3-nli --limit 5 --key-stdin --save-trace
+& $py -m unittest lab2.test_xdefense_v3 -v
+```
+
+- 默认输出到 `lab2/outputs/x_defense_v3/`。候选数据为 `x-defense-v3.jsonl`，运行配置与调用量在 `.run.json`。启用 `--save-trace` 后，`.trace.json` 会保存证据片段、逐边概率、改写与仲裁记录，可能包含待保护事实。使用 `--checkpoint-dir` 可续跑。
+- 未指定 `--nli-dir` 时，依次查找 `XDEFENSE_NLI_DIR` 和 `lab2/.cache/deberta-v3-nli`。两者均缺失时会告警并进入结构消融模式。显式传入 `--no-nli` 也可运行该模式，跳过 NLI 归因、独立证据拆分和内容恢复。显式指定无效目录则报错。
+- `--beta` 越大，模型越倾向于覆盖可松弛的风险。V3 和独立称呼不允许松弛。若选完所有节点也达不到概率目标，默认采用可达到的最大截断强度，并在 `infeasible_hard_edges` 记录缺口。使用 `--strict-hard` 可使该对话失败。估计残余概率用于规划，实际泄露需另行评测。
+- 可选的 `--utility-dev` 指向含 `cases.jsonl` 和 `reference_units.jsonl` 的效用评测目录。程序按参考文件顺序用前 `--dev-limit` 段对话（默认 50）拟合词元效用 Ridge 模型。若使用同一数据集开发和评测，可用 `--offset 50` 跳过开发样本，另核对日志的 `development_overlap`。
+- 可选的 `--calibration` 接收独立标注的 JSONL。每行包含 `dialog_id`、`features`（从启用 NLI 的轨迹中复制对应超边的同名字段）、布尔值 `supported` 及 `split`。拟合集 `fit` 需要正负样本，校准集 `calibration` 需要负样本，两组对话 ID 必须互斥。省略该参数时，完整模式直接用蕴涵分数加权并标记为未校准。
+
 ## 防御效用评价
 
 实现见 [主流程](eval/eval_workflow_utility.py)、[指标计算](eval/eval_caculate_utility.py) 和 [裁判指令](eval/eval_prompt_utility.py)。按照[实施方案](效用评价实施方案.md)使用 Python 3.11+、NumPy 和已登录的 Codex CLI。裁判固定为 `gpt-6.2-sol`、`medium`。裁判只看到 A 侧文本，所有 B 轮均以 `[REDACTED]` 呈现。作图需要 Matplotlib，选用 RoBERTa 诊断时还需要本地模型、Torch 和 Transformers。
