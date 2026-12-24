@@ -13,9 +13,13 @@ latexmk -xelatex main.tex
 随附的 `.latexmkrc` 已将默认入口设为 `main.tex`，默认引擎为 XeLaTeX，也可以直接运行 `latexmk`。在编辑器里请选 `main.tex` 和 XeLaTeX。手动编译的顺序是 XeLaTeX → BibTeX → XeLaTeX → XeLaTeX。
 
 - `appendix.tex` 由主文件载入。正文和附录共用 `custom.bib` 与 `icml2027.bst`。
-- `figures/` 含 4 张正文图。`supplement/` 含 4 张附录图、12 份表格数据和 19 份提示词源文件。
+- `figures/` 中的 5 份 PDF 组成 4 张正文图。图 4 左侧为 `privacy_utility_adduce.pdf`，右侧为 `taper_effect_vertical_en.pdf`，两图在 `main.tex` 中按相同高度排版。`supplement/` 含 4 张附录图、12 份表格数据和 19 份提示词源文件。
 - 中文使用 TeX Live 自带的 xeCJK 和 Fandol，西文与等宽字体分别使用 TeX Gyre Termes 和 Inconsolata。编译不需要安装操作系统字体、访问网络、运行 Python 或读取实验目录。
 - `example_paper.tex`、`example_paper.bib` 和配套 PDF 是模板原例，论文编译不读取它们。
+
+## 更新图 4
+
+两张子图的绘图脚本都保存在仓库的 `lab2/result/` 下。左图由 `plot_privacy_utility.py` 读取三组 ADDUCE 实验生成，使用 `--panel` 指定合成组的显示名为 `SynthEnglishDialog`。右图由 `plot_taper_effect_en.py` 根据脚本中 `DATA` 的 V1、V2、V3 计数绘制。计数来自九个 joint 实验目录下 `privacy_index.json` 的 `strict.independent_by_tier` 字段。更新 `DATA` 后，运行脚本，将生成的 `taper_effect_vertical_en.pdf` 复制到本目录的 `figures/`。
 
 ## 切回纯英文
 
