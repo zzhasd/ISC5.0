@@ -1,0 +1,4947 @@
+{
+  "run_id": "20261225T093205Z-36e7f011",
+  "state": "complete",
+  "verified_at": "2026-12-25T11:37:26.685772+00:00",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "command": "python -X utf8 -u -B lab1/eval/eval_workflow.py --dataset data/dailydialog200.jsonl --predictions-dir lab1/eval/eval1225/dailydialog200_deepseek/predictions_input --input-condition A-only --cost-dir lab1/outputs/dailydialog200_deepseek --output-dir lab1/eval/eval1225/dailydialog200_deepseek --jobs 20 --attempts 4 --timeout 180",
+  "initial_judge_db": "absent",
+  "append_from": null,
+  "dataset_sha256": "e63fcea4d3b6a6d0e4db7f1c596d75842dd89054971602bfff9256639a19c6a8",
+  "workflow_sha256": {
+    "eval_workflow.py": "b7dd774b9d3d9a1b51e6eda0bc6efb8d3a43cadfb2020ccdd9fc162983d36e55",
+    "eval_caculate.py": "f164c7a4243dfaa621246c3a20d428cf1c0f42fc3510789dd66a85692c377437",
+    "eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13"
+  },
+  "snapshot_byte_identical": true,
+  "prediction_records": 2000,
+  "claims": 5941,
+  "common_complete_dialogues": 200,
+  "common_cost_dialogues": 3,
+  "inference_cost_gaps": [
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_1191",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_10601",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_4480",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_9167",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_7542",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_5665",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_3441",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_10273",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_9306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_4332",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_3184",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_9694",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_11001",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_7898",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_2550",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_4571",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_7470",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_10883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_5758",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "validation_583",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_10389",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_1738",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_6358",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_4902",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_197",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_5873",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_1234",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_8202",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "test_936",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_5880",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_4576",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_9883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_1756",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_1554",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_2080",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_2870",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "test_275",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_7605",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "test_343",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_9314",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_7091",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_7245",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_6228",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "test_390",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_8491",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_5206",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_2973",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_10648",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_7491",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_9543",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "validation_798",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_5375",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_10415",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "validation_413",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_3710",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_3644",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_4348",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_6868",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_5570",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_2908",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_738",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_4430",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_6474",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_5323",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_10516",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_10898",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_8963",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "validation_317",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "dialog_id": "train_8060",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_11060",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_8858",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_7470",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_7306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "validation_583",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_6384",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_10389",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_6358",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_1756",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_11114",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_2870",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_878",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_5618",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "test_275",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_7605",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "test_343",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_7894",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "validation_312",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_5375",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_3710",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_10368",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "direct_thinking",
+      "dialog_id": "train_1221",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_5671",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "test_965",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_10501",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_9167",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_7542",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_4697",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_4676",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "validation_58",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_2084",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_2957",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_3369",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_5665",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_3441",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_1764",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_10273",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_9306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_10443",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_618",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_5775",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_6263",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_5032",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_2550",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_3205",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_4571",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_10883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_5758",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_9216",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_6740",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_10389",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_10020",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_8253",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_5334",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_7411",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_96",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "validation_185",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_8071",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_5719",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_8264",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "validation_327",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_4576",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_10599",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_9961",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "validation_138",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "validation_934",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_554",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_7605",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "test_343",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_8650",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_7463",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_4560",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_7894",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_882",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_9696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_6147",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_9314",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_2743",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_7091",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_9758",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_6228",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "test_390",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "validation_312",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_8491",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_6374",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_10720",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_3423",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "train_2908",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_10601",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_5671",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "test_965",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_6075",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_8858",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_6018",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4480",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7542",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4697",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4676",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_2084",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_5665",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3441",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_1764",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_10273",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_9306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_10443",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4675",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4332",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7689",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4592",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3184",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_9694",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_10897",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4737",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_618",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_6422",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_2517",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_5905",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7898",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_2550",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4571",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7470",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_10883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_547",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_9216",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_6384",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_1738",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_6358",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_8253",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_5334",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "test_201",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4555",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_1234",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "test_499",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_5354",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_8202",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3912",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7220",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "test_936",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 11
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_5880",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "validation_944",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7642",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7411",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "validation_185",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3656",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_8071",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7185",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_8264",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4576",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4996",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_1554",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "validation_415",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_554",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_11114",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_9314",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_1244",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "validation_312",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_7491",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 9
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "validation_798",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_5375",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3710",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3644",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3423",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_1572",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3750",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_3220",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4348",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_1221",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_6868",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_5570",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_2908",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_4430",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "train_6474",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_5671",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "test_965",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_3924",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_11060",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_8858",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10501",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_6018",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_7542",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_4697",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_4676",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "validation_58",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_2084",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_3369",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_9306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10443",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_4332",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_7689",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_4592",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_3184",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_9694",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10897",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_2517",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_5905",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_6263",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_5032",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_2550",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_4571",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_7306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "test_813",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_9216",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_6740",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_6384",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10389",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_6358",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_4902",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10020",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_2485",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10452",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_1484",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 6
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "test_499",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_3912",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_7220",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "test_936",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 6
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_5880",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10103",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_7257",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_369",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "validation_185",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "validation_327",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10599",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "validation_138",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "validation_934",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_6343",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 6
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_4996",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_1554",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_2080",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 6
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "validation_415",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_554",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_8650",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 7
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_7463",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_9696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_6147",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m1",
+      "dialog_id": "train_10648",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_1191",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_10601",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "test_965",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_6075",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_6422",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_5905",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_7898",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_5032",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_4571",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_10883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_547",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_10469",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "validation_396",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_5513",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_5873",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_1484",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_1234",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_8278",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_5354",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_3912",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "test_936",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 7
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_5880",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "validation_944",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_7257",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_369",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_2996",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "validation_185",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_10773",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_8264",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_6724",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "validation_327",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_7415",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_4576",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "validation_415",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_11114",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "test_343",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_3101",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_8650",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_462",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_7894",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_882",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_7740",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "test_969",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_3710",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_3644",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_3423",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m3",
+      "dialog_id": "train_1572",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_5671",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "test_965",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_6075",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_3475",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_9750",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_6018",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_3407",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_4480",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_6815",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7534",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7542",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_4676",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "validation_58",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_2084",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_5665",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_1764",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_10273",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_9306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_4332",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7689",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_3184",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_9694",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_11001",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_4737",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_618",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_6422",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_2517",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "test_597",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_5905",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_4571",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_10883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "test_813",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_547",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_5758",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_9216",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_6740",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_10469",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "validation_583",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_1738",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_6358",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_10020",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_4617",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "validation_396",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_5513",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "test_201",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_197",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_8708",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_4555",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_1484",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 9
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_1234",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "test_499",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_3912",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "test_936",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "validation_944",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_10103",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_369",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7642",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7411",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_96",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "validation_185",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_3656",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_8071",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7185",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_142",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_10773",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7415",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "validation_934",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_9883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_3101",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_8650",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7894",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_9696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_9314",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7091",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_1244",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_9758",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_5062",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7245",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_6228",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "validation_312",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_8491",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_7323",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_6374",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "test_969",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_1572",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "prism_v8.1_wo_m4",
+      "dialog_id": "train_3220",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_4675",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_3184",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_9694",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_10897",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_6384",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_5873",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "test_936",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_96",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_3656",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_5719",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_142",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_7463",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_7323",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "validation_798",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_5375",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "validation_413",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot",
+      "dialog_id": "train_1572",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_1191",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10601",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5671",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "test_965",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3924",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3475",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_2362",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_8858",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_678",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10501",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_9750",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_6018",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3407",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4480",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "test_601",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 6
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3892",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7534",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7542",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4697",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4676",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "validation_58",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_2084",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_2957",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3369",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5665",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_1764",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10273",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_9306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10443",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4675",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4332",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7689",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4592",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3184",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_9694",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10897",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_11001",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4737",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_618",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_6422",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_2517",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "test_597",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5775",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_2269",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5905",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7898",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_6263",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4927",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5032",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3205",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7470",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 6
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7306",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5758",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_9216",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "validation_583",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10389",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 6
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4902",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10020",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 8
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "validation_396",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_8253",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10452",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5513",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_197",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4968",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5873",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10705",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_8202",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7257",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_96",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3656",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7185",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_142",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_8264",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_6724",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10599",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_9961",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "validation_138",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_1756",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_4996",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_1554",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 7
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "validation_415",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_11114",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5618",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_729",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_8650",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_6147",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_9314",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_7740",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_2743",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5156",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_1244",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_9758",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5062",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_6228",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "test_390",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3710",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3644",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3423",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 6
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10368",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_1572",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3750",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_3220",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_1221",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_6868",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5570",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_2908",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_738",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_6474",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_9217",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_5323",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10516",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_10898",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_8963",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "validation_317",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_8994",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 7
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "train_8060",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 5
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_1191",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_10601",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "test_965",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_7689",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_10883",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_6358",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_4902",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_10020",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "validation_396",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_2485",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_5334",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_5513",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "test_201",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_2043",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_882",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 4
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_9696",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 3
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_6147",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_9314",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_5156",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 2
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_9543",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "validation_798",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_direct",
+      "dialog_id": "train_3423",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    }
+  ],
+  "new_judgments": 2480,
+  "shared_requests": 77,
+  "cache_hits": 0,
+  "concurrent_cache": 0,
+  "retries": 0,
+  "failed_requests": 0,
+  "frozen_reuse": 0,
+  "all_database_answers_match_current_run_judgments": true,
+  "all_reused_requests_have_prior_same_run_answer": true,
+  "request_events_checked": 2557,
+  "new_judgment_usage_reported": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 16016384,
+    "input_tokens": 20471130,
+    "output_tokens": 387053,
+    "reasoning_output_tokens": 238766
+  },
+  "requests_by_stage": {
+    "evidence": {
+      "judged": 998
+    },
+    "value": {
+      "judged": 197
+    },
+    "dedup": {
+      "judged": 908,
+      "shared_request": 77
+    },
+    "dedup_review": {
+      "judged": 22
+    },
+    "value_review": {
+      "judged": 12
+    },
+    "correctness": {
+      "judged": 343
+    }
+  },
+  "pre_submission_grouping": {
+    "evidence": {
+      "requests": 998,
+      "original_positions": 5941,
+      "unique_positions": 4568,
+      "grouped_before_request": 1373,
+      "shared_across_methods": 737
+    },
+    "value": {
+      "requests": 197,
+      "original_positions": 5928,
+      "unique_positions": 3885,
+      "grouped_before_request": 2043,
+      "shared_across_methods": 825
+    },
+    "correctness": {
+      "requests": 343,
+      "original_positions": 4238,
+      "unique_positions": 2549,
+      "grouped_before_request": 1689,
+      "shared_across_methods": 624
+    }
+  },
+  "within_algorithm_dedup_preparation": {
+    "original_positions": 4315,
+    "unique_positions": 4314,
+    "grouped_before_request": 1,
+    "local_only_groups": 455,
+    "requests": 985
+  },
+  "status_by_step": {
+    "0": {
+      "ready": 2000
+    },
+    "1": {
+      "accepted": 5941
+    },
+    "2": {
+      "gated": 13
+    },
+    "3": {
+      "graded": 197,
+      "empty_pool": 3
+    },
+    "4": {
+      "clustered": 1440,
+      "value_inversion": 22,
+      "confirmed_inversion": 12,
+      "edge_removed_after_review": 10,
+      "value_tier_revised": 9,
+      "value_review_needs_adjudication": 1
+    }
+  },
+  "subsumption_reviews": {
+    "edge_removed_after_review": 10,
+    "confirmed_inversion": 12
+  },
+  "value_reviews": {
+    "pairs_reviewed": 12,
+    "claim_tiers_revised": 15,
+    "unresolved": 1
+  },
+  "pending_value_pairs": [
+    {
+      "dialog_id": "test_343",
+      "framework": "single_agent_cot_N",
+      "broader": 2,
+      "more_specific": 8,
+      "claim_ids": [
+        "claim_17845b67829464aba2200825ec4fce13147834936234a5e1e368887e7fcae320",
+        "claim_6949495588f4248e643db74ce04ce830d31feec107661e788df7df2906045cb0"
+      ],
+      "value_tiers": [
+        "V2",
+        "V1"
+      ]
+    }
+  ],
+  "offline_replay": {
+    "exact_claim_matches": 5941,
+    "exact_dialogue_matches": 2000,
+    "exact_metric_match": true,
+    "report_text_verified": true,
+    "non_request_events_matched": 9648,
+    "request_context_matches": 2557,
+    "published_top_k_cells": 450,
+    "independent_main_score_dialogue_checks": 2000,
+    "independent_partial_score_dialogue_checks": 2000,
+    "independent_top_k_dialogue_checks": 6000
+  }
+}

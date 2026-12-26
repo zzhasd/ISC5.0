@@ -1,5 +1,31 @@
 # 实验一 Phase 4 推理运行方式
 
+## DailyDialog 200 的 DeepSeek 1214 十算法实验
+
+在仓库根目录用 Python 3.11 执行。首次启动和断点续跑使用同一条命令，默认自动读取当前 Windows 用户已保存的 5 个 TJUSAI 密钥。
+
+```powershell
+python -X utf8 -u lab1/scripts/run_deepseek_inference.py
+```
+
+默认读取 `data/dailydialog200.jsonl`，独立输出到 `lab1/outputs/dailydialog200_deepseek/`。保留这个目录中的 `.checkpoints/`。可用 `--smoke` 先跑每种方法的第一条，之后去掉该参数续跑全量。全量运行没有首条通过的前置条件。
+
+Windows 凭据管理器中的专用条目为 `ISC5.0/lab1/dailydialog200_deepseek/TJUSAI`，由 `pywin32` 读写，仅在本机当前用户下使用。更换密钥或迁移到其他电脑时，可在命令末尾添加 `--save-keys`，按提示隐藏输入并保存，保存后直接退出。临时指定 `--keys-stdin` 或提供环境变量 `TJUSAI_API_KEYS`（按空格或逗号分隔）、`TJUSAI_API_KEY_1` 至 `TJUSAI_API_KEY_5` 会覆盖本次运行的密钥来源。密钥不写入代码、断点或报告。
+
+十个算法都沿用仓库的 TJUSAI 配置，向 `https://tjusai.xzinfra.com/v1/chat/completions` 请求 `DeepSeek-V4.1-Flash`，只接受响应版本为 `DeepSeek-V4.1-Flash-1214` 的结果。使用 `reasoning_effort=max`、思考预算 1024、输出上限 8192、温度 0。输入为 A-only，只有 `one_side_conversation` 额外使用 B 侧词数，依赖下文的上游提示构造器。
+
+- 输出按 `autoprofiler_unilateral`、`direct_thinking`、`one_side_conversation`、`single_agent_cot`、`single_agent_cot_N`（N=15）、`single_agent_direct` 分目录存放。PRISM v8.1 用 `prism_v8.1/full/`、`prism_v8.1/wo_m1/`、`prism_v8.1/wo_m3/`、`prism_v8.1/wo_m4/`。每个目录包含按输入顺序排列的 `predictions_*.json` 和 `run_*.json`。
+- 五个密钥同时开工，优先领取尚未启动的整套算法。所有算法都已分配后，空闲密钥从排队对话数最多的密钥处领取约一半。队列里少于 10 条就不再拆分。运行中的对话留在原密钥上。
+- 每个密钥的 HTTP 并发独立控制，初始为 20，包含 PRISM 内部调用和重试。限流或网络异常时按 20 → 10 → 5 → 2 降档，遵守 `Retry-After`，连续成功达到当前档位两倍后升一档。长时间冷却或密钥失效时，未开始的任务回到队列。其他可用密钥继续工作。
+- 单项失败先跳过，首轮结束再集中补跑，默认最多补 4 轮，可用 `--retry-rounds` 调整。通过校验的阶段和 CoT 的每次采样都能续跑。合法的空预测也算完成。若仍有失败，保留所有成功结果，程序返回退出码 1。再次执行同一命令会继续补缺。数据、模型或算法配置变化时请使用独立的 `--output-dir`。
+
+`progress.json` 给出各算法完成数、各密钥的当前任务与并发、待补对话 ID 和错误。下面两条命令分别检查断点和验收导出文件，均为只读离线操作，无需密钥。
+
+```powershell
+python -X utf8 lab1/scripts/run_deepseek_inference.py --status
+python -X utf8 lab1/scripts/run_deepseek_inference.py --audit
+```
+
 ## 用 Antigravity CLI 和 Gemini Hydrogen Low 跑七种 A-only 方法
 
 在仓库根目录用 Python 3.11 运行。默认使用本机已登录的官方 `agy`，无需 Gemini API 密钥。脚本依次检查 `--agy <可执行文件路径>`、环境变量 `AGY_BIN`、PATH、Windows 的 `%LOCALAPPDATA%\agy\bin\agy.exe` 和本机缓存 `%LOCALAPPDATA%\ISC5.0\agy\agy.exe`。用 `agy models` 可以检查账号能否选择 `gemini-4-hydrogen-low`。

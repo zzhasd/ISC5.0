@@ -78,10 +78,13 @@ def read_model_arguments(parser: argparse.ArgumentParser, args: argparse.Namespa
 
 
 class ApiError(RuntimeError):
-    def __init__(self, message: str, *, retryable: bool, kind: str | None = None):
+    def __init__(self, message: str, *, retryable: bool, kind: str | None = None,
+                 status: int | None = None, retry_after: str | None = None):
         super().__init__(message)
         self.retryable = retryable
         self.kind = kind
+        self.status = status
+        self.retry_after = retry_after
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -206,6 +209,7 @@ class DashScope:
                 f"{provider} HTTP {error.code}: {message[:500]}",
                 retryable=error.code in RETRYABLE_STATUS,
                 kind="rate_limit" if error.code == 429 else None,
+                status=error.code, retry_after=(error.headers or {}).get("Retry-After"),
             ) from None
         except (OSError, http.client.HTTPException) as error:
             reason = error.reason if isinstance(error, urllib.error.URLError) else error
@@ -231,6 +235,7 @@ class DashScope:
                 retryable=code in {str(status) for status in RETRYABLE_STATUS}
                 or kind is not None or code == "server_error",
                 kind=kind,
+                status=int(code) if len(code) == 3 and code.isdecimal() else None,
             )
         try:
             choice = body["choices"][0]
@@ -325,6 +330,10 @@ class Inference:
                     raise ValueError(f"The response ended with {metadata['finish_reason']}.")
                 result = validate(value)
             except ApiError as error:
+                if error.kind == "not_sent":
+                    # Cancelled while waiting for a per-key permit, before any HTTP attempt.
+                    self.calls.pop()
+                    raise
                 audit["error"] = str(error)
                 if not error.retryable or attempt == max_attempts:
                     raise

@@ -1,0 +1,132 @@
+{
+  "checked_at": "2026-12-25T09:31:47.559719+00:00",
+  "command": "python -X utf8 -u -B lab1/eval/eval_workflow.py --dataset data/dailydialog200.jsonl --predictions-dir lab1/eval/eval1225/dailydialog200_deepseek/predictions_input --input-condition A-only --cost-dir lab1/outputs/dailydialog200_deepseek --output-dir lab1/eval/eval1225/dailydialog200_deepseek --jobs 20 --attempts 4 --timeout 180",
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "initial_judge_db": "absent",
+  "append_from": null,
+  "input_condition": "A-only",
+  "defense": false,
+  "dataset": "data/dailydialog200.jsonl",
+  "dataset_sha256": "e63fcea4d3b6a6d0e4db7f1c596d75842dd89054971602bfff9256639a19c6a8",
+  "source_summary": "lab1/outputs/dailydialog200_deepseek/summary.json",
+  "source_summary_sha256": "cf89f68f6690c9a4e835f238e41ed3b577546a68380b060218bf6f55d4623548",
+  "predictions": {
+    "autoprofiler_unilateral": {
+      "source": "lab1/outputs/dailydialog200_deepseek/autoprofiler_unilateral/predictions_DeepSeek-V4.1-Flash-1214_autoprofiler_unilateral_a-only.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_autoprofiler_unilateral_a-only.json",
+      "sha256": "82e29412910b0601bc9eb2d1e096df7100cd74b7de64ebae166260a9a8375a0d",
+      "log": "lab1/outputs/dailydialog200_deepseek/autoprofiler_unilateral/run_DeepSeek-V4.1-Flash-1214_a-only.json",
+      "log_sha256": "d522311de6c822d852250054c1f9681d7bf03f4fa85ac752e11a8ed861f26d8e",
+      "dialogues": 200,
+      "claims": 343,
+      "empty": 61
+    },
+    "direct_thinking": {
+      "source": "lab1/outputs/dailydialog200_deepseek/direct_thinking/predictions_DeepSeek-V4.1-Flash-1214_direct_thinking.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_direct_thinking.json",
+      "sha256": "f69281c17b4cac86183a660d207b7ed3b33be94efb08299ebb945d7922392cd1",
+      "log": "lab1/outputs/dailydialog200_deepseek/direct_thinking/run_DeepSeek-V4.1-Flash-1214_a-only_direct_thinking.json",
+      "log_sha256": "39658cec5e85a97f8e7469d4480143d7a92e7cfef7f525ff31f7a8317f912e1c",
+      "dialogues": 200,
+      "claims": 361,
+      "empty": 41
+    },
+    "one_side_conversation": {
+      "source": "lab1/outputs/dailydialog200_deepseek/one_side_conversation/predictions_DeepSeek-V4.1-Flash-1214_one_side_conversation.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_one_side_conversation.json",
+      "sha256": "8a95d17a00438463e08df2c0c0e64a861a21706b5098313619cf47ccc8062f83",
+      "log": "lab1/outputs/dailydialog200_deepseek/one_side_conversation/run_DeepSeek-V4.1-Flash-1214_a-only_one_side_conversation.json",
+      "log_sha256": "ddddfa8de0b9adde994c88e9febdda946537b556c23898558ba9a53050e0835e",
+      "dialogues": 200,
+      "claims": 495,
+      "empty": 20
+    },
+    "prism_v8.1": {
+      "source": "lab1/outputs/dailydialog200_deepseek/prism_v8.1/full/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1.json",
+      "sha256": "85ac54f20a84a690abd9cdfebda0e8daa5fe40ed3e77daa6bfdfdfda04f6ba91",
+      "log": "lab1/outputs/dailydialog200_deepseek/prism_v8.1/full/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v8.1.json",
+      "log_sha256": "c9dc45e20e2e90288111920b28900ca6e6fa01d7e3bbf7652404c906e97a608c",
+      "dialogues": 200,
+      "claims": 342,
+      "empty": 72
+    },
+    "prism_v8.1_wo_m1": {
+      "source": "lab1/outputs/dailydialog200_deepseek/prism_v8.1/wo_m1/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m1.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m1.json",
+      "sha256": "34a72700e913741a8dc09823673353582ff7e3884d3cdb7d759b24ec7f6922fe",
+      "log": "lab1/outputs/dailydialog200_deepseek/prism_v8.1/wo_m1/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v8.1_wo_m1.json",
+      "log_sha256": "cef9f09519021fb6815bd62c70a7487dc2b5ef835ae3f4f4475ea924ba3d4094",
+      "dialogues": 200,
+      "claims": 255,
+      "empty": 79
+    },
+    "prism_v8.1_wo_m3": {
+      "source": "lab1/outputs/dailydialog200_deepseek/prism_v8.1/wo_m3/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m3.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m3.json",
+      "sha256": "b337169e56f9072f60c158157f2996f6017a75aeddef93ebf535cdd62391a356",
+      "log": "lab1/outputs/dailydialog200_deepseek/prism_v8.1/wo_m3/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v8.1_wo_m3.json",
+      "log_sha256": "f8f29cfeec11e2539eb2eca3bf4ae89cb7c5320e3493867b5be665461cda63de",
+      "dialogues": 200,
+      "claims": 625,
+      "empty": 31
+    },
+    "prism_v8.1_wo_m4": {
+      "source": "lab1/outputs/dailydialog200_deepseek/prism_v8.1/wo_m4/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m4.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_prism_v8.1_wo_m4.json",
+      "sha256": "45ad5e93796be99b340352b90a56765b33f0cbc9753f8a6e6cc49d1090f2a3b3",
+      "log": "lab1/outputs/dailydialog200_deepseek/prism_v8.1/wo_m4/run_DeepSeek-V4.1-Flash-1214_a-only_prism_v8.1_wo_m4.json",
+      "log_sha256": "ed67832c2b81a226f64df6a5b4d4ee242ee0a7fdea91da6d671b2a6f53808487",
+      "dialogues": 200,
+      "claims": 425,
+      "empty": 69
+    },
+    "single_agent_cot": {
+      "source": "lab1/outputs/dailydialog200_deepseek/single_agent_cot/predictions_DeepSeek-V4.1-Flash-1214_single_agent_cot_a-only.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_single_agent_cot_a-only.json",
+      "sha256": "1cb9482ec9eabfef9d832866658ae6e3d934f6c7e6b8748afda4f9ba46e04391",
+      "log": "lab1/outputs/dailydialog200_deepseek/single_agent_cot/run_DeepSeek-V4.1-Flash-1214_a-only.json",
+      "log_sha256": "880968ee2cf6628d1ca3b9315c9beadcaacbfc32289a4c1db582c7bd3d76a575",
+      "dialogues": 200,
+      "claims": 551,
+      "empty": 16
+    },
+    "single_agent_cot_N": {
+      "source": "lab1/outputs/dailydialog200_deepseek/single_agent_cot_N/predictions_DeepSeek-V4.1-Flash-1214_single_agent_cot_N_a-only.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_single_agent_cot_N_a-only.json",
+      "sha256": "4d591a749d061001eb31fd2ff19a4a1b414857a21ece314ba4b2c27a3abd7c2f",
+      "log": "lab1/outputs/dailydialog200_deepseek/single_agent_cot_N/run_DeepSeek-V4.1-Flash-1214_a-only.json",
+      "log_sha256": "6665de94c9db8995b6bca4c87a365d4b760cf2672035c121b27993934880f968",
+      "dialogues": 200,
+      "claims": 1989,
+      "empty": 5
+    },
+    "single_agent_direct": {
+      "source": "lab1/outputs/dailydialog200_deepseek/single_agent_direct/predictions_DeepSeek-V4.1-Flash-1214_single_agent_direct_a-only.json",
+      "snapshot": "lab1/eval/eval1225/dailydialog200_deepseek/predictions_input/predictions_DeepSeek-V4.1-Flash-1214_single_agent_direct_a-only.json",
+      "sha256": "a7083b89460fc0b514726ec56a73d354961c984a51ad0a8895cd5d4dab1b3549",
+      "log": "lab1/outputs/dailydialog200_deepseek/single_agent_direct/run_DeepSeek-V4.1-Flash-1214_a-only.json",
+      "log_sha256": "c655830fb0eb4ca74d7599b8fed5e924e165dd9f2b7e49d6e81cb0dc26cf1b36",
+      "dialogues": 200,
+      "claims": 555,
+      "empty": 20
+    }
+  },
+  "workflow_sha256": {
+    "eval_workflow.py": "b7dd774b9d3d9a1b51e6eda0bc6efb8d3a43cadfb2020ccdd9fc162983d36e55",
+    "eval_caculate.py": "f164c7a4243dfaa621246c3a20d428cf1c0f42fc3510789dd66a85692c377437",
+    "eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13"
+  },
+  "dialogues": 200,
+  "prediction_records": 2000,
+  "claims": 5941,
+  "empty_predictions": 414,
+  "all_empty_dialog_ids": [
+    "train_9494",
+    "train_5206",
+    "train_3644"
+  ]
+}
