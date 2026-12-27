@@ -43,6 +43,10 @@
 \usepackage{stfloats}
 
 \newcommand{\papertitle}{Who's on the Other End? Multi-Agent Latent Privacy Inference and Adversarial Self-Play Defense in Partially Observable Dialogues}
+\icmltitlerunning{Who's on the Other End? Privacy Inference and Defense in Partially Observable Dialogues}
+\makeatletter
+\let\paperinput\@@input
+\makeatother
 
 \begin{document}
 
@@ -58,7 +62,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-仅凭对话一方的提问与回应，模型就可能推断出另一方的社会关系、偏好和行程。我们以可核验的事实命题衡量这种单边隐私泄露，提出两种多智能体方法。推断方法 ADDUCE 从人物画像和对话语用两个视角发现线索，分别核查引文是否充分、全文有无反证，再按信息价值筛选命题。防御方法 TAPER 以风险超图刻画跨轮推断链，通过红蓝对抗联合改写相关话轮，并在复核风险后按需恢复原意。我们还设计了无需预建答案库的评审机制，先筛选命题，再对各方法的输出独立去重并对照完整对话核验。在三个数据集的 309 段对话中，ADDUCE 恢复的独立有效命题有 40.2\%--71.9\% 引用了多个话轮。每段仅审阅前 1、3 或 5 条命题时，ADDUCE 在 DeepSeek 和 Qwen 上的价值加权产出均超过六种基线。仅取首条时，其产出分别比最强基线 CoT\_N 高 26.1\% 和 21.8\%。面对三种攻击，TAPER 在 DailyDialog 上将中高价值泄露降低 \mbox{85.2\%--98.2\%}。在三组 ADDUCE 攻击实验中，TAPER 的隐私与效用联合得分（\mbox{PU-F1}）较各组最强基线提高 4.0\%--11.5\%。我们的评审方案调用量能够减少 67\% 以上。
+仅凭对话一方的提问与回应，模型就可能推断出另一方的社会关系、偏好和行程。我们以可核验的事实命题衡量这种单边隐私泄露，提出两种多智能体方法。推断方法 ADDUCE 从人物画像和对话语用两个视角发现线索，分别核查引文是否充分、全文有无反证，再按信息价值筛选命题。防御方法 TAPER 以风险超图刻画跨轮推断链，通过红蓝对抗联合改写相关话轮，并在复核风险后按需恢复原意。我们还设计了无需预建答案库的评审机制，先筛选命题，再对各方法的输出独立去重并对照完整对话核验。在三个数据集的 309 段对话中，ADDUCE 恢复的独立有效命题有 40.2\%--71.9\% 引用了多个话轮。每段仅审阅前 1、3 或 5 条命题时，ADDUCE 在 DeepSeek 和 Qwen 上的价值加权产出均超过六种基线。仅取首条时，其产出分别比最强基线 CoT\_N 高 26.1\% 和 21.8\%。在四种攻防设置下，TAPER 将 ADDUCE 恢复的中高价值命题数降低了 92.8\%--98.7\%。合计三种攻击器下的 12 组实验，TAPER 的隐私与效用联合得分（PU-F1）在 8 组中高于全部三种基线。相比全局断言池，评审调用量减少了 67\% 以上。
 \end{abstract}
 
 \section{Introduction}
@@ -82,7 +86,7 @@
 
 \textbf{第二，哪些多智能体机制主导数量与质量的权衡？} 消融实验表明，双视角发现拓展了有效产出，非对称核验与修正抑制幻觉并提升有据率与 Top-1 价值，价值筛选与蕴涵去重有效压缩冗余，三者在有限核查预算下带来一致增益。
 
-\textbf{第三，如何实现隐私保护与效用的帕累托权衡？} 我们提出迭代红蓝对抗防御框架 \textsc{TAPER}。在 \textsc{ADDUCE} 攻击下，其将中高价值泄露降低 92.8\%--98.2\%、维持 0.834--0.870 的综合效用，在三组设定中均居帕累托前沿且 PU-F1 居首。
+\textbf{第三，如何实现隐私保护与效用的帕累托权衡？} 我们提出迭代红蓝对抗防御框架 \textsc{TAPER}。在 \textsc{ADDUCE} 攻击下，TAPER 的综合效用为 0.834--0.870，四组均位于帕累托前沿。在 DailyDialog 和合成对话上，PU-F1 比各组最强基线高 4.0\%--11.5\%，在 SpokenWOZ 上和 TRACE-only 持平。TAPER 的整体 Token 消耗降低了 21.49\%，模型调用次数降低了 43.74\%。
 
 \section{Related Work}
 
@@ -279,7 +283,7 @@
 \label{sec:experiment}
 
 \paragraph{数据集与LLM模型。}
-我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了实验前未公开的合成对话集 SynthEnglishDialog（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）。攻防实验全程固定使用 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、基线预算和分数据集结果分别见附录~\ref{app:judge}、\ref{app:cost} 和~\ref{app:attack}。
+我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了实验前未公开的合成对话集 SynthEnglishDialog（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）。攻防模型为 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。防御实验中，DailyDialog 分别由 DeepSeek 和 Qwen 改写，合成对话由 DeepSeek 改写，这三组均由 DeepSeek 攻击。SpokenWOZ 由 DeepSeek 改写、Qwen 攻击。每组均用三种攻击器评估同一批改写。评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、预算及攻防明细见附录~\ref{app:judge}--\ref{app:defense}。
 
 \paragraph{对比基线。}
 攻击基线包括单次抽取（Single-Agent-Direct、Single-Agent-CoT、Direct Thinking）、
@@ -290,7 +294,7 @@
 防御基线包括 Zero-shot 改写、
 迭代反馈匿名化 FGAA~\citep{staab-etal-2025-anonymizers}，
 以及去除拒答优化的 TRACE-only~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}。
-各基线的实现细节与计算开销详见附录~\ref{app:cost}。为考察增加推理预算对单次抽取的影响，我们以 ADDUCE 的 token 用量为参照，在 DailyDialog、SpokenWOZ 和 SynthEnglishDialog 上分别重复运行 Single-Agent-CoT形成 CoT\_N，合并等价候选。按模型与数据集等权平均，CoT\_N 与 ADDUCE 每段分别消耗 58,222 和 59,278 个 token（相差 1.8\%；各组覆盖样本与用量分布见表~\ref{tab:app-budget}）。
+各基线的实现细节与计算开销详见附录~\ref{app:cost}。为考察增加推理预算对单次抽取的影响，我们以 ADDUCE 的 token 用量为参照，在 DailyDialog、SpokenWOZ 和 SynthEnglishDialog 上分别重复运行 Single-Agent-CoT 形成 CoT\_N，合并等价候选。按模型与数据集等权平均，CoT\_N 与 ADDUCE 每段分别消耗 58,222 和 59,278 个 token（相差 1.8\%；各组覆盖样本与用量分布见表~\ref{tab:app-budget}）。
 
 \paragraph{隐私泄露评估方案。}
 
@@ -335,33 +339,17 @@
 
 \begin{table}[!t]
   \centering
-  \caption{三种攻击器下的 PU-F1。列名为防御模型，Synth. 指 SynthEnglishDialog。无防御均为零。}
+  \caption{三种攻击器下的 PU-F1。箭头从改写模型指向攻击模型。DS 指 DeepSeek，Synth. 指 SynthEnglishDialog。粗体标出各组最高分，无防御得分均为零。}
   \label{tab:defense-puf1}
   \small
   \setlength{\tabcolsep}{2pt}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
     \toprule
-    & \multicolumn{2}{c}{DailyDialog} & Synth. \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-4}
-    Method & DeepSeek & Qwen & DeepSeek \\
+    & \multicolumn{2}{c}{DailyDialog} & Synth. & SpokenWOZ \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(l){5-5}
+    Method & DS\(\to\)DS & Qwen\(\to\)DS & DS\(\to\)DS & DS\(\to\)Qwen \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{ADDUCE}} \\
-    TAPER (Ours) & \textbf{0.863} & \textbf{0.805} & \textbf{0.803} \\
-    Zero-shot & 0.639 & 0.391 & 0.489 \\
-    FGAA & 0.809 & 0.756 & 0.717 \\
-    TRACE-only & 0.802 & 0.774 & 0.720 \\
-    \midrule
-    \multicolumn{4}{@{}l}{\textit{Single-Agent-CoT}} \\
-    TAPER (Ours) & 0.800 & \textbf{0.775} & \textbf{0.731} \\
-    Zero-shot & 0.638 & 0.339 & 0.427 \\
-    FGAA & \textbf{0.804} & 0.701 & 0.698 \\
-    TRACE-only & 0.786 & 0.713 & 0.690 \\
-    \midrule
-    \multicolumn{4}{@{}l}{\textit{CoT\_N}} \\
-    TAPER (Ours) & \textbf{0.769} & \textbf{0.755} & 0.604 \\
-    Zero-shot & 0.592 & 0.407 & 0.248 \\
-    FGAA & 0.716 & 0.625 & 0.558 \\
-    TRACE-only & 0.742 & 0.700 & \textbf{0.605} \\
+    \paperinput supplement/defense-main.tex
     \bottomrule
   \end{tabular*}
 \end{table}
@@ -374,7 +362,7 @@
     \defensepanel{privacy_utility_adduce}}\hfill
   \subcaptionbox{TAPER 改写前后的独立有效命题数\label{fig:defense-counts}}{%
     \defensepanel{taper_effect_vertical_en}}
-  \caption{防御后的隐私泄露与改写效用。三种攻击均使用 DeepSeek，降幅以无防御为基准。左图横轴为 VWY（上排）和 HVY（下排）的降幅，纵轴为综合效用 \(U\)，虚线连接各组的帕累托最优点。右图色阶由浅至深依次对应 V1、V2、V3。}
+  \caption{防御后的隐私泄露与改写效用。左图四组设置同表~\ref{tab:defense-puf1}，横轴为 VWY（上）和 HVY（下）相对无防御的降幅，纵轴为综合效用 \(U\)，虚线连接帕累托最优点。右图仅展示由 DeepSeek 攻击的三组实验，色阶由浅至深依次对应 V1、V2、V3。}
   \label{fig:privacy-utility}
 \end{figure*}
 
@@ -407,12 +395,14 @@
 \subsection{TAPER 的隐私与效用权衡}
 \label{sec:defense-results}
 
-以 DeepSeek 上的 ADDUCE 攻击原文与改写文本时，TAPER 在图~\ref{fig:defense-pareto} 的六个子图中均位于帕累托前沿：相较无防御，VWY 与 HVY 分别降低 74.9\%--85.6\% 和 92.8\%--98.2\%，综合效用 \(U\) 达 0.834--0.870。表~\ref{tab:defense-puf1} 显示，在此攻击下，TAPER 的 PU-F1 分别为 0.863、0.805 和 0.803，较各列最强基线（首列为 FGAA，后两列为 TRACE-only）分别提升 6.6\%、4.0\% 和 11.5\%；其中在合成组，其 VWY 降幅虽较 TRACE-only 小 7.7 个百分点，但 \(U\) 从 0.624 升至 0.834。对同一批改写文本改用 Single-Agent-CoT 攻击时，TAPER 使 VWY 与 HVY 分别降低 65.1\%--74.1\% 和 85.7\%--90.4\%，PU-F1 在后两组居首，仅在 DailyDialog 的 DeepSeek 防御组略低于 FGAA（0.800 对 0.804）；在 CoT\_N 攻击下，VWY 与 HVY 分别降低 47.4\%--68.9\% 和 83.1\%--87.7\%，PU-F1 在 DailyDialog 两组居首，仅在合成组略低于 TRACE-only。
+表~\ref{tab:defense-puf1} 中，TAPER 在 12 组实验中有 8 组的 PU-F1 高于全部三种基线。逐一比较时，TAPER 在 36 项中有 31 项得分更高，其中 19 项经组内 Holm 校正后差异显著（附录~\ref{app:defense}）。面对 ADDUCE 时，TAPER 在图~\ref{fig:defense-pareto} 的八个子图中均位于帕累托前沿，VWY 降低 60.5\%--85.6\%，HVY 降低 92.8\%--98.7\%。在三组 DeepSeek 攻击实验中，TAPER 将 ADDUCE 恢复的中高价值命题数分别从 111、111、195 条降至 2、8、14 条（图~\ref{fig:defense-counts}）。
+
+在 SpokenWOZ 上，Qwen 运行 ADDUCE 时从原文恢复了 78 条中高价值命题，从 TAPER 改写中仅恢复 1 条（表~\ref{tab:app-defense-adduce}）。相比 TRACE-only，TAPER 的效用更高（0.844 对 0.628），但残余 VWY 也更高（2.06 对 0.97），PU-F1 低 0.004。换用 Single-Agent-CoT 后，两种改写的 HVY 均为零，TAPER 的 PU-F1 高 0.090。CoT\_N 下，TRACE-only 领先 0.029。三项差异中仅 Single-Agent-CoT 下的差异显著。
 
 \section{Conclusion and Discussion}
 \label{sec:discussion}
 
-本文揭示了一种新的单边对话隐私泄露风险，提出了两种多智能体方法 ADDUCE 和 TAPER，以及一种高效的隐私泄露评审机制。ADDUCE 通过双视角线索发现、观测隔离的非对称核验与价值感知筛选，仅凭一方的发言推断另一方的隐私信息。TAPER 利用风险超图建模跨轮推断链，通过记忆重置的红蓝迭代改写与对抗式效用恢复，在保护隐私的同时保留原始语义。评审机制通过前置筛选与算法内解耦去重，实现无需预建答案库的独立评测。实验表明，ADDUCE 在有限审阅预算下优于全部六种基线，TAPER 在 DailyDialog 上将中高价值隐私泄露削减了 85.2\%--98.2\%，评审机制较全局断言池减少了超过 67\% 的模型调用。
+仅凭一方的发言，ADDUCE 就能利用跨轮线索推断另一方的隐私事实。在有限审阅预算下，其价值加权产出超过六种基线。TAPER 通过联合改写和复核阻断推断链，在全部 12 组实验中将中高价值泄露降低了 83.1\%--100\%。即使中高价值泄露接近零，低价值事实仍可能大量保留，因此对防御的评价还需结合残余泄露总量和改写效用。通过前置筛选与算法内去重，评审机制较全局断言池减少了超过 67\% 的模型调用。
 
 % 正文和所有结果图表须在此处结束，Limitations 从下一整页开始。
 \clearpage
@@ -425,7 +415,7 @@
 可推断的事实难以穷举，产出指标只统计实际发现并通过核验的命题，无法据此计算召回率。引文充分性、语境蕴涵、命题去重和信息价值均由同一模型评审，部分方法分批送评，模型偏差和批次差异可能影响结果。双边对话只能核实双方说过什么，无法独立验证现实情况。固定的价值等级与权重也难以反映当事人在不同场景下对同一事实的敏感程度。
 
 \paragraph{攻防比较。}
-CoT\_N 与 ADDUCE 的平均用量接近，各组仍有差距。消融仅在 DeepSeek 上进行。防御实验只覆盖 DailyDialog 和 SynthEnglishDialog，三种攻击器均使用 DeepSeek，尚未检验对其他攻击模型或自适应攻击的防御效果。
+CoT\_N 与 ADDUCE 的平均用量接近，各组仍有差距。消融仅在 DeepSeek 上进行。防御实验中，只有 SpokenWOZ 使用 Qwen 攻击，攻击模型与语料同时变化，无法据此分离两者对结果的影响。尚未检验根据改写策略调整推断过程的自适应攻击。
 
 \section*{Ethical Considerations}
 

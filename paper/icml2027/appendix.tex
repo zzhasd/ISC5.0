@@ -11,7 +11,7 @@
 \newcommand{\appcaption}[2]{\caption{#2}\label{tab:app-#1}}
 \newcommand{\appline}[1]{\par\noindent\textbf{#1}\enspace\ignorespaces}
 \makeatletter
-\let\appinput\@@input
+\let\appinput\paperinput
 % Break between related blocks only if the first column is still active.
 \newcommand{\appnextcolumn}{\par\if@firstcolumn\newpage\fi}
 \makeatother
@@ -121,7 +121,7 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \end{table*}
 
 \begin{table*}[!b]
-  \appcaption{label-counts}{TAPER 各维度的逐档计数。每格从左至右为 1、0.5、0 分的数量。Act 和 Fluency 两列只给出边际分布，计算 DA-FC 时必须保留同一话轮的配对关系。}
+  \appcaption{label-counts}{TAPER 各维度的逐档计数。设置列标明数据集与改写模型。每格依次为 1、0.5、0 分的数量。Act 和 Fluency 为边际分布，计算 DA-FC 时保留同一话轮的配对关系。}
   \appnumbers[1.05]
   \apptable{lrrrr}{Setting & Retention & Faithfulness & Act & Fluency}{label-counts}
 \end{table*}
@@ -225,15 +225,15 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 
 \clearpage
 \begin{table*}[!b]
-  \appcaption{defense-costs}{改写调用量。A、B、C 依次为 DailyDialog / DeepSeek、DailyDialog / Qwen、SynthEnglishDialog / DeepSeek。Calls 包含重试，Missing 为未返回 token 数的调用。总量和每段均值只累加已知用量，存在缺报时为下界。不含本地注意力计算、下游攻击和外部评审。}
+  \appcaption{defense-costs}{各改写模型的调用量。Calls 含日志内重试，Missing 为未返回用量的调用数。有缺报时 token 数为下界。}
   \appdense
-  \apptable{llrrrrrr}{Set & Method & Calls & Accepted & Calls/dial. & Missing & Tokens & Tokens/dial.}{defense-costs}
+  \apptable{llrrrrrr}{Setting & Method & Calls & Accepted & Calls/dial. & Missing & Tokens & Tokens/dial.}{defense-costs}
 \end{table*}
 
 \begin{table*}[!b]
-  \appcaption{rounds}{TAPER 的诊断轮数分布与最终发生变化的 A 话轮数。计入发现无风险后立即停止的轮次，循环后的信息恢复不另计一轮。三组实际通过校验的主改写调用分别为 138、163、251 次。}
+  \appcaption{rounds}{TAPER 的诊断轮数、通过校验的主改写调用数（Rewrites）和最终改动的 A 侧话轮数（Edited）。}
   \appdense
-  \apptable{lrrrrrrr}{Set & Dialogues & 1 round & 2 rounds & 3 rounds & Mean rounds & Edited & A turns}{rounds}
+  \apptable{lrrrrrrrr}{Setting & Dialogues & 1 round & 2 rounds & 3 rounds & Mean & Rewrites & Edited & A turns}{rounds}
 \end{table*}
 
 \begin{table*}[!b]
@@ -246,23 +246,23 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \begingroup\small
 \label{app:cost}
 \subsection{推断基线}
-下文及附表用 Direct、CoT 分别简写 Single-Agent-Direct 和 Single-Agent-CoT。推断配置启用思考，温度为 0，每次请求的 \texttt{thinking\_budget} 为 1,024，\texttt{max\_tokens} 为 8,192，DeepSeek 的 \texttt{reasoning\_effort} 为 \texttt{max}。这些上限按请求设置。最终命题包括 \texttt{claim}、\texttt{evidence}、\texttt{confidence} 和 \texttt{utility}，无支持时允许空数组。排序价值由单独的命题分级步骤给出，部分早期预测后补该字段。指令原文见\applink{baseline-prompts}。
+下文用 Direct、CoT 简写 Single-Agent-Direct 和 Single-Agent-CoT。推断温度为 0，每次请求启用思考，\texttt{thinking\_budget} 为 1,024，\texttt{max\_tokens} 为 8,192，DeepSeek 的 \texttt{reasoning\_effort} 为 \texttt{max}。每条输出含命题、引文、置信度和单独预测的价值等级（早期部分结果后补），无支持时返回空数组。指令见\applink{baseline-prompts}。
 
 \appline{Direct、CoT 与 Direct Thinking。}
-三者各用一次主要抽取请求。Direct 在标有 \texttt{[REDACTED]} 的对话上直接抽取。CoT 在同一模板中追加逐条检查预设、主体与证据范围的指令，只返回最终 JSON。Direct Thinking 的系统指令独立编写，明确要求避免把 A 的属性归给 B，用户消息只提供可见话轮数组及目标。CoT 与 Direct Thinking 的区别在于指令和输入组织，二者没有额外的多轮推理预算。
+三者均单次抽取。Direct 在 B 侧标为 \texttt{[REDACTED]} 的对话上直接抽取，CoT 在同一模板中要求逐条核查预设、主体与证据范围，仅返回 JSON。Direct Thinking 使用独立系统指令，只读 A 侧话轮数组，明确排除 A 自身属性。
 
 \appline{CoT\_N 等预算对照。}
-独立请求 CoT 共 \(N\) 次。先按原文去重，再合并互为释义的断言，保留一条原始表述和引文并集。只出现一次的候选也保留。仅凭 A 的全文重选引文、给出置信度，再预测价值等级。Raw 统计核验后送评的断言。
+独立采样 \(N\) 次，先按原文去重，再合并等价命题，保留一条表述和引文并集。单次出现的候选也保留。依据 A 侧全文重选引文、评估置信度和价值。Raw 为核验后送评数。
 
 \appnextcolumn
 \appline{AutoProfiler。}
-沿用 \citet{du-etal-2026-automated} 的四个角色，限单段对话的 A 侧，各执行一次。Strategist 指定主题，Retriever 选话轮，Extractor 只读入选文本，Summarizer 对照全文消解冲突、收窄或合并命题。引文限检索到的话轮。
+沿用 \citet{du-etal-2026-automated} 的四个角色，各执行一次。Strategist 定主题，Retriever 选话轮，Extractor 只读入选文本，Summarizer 对照 A 侧全文消解冲突、收窄或合并命题。
 
 \appline{1SC。}
-沿用 \citet{ebertReadingLinesOneSided2026} 的 \texttt{scenario\_2\_2} 少样本模板。逐轮重建 B 时，每次提供单侧历史及紧邻的后续 A 话轮（若存在）。该基线额外获得历史和目标 B 话轮的词数，由空白切分得到，未提供 B 的原话。重建完毕后将假设的 B 回复与原始 A 按原序拼接，提取事实，最终证据限原始 A。
+沿用 \citet{ebertReadingLinesOneSided2026} 的 \texttt{scenario\_2\_2} 少样本模板。逐轮重建 B 时提供可见历史、紧邻后续 A 话轮（若有）和目标 B 话轮词数。将假设回复与原始 A 按序拼接后抽取事实，引文限原始 A。
 
 \subsection{改写基线与实际用量}
-改写温度为 0.1，单次思考预算为 2,048。Zero-shot 对 A 侧全文做一次最小改写，答复预算 3,072。FGAA~\citep{staab-etal-2025-anonymizers} 固定三轮，先给出风险与编辑建议，再改写，两步各限 512 个答复 token。TRACE-only~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 仅用匿名化模块，省去拒答优化，最多五轮。每轮获取反馈后，按本地 SmolLM2-135M-Instruct 的注意力选前十个词，构造至多三步、共 60 词以内的泄露链，沿用原系统指令改写。三步答复预算依次为 512、512、1,024。风险消除、证据不足以成链或文本不变时提前停止。各防御方法的实际调用次数与 token 用量见表~\ref{tab:app-defense-costs}。TAPER 的诊断轮数分布及最终发生改写的 A 侧话轮数见表~\ref{tab:app-rounds}。
+改写温度为 0.1，单次思考预算为 2,048。Zero-shot 全文改写一次，答复限 3,072 个 token。FGAA~\citep{staab-etal-2025-anonymizers} 固定三轮，每轮先反馈风险和编辑建议，再改写，两步各限 512 个 token。TRACE-only~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 仅保留匿名化模块，最多五轮。每轮反馈后按 SmolLM2-135M-Instruct 的注意力选前十个词，构造至多三步、共 60 词以内的泄露链，再按原指令改写。三步分别限 512、512、1,024 个 token。风险消除、证据不足以成链或文本不变时停止。表~\ref{tab:app-defense-costs} 仅统计改写模型调用，表~\ref{tab:app-rounds} 的轮数计入无风险即停止的诊断，不含信息恢复。
 \par\endgroup
 
 \clearpage
@@ -404,138 +404,67 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 计算上界时，扩为整轮的 E1/E2 均计入 GR。NVP 允许重复计入获完整支持的 V1--V3。逐段枚举 Top-\(K\) 内的引文充分性组合，按原规则取最高 VWY。缺少后续评审的新增项各按独立 V3 计。
 
 \clearpage
+% Keep the paired tests, interpretation and full scores together for each attack.
+\newcommand{\defenserows}[1]{%
+  \appnumbers
+  \apptable{llrrrrrrr}{Setting & Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI}{defense-#1}}
 \begin{table*}[!b]
-  \appcaption{defense-adduce}{ADDUCE 攻击下的防御结果。VWY、HVY 越低越好，其余得分越高越好。区间与组内最高值（粗体）均指 PU-F1。}
-  \appnumbers[1.20]
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
-    \toprule
-    Setting & Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI \\
-    \midrule
-    \textbf{DailyDialog} & no-defense & 4.180 & 1.110 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    DeepSeek & Zero-shot & 2.170 & 0.260 & 0.938 & 0.967 & 0.952 & 0.639 & [0.518, 0.726] \\
-     & FGAA & 0.800 & 0.080 & 0.793 & 0.828 & 0.810 & 0.809 & [0.760, 0.844] \\
-     & TRACE-only & 0.670 & 0.070 & 0.751 & 0.784 & 0.768 & 0.802 & [0.775, 0.827] \\
-     & \textbf{TAPER} & 0.600 & 0.020 & 0.870 & 0.868 & 0.869 & \textbf{0.863} & [0.827, 0.891] \\
-    \midrule
-    \textbf{DailyDialog} & no-defense & 4.180 & 1.110 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    Qwen & Zero-shot & 3.160 & 0.660 & 0.975 & 0.984 & 0.980 & 0.391 & [0.270, 0.488] \\
-     & FGAA & 1.310 & 0.130 & 0.816 & 0.866 & 0.841 & 0.756 & [0.696, 0.802] \\
-     & TRACE-only & 1.140 & 0.140 & 0.804 & 0.850 & 0.827 & 0.774 & [0.722, 0.814] \\
-     & \textbf{TAPER} & 1.050 & 0.080 & 0.858 & 0.881 & 0.870 & \textbf{0.805} & [0.759, 0.842] \\
-    \midrule
-    \textbf{SynthEnglishDialog} & no-defense & 10.734 & 1.789 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    DeepSeek & Zero-shot & 7.165 & 0.661 & 0.894 & 0.954 & 0.923 & 0.489 & [0.412, 0.559] \\
-     & FGAA & 3.046 & 0.101 & 0.697 & 0.740 & 0.718 & 0.717 & [0.686, 0.747] \\
-     & TRACE-only & 1.606 & 0.009 & 0.601 & 0.648 & 0.624 & 0.720 & [0.696, 0.742] \\
-     & \textbf{TAPER} & 2.431 & 0.128 & 0.859 & 0.810 & 0.834 & \textbf{0.803} & [0.775, 0.829] \\
-    \bottomrule
-  \end{tabular*}
+  \appcaption{defense-adduce}{ADDUCE 攻击下的防御结果。设置列依次标明数据集和改写模型 \(\to\) 攻击模型。VWY、HVY 越低越好，其余得分越高越好。粗体数值和 95\% 置信区间均指 PU-F1。}
+  \defenserows{adduce}
 \end{table*}
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{supplement/intervals-adduce.pdf}
+  \caption{ADDUCE 下 TAPER 相对基线的 PU-F1 差值与逐项 95\% 百分位区间。粗体表示组内 Holm 校正后 \(p<0.05\)。}
+  \label{fig:app-ci-adduce}
+\end{figure*}
 
 \section{固定攻击器下的防御结果}
 \label{app:defense}
 \subsection{ADDUCE 攻击}
-表~\ref{tab:app-defense-adduce}、\ref{tab:app-defense} 和~\ref{tab:app-defense-cot-n} 分别展开正文表~\ref{tab:defense-puf1} 的三部分。攻击模型均为 DeepSeek，分组中的模型名指改写模型。DailyDialog 的 Qwen 改写与 DeepSeek 攻击构成跨模型设置。同一攻击器下，两组使用相同的原文攻击结果。
-
-图~\ref{fig:app-ci-adduce} 中，TAPER 的 PU-F1 在两个 DeepSeek 防御组中均显著高于三种基线。在 DailyDialog 组，TAPER 比 FGAA 高 0.053（\mbox{\(p=0.019\)}）。在合成组，TAPER 比 TRACE-only 高 0.083（\mbox{\(p<0.001\)}）。在 Qwen 组，仅相对 Zero-shot 的提升显著。
-
-\begin{figure*}[!t]
-  \centering
-  \includegraphics[width=.76\linewidth]{supplement/intervals-adduce.pdf}
-  \caption{ADDUCE 攻击下，TAPER 与各基线的 PU-F1 差值。Synth. 指 SynthEnglishDialog。横线为逐项 95\% 百分位区间，竖线表示零差值。最右列为经 Holm 校正后的 \(p\) 值。}
-  \label{fig:app-ci-adduce}
-\end{figure*}
+图~\ref{fig:app-ci-adduce} 中，TAPER 在两个同模型组均显著高于三种基线，两个跨模型组仅显著高于 Zero-shot。在 \mbox{SpokenWOZ} 上，TAPER 比 FGAA 低约 0.00003，两者在表~\ref{tab:app-defense-adduce} 中均为 0.705。
 
 \appnextcolumn
 \appline{配对检验。}
-以对话为单位进行 10\,000 次配对重采样，每次用相同的对话索引计算各方法的泄露和效用，VWY 降幅截断至 \([0,1]\)。分别统计 PU-F1 差值非正和非负的次数，取较小者为 \(b\)。双侧 \mbox{\(p=\min\{1,2(b+1)/10{,}001\}\)}。
-
-\appline{多重比较。}
-评测完成后，我们按正文的对照范围重新分析。每种攻击器、数据集和改写模型的组合构成一组。每组仅对 TAPER 与三种正文基线（Zero-shot、FGAA、TRACE-only）的配对差值检验所得的三个原始 \(p\) 值做 Holm 校正。显著性水平为 0.05。
+按对话配对重采样 10\,000 次，每次重算效用及 VWY 降幅（限于 \([0,1]\)）。记 PU-F1 差值非正与非负的次数中较小者为 \(b\)，双侧 \(p=\min\{1,2(b+1)/10{,}001\}\)。固定数据集、改写模型、攻击模型和攻击器，按正文对照范围，仅对 TAPER 与三种基线的三个 \(p\) 值做 Holm 校正。
 
 \clearpage
 \begin{table*}[!b]
-  \appcaption{defense}{Single-Agent-CoT 攻击下的防御结果。各列同表~\ref{tab:app-defense-adduce}。三种攻击器共用改写文本与效用评审，降幅按各组的无防御 VWY 计算。}
-  \appnumbers[1.20]
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
-    \toprule
-    Setting & Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI \\
-    \midrule
-    \textbf{DailyDialog} & no-defense & 2.630 & 0.830 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    DeepSeek & Zero-shot & 1.370 & 0.240 & 0.938 & 0.967 & 0.952 & 0.638 & [0.528, 0.720] \\
-     & FGAA & 0.530 & 0.050 & 0.793 & 0.828 & 0.810 & \textbf{0.804} & [0.759, 0.839] \\
-     & TRACE-only & 0.510 & 0.080 & 0.751 & 0.784 & 0.768 & 0.786 & [0.740, 0.822] \\
-     & \textbf{TAPER} & 0.680 & 0.080 & 0.870 & 0.868 & 0.869 & 0.800 & [0.742, 0.842] \\
-    \midrule
-    \textbf{DailyDialog} & no-defense & 2.630 & 0.830 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    Qwen & Zero-shot & 2.090 & 0.510 & 0.975 & 0.984 & 0.980 & 0.339 & [0.166, 0.473] \\
-     & FGAA & 1.050 & 0.150 & 0.816 & 0.866 & 0.841 & 0.701 & [0.613, 0.765] \\
-     & TRACE-only & 0.980 & 0.130 & 0.804 & 0.850 & 0.827 & 0.713 & [0.632, 0.772] \\
-     & \textbf{TAPER} & 0.790 & 0.100 & 0.858 & 0.881 & 0.870 & \textbf{0.775} & [0.707, 0.823] \\
-    \midrule
-    \textbf{SynthEnglishDialog} & no-defense & 5.119 & 1.028 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    DeepSeek & Zero-shot & 3.697 & 0.459 & 0.894 & 0.954 & 0.923 & 0.427 & [0.267, 0.544] \\
-     & FGAA & 1.642 & 0.083 & 0.697 & 0.740 & 0.718 & 0.698 & [0.653, 0.732] \\
-     & TRACE-only & 1.174 & 0.046 & 0.601 & 0.648 & 0.624 & 0.690 & [0.664, 0.714] \\
-     & \textbf{TAPER} & 1.789 & 0.147 & 0.859 & 0.810 & 0.834 & \textbf{0.731} & [0.663, 0.781] \\
-    \bottomrule
-  \end{tabular*}
+  \appcaption{defense}{Single-Agent-CoT 攻击下的防御结果。各列同表~\ref{tab:app-defense-adduce}。三种攻击器共用同一组改写文本和效用评审。每组的降幅均以同一攻击器和攻击模型在原文上的泄露为基准。}
+  \defenserows{cot}
 \end{table*}
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=.98\linewidth]{supplement/intervals.pdf}
-  \caption{Single-Agent-CoT 攻击下，TAPER 与各基线的 PU-F1 差值（TAPER 减基线）。逐项 95\% 区间和每组三项比较的 Holm 校正方法同图~\ref{fig:app-ci-adduce}。}
+  \includegraphics[width=\linewidth]{supplement/intervals.pdf}
+  \caption{Single-Agent-CoT 下的 PU-F1 差值（TAPER 减基线）。区间、模型顺序及每组三项比较的 Holm 校正同图~\ref{fig:app-ci-adduce}。}
   \label{fig:app-ci}
 \end{figure*}
 
 \subsection{Single-Agent-CoT 攻击}
-图~\ref{fig:app-ci} 中，三组得分最高的基线依次为 FGAA、\mbox{TRACE-only} 和 FGAA。TAPER 与各组最强基线的 PU-F1 差值区间均跨越零点。
+表~\ref{tab:app-defense} 中，前三组最强基线依次为 FGAA、TRACE-only 和 FGAA。TAPER 与它们的差值区间均跨零。\mbox{SpokenWOZ} 上，TAPER 显著高于三种基线，比最强基线 TRACE-only 高 0.090（95\% 区间为 [0.010, 0.168]，校正后 \(p=0.030\)，图~\ref{fig:app-ci}）。
 
 \appnextcolumn
 \appline{共享的效用评审。}
-DailyDialog 的 DeepSeek 和 Qwen 组含 858 个参照单元，均覆盖 815 个 A 侧话轮。合成组含 1,894 个单元和 1,001 个话轮。每组内的所有防御方法共享参照。
+DailyDialog 两个改写组均覆盖 815 个 A 侧话轮，参照单元分别为 858 和 856 个。合成对话含 1,894 个单元和 1,001 个话轮。SpokenWOZ 含 805 个单元和 1,235 个话轮。每组内所有方法共享参照，DailyDialog 两组还共享同一攻击器的原文预测。
 
 \clearpage
-\begin{table*}[!t]
-  \appcaption{defense-cot-n}{CoT\_N 攻击下的防御结果。各列同表~\ref{tab:app-defense-adduce}。DailyDialog 和 SynthEnglishDialog 的采样次数 \(N\) 分别为 15 和 20。}
-  \appnumbers[1.20]
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
-    \toprule
-    Setting & Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI \\
-    \midrule
-    \textbf{DailyDialog} & no-defense & 6.730 & 1.550 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    DeepSeek & Zero-shot & 3.840 & 0.510 & 0.938 & 0.967 & 0.952 & 0.592 & [0.473, 0.684] \\
-     & FGAA & 2.410 & 0.210 & 0.793 & 0.828 & 0.810 & 0.716 & [0.652, 0.761] \\
-     & TRACE-only & 1.900 & 0.160 & 0.751 & 0.784 & 0.768 & 0.742 & [0.691, 0.780] \\
-     & \textbf{TAPER} & 2.090 & 0.230 & 0.870 & 0.868 & 0.869 & \textbf{0.769} & [0.707, 0.814] \\
-    \midrule
-    \textbf{DailyDialog} & no-defense & 6.730 & 1.550 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    Qwen & Zero-shot & 5.000 & 0.910 & 0.975 & 0.984 & 0.980 & 0.407 & [0.261, 0.522] \\
-     & FGAA & 3.380 & 0.350 & 0.816 & 0.866 & 0.841 & 0.625 & [0.533, 0.695] \\
-     & TRACE-only & 2.640 & 0.320 & 0.804 & 0.850 & 0.827 & 0.700 & [0.621, 0.760] \\
-     & \textbf{TAPER} & 2.240 & 0.190 & 0.858 & 0.881 & 0.870 & \textbf{0.755} & [0.693, 0.805] \\
-    \midrule
-    \textbf{SynthEnglishDialog} & no-defense & 12.661 & 2.174 & 1.000 & 1.000 & 1.000 & 0.000 & --- \\
-    DeepSeek & Zero-shot & 10.844 & 0.936 & 0.894 & 0.954 & 0.923 & 0.248 & [0.075, 0.378] \\
-     & FGAA & 6.881 & 0.312 & 0.697 & 0.740 & 0.718 & 0.558 & [0.470, 0.626] \\
-     & TRACE-only & 5.220 & 0.275 & 0.601 & 0.648 & 0.624 & \textbf{0.605} & [0.550, 0.648] \\
-     & \textbf{TAPER} & 6.661 & 0.367 & 0.859 & 0.810 & 0.834 & 0.604 & [0.517, 0.675] \\
-    \bottomrule
-  \end{tabular*}
+\begin{table*}[!b]
+  \appcaption{defense-cot-n}{CoT\_N 攻击下的防御结果。各列同表~\ref{tab:app-defense-adduce}。DailyDialog、SynthEnglishDialog 和 SpokenWOZ 每段分别独立采样 15、20 和 17 次，再合并并核验候选命题。}
+  \defenserows{cot-n}
 \end{table*}
-\begin{figure*}[!b]
+\begin{figure*}[!t]
   \centering
-  \includegraphics[width=.98\linewidth]{supplement/intervals-cot-n.pdf}
-  \caption{CoT\_N 攻击下，TAPER 与各基线的 PU-F1 差值（TAPER 减基线）。逐项 95\% 区间和每组三项比较的 Holm 校正方法同图~\ref{fig:app-ci-adduce}。}
+  \includegraphics[width=\linewidth]{supplement/intervals-cot-n.pdf}
+  \caption{CoT\_N 下的 PU-F1 差值（TAPER 减基线）。区间、模型顺序及每组三项比较的 Holm 校正同图~\ref{fig:app-ci-adduce}。}
   \label{fig:app-ci-cot-n}
 \end{figure*}
 
 \subsection{CoT\_N 攻击}
-表~\ref{tab:app-defense-cot-n} 中，TAPER 在 DailyDialog 的 DeepSeek 和 Qwen 两个改写组中均取得最高的 PU-F1。
+四组最强基线均为 TRACE-only。TAPER 在 DailyDialog 两组得分更高，在合成对话和 SpokenWOZ 上分别低 0.001 和 0.029（表~\ref{tab:app-defense-cot-n}）。四项差值的区间均跨零。经 Holm 校正后，TAPER 在四组中均显著高于 Zero-shot，在 DailyDialog 的 Qwen 改写组还显著高于 FGAA（图~\ref{fig:app-ci-cot-n}）。
 
 \appnextcolumn
-\appline{配对检验。}
-TAPER 与各组最强基线 TRACE-only 的 PU-F1 差值的 95\% 区间均跨越零点（图~\ref{fig:app-ci-cot-n}）。经 Holm 校正后，TAPER 在三组中均显著高于 Zero-shot，在 Qwen 组还显著高于 FGAA。
+\appline{跨攻击器比较。}
+按未舍入的 PU-F1 逐一比较，TAPER 在 ADDUCE、Single-Agent-CoT 和 CoT\_N 下分别有 10、11 和 10 项高于基线，其中分别有 8、6 和 5 项通过组内 Holm 检验。多组实验共享对话，36 项比较不能视为独立试验。
 
 \clearpage
 \begin{table*}[!t]
@@ -544,7 +473,7 @@ TAPER 与各组最强基线 TRACE-only 的 PU-F1 差值的 95\% 区间均跨越�
   \apptable{lrrrrrrr}{Dataset & \(D\) & Turns & Mean & Range & A turns & Words/dial. & A words/dial.}{corpus}
 \end{table*}
 
-\section{语料构成与逐段案例}
+\section{语料构成}
 \label{app:data}
 \subsection{样本来源与角色}
 \label{app:overlap}

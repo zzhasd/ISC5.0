@@ -13,13 +13,17 @@ latexmk -xelatex main.tex
 随附的 `.latexmkrc` 已将默认入口设为 `main.tex`，默认引擎为 XeLaTeX，也可以直接运行 `latexmk`。在编辑器里请选 `main.tex` 和 XeLaTeX。手动编译的顺序是 XeLaTeX → BibTeX → XeLaTeX → XeLaTeX。
 
 - `appendix.tex` 由主文件载入。正文和附录共用 `custom.bib` 与 `icml2027.bst`。
-- `figures/` 中的 7 份 PDF 组成 6 张正文图。图 5 左侧为 `privacy_utility_adduce.pdf`，右侧为 `taper_effect_vertical_en.pdf`，两图在 `main.tex` 中按相同高度排版。图 6 使用 `adduce_inference.pdf`。`supplement/` 含 4 张附录图、12 份表格数据和 19 份提示词源文件。
+- `figures/` 中的 7 份 PDF 组成 6 张正文图。图 5 左侧为 `privacy_utility_adduce.pdf`，右侧为 `taper_effect_vertical_en.pdf`，两图在 `main.tex` 中按相同高度排版。图 6 使用 `adduce_inference.pdf`。`supplement/` 含 4 张附录图、16 份表格数据和 19 份提示词源文件。
 - 中文使用 TeX Live 自带的 xeCJK 和 Fandol，西文与等宽字体分别使用 TeX Gyre Termes 和 Inconsolata。编译不需要安装操作系统字体、访问网络、运行 Python 或读取实验目录。
 - `example_paper.tex`、`example_paper.bib` 和配套 PDF 是模板原例，论文编译不读取它们。
 
-## 更新图 5
+## 更新防御表格和图
 
-两张子图的绘图脚本都保存在仓库的 `lab2/result/` 下。左图由 `plot_privacy_utility.py` 读取三组 ADDUCE 实验生成，使用 `--panel` 指定合成组的显示名为 `SynthEnglishDialog`。右图由 `plot_taper_effect_en.py` 根据脚本中 `DATA` 的 V1、V2、V3 计数绘制。计数来自九个 joint 实验目录下 `privacy_index.json` 的 `strict.independent_by_tier` 字段。更新 `DATA` 后，运行脚本，将生成的 `taper_effect_vertical_en.pdf` 复制到本目录的 `figures/`。
+在本目录运行 `python -B -X utf8 build_defense.py`，再运行 `latexmk -xelatex main.tex`。第一步需要 Python 3.11、Matplotlib、仓库内的绘图脚本和本机实验归档。它只读取已有结果，不发起模型调用。单独编译论文可跳过第一步。
+
+- 表 2 和表 19–21 从同一批 `joint_scores.csv` 导出，分别对应 `supplement/defense-main.tex` 和 `supplement/defense-{adduce,cot,cot-n}.tex`。每列按改写模型 → 攻击模型标记。四列分别为 DailyDialog 的 DS → DS 与 Qwen → DS、合成对话的 DS → DS、SpokenWOZ 的 DS → Qwen。TAPER 对应 `x-defense`，各组最高分按未舍入的 PU-F1 确定。
+- 表 5、9、10 取自联合评估中的效用标签、改写日志和 TAPER 诊断记录。图 5(a) 采用四组 ADDUCE 结果。图 5(b) 保留 `lab2/result/plot_taper_effect_en.py` 生成的原图，仅含由 DeepSeek 攻击的三组实验。`build_defense.py` 不会覆盖该图。
+- 图 8–10 分别对应 ADDUCE、Single-Agent-CoT、CoT_N。三图使用相同的横轴范围，只保留零差值纵轴。脚本调用 `../plot_pu_f1_forest.py` 中的配对比较函数，按 TAPER 减基线统一差值与区间方向。每个设置内仅对 Zero-shot、FGAA、TRACE-only 三项原始双侧 p 值做 Holm 校正。归档中的 `p_holm` 覆盖 21 项检验，适用范围不同。
 
 ## 更新图 6
 
@@ -37,6 +41,6 @@ latexmk -xelatex main.tex
 
 迁移时按顺序比对了标题、摘要、正文、附录、公式、表格行、引文和提示词，另按标签比对了移到表格上方的表题与图下方的图注。原稿与新稿的 60 个标签编号、32 个图表题注和 25 条被引文献的引用键一致。8 张图片、31 份附录输入文件和文献库均与原件逐字节一致。
 
-本次独立编译共 36 页。正文到第 7 页，第 8 页含 Limitations、Ethical Considerations 和参考文献开头，附录从第 11 页开始。语言或文字变化后，应重新检查分页、宽表和提示词断栏。
+加入 SpokenWOZ 防御实验后，独立编译共 32 页。表 2 在第 6 页，图 5 和结论在第 7 页。第 8 页为 Limitations、Ethical Considerations 和参考文献开头，附录从第 11 页开始。第 21–23 页各展示一种攻击器的配对差值图、文字解读和完整防御表。
 
 按原稿保留既有章节。模板示例中的 AI Disclosure Statement 和 Impact Statement 未代写或插入，正式投稿前请对照 `example_paper.tex` 单独核对。
