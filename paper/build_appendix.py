@@ -108,11 +108,12 @@ def load_attack():
     return units
 
 
-def verify_attack_table(units):
+def verify_attack_table(units, *, source=HERE/"main.tex", methods=range(len(NAMES)), first="Single-Agent-Direct"):
     # Rates use all outputs. Each yield is ordered All, Top-1, Top-3, Top-5.
-    table = read(HERE/"main.tex").split(r"\multirow{2}{*}{Single-Agent-Direct}")[1].split(r"\bottomrule")[0]
+    table = read(source).split(r"\multirow{2}{*}{" + first + "}")[1].split(r"\bottomrule")[0]
     printed = [line for line in table.splitlines() if "&" in line]
-    order = [(j,m) for j in range(len(NAMES)+len(ABL)) for m in range(2 if j<len(NAMES) else 1)]
+    order = [(j,m) for j in methods for m in range(len(MODELS))]
+    order.extend((len(NAMES)+a, 0) for a in range(len(ABL)))
     values = {}
     for j,m in order:
         runs = [units[i,m,j] for i in range(len(DATA))]
@@ -125,8 +126,7 @@ def verify_attack_table(units):
     # Compare unrounded means within each model, excluding ablations from the maxima.
     best = {}
     for m in range(len(MODELS)):
-        methods = [values[j,m] for j in range(len(NAMES))]
-        best[m] = [max(column) for column in zip(*methods)]
+        best[m] = [max(column) for column in zip(*(values[j,m] for j in methods))]
     for line,(j,m) in zip(printed, order, strict=True):
         cells = [s.strip() for s in line.strip().removesuffix(r"\\").split("&")]
         model_label = "DS" if MODELS[m] == "DeepSeek" else MODELS[m]
@@ -246,18 +246,22 @@ def attack(units):
         w=csv.writer(f)
         w.writerow(["Dataset","Model","Method","K","D","Raw","GR (%)","CR (%)","NVP (%)","UVY","VWY","HVY"])
         w.writerows(csvrows)
+    plot_vwy(units)
+
+
+def plot_vwy(units, *, baselines=range(ADDUCE), labels=DATA, out=OUT):
     fig,axs=plt.subplots(1,2,figsize=(6.28,1.97),sharey=True)
     for m,ax in enumerate(axs):
         ax.set_title(MODELS[m],fontweight="bold",fontsize=9.5,loc='left')
         ax.set_xlim(0,15.5)
         ax.set_xticks([0,3,6,9,12,15])
-        ax.set_yticks([2,1,0],DATA)
+        ax.set_yticks([2,1,0],labels)
         ax.set_ylim(-.54,2.54)
         ax.grid(axis="x",lw=.5,color="#D9E0E7")
         ax.set_axisbelow(True)
         for i in range(3):
             y=2-i
-            best=max(units[i,m,t]["strict"]["vwy"] for t in range(ADDUCE))
+            best=max(units[i,m,t]["strict"]["vwy"] for t in baselines)
             ours=units[i,m,ADDUCE]["strict"]["vwy"]
             ax.plot([best,ours],[y,y],lw=2.0,color="#9EAFBF")
             for k,(v,color,marker) in enumerate(sorted([(best,"#35598C","o"),(ours,"#AE3929","D")])):
@@ -269,11 +273,11 @@ def attack(units):
                frameon=False,ncol=2,loc="lower right",bbox_to_anchor=(1,-.01),handletextpad=.28)
     fig.text(.21,.045,"Value-weighted yield (VWY)",weight="bold")
     fig.subplots_adjust(left=.21,right=.988,wspace=.09,top=.83,bottom=.29)
-    save(fig,"vwy")
+    save(fig,"vwy",out)
 
 
-def save(fig,name):
-    fig.savefig(OUT/(name+".pdf"),metadata={"CreationDate":None,"ModDate":None})
+def save(fig,name,out=OUT):
+    fig.savefig(out/(name+".pdf"),metadata={"CreationDate":None,"ModDate":None})
     plt.close(fig)
 
 

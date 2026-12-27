@@ -16,14 +16,15 @@ OUT = HERE / "supplement"
 GROUPS = (
     ("dailydialog100_deepseek_1214", "DailyDialog\nDeepSeek", "#126E70", "o"),
     ("dailydialog100_qwen_deepseek_1214", "DailyDialog\nQwen", "#385A9E", "s"),
-    ("SynthEnglishdialog_deepseek_1214", "Synth.\nDeepSeek", "#A94422", "D"),
+    ("SynthEnglishdialog_deepseek_1214", "SynthDialog\nDeepSeek", "#A94422", "D"),
 )
 FRAMEWORKS = (
     ("intervals", "CoT", "single_agent_cot", ""),
     ("intervals-adduce", "ADDUCE", "prism_v8.1", "_prismv8.1"),
     ("intervals-cot-n", "CoT_N", "single_agent_cot_N", "_singleagentcot_N"),
 )
-BASELINES = ("Zero-shot", "FGAA", "TRACE-only")
+# Use the archived row labels for joins and the short names for display.
+BASELINES = {"Zero-shot": "Zero-shot", "FGAA": "FGAA", "TRACE-only": "TRACE"}
 XLIM = (-.075, .625)
 TEXT = "#182B3D"
 
@@ -112,7 +113,7 @@ def render(key, framework, groups, dpi=400):
             d, lo, hi, p = results[base]
             ax.errorbar(d, y, xerr=[[d-lo], [hi-d]], fmt=marker, markersize=4.5,
                         capsize=2, lw=1.25, color=color, zorder=3)
-            labels.append((y, base))
+            labels.append((y, BASELINES[base]))
             p_label = "<0.001" if p < .001 else f"{p:.3f}"
             cells = (f"{d:+.3f}", f"[{lo:+.3f}, {hi:+.3f}]", p_label)
             for x, s in zip(cols, cells):

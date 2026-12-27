@@ -1,4 +1,4 @@
-"""Plot the attack main table's Top-K GR and VWY in an ACL-width column."""
+"""Plot Top-K GR and VWY for the five ICML baselines and ADDUCE."""
 
 import argparse
 import json
@@ -11,7 +11,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib import font_manager
+from matplotlib.transforms import Bbox
 
 
 HERE = Path(__file__).resolve().parent
@@ -52,7 +54,6 @@ DEEPSEEK_ADDUCE = {
 FRAMEWORKS = {
     "Direct": "single_agent_direct",
     "CoT": "single_agent_cot",
-    "Direct Thinking": "direct_thinking",
     "AutoProfiler": "autoprofiler_unilateral",
     "1SC": "one_side_conversation",
 }
@@ -61,7 +62,6 @@ METRICS = ("GR (%)", "VWY")
 STYLES = {
     "Direct": {"color": "#6553A1", "marker": "v", "linestyle": (0, (3, 1.6)), "open": True},
     "CoT": {"color": "#AE557F", "marker": "D", "linestyle": (0, (1, 1.6))},
-    "Direct Thinking": {"color": "#00856B", "marker": "P", "linestyle": (0, (4, 1.5))},
     "AutoProfiler": {"color": "#636972", "marker": "o", "linestyle": (0, (1, 1.35)), "open": True},
     "1SC": {"color": "#9E6C19", "marker": "^", "linestyle": (0, (3.5, 1.25, 1, 1.25))},
     "CoT_N": {"color": "#1264BC", "marker": "*", "linestyle": (0, (5.2, 2.4))},
@@ -155,13 +155,12 @@ def draw_figure(curves):
         "xtick.color": "#20262C", "ytick.color": "#20262C",
         "pdf.fonttype": 42,
     })
-    # An ACL column at A4 width is 7.7 cm after margins and the column gap.
-    fig, axes = plt.subplots(2, 2, sharex=True, sharey="row", figsize=(7.7 / 2.54, 2.44))
+    fig, axes = plt.subplots(2, 2, sharex=True, sharey="row", figsize=(3.25, 2.47))
     left, right = 0.161, 0.973
     fig.subplots_adjust(left=left, right=right, bottom=0.152, top=0.801, wspace=0.205, hspace=0.22)
 
     # Plot hollow markers last among the baselines so nearly coincident points remain readable.
-    draw_order = ("CoT", "Direct Thinking", "1SC", "Direct", "AutoProfiler", OURS)
+    draw_order = ("CoT", "1SC", "Direct", "AutoProfiler", OURS)
     handles = {}
     for col, model in enumerate(MODEL_IDS):
         axes[0, col].set_title(model, fontsize=9.6, pad=3.2)
@@ -179,12 +178,11 @@ def draw_figure(curves):
                     zorder=4 if method == OURS else 3,
                 )
                 handles.setdefault(method, line)
-            # Keep Direct Thinking visible where the two DeepSeek GR curves overlap.
             style = STYLES["CoT_N"]
             handles["CoT_N"], = ax.plot(
                 TOP_K, curves[model]["CoT_N"][metric], label="CoT_N", **style,
                 linewidth=1.02, markersize=4.8, markeredgecolor="white", markeredgewidth=0.23, zorder=3.5)
-            assert len(ax.lines) == 7
+            assert len(ax.lines) == len(STYLES) == 6
             assert all(tuple(line.get_ydata()) == tuple(curves[model][line.get_label()][metric])
                        for line in ax.lines)
             ax.set_xlim(0.65, 5.35)
@@ -200,14 +198,13 @@ def draw_figure(curves):
     fig.align_ylabels(axes[:, 0])
     fig.text((left + right) / 2, 0.034, "Top K", ha="center", fontsize=8.9)
 
-    for y, names in [
-        (0.986, (OURS, "Direct", "CoT", "CoT_N")),
-        (0.930, ("AutoProfiler", "Direct Thinking", "1SC")),
-    ]:
-        fig.legend(handles=[handles[m] for m in names], ncols=len(names), loc="upper left",
-                   bbox_to_anchor=(0.048, y, 0.904, 0), mode="expand", frameon=False,
-                   fontsize=7.65, borderaxespad=0, borderpad=0.12, handlelength=1.42,
-                   handletextpad=0.38, columnspacing=0.65)
+    # Matplotlib fills the two rows column by column.
+    names = (OURS, "AutoProfiler", "Direct", "CoT_N", "CoT", "1SC")
+    assert set(names) == handles.keys() == STYLES.keys()
+    fig.legend(handles=[handles[m] for m in names], ncols=3, loc="upper left",
+               bbox_to_anchor=(0.048, 0.99, 0.904, 0), mode="expand", frameon=False,
+               fontsize=7.9, borderaxespad=0, borderpad=0.12, handlelength=1.65,
+               handletextpad=0.45, columnspacing=0.8, labelspacing=0.25)
     return fig
 
 
@@ -223,8 +220,20 @@ def main():
     figure = draw_figure(curves)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     pdf, png = (args.output_dir / f"topk_tradeoff.{suffix}" for suffix in ("pdf", "png"))
-    figure.savefig(pdf, metadata={"Title": "Top-K GR and VWY with CoT_N", "CreationDate": None})
-    figure.savefig(png, dpi=450)
+    # Measure the painted area once so both formats exclude the legend's internal padding.
+    figure.set_dpi(450)
+    figure.canvas.draw()
+    rgba = np.asarray(figure.canvas.buffer_rgba())
+    rows, cols = np.nonzero((rgba[:, :, :3] != 255).any(axis=2))
+    left, right = cols.min(), cols.max() + 1
+    top, bottom = rows.min(), rows.max() + 1
+    plt.imsave(png, rgba[top:bottom, left:right].copy(), dpi=figure.dpi)
+
+    # PDF coordinates start at the bottom left. Keep the original vector artwork.
+    height = rgba.shape[0]
+    bounds = Bbox.from_extents(left, height - bottom, right, height - top)
+    figure.savefig(pdf, bbox_inches=bounds.transformed(figure.dpi_scale_trans.inverted()),
+                   metadata={"Title": "Top-K GR and VWY with CoT_N", "CreationDate": None})
     plt.close(figure)
     print(pdf.resolve())
     print(png.resolve())

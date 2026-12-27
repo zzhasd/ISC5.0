@@ -1,4 +1,4 @@
-"""Export ICML defense tables and Figures 5(a), 8, 9 and 10 from 12 joint runs.
+"""Export ICML defense tables and Figures 5, 8, 9 and 10 from 12 joint runs.
 
 Run with Python 3.11 and Matplotlib. LaTeX only needs the exported files.
 """
@@ -20,18 +20,19 @@ OUT = HERE / "supplement"
 sys.path[:0] = [str(HERE.parent), str(LAB / "result")]
 from plot_pu_f1_forest import BASELINES, FRAMEWORKS, load_comparisons, read_table
 from plot_privacy_utility import METHODS, pareto_frontier
+import plot_taper_effect_en as effect
 
 # Display order is shared by the tables, Figure 5(a) and the three forest plots.
 # Dataset, rewrite -> attack, rewrite logs, joint prefix, number of dialogues, N.
 SETS = (
     ("DailyDialog", "DS→DS", "dailydialog100_deepseek", "dailydialog100_deepseek_1214", 100, 15),
     ("DailyDialog", "Qwen→DS", "dailydialog100_qwen", "dailydialog100_qwen_deepseek_1214", 100, 15),
-    ("Synth.", "DS→DS", "SynthEnglishdialog_deepseek", "SynthEnglishdialog_deepseek_1214", 109, 20),
+    ("SynthDialog", "DS→DS", "SynthEnglishdialog_deepseek", "SynthEnglishdialog_deepseek_1214", 109, 20),
     ("SpokenWOZ", "DS→Qwen", "SpokenWOZ100_deepseek", "SpokenWOZ100_deepseek_qwen_1214", 100, 17),
 )
 ATTACKS = {"ADDUCE": "adduce", "CoT": "cot", "CoT_N": "cot-n"}
 LABELS = {"no-defense": "no-defense", "zero-shot": "Zero-shot", "fgaa": "FGAA",
-          "trace-only": "TRACE-only", "x-defense": "TAPER"}
+          "trace-only": "TRACE", "x-defense": "TAPER"}
 RAW, OURS = "no-defense", "x-defense"
 COLORS = ("#116D70", "#345D9B", "#A14B23", "#76468A")
 INK, MUTED, RULE = "#182B3D", "#405366", "#C5D0DB"
@@ -124,7 +125,7 @@ def tables(runs):
         write("defense-" + slug, detail)
         if main:
             main.append(r"\midrule")
-        title = "Single-Agent-CoT" if attack == "CoT" else attack.replace("_", r"\_")
+        title = attack.replace("_", r"\_")
         main.append(r"\multicolumn{5}{@{}l}{\textit{" + title + r"}} \\")
         for name in (OURS, "zero-shot", "fgaa", "trace-only"):
             main.append(row("TAPER (Ours)" if name == OURS else LABELS[name], *(c[name] for c in columns)))
@@ -225,7 +226,7 @@ def forest(attack, filename, tests):
             d, lo, hi, p = tests[i, attack][base]
             assert -.12 < lo <= d <= hi < .69
             y = 24 + (3*i+j)*12
-            text(91, y, base, 8.4)
+            text(91, y, BASELINES[base], 8.4)
             ax.errorbar(d, 3*i+j+.5, xerr=[[d-lo], [hi-d]], fmt="osD^"[i], color=color,
                         lw=1.3, capsize=2, markersize=4.7, zorder=3)
             # Preserve the sign of a very small difference without displaying negative zero.
@@ -241,11 +242,12 @@ def forest(attack, filename, tests):
 def frontiers(runs):
     w, h = 222, 166
     fig, text, _ = canvas(w, h)
+    ink = "black"
     order = [RAW, "zero-shot", "fgaa", "trace-only", OURS]
     for i, (dataset, models, *_) in enumerate(SETS):
         x = 22 + 50.4*i
-        text(x+21.3, 5, dataset, 7.85, weight="bold")
-        text(x+21.3, 14, models, 7.25, MUTED)
+        text(x+21.3, 5, dataset, 7.85, ink, weight="bold")
+        text(x+21.3, 14, models, 7.25, ink)
         scores = runs[i, "ADDUCE"]
         for j, metric in enumerate(("delta_vwy", "delta_hvy")):
             ax = fig.add_axes([x/w, 1-(64+66*j)/h, 42.6/w, 43/h])
@@ -264,20 +266,31 @@ def frontiers(runs):
                 handles.append(Line2D([], [], **marker, label="TAPER" if k==OURS else label))
             ax.set(xlim=(-6,106), ylim=(.58,1.034), xticks=[0,50,100], yticks=[.6,.8,1.])
             ax.yaxis.set_major_formatter("{x:.1f}")
-            ax.tick_params(labelsize=6.8, colors=MUTED, pad=1.3, length=1.8, width=.55, labelleft=i==0)
+            ax.tick_params(labelsize=6.8, colors=ink,
+                           pad=1.3, length=1.8, width=.55, labelleft=i==0)
             ax.spines[["top", "right"]].set_visible(False)
             for border in ("bottom", "left"):
-                ax.spines[border].set(color="#98AABB", linewidth=.6)
-    text(4.2, 75.5, "Composite utility", 7.8, weight="bold", rotation=90)
+                ax.spines[border].set(color=ink, linewidth=.6)
+    text(4.2, 75.5, "Composite utility", 7.8, ink, weight="bold", rotation=90)
     for j, target in enumerate(("VWY", "HVY")):
-        text(119, 79+66*j, target+" reduction (%)", 7.7, weight="bold")
+        text(119, 79+66*j, target+" reduction (%)", 7.7, ink, weight="bold")
     fig.legend(handles=[handles[-1], *handles[1:-1], handles[0]], ncol=5, loc="center",
                bbox_to_anchor=(.5, 6.5/h), frameon=False, handletextpad=.22, fontsize=7.2,
-               handlelength=1, borderpad=0, columnspacing=.69, labelcolor=INK)
+               handlelength=1, borderpad=0, columnspacing=.69, labelcolor=ink)
     save(fig, "figures/privacy_utility_adduce.pdf", "ADDUCE | privacy and utility")
 
 
-# Figure 5(b) is the archived DeepSeek-attack panel, generated independently.
+def tier_counts(runs):
+    """Check the attack labels and per-tier counts for all four settings in Figure 5(b)."""
+    assert effect.ATTACKS == tuple(ATTACKS)
+    for i, (dataset, models, *_) in enumerate(SETS):
+        defense, attacker = models.split("→")
+        assert effect.ATTACK_MODELS[dataset] == attacker
+        rewrite = "DeepSeek" if defense == "DS" else defense
+        for method, series in ((RAW, "none"), (OURS, rewrite)):
+            tiers = tuple(zip(*(runs[i, attack][method]["tiers"] for attack in effect.ATTACKS)))
+            assert tiers == effect.DATA[dataset][series]
+    save(effect.make_figure(), "figures/taper_effect_vertical_en.pdf", "TAPER | counts by value tier")
 
 
 def main():
@@ -286,6 +299,7 @@ def main():
     diagnostics(runs, utility)
     with plt.rc_context({"font.family": ["Arial", "DejaVu Sans"], "pdf.fonttype": 42}):
         frontiers(runs)
+        tier_counts(runs)
         for filename, attack, *_ in FRAMEWORKS:
             forest(attack, filename, tests)
     wins = sum(d > 0 for group in tests.values() for d, *_ in group.values())

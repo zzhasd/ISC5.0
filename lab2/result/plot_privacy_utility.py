@@ -19,14 +19,14 @@ UTILITY_DIR = HERE.parent / "outputs" / "utility"
 DEFAULT_PANELS = (
     (UTILITY_DIR / "dailydialog100_deepseek_1214_8_Algorithm_joint", "DailyDialog", "DeepSeek"),
     (UTILITY_DIR / "dailydialog100_qwen_deepseek_1214_8_Algorithm_joint", "DailyDialog", "Qwen"),
-    (UTILITY_DIR / "SynthEnglishdialog_deepseek_1214_8_Algorithm_joint", "SynthEnglishdialog", "DeepSeek"),
+    (UTILITY_DIR / "SynthEnglishdialog_deepseek_1214_8_Algorithm_joint", "SynthDialog", "DeepSeek"),
 )
 METHODS = {
     "x-defense": ("TAPER (Ours)", "*", "#C92530"),
     "zero-shot": ("Zero-shot", "o", "#4F679D"),
     "no-defense": ("no-defense", "D", "#606C7B"),
     "fgaa": ("FGAA", "s", "#784C93"),
-    "trace-only": ("TRACE-only", "X", "#AD5B16"),
+    "trace-only": ("TRACE", "X", "#AD5B16"),
 }
 OURS = "x-defense"
 REFERENCE = "no-defense"

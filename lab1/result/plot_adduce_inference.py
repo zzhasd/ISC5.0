@@ -24,6 +24,8 @@ from plot_topk_tradeoff import (
 OUT = Path(__file__).with_name("adduce_inference")
 NAMES = {"dailydialog100": "DailyDialog", "SpokenWOZ100": "SpokenWOZ",
          "SynthEnglishdialog": "SynthEnglishDialog"}
+# The count CSV retains its original dataset names.
+DISPLAY = {"SynthEnglishDialog": "SynthDialog"}
 COLORS = {"Direct": "#B8DFEB", "Indirect": "#F3B461", "CrossTurn": "#225581"}
 INK, WHITE = "#162C3C", "#FFFFFF"
 
@@ -88,7 +90,7 @@ def load_rows():
     for row, fields in zip(rows, lines, strict=True):
         name = fields[0].strip() or name
         expected = (name.lower(), fields[1].strip(), *map(int, fields[8:11]))
-        actual = (row["Dataset"].lower(), row["Model"], row["Total"],
+        actual = (DISPLAY.get(row["Dataset"], row["Dataset"]).lower(), row["Model"], row["Total"],
                   row["Direct"] + row["CrossTurn_E1"], row["Indirect"] + row["CrossTurn_E2"])
         if actual != expected:
             raise ValueError(f"Counts disagree with {table}: {actual} vs {expected}")
@@ -143,7 +145,7 @@ def draw(rows):
     for i, row in enumerate(rows):
         y = 21.5 + 13.8 * (i % 2) + 31.6 * (i // 2)
         if i % 2 == 0:
-            label(39, y + 6.9, row["Dataset"], 7.6, space=72)
+            label(39, y + 6.9, DISPLAY.get(row["Dataset"], row["Dataset"]), 7.6, space=72)
             if i:
                 line(2.5, y - 8.9, width - 2.5, y - 8.9, "#BFCDD6", .36)
         label(96, y, row["Model"], 7.9, font="normal", space=38)
