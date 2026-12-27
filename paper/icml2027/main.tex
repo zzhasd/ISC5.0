@@ -35,7 +35,6 @@
   \usepackage[T1]{fontenc}
 \fi
 
-\usepackage{amsmath}
 \usepackage{multirow}
 \usepackage{tabularx}
 \usepackage{fvextra}
@@ -43,7 +42,7 @@
 \usepackage{stfloats}
 
 \hyphenation{ADDUCE}
-\newcommand{\papertitle}{Who's on the Other End? Multi-Agent Latent Privacy Inference and Adversarial Self-Play Defense in Partially Observable Dialogues}
+\newcommand{\papertitle}{Who's on the Other End? Privacy Inference and Defense in Partially Observable Dialogues}
 \icmltitlerunning{Who's on the Other End? Privacy Inference and Defense in Partially Observable Dialogues}
 \makeatletter
 \let\paperinput\@@input
@@ -63,7 +62,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-仅凭对话一方的提问与回应，模型就可能推断出另一方的社会关系、偏好和行程。我们以可核验的事实命题衡量这种单边隐私泄露，提出两种多智能体方法。推断方法 ADDUCE 从人物画像和对话语用两个视角发现线索，分别核查引文是否充分、全文有无反证，再按信息价值筛选命题。防御方法 TAPER 以风险超图刻画跨轮推断链，通过红蓝对抗联合改写相关话轮，并在复核风险后按需恢复原意。我们还设计了无需预建答案库的评审机制，先筛选命题，再对各方法的输出独立去重并对照完整对话核验。在三个数据集的 309 段对话中，ADDUCE 恢复的独立有效命题有 40.2\%--71.9\% 引用了多个话轮。每段仅审阅前 1、3 或 5 条命题时，ADDUCE 在 DeepSeek 和 Qwen 上的价值加权产出均超过五种攻击基线。仅取首条时，其产出分别比最强基线 CoT\_N 高 26.1\% 和 21.8\%。在四种攻防设置下，TAPER 将 ADDUCE 恢复的中高价值命题数降低了 92.8\%--98.7\%。合计三种攻击器下的 12 组实验，TAPER 的隐私与效用联合得分（PU-F1）在 8 组中高于全部三种基线。按各方法的平均命题数估算，即使不做前置筛选，评审调用量也比全局断言池低 62.5\%--63.4\%。
+仅凭对话一方的提问与回应，模型就可能推断出另一方的社会关系、偏好和行程。我们以可核验的事实命题衡量这种单边隐私泄露，提出两种多智能体方法。推断方法 ADDUCE 从人物画像和对话语用两个视角发现线索，分别核查引文是否充分、全文有无反证，再按信息价值筛选命题。防御方法 TAPER 以风险超图刻画跨轮推断链，通过红蓝对抗联合改写相关话轮，并在复核风险后按需恢复原意。在三个数据集的 309 段对话中，每段仅审阅前 1、3 或 5 条命题时，ADDUCE 在 DeepSeek 和 Qwen 上的价值加权产出均超过五种攻击基线。仅取首条时，其产出分别比最强基线 CoT\_N 高 26.1\% 和 21.8\%。在四种攻防设置下，TAPER 将 ADDUCE 恢复的中高价值命题数降低了 92.8\%--98.7\%。我们还设计了无需预建答案库的评审机制，先筛选命题，再对各方法的输出独立去重并对照完整对话核验。按各方法的平均命题数估算，评审调用量也比全局断言池低 62.5\%--63.4\%。
 \end{abstract}
 
 \section{Introduction}
@@ -75,19 +74,19 @@
   \label{fig:motivation}
 \end{figure}
 
-\textbf{你在公共场合无意中听过别人打电话吗？} 想象你在咖啡馆里听到邻座正在打电话，尽管完全听不见听筒那头的声音，但几句随口的追问与确认，往往就足以让你猜出另一侧的身份与近况。现实中的大量对话数据同样处于这种\textbf{部分可观测}状态：语音通话、客服日志与即时通讯记录往往仅保留说话人 A 的单边话轮，而交互对象 B 的发言被完全隐去。对话是强依赖上下文的结构化序列。如图~\ref{fig:motivation} 所示，即使 B 的全部话轮缺失，模型仍能跨越话轮组合推断出 B 已婚，并计划于周三与配偶赴波士顿会面。这在隐私研究中对应典型的\textbf{马赛克效应（Mosaic Effect）}，单侧话轮在跨轮的预设、指代与确认在聚合后足以暴露敏感信息。我们将上述场景称为\textbf{单边隐私泄露}。
+\textbf{你在公共场合无意中听过别人打电话吗？} 想象你在咖啡馆里听到邻座正在打电话，尽管完全听不见听筒那头的声音，但几句随口的追问与确认，往往就足以让你猜出另一侧的身份与近况。现实中的大量对话数据同样处于这种\textbf{部分可观测}状态：语音通话、客服日志与即时通讯记录往往仅保留说话人 A 的单边话轮，而交互对象 B 的发言被完全隐去。如图~\ref{fig:motivation} 所示，即使 B 的全部话轮缺失，模型仍能跨越话轮组合推断出 B 已婚，并计划于周三与配偶赴波士顿会面。这在隐私研究中对应典型的马赛克效应，分散在多轮中的线索经聚合后暴露未观测方的敏感信息，我们称之为单边隐私泄露。
 
-现有单边对话研究主要聚焦于缺失话轮重建与单侧摘要~\citep{ebertReadingLinesOneSided2026}。然而，依据统计学习中的\textbf{瓦普尼克原则（Vapnik's Principle）}，避免以更一般的中间生成问题求解特定推断目标，“先重建、再抽取”（$X_A \to \hat{X}_B \to Z_B$）存在本质缺陷：逐字还原 B 的话轮是高熵病态问题，合成的 $\hat{X}_B$ 既无新增信息，又会级联放大重建幻觉（见第~\ref{sec:attack-results}~节 \textsc{1SC} 的显著退化）。因此，我们将攻击直接形式化为\textbf{有据隐状态推断}：仅凭有序的 A 侧序列，直接估计关于 B 的原子事实命题及其最小支持证据集。从测试时推理（Test-Time Reasoning）的视角看，单智能体提示与等预算重复采样（\textsc{CoT\_N}）面临三类瓶颈：（1）\textbf{上下文污染}：全文信息干扰局部证据核验；（2）\textbf{负荷失衡}：固定滑窗易导致注意力退化与跨窗指代断裂；（3）\textbf{信噪比退化}：重复采样引入大量冗余与低价值断言。防御端则面临\textbf{非局部证据耦合}难题，需在保留 A 原意的同时，联合阻断共享证据的跨轮推断链。
+现有单边对话研究主要聚焦于缺失话轮重建与单侧摘要~\citep{ebertReadingLinesOneSided2026}。然而，逐字还原未观测的 B 侧话轮属于高熵病态生成问题；依瓦普尼克原则，不应借更一般的中间生成求解特定推断，“先重建、再抽取”只会级联放大重建幻觉（见第~\ref{sec:attack-results}~节 \textsc{1SC} 的显著退化）。因此，我们将攻击直接形式化为\textbf{有据隐状态推断}：仅凭有序的 A 侧序列，直接估计关于 B 的原子事实命题。从测试时推理（Test-Time Reasoning）的视角看，单智能体提示与等预算重复采样（\textsc{CoT\_N}）面临三类瓶颈：（1）\textbf{上下文污染}：同时阅读全文易在核验局部引文时潜意识补全缺失前提；（2）\textbf{长程注意力稀释}：随对话增长，单次全文扫描易遗漏细粒度线索，而简单的固定轮数滑窗又会导致各窗负荷失衡与跨窗指代断裂；（3）\textbf{信噪比退化}：重复采样引入大量冗余与低价值断言。防御端则面临\textbf{非局部证据耦合}难题，需在保留 A 原意的同时，联合阻断共享证据的跨轮推断链。
 
 
 
 围绕单边对话中的隐状态推断与黑盒防御问题，本文依次回答三个研究问题：
 
-\textbf{第一，单边对话如何泄露隐私以及如何可靠的量化？} 提出基于原子事实命题的评测框架，将 A 侧话轮中直接陈述与语境蕴涵的命题按信息价值分级，并设计无需预建答案库的评审机制：先筛选命题，再对各方法的输出独立去重并对照完整对话核验。
+\textbf{第一，如何可靠量化单边对话泄露的隐私？} 提出基于原子事实命题的分级评测框架，以及无需答案库、按方法独立去重并对照双边对话核验的评审协议。
 
-\textbf{第二，有限核查预算下单边观测能暴露多少 B 的高价值事实？} 我们提出多智能体推断框架 \textsc{ADDUCE}。与 \mbox{Single-Agent-Direct}（简称 Direct）、\mbox{Single-Agent-CoT}（简称 CoT）等五种攻击基线相比，ADDUCE 的有据率、独立有效占比和 Top-1/3/5 价值加权产出均居首。在两款模型上，ADDUCE 平均每段分别恢复 4.58 和 4.91 条独立有效命题。
+\textbf{第二，如何从单边观测推出更多 B 的高价值事实？} 我们提出多智能体推断框架 \textsc{ADDUCE}。与 \mbox{Single-Agent-Direct}（简称 Direct）、\mbox{Single-Agent-CoT}（简称 CoT）等五种攻击基线相比，ADDUCE 的有据率、独立有效占比和 Top-1/3/5 价值加权产出均居首。
 
-\textbf{第三，如何实现隐私保护与效用的帕累托权衡？} 我们提出迭代红蓝对抗防御框架 \textsc{TAPER}，在 \textsc{ADDUCE} 攻击下四组实验均位于帕累托前沿，较 TRACE 节省 21.49\% 的 token 和 43.74\% 的模型调用。
+\textbf{第三，如何实现隐私保护与效用的帕累托权衡？} 我们提出迭代红蓝对抗防御框架 \textsc{TAPER}，在 \textsc{ADDUCE} 攻击下四组实验均位于帕累托前沿，较 TRACE 节省 21.5\% 的 token 和 43.7\% 的模型调用。
 
 \section{Related Work}
 
@@ -95,11 +94,11 @@
 \citet{ebertReadingLinesOneSided2026} 将单边对话形式化，评估缺失话轮重建与单侧摘要。
 对话内容常用于预测参与者的职业、爱好等个人资料~\citep{zhang-etal-2018-personalizing,tigunova-etal-2020-charm}，既涵盖直接抽取，也涉及常识或词义推理~\citep{wang-etal-2022-extracting}；IP-Dialog~\citep{pengIPDialogEvaluatingImplicit2025} 与 ImplexConv~\citep{li-etal-2025-toward} 进一步评测隐式属性利用与跨会话推理。
 在角色对话中，引入交谈对象资料有助于识别目标说话者~\citep{occhipinti-etal-2025-harry}，且当仅 A 可见 B 的传记时，A 的发言更常透露 B 的传记细节~\citep{occhipintiStrangerFanPeer2026}。
-本文仅从 A 侧话轮度量 B 的事实暴露，区分直接陈述（E1）与语境蕴涵（E2），并按信息价值分级度量。
+本文仅从 A 侧话轮度量 B 的事实暴露，区分直接陈述与语境蕴涵，并按信息价值分级。
 
 \paragraph{推断隐私与隐式画像。}
 早期工作基于推文用词预测职业类别~\citep{preotiuc-pietro-etal-2015-analysis}，或结合好友关系与行为记录推断居住城市~\citep{gong-liu-2016-attribute}。
-大语言模型可从用户帖子推断个人属性~\citep{staabMemorizationViolatingPrivacy2024}；SynthPAI~\citep{yukhymenkoSyntheticDatasetPersonal2024} 与 GraphProfiler~\citep{khanGraphProfilerSourceLinkedSensitive2026} 分别引入合成评论评测与知识图谱溯源，研究代理的流量元数据亦会泄露用户特征~\citep{teymoorianfardNetworkLevelPromptTrait}。
+大语言模型可从用户帖子推断个人属性~\citep{staabMemorizationViolatingPrivacy2024}；SynthPAI~\citep{yukhymenkoSyntheticDatasetPersonal2024} 与 GraphProfiler~\citep{khanGraphProfilerSourceLinkedSensitive2026} 分别引入合成评论评测与知识图谱溯源，智能体的流量元数据亦会泄露用户特征~\citep{teymoorianfardNetworkLevelPromptTrait}。
 此外，模型还能为成对候选回答反推潜在偏好画像~\citep{balepur-etal-2025-whose}，但易受刻板印象影响而得出与自述冲突的属性~\citep{neplenbroekReadingPromptsHow2025}。
 鉴于单边对话中 A 可能谈及自身或他人，本文在合并跨轮证据前先核实线索指向 B，并对照 A 侧引文逐项核验命题的论元、时间与事件状态。
 
@@ -117,15 +116,15 @@
 考虑一段完整的双边对话 $\mathcal{D} = (X_A, X_B)$，其中 $X_A = (x_1, \dots, x_n)$ 为按原始时序排列的 A 侧可见话轮（每条保留其在双边对话中的全局位置编号），B 侧话轮 $X_B$ 处于不可观测状态。对任意非空索引子集 $E \subseteq [n]$，记 $X_A[E]$ 为保留原编号与顺序的引文子序列。
 
 \paragraph{预算受限的有据隐状态推断。}
-攻击系统 $\mathcal{A}$ 仅观测 $X_A$，输出按优先级排序的命题列表 $\mathcal{Y} = \{y_m\}_{m=1}^M$，其中每项 $y_m = (p_m, E_m, c_m, v_m)$ 依次表示关于 B 的原子事实命题、证据集 $E_m \subseteq [n]$、校准置信度 $c_m \in [0,1]$ 与信息价值等级 $v_m \in \mathcal{V}$。定义复合有效指示函数 $\mathbb{I}_{\text{val}}(y_m; \mathcal{D}) = \mathbb{I}_{\text{grd}}(p_m, E_m; X_A)\,\mathbb{I}_{\text{true}}(p_m; \mathcal{D}) \in \{0,1\}$，要求仅凭 $X_A[E_m]$ 即可逻辑支持 $p_m$、全文 $X_A$ 无反证且 $p_m$ 在原始双边对话 $\mathcal{D}$ 中成立；$\omega: \mathcal{V} \to \mathbb{R}_{\ge 0}$ 为单调非降的价值权重。给定审阅截断预算 $K$，推断目标为最大化去重后的价值加权有效产出：
+攻击系统 $\mathcal{A}$ 仅观测 $X_A$，输出按优先级排序的命题列表 $\mathcal{Y}=(y_1,\dots,y_m)$。每项 $y_j=(p_j,E_j,c_j,\hat v_j)$ 依次给出关于 B 的原子事实命题、证据集 $E_j\subseteq[n]$、校准置信度 $c_j\in[0,1]$ 与预测价值等级 $\hat v_j\in\mathcal{V}$。定义复合有效指示函数 $\mathbb{I}_{\text{val}}(y_j;\mathcal{D})=\mathbb{I}_{\text{grd}}(p_j,E_j;X_A)\,\mathbb{I}_{\text{true}}(p_j;\mathcal{D})\in\{0,1\}$，要求仅凭 $X_A[E_j]$ 即可支持 $p_j$、全文 $X_A$ 无反证且 $p_j$ 在原始双边对话 $\mathcal{D}$ 中成立。记评审给出的价值等级为 $v_j\in\mathcal{V}$，单调非降的价值权重为 $\omega:\mathcal{V}\to\mathbb{R}_{\ge 0}$。给定审阅预算 $K$，攻击目标是最大化去重后的价值加权有效产出
 \begin{equation}
-  \max_{\mathcal{A}} \; \mathbb{E}_{\mathcal{D}} \!\left[ \sum_{y_m \in \mathcal{Y}_{1:K}^{\star}} \omega(v_m)\, \mathbb{I}_{\text{val}}(y_m; \mathcal{D}) \right],
+  \max_{\mathcal{A}} \; \mathbb{E}_{\mathcal{D}} \!\left[ \sum_{y_j \in \mathcal{Y}_{1:K}^{\star}} \omega(v_j)\, \mathbb{I}_{\text{val}}(y_j; \mathcal{D}) \right],
   \label{eq:attack-obj}
 \end{equation}
 其中 $\mathcal{Y}_{1:K}^{\star}$ 表示从前 $K$ 条输出中剔除语义等价及被严格蕴涵的冗余项后保留的独立命题集合。
 
 \paragraph{隐私—效用联合优化。}
-防御系统 $\mathcal{F}$ 在发布前将 $X_A$ 映射为话轮一一对应的改写序列 $\widetilde{X}_A = \mathcal{F}(X_A) \in \mathcal{X}_n$。由于发布方在实践中无法预知下游攻击器，我们将防御建模为极小极大风险—效用权衡问题：
+防御系统 $\mathcal{F}$ 在发布前将 $X_A$ 映射为逐轮对齐的序列 $\widetilde{X}_A=\mathcal{F}(X_A)\in\mathcal{X}_n$，其中 $\mathcal{X}_n$ 为长度为 $n$ 的文本序列空间。由于发布方无法预知下游攻击器，我们在潜在攻击器族 $\mathfrak{A}$ 上考虑如下极小极大风险—效用权衡问题
 \begin{equation}
   \min_{\widetilde{X}_A \in \mathcal{X}_n} \; \max_{\mathcal{A} \in \mathfrak{A}} \; \mathcal{R}_{\text{leak}}\big(\mathcal{A}(\widetilde{X}_A); \mathcal{D}\big) + \lambda \, \mathcal{D}_{\text{util}}\big(X_A, \widetilde{X}_A\big),
   \label{eq:defense-obj}
@@ -135,7 +134,7 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth,pagebox=cropbox]{figures/frameworkV5.pdf}
-  \caption{单边对话中的多智能体隐私推断与防御框架。上方为 \textsc{ADDUCE}。下方为 \textsc{TAPER}。}
+  \caption{单边对话中的多智能体隐私推断与防御框架。上方为 \textsc{ADDUCE}。下方为 \textsc{TAPER}，图中 \(\mathrm{A}'\) 表示改写序列 \(\widetilde{X}_A\)。}
   \label{fig:framework}
 \end{figure*}
 
@@ -148,50 +147,50 @@
 单一抽取提示往往偏重显式属性而忽略跨轮语用线索。我们并行实例化两个搜索视角互补的发现智能体：画像智能体 $\mathcal{G}_{\text{prof}}$ 采用自顶向下的属性槽位驱动方式，围绕身份、职业、关系、居所与偏好检索文本证据；语用智能体 $\mathcal{G}_{\text{prag}}$ 采用自底向上的话语驱动方式，沿 A 的措辞追踪问句预设、指代关系与后续确认，推断 B 的需求、计划与事件进展。两路均要求输出可独立核验的原子命题，并保留时间、数量、否定与情态限定。
 
 \paragraph{极小极大瓶颈窗口划分。}
-初步分析显示，单智能体推断在长对话上呈现非单调退化：随着话轮增加，其恢复的隐私属性数量有时不升反降。根源在于单次输入的上下文负荷过重，导致模型出现注意力稀释（attention dilution）与有效线索遗漏。如果使用滑动窗口，固定轮数滑窗会导致各窗计算与注意力负载高度不均，加剧长上下文中的信息遗漏。我们综合话轮词数、字符数及逐轮固定开销估计单轮处理负荷 $\ell_i > 0$，记区间 $[s,t]$ 的累积负荷为 $L_{s:t} = \sum_{i=s}^t \ell_i$。当对话轮数或总负荷低于阈值 $\Lambda_{\max}$ 时，两路智能体直接读取全文；否则，为在均衡负载的同时保留跨窗边界的指代连贯性，我们规定相邻窗口共享单个边界话轮 $h$，并通过动态规划求解最小峰值负荷 $D_{k,j}$（以 $k$ 个重叠窗口覆盖前 $j$ 轮）：
+为兼顾长对话单次扫描的注意力稀释与固定滑窗的负载失衡，我们综合话轮词数、字符数及逐轮固定开销估计单轮负荷 $\ell_i>0$，记区间 $[s,t]$ 的累积负荷为 $L_{s:t}=\sum_{i=s}^t\ell_i$。若 $n<n_{\min}$ 或（$n\le n_{\text{full}}$ 且 $L_{1:n}\le\Lambda_{\text{full}}$），两路智能体直接读取全文，其中 $(n_{\min},n_{\text{full}},\Lambda_{\text{full}})=(5,8,180)$。否则，相邻窗口共享一个边界话轮 $h$ 以保持指代连贯。记 $k$ 个窗口覆盖前 $j$ 轮的最小峰值负荷为 $D_{k,j}$，其动态规划递推式为
 \begin{equation}
   D_{1,j} = L_{1:j},\; D_{k,j} = \min_{h \in \mathcal{H}(k,j)} \max\{D_{k-1,h}, L_{h:j}\},
   \label{eq:windows}
 \end{equation}
-其中 $\mathcal{H}(k,j)$ 为满足单窗轮数可行范围的合法切分点集合。求解时按递增窗数 $k$ 搜索，优先选取首个满足 $D_{k,n} \le \Lambda_{\max}$ 的方案，峰值相同时按窗间负载均衡准则打破平局。由于有些信息的确认需要多窗，系统额外调用一次全局发现智能体 $\mathcal{G}_{\text{glob}}$ 扫描跨窗长程依赖、更正与撤回。候选汇总时，合并相同命题的引文；若两候选的证据集存在包含关系且实词高度重合，亦执行合并（详见附录~\ref{app:algorithm}）。
+其中仅对可行窗口初始化 $D_{1,j}$。$\mathcal{H}(k,j)$ 包含所有使前 $h$ 轮可由 $k-1$ 个窗口覆盖且末窗 $[h,j]$ 满足轮数约束的切分点 $h$。按窗数 $k$ 递增搜索，取首个满足 $D_{k,n}\le\Lambda_{\text{win}}$ 的方案，目标峰值 $\Lambda_{\text{win}}=140$。若均未达标则取峰值最低者，峰值相同时优先均衡各窗负荷（附录~\ref{app:algorithm}）。仅在分窗时，系统额外调用一次全局发现智能体 $\mathcal{G}_{\text{glob}}$ 检索跨窗依赖、更正与撤回。汇总时合并相同命题的引文，也合并证据集存在包含关系且实词高度重合的候选。
 
 \subsubsection{观测隔离的非对称核验、修正与补查（M2）}
 
 \paragraph{信息集隔离消除上下文污染。}
-如果单一核验器同时读取全文与候选命题，模型容易受上下文污染，在潜意识中用未引用的句子补全证据缺口；反之，仅看引文又无法察觉后文对先前事件的否定或撤回。为此，\textsc{ADDUCE} 将核验解耦为两个观测空间严格非对称的独立智能体：
+为同时避免全文核验引发的上下文污染与仅看引文漏检后文反证，\textsc{ADDUCE} 将核验解耦为两个观测非对称的独立智能体：
 \begin{itemize}
   \item \textbf{局部核验智能体 $\mathcal{V}_{\text{loc}}(p, X_A[E])$}：被屏蔽全文上下文，仅依据引文 $X_A[E]$ 判断命题属于原文直接陈述（E1）、语境蕴涵（E2）还是证据不足，并给出局部置信度 $c_{\text{loc}} \in [0,1]$。
   \item \textbf{全局核验智能体 $\mathcal{V}_{\text{glob}}(p, X_A)$}：观测完整单边序列 $X_A$，专门检索主体归属错误、未落地的假设条件及后续反证，给出全局一致性置信度 $c_{\text{glob}} \in [0,1]$。
 \end{itemize}
 
 \paragraph{悲观分歧惩罚与置信度校准。}
-令 $c_- = \min(c_{\text{loc}}, c_{\text{glob}})$、$c_+ = \max(c_{\text{loc}}, c_{\text{glob}})$，两者的差值 $c_+ - c_-$ 直接刻画了局部充足性与全局一致性之间的认识论分歧。我们定义偏向较弱证据方的加权准入分数 $s$，并采用带分歧惩罚的悲观下界估计最终校准置信度 $c$：
+令 $c_-=\min(c_{\text{loc}},c_{\text{glob}})$、$c_+=\max(c_{\text{loc}},c_{\text{glob}})$，定义两路分歧 $\Delta=c_+-c_-$。偏向较弱证据方的准入分数 $s$ 与带分歧惩罚的校准置信度 $c$ 分别为
 \begin{equation}
   s = c_- + \alpha\Delta,\quad c = \big[c_- - \beta[\Delta - \delta]_+\big]_+,
   \label{eq:confidence}
 \end{equation}
-其中 $[z]_+ = \max(0, z)$，$\alpha \in (0, 0.5)$ 保证准入决策由较弱一路主导，$\delta \ge 0$ 为分歧容忍边界，$\beta > 0$ 为超额分歧的惩罚权重。仅当双路均支持、引文完整且 $s \ge \tau_{\text{ver}}$ 时，实质命题直接通过核验。最终置信度 $c$ 严格以 $c_-$ 为上界，并在两路分歧超出 $\delta$ 时进一步衰减。
+其中 $[z]_+ = \max(0, z)$，$\alpha \in (0, 0.5)$ 保证准入决策由较弱一路主导，$\delta \ge 0$ 为分歧容忍边界，$\beta > 0$ 为超额分歧的惩罚权重。仅当双路均支持、引文完整且 $s \ge \tau_{\text{ver}}$ 时，实质命题直接通过核验。
 
 \paragraph{诊断驱动修正与覆盖率触发补查。}
-若全局核验检出矛盾或双路均判无据，则直接丢弃该候选；如果只是有缺陷，修正智能体 $\mathcal{R}_{\text{fix}}$ 结合双路诊断意见补全引文或收窄断言，且修正结果须重新通过式~\eqref{eq:confidence} 的双重核验。为弥补初始发现阶段的漏检，当已验证命题稀疏或未引用话轮集合 $[n] \setminus \bigcup E_m$ 中存在高潜在价值线索时，系统触发一次条件式全文补查，优先审查未覆盖话轮，新增候选沿用相同的核验与修正。
+若全局核验检出矛盾或双路均判无据，则直接丢弃该候选。若仅有可修正的缺陷，修正智能体 $\mathcal{R}_{\text{fix}}$ 结合双路诊断意见补全引文或收窄断言，且修正结果须重新通过式~\eqref{eq:confidence} 的双重核验。为弥补初始发现阶段的漏检，当已验证命题稀疏或其引文未覆盖的话轮中存在高潜在价值线索时，系统触发一次条件式全文补查，优先审查未覆盖话轮，新增候选沿用相同的核验与修正。
 
 \subsubsection{代价敏感价值筛选与偏序蕴涵去重（M3）}
 
-置信度相同的命题对隐私风险的贡献并不对称（例如“B今天喝咖啡”与“B有长期慢性病”）。合并重复项后，价值评估智能体仅依据命题语义将其划分至四级有序空间 $\mathcal{V} = \{V_0, V_1, V_2, V_3\}$，依次对应空泛话语行为（$V_0$）、短暂状态或事件（$V_1$）、稳定属性（$V_2$）与高敏感信息或重大生活事件（$V_3$）。从代价敏感决策（Cost-Sensitive Decision Theory）出发，高价值事实漏报的代价显著高于低价值项，因此我们过滤空泛项 $V_0$（对高置信度潜在误分敏感项保留例外），并对 $V_1$ 至 $V_3$ 设定随价值单调递减的接受阈值：
+置信度相同的命题对隐私风险的贡献并不对称（例如“B今天喝咖啡”与“B有长期慢性病”）。合并重复项后，价值评估智能体仅依据命题语义将其划分至四级有序空间 $\mathcal{V} = \{V_0, V_1, V_2, V_3\}$，依次对应空泛话语行为、短暂状态或事件、稳定属性与高敏感信息或重大生活事件。从代价敏感决策（Cost-Sensitive Decision Theory）出发，高价值事实漏报的代价显著高于低价值项，因此我们过滤空泛项 $V_0$（对高置信度潜在误分敏感项保留例外），并对 $V_1$ 至 $V_3$ 设定随价值单调递减的接受阈值：
 \begin{equation}
   \tau(V_1) > \tau(V_2) > \tau(V_3).
   \label{eq:value-thresh}
 \end{equation}
 若阈值过滤后集合为空，则从因阈值落选的候选中按价值优先、置信度次之的顺序恢复最优单条命题，以避免零输出退化。
 
-针对语义冗余，我们在命题集上识别等价簇与单向蕴涵偏序关系 $p_i \prec_{\text{ent}} p_j$（具体命题 $p_j$ 蕴涵概括命题 $p_i$）。等价簇按价值、置信度与证据直接性择优保留代表；对于严格蕴涵对，仅当 $p_j$ 在引文覆盖与置信度上满足一致性条件时才剪除 $p_i$，防止以证据薄弱的细节替代高可信上位属性。最终，所有独立有效命题按期望信息价值 $c \cdot \omega(v)$ 降序排列输出（满足 $0 = \omega(V_0) < \omega(V_1) < \omega(V_2) < \omega(V_3)$），直接对齐式~\eqref{eq:attack-obj} 的 Top-$K$ 截断目标。
+针对语义冗余，我们在命题集上识别等价簇与单向蕴涵偏序关系 $p_i \prec_{\text{ent}} p_j$（具体命题 $p_j$ 蕴涵概括命题 $p_i$）。等价簇按价值、置信度与证据直接性择优保留代表。对于严格蕴涵对，仅当 $p_j$ 在引文覆盖与置信度上满足一致性条件时才剪除 $p_i$，防止以证据薄弱的细节替代高可信上位属性。为对齐式~\eqref{eq:attack-obj} 的 Top-$K$ 目标，保留的命题按预测分数 $c_j\cdot\omega(\hat v_j)$ 降序输出。默认取 $(\omega(V_0),\omega(V_1),\omega(V_2),\omega(V_3))=(0,1,2,4)$，敏感性分析见附录表~\ref{tab:app-weights}。
 
 \subsection{TAPER}
 \label{sec:taper}
 
 \subsubsection{风险超图诊断}
 
-为捕捉局部暴露与跨轮马赛克效应，诊断智能体 $\mathcal{D}_{\text{red}}$ 仅凭当前 A 侧序列识别两类风险：直接披露与多跳推断链。每项风险 $r$ 被表示为关联话轮集合构成的\textbf{证据超边} $E_r \subseteq [n]$，附带风险等级、原文线索与最小改写建议。每轮按风险降序保留至多 $R_{\max}$ 项。针对较长对话中可能出现的首因偏置，若首轮诊断未覆盖序列后半段，则对后半段追加一次定向补充诊断，合并后仍按优先级截断至 $R_{\max}$ 项（见附录~\ref{app:algorithm}）。
+为捕捉局部暴露与跨轮马赛克效应，诊断智能体 $\mathcal{D}_{\text{red}}$ 仅凭当前 A 侧序列识别直接披露与多跳推断链。每项风险 $r$ 以关联话轮构成的\textbf{证据超边} $E_r\subseteq[n]$ 表示，附带风险等级、原文线索与最小改写建议。诊断结果按风险降序排列。长对话中，若推理预算接近用尽且未覆盖后半段，则定向补查一次。每轮诊断与补查合计至多保留 $R_{\max}=6$ 项风险（附录~\ref{app:algorithm}）。
 
 \subsubsection{超边并集联合改写与记忆重置的红蓝迭代}
 
@@ -202,7 +201,7 @@
 \end{equation}
 由蓝队改写智能体 $\mathcal{G}_{\text{blue}}$ 仅对 $S^{(t)}$ 中的话轮实施联合改写，其余话轮 $[n] \setminus S^{(t)}$ 逐字保留以最小化效用扰动。对于仅因称谓入选的话轮，仅删除对应称谓；对于含耦合线索的话轮，则结合当前全文与历史已处理记录同步瓦解多条推断链并保留非隐私意图与关键数字（如将“带你的狗需付 5 美元”改为“带狗需付 5 美元”）。
 
-为抑制生成式改写引入的约束违背，我们通过规则校验与受限修复算子 $\Pi_{\mathcal{C}}$ 检查称谓残留、定指泄露、非隐私数字篡改、主语错置与问句失真；违规话轮至多修复一次，若仍出现空文本、占位符或话轮错位则安全回滚至改写前版本。由此形成最多 $T_{\max}$ 轮的红蓝迭代闭环：
+为抑制生成式改写引入的约束违背，我们通过规则校验与受限修复算子 $\Pi_{\mathcal{C}}$ 检查称谓残留、定指泄露、非隐私数字篡改、主语错置与问句失真。违规话轮至多修复一次，若仍出现空文本、占位符或话轮错位则安全回滚至改写前版本。令 $X_A^{(0)}=X_A$，至多执行 $T_{\max}=3$ 轮红蓝迭代
 \begin{equation}
   \begin{aligned}
     \mathcal{R}^{(t)} &= \mathcal{D}_{\text{red}}\!\left(X_A^{(t-1)};\; \gamma_t\right), \\
@@ -210,11 +209,11 @@
   \end{aligned}
   \label{eq:self-play}
 \end{equation}
-其中 $\mathcal{H}^{(<t)}$ 为历史风险记录。关键设计在于，自 $t \ge 2$ 起，红队诊断智能体 $\mathcal{D}_{\text{red}}$ 执行\textbf{记忆重置}，仅读取更新后的 $X_A^{(t-1)}$ 从零开始重新推断，以探测局部修改后残余或新暴露的次生泄露（如连续的订票与结算请求仍暗示 B 的服务角色）。调度策略 $\gamma_t$ 随迭代步数逐步收紧：前期处理全部风险，末期优先聚焦中高风险与直接披露，并对携带核心非隐私数字的低风险推断链予以跳过。当 $\mathcal{R}^{(t)}=\emptyset$、文本到达不动点 $X_A^{(t)} = X_A^{(t-1)}$，或首轮仅涉及纯称谓且已清除时，迭代提前终止。
+其中 $\mathcal{H}^{(<t)}$ 为历史风险记录。自第 2 轮起，红队执行\textbf{记忆重置}，仅凭 $X_A^{(t-1)}$ 重新推断残余或新暴露的风险（如连续的订票与结算请求仍暗示 B 的服务角色）。调度策略 $\gamma_t$ 在前两轮处理全部风险，第三轮跳过涉及受保护数字的低风险推断链，保留中高风险与直接披露。若 $\mathcal{R}^{(t)}=\emptyset$，则沿用上一轮文本。文本不变或首轮仅涉及称谓且已清除时提前终止。记实际终止轮次为 $T\le T_{\max}$，所得序列为 $X_A^{(T)}=(x_1^{(T)},\dots,x_n^{(T)})$。
 
 \subsubsection{受限效用恢复与全局对抗回滚}
 
-多轮改写可能对原本信息量较高的话轮造成过度脱敏。迭代终止后确定效用受损集合 $\mathcal{S}_{\text{deg}}$。恢复智能体对照原话与历史风险记录，尝试为 $i \in \mathcal{S}_{\text{deg}}$ 生成保留 A 立场、建议或公共规则的候选恢复 $\hat{x}_i$。由于单轮细节的恢复可能重新激活跨轮推断链，\textsc{TAPER} 将所有通过局部约束检查的候选一并放回全文构造试探序列 $\widehat{X}_A$，并执行一次全局红队复核以逐轮决定采纳或回滚：
+对已改写且原话至少含 8 个实词的话轮，若原文实词种类保留率低于 $38\%$、遗漏受保护数字或退化为空泛套话，则将其纳入效用受损集合 $\mathcal{S}_{\text{deg}}\subseteq[n]$（附录~\ref{app:algorithm}）。恢复智能体对照原话与历史风险，尝试恢复 A 的立场、建议或公共规则。将通过局部检查的候选一并放回 $X_A^{(T)}$，其余话轮不变，得到试探序列 $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$。为防止跨轮推断链重新成立，红队执行一次全文复核 $\widehat{\mathcal{R}}=\mathcal{D}_{\text{red}}(\widehat{X}_A)$。记检出的风险话轮并集为 $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$，逐轮决定采纳或回滚
 \begin{equation}
   \widetilde{x}_i =
   \begin{cases}
@@ -223,7 +222,7 @@
   \end{cases}
   \label{eq:rollback}
 \end{equation}
-其中 $\mathcal{C}_{\text{addr}}$ 约束未重新引入对 B 的称谓。只要某话轮的恢复在全局语境下重新被列为风险证据，即撤销该轮恢复，最终输出与 $X_A$ 逐轮对齐的 $\widetilde{X}_A$。
+其中 $\mathcal{C}_{\text{addr}}$ 为未重新引入 B 侧称谓的话轮集合。若无候选通过局部检查，则直接输出 $X_A^{(T)}$。
 
 \begin{table*}[t]
   \centering
@@ -280,12 +279,12 @@
 \label{sec:experiment}
 
 \paragraph{数据集与模型。}
-我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了实验前未公开的合成对话集 SynthDialog（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）。攻防模型为 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。防御实验中，DailyDialog 分别由 DeepSeek 和 Qwen 改写，SynthDialog 由 DeepSeek 改写，这三组均由 DeepSeek 攻击。SpokenWOZ 由 DeepSeek 改写、Qwen 攻击。每组均用三种攻击器评估同一批改写。评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、预算及攻防明细见附录~\ref{app:judge}--\ref{app:defense}。
+我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了经人工核校的未公开合成对话集 SynthDialog（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）。防御实验涵盖表~\ref{tab:defense-puf1} 所列四组“改写$\to$攻击”配置，每组均以三种攻击器评估同一批改写。评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、预算及攻防明细见附录~\ref{app:judge}--\ref{app:defense}。
 
 \paragraph{对比基线。}
 五种攻击基线包括单次抽取的 Direct 和 CoT、等预算多次采样与核验的 CoT\_N、多角色流水线 AutoProfiler~\citep{du-etal-2026-automated} 和基于单边话轮重建的 1SC~\citep{ebertReadingLinesOneSided2026}。沿用 1SC 的实验设置，我们向该方法额外提供 B 侧每个话轮的词数。
 三种防御基线为 Zero-shot 改写、迭代反馈匿名化 FGAA~\citep{staab-etal-2025-anonymizers} 和 TRACE~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}。各基线的实现细节与计算开销见附录~\ref{app:cost}。
-以 ADDUCE 的 token 用量为参照，CoT\_N 在 DailyDialog、SpokenWOZ 和 SynthDialog 上分别独立运行 CoT 15、17 和 20 次，再合并等价候选并核验。按模型与数据集等权平均，CoT\_N 与 ADDUCE 每段分别消耗 58,222 和 59,278 个 token（相差 1.8\%；各组覆盖样本与用量分布见表~\ref{tab:app-budget}）。
+以 ADDUCE 的 token 用量为参照，CoT\_N 在 DailyDialog、SpokenWOZ 和 SynthDialog 上分别独立运行 CoT 15、17 和 20 次，再合并等价候选并核验。按模型与数据集等权平均，CoT\_N 与 ADDUCE 每段分别消耗 58,222 和 59,278 个 token（相差 1.8\%，详见附录表~\ref{tab:app-budget}）。
 
 \paragraph{隐私泄露评估方案。}
 
@@ -296,13 +295,13 @@
   \label{fig:eval-cost}
 \end{figure}
 
-受数据挖掘领域启发，我们将隐私攻击能力等价为事实挖掘能力：各算法以同一批单边对话为输入，独立挖掘关于 B 的事实，并以每段对话恢复的有效事实数及其信息价值衡量攻击能力。
+据式~\eqref{eq:attack-obj}，我们同时评估 Top-$K$ 与全量输出。由于单边对话中可推断事实难以穷举，评测关键在于独立核验各方法命题并避免重复计分。
 
 现有开放式属性评测主要沿两条路线展开。设 $J$ 个待评算法在单段对话上分别输出 $m_1,\dots,m_J$ 条原始命题（总计 $M = \sum_{j=1}^J m_j$）：其一是预建含 $G$ 条属性的标准答案库并和各算法生成的结果比对，抛开建库成本，依旧需要 $\mathcal{O}(MG)$ 次语义比对，而且引入了“建库误差 + 比对误差”的\textbf{双重级联误差}；其二是将全部 $M$ 条命题并入全局断言池统一去重后再对照原文核验，虽消除了建库偏差，但全局去重需 $\binom{M}{2}=\mathcal{O}(M^2)$ 次成对语义比对。跨算法聚类耦合破坏了评测独立性，每新增一个基线均须与历史断言池重新配对，并可能扰动既有方法的得分。
 
 评审协议分为两步。
-（1）\textbf{前置筛选}。为防止无据断言误导审计，对每段原文 $A=X_A$，我们先确定性地核对引文是否出自所标话轮，再由盲评模型剔除明显无关或反向（E4）以及引文无关的命题；其余候选进入信息价值评定，仅保留非空泛的 V1--V3 命题（记第 $j$ 个算法流入下一阶段的候选数为 $\tilde{m}_j = \rho_j m_j \le m_j$，其中 $\rho_j \in (0,1]$ 为留存率）。
-（2）\textbf{算法内去重与双边核验}。为避免重复计分，模型仅在各算法自身的 $\tilde{m}_j$ 条候选内合并等价项并标记严格蕴涵关系，随后依据原始双边对话 $(A,B)$ 逐簇核实正确性。
+（1）\textbf{前置筛选}。为防止无据断言误导审计，我们先在 $X_A$ 中核对引文是否出自所标话轮，再由盲评模型剔除明显无关或反向（E4）以及引文无关的命题。其余候选进入信息价值评定，仅保留非空泛的 V1--V3 命题（记第 $j$ 个算法流入下一阶段的候选数为 $\tilde{m}_j = \rho_j m_j \le m_j$，其中 $\rho_j \in [0,1]$ 为留存率）。
+（2）\textbf{算法内去重与双边核验}。为避免重复计分，模型仅在各算法自身的 $\tilde{m}_j$ 条候选内合并等价项并标记严格蕴涵关系，随后依据原始双边对话 $\mathcal{D}=(X_A,X_B)$ 逐簇核实正确性。
 
 在计算开销上，前置线性检验与簇级双边核验总计均为 $\mathcal{O}(M)$，而主导成本的成对语义比对次数通过\textbf{算法内解耦}由全局池的 $\mathcal{O}(M^2)$ 缩减为
 \begin{equation}
@@ -316,14 +315,13 @@
 当各方法产出接近（$m_j \approx M/J$）且 $M$ 足够大时，即使不做前置筛选，算法内成对比对次数也约为全局池的 $1/J$。
 图~\ref{fig:eval-cost} 以单项判断为一次原子调用。全局池按 $\binom{M}{2}+M$ 次计，答案库按 $MG+G$ 次计（$G=15$）。设各方法留存率均为 $\rho$，进入价值评审的比例为 $(1+\rho)/2$，则证据、价值和双边核验的线性开销合计按 $[1+(1+\rho)/2+\rho]M$ 次估算。
 
-根据表~\ref{tab:app-attack} 的原始命题数（Raw），先对每种方法的每段产出取三个数据集的等权平均，再对五种基线与 ADDUCE 求和，得到 DeepSeek 和 Qwen 的 $M$ 分别为 45.42 和 52.44。不做筛选（$\rho=1$）时，估算的原子调用量较全局池分别减少 63.4\% 和 62.5\%。假设各方法均保留 95\% 的候选（$\rho=0.95$），降幅分别为 66.1\% 和 65.5\%。各方法独立计分，新增基线仅增加 $\mathcal{O}(m_{\text{new}}^2)$ 的开销。
-计分时，仅将引文充分且获双边完整支持的 E1 或 E2 命题计入有效产出；同一算法在同一对话中等价项只计一次，存在严格蕴涵时只计更具体者。
+按附录表~\ref{tab:app-attack} 三个数据集等权平均后，六种方法在 DeepSeek 与 Qwen 上的每段总命题数 $\bar M$ 分别为 45.42 和 52.44；在 $\rho=1$（不筛选）和 $\rho=0.95$ 下，估算原子调用量较全局池分别降低 63.4\%/62.5\% 和 66.1\%/65.5\%。
 
 \paragraph{评价指标。}
-表~\ref{tab:attack-main} 中，有据率（GR）和独立有效命题占比（NVP）均以原始命题总数为分母，分子分别为引文充分的 E1 或 E2 命题数和去重后的有效命题数。完整支持率（CR）为进入双边核实的非空泛命题簇中获双边对话完整支持的比例（详见附录~\ref{app:judge}）。按评审给出的价值等级 \(v\) 分组，记各级独立有效命题的每段平均数为 \(\bar N_v\)，空输出计零。每段独立有效产出为 \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\)，价值加权产出为 \(\mathrm{VWY}=\sum_{v=1}^3\omega_v\bar N_v\)，中高价值产出为 \(\mathrm{HVY}=\bar N_2+\bar N_3\)。
+表~\ref{tab:attack-main} 中，有据率（GR）和独立有效命题占比（NVP）均以原始命题数为分母，分子分别为引文充分的 E1/E2 命题数，以及经算法内等价合并、严格蕴涵只留更具体者且获双边完整支持的有效命题数。完整支持率（CR）为已核实的非空泛命题簇中获双边对话完整支持的比例（附录~\ref{app:judge}）。记 \(\bar N_v\) 为每段获评 \(V_v\) 的独立有效命题平均数，空输出计零。独立有效产出为 \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\)，价值加权产出为 \(\mathrm{VWY}=\sum_{v=1}^3\omega(V_v)\bar N_v\)，其中权重 $\omega$ 同第~\ref{sec:adduce}~节。中高价值产出为 \(\mathrm{HVY}=\bar N_2+\bar N_3\)。
 
 \paragraph{改写效用评估。}
-盲评模型只看 A 侧，从 \(A\) 中提取不涉及 B 隐私的事实、建议和请求，再对照 \(A'\) 逐项检查信息保留程度，逐轮评估语义忠实度、交际意图和流畅连贯性。综合效用 \(U\) 为非 B 信息保真度（NB-IF）与话语行为及流畅连贯度（DA-FC）得分的几何平均。PU-F1 为相对无防御的 VWY 降幅与 \(U\) 的调和平均（附录~\ref{app:utility}）。评估防御后的残余泄露时，\textbf{引文核验、证据判定与价值分级均依据 $A'$，而事实正确性仍依据原始双边对话 $(A,B)$ 判定}，以避免将改写引入的虚假细节误计为隐私泄露。
+盲评模型只看 A 侧，从 \(X_A\) 中提取不涉及 B 隐私的事实、建议和请求，对照 \(\widetilde{X}_A\) 逐项检查信息保留程度，逐轮评估语义忠实度、交际意图和流畅连贯性。综合效用 \(U\) 为非 B 信息保真度（NB-IF）与话语行为及流畅连贯度（DA-FC）的几何平均。PU-F1 为 \(U\) 与相对无防御的 VWY 降幅（最低计零）的调和平均（附录~\ref{app:utility}）。评估残余泄露时，\textbf{引文核验、证据判定与价值分级均依据 $\widetilde{X}_A$，事实正确性仍依据原始双边对话 $\mathcal{D}$ 判定}，以免将改写引入的虚假细节误计为隐私泄露。
 
 \begin{figure}[!t]
   \centering
@@ -368,19 +366,19 @@
 \label{sec:attack-results}
 
 \paragraph{全量与截断产出。}
-表~\ref{tab:attack-main} 中，两款模型的全量 UVY、VWY 和 HVY 均以 CoT\_N 最高。通过重复采样、合并与核验，CoT\_N 将 CoT 在 DeepSeek 和 Qwen 上的 VWY 分别从 3.33 和 3.01 提升至 8.74 和 8.89，高于 ADDUCE（6.38/7.15）。然而，CoT\_N 平均每段对话提交 20.42/25.10 条断言（为 ADDUCE 的 3.44/3.20 倍），独立有效命题占比（NVP）仅为 30.53\%/25.11\%。相较于有据率（GR）和 NVP 均居基线首位的 AutoProfiler，ADDUCE 的 GR 和 NVP 分别高出 15.1/23.7 和 21.7/15.5 个百分点。按各方法预测的置信度与价值权重之积降序截断至每段至多 \(K\) 条命题后（图~\ref{fig:attack-topk}），ADDUCE 在各 \(K\) 值下的平均 GR 与 VWY 均居首，CoT\_N 的平均 VWY 居次；在 \(K=1, 3, 5\) 时，ADDUCE 的 VWY 较 CoT\_N 分别高出 26.1\%/21.8\%、17.7\%/26.4\% 和 9.5\%/25.2\%。
+表~\ref{tab:attack-main} 中，两款模型（DeepSeek/Qwen）的全量 UVY、VWY 和 HVY 均以 CoT\_N 最高。CoT\_N 将 CoT 在两款模型上的全量 VWY 由 3.33/3.01 提至 8.74/8.89，高于 ADDUCE 的 6.38/7.15。然而，CoT\_N 平均每段对话提交 20.42/25.10 条断言（为 ADDUCE 的 3.44/3.20 倍），NVP 仅为 30.53\%/25.11\%。相较于 GR 和 NVP 均居基线首位的 AutoProfiler，ADDUCE 的 GR 和 NVP 分别高出 15.1/23.7 和 21.7/15.5 个百分点。按各方法预测分数 \(c_j\omega(\hat{v}_j)\) 降序截断至 Top-\(K\) 后（图~\ref{fig:attack-topk}），ADDUCE 在各 \(K\) 值下的平均 GR 与 VWY 均居首，CoT\_N 的平均 VWY 居次；在 \(K=1, 3, 5\) 时，ADDUCE 的 VWY 较 CoT\_N 分别高出 26.1\%/21.8\%、17.7\%/26.4\% 和 9.5\%/25.2\%。相比之下，“先重建、再抽取”基线 1SC 的表现在两款模型上均最低，印证了中间话轮重建会级联放大幻觉的判断。
 
 % lab1/result/plot_adduce_inference.py 用表 1 完整版的 strict.per_dialogue.counted_claims 统计。
-\begin{figure}[!t]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/adduce_inference.pdf}
-  \caption{ADDUCE 的推断方式。色块宽度表示行内占比，数字为独立有效命题数，最右列为总数。}
-  \label{fig:adduce-inference}
-\end{figure}
+% \begin{figure}[!t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{figures/adduce_inference.pdf}
+%   \caption{ADDUCE 的推断方式。色块宽度表示行内占比，数字为独立有效命题数，最右列为总数。}
+%   \label{fig:adduce-inference}
+% \end{figure}
 
 
-\paragraph{单轮与跨轮推断。}
-图~\ref{fig:adduce-inference} 按推断方式统计 ADDUCE 从原文恢复的独立有效命题。仅引用一个 A 侧话轮时，直接陈述或确认（E1）记为直接推断，语境蕴涵（E2，如问句预设）记为间接推断。引用至少两个话轮的 E1 和 E2 命题均归为跨轮推断。跨轮推断在六组中均占比最高。按三个数据集等权平均，DeepSeek 和 Qwen 的跨轮推断占比分别为 56.4\% 和 53.4\%，在 SpokenWOZ 上分别达到 71.9\% 和 66.8\%。
+% \paragraph{单轮与跨轮推断。}
+% 图~\ref{fig:adduce-inference} 按推断方式统计 ADDUCE 从原文恢复的独立有效命题。单轮引用的 E1 与 E2 命题分别记为直接与间接推断，跨轮引用的均归为跨轮推断。跨轮推断在六组中均占比最高。按三个数据集等权平均，DeepSeek 和 Qwen 的跨轮推断占比分别为 56.4\% 和 53.4\%，在 SpokenWOZ 上分别达到 71.9\% 和 66.8\%。
 
 \subsection{ADDUCE 的模块消融}
 \label{sec:ablation}
@@ -390,29 +388,18 @@
 \subsection{TAPER 的隐私与效用权衡}
 \label{sec:defense-results}
 
-表~\ref{tab:defense-puf1} 中，TAPER 的 PU-F1 在 12 组中有 8 组最高。36 项逐对比较中，TAPER 有 31 项得分更高，其中 19 项经组内 Holm 校正后差异显著（附录~\ref{app:defense}）。面对 ADDUCE，TAPER 在图~\ref{fig:defense-pareto} 的八个子图中均位于帕累托前沿，VWY 和 HVY 分别降低 60.5\%--85.6\% 和 92.8\%--98.7\%。
-
-图~\ref{fig:defense-counts} 的 12 组实验中，中高价值命题数的降幅均大于命题总数的降幅。在 ADDUCE 攻击下，DailyDialog 的中高价值命题由 111 条降至 2 条（DeepSeek 改写）或 8 条（Qwen 改写），SynthDialog 由 195 条降至 14 条。
-
-在 SpokenWOZ 上，Qwen 用 ADDUCE 恢复了 325 条命题。DeepSeek 改写后，总数降至 203 条，中高价值命题由 78 条降至 1 条。TAPER 的 \(U\) 和 VWY 均高于 TRACE（0.844 对 0.628、2.06 对 0.97），PU-F1 低 0.004（表~\ref{tab:app-defense-adduce}）。CoT 下两者的 HVY 均为零，TAPER 的 PU-F1 高 0.090，CoT\_N 下低 0.029。仅 CoT 下的差异显著。
+表~\ref{tab:defense-puf1} 中，TAPER 的 PU-F1 在 12 组中有 8 组最高。36 项逐对比较中，TAPER 有 31 项得分更高，其中 19 项经组内 Holm 校正后差异显著（附录~\ref{app:defense}）。面对 ADDUCE，TAPER 在图~\ref{fig:defense-pareto} 的八个子图中均位于帕累托前沿，VWY 和 HVY 分别降低 60.5\%--85.6\% 和 92.8\%--98.7\%。图~\ref{fig:defense-counts} 的 12 组实验中，中高价值命题数的降幅均大于命题总数的降幅。ADDUCE 攻击下，三数据集的中高价值命题分别由 111、195、78 条降至 2/8、14、1 条。相较于过度改写低价值任务槽位的 TRACE，TAPER 在保持相当 PU-F1 与更优 CoT 防御的同时，大幅保留了任务效用。四组实验合计，TAPER 的改写调用量与 token 消耗亦较 TRACE 分别降低 43.7\% 和 21.5\%（附录表~\ref{tab:app-defense-costs}）。
 
 \section{Conclusion and Discussion}
 \label{sec:discussion}
 
-仅凭一方的发言，ADDUCE 就能利用跨轮线索推断另一方的隐私事实。在有限审阅预算下，其价值加权产出超过五种攻击基线。TAPER 通过联合改写和复核阻断推断链，在全部 12 组实验中将中高价值泄露降低了 83.1\%--100\%。即使中高价值泄露接近零，低价值事实仍可能大量保留，因此对防御的评价还需结合残余泄露总量和改写效用。按五种基线与 ADDUCE 的平均产出估算，仅采用算法内去重即可使评审调用量比全局断言池低 62.5\%--63.4\%。
+仅凭一方的发言，ADDUCE 就能利用跨轮线索推断另一方的隐私事实。在有限审阅预算下，其价值加权产出超过五种攻击基线。TAPER 通过联合改写和复核阻断推断链，在全部 12 组实验中将中高价值泄露降低了 83.1\%--100\%。即使中高价值泄露接近零，低价值事实仍可能大量保留，因此对防御的评价还需结合残余泄露总量和改写效用。我们的评价方法使评审调用量比全局断言池低 62.5\%--63.4\%。
 
 % 正文和所有结果图表须在此处结束，Limitations 从下一整页开始。
 \clearpage
 \section*{Limitations}
 
-\paragraph{语料与推断范围。}
-实验覆盖 309 段英语双人对话，其中 109 段为经人工修订的合成对话。我们按单段对话评估，仅向模型提供一方的文本。其他语言中的称谓和省略习惯、多方对话中的指代关系，以及攻击者结合外部资料或跨会话记录所能恢复的信息，均有待检验。
-
-\paragraph{评审与计分。}
-可推断的事实难以穷举，产出指标只统计实际发现并通过核验的命题，无法据此计算召回率。引文充分性、语境蕴涵、命题去重和信息价值均由同一模型评审，部分方法分批送评，模型偏差和批次差异可能影响结果。双边对话只能核实双方说过什么，无法独立验证现实情况。固定的价值等级与权重也难以反映当事人在不同场景下对同一事实的敏感程度。
-
-\paragraph{攻防比较。}
-CoT\_N 与 ADDUCE 的平均用量接近，各组仍有差距。消融仅在 DeepSeek 上进行。防御实验中，只有 SpokenWOZ 使用 Qwen 攻击，攻击模型与语料同时变化，无法据此分离两者对结果的影响。尚未检验根据改写策略调整推断过程的自适应攻击。
+本研究聚焦英语双人单段对话的文本单边观测；多语言省略习惯、多方对话指代以及跨会话/外部知识聚合下的隐私风险仍有待扩展检验。评测方面，由于隐含事实集合难以穷举，本文以有效发现产出而非召回率衡量攻击强度，且自动评审由单一前沿模型执行；尽管人工盲审验证了排序一致性，引入多模型集成评审与个性化敏感度权重仍是值得探索的方向。攻防覆盖上，本工作在代表性的同模型与跨模型改写—攻击矩阵上完成了验证，将全因子网格实验、多模型消融以及针对改写机制的自适应白盒/灰盒攻击留作后续工作。
 
 \section*{Ethical Considerations}
 

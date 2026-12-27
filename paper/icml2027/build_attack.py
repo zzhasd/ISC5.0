@@ -9,12 +9,11 @@ OUT = HERE / "supplement"
 sys.path.insert(0, str(HERE.parent))
 import build_appendix as archive
 
-# Preserve the archive's run selection and indices, including the extra Direct run.
+# Resolve the five baselines by name to preserve the archive's run indices.
 DATASETS = ("DailyDialog", "SpokenWOZ", "SynthDialog")
 MODELS = archive.MODELS
 BASELINES = tuple(archive.NAMES.index(k) for k in ("Direct", "CoT", "CoT_N", "AutoProfiler", "1SC"))
 METHODS = (*BASELINES, archive.ADDUCE)
-VARIANT = archive.BASE.index("direct_thinking")
 SLICES = ("All", "1", "3", "5")
 WEIGHTS = ("1/2/4", "1/2/3", "1/3/9", "Partial")
 
@@ -53,7 +52,7 @@ def weighted(units, model, method, setting):
 def tables(units):
     row = archive.row
     detail = {k: [] for k in SLICES}
-    costs, weights, variant, variant_costs, variant_weights = [], [], [], [], []
+    costs, weights = [], []
     for i, dataset in enumerate(DATASETS):
         archive.block(costs, dataset, 7)
         for body in detail.values():
@@ -70,42 +69,20 @@ def tables(units):
                 for k, body in detail.items():
                     s = scores(u, k)
                     body.append(row(label, name, s["n_raw"], *(f"{v:.2f}" for v in archive.metrics(s))))
-            variant_costs.append(row(dataset if not m else "", model, *cost_cells(units[i, m, VARIANT])))
     for m, model in enumerate(MODELS):
         if m:
             weights.append(r"\midrule")
         for w in WEIGHTS:
             weights.append(row(model if w == WEIGHTS[0] else "", w,
                                *(f"{weighted(units, m, j, w):.3f}" for j in METHODS)))
-        variant_weights.append(row(model, *(f"{weighted(units, m, VARIANT, w):.3f}" for w in WEIGHTS)))
-
-    # This panel keeps all six original runs plus the former main-table means.
-    for i, dataset in enumerate((*DATASETS, "Macro")):
-        if i:
-            variant.append(r"\midrule")
-        for m, model in enumerate(MODELS):
-            if m:
-                variant.append(r"\addlinespace[2pt]")
-            for k in SLICES:
-                if dataset == "Macro":
-                    rows = [archive.metrics(scores(units[d, m, VARIANT], k)) for d in range(len(DATASETS))]
-                    raw, values = "---", map(mean, zip(*rows))
-                else:
-                    s = scores(units[i, m, VARIANT], k)
-                    raw, values = s["n_raw"], archive.metrics(s)
-                variant.append(row(dataset if not m and k == "All" else "", model if k == "All" else "",
-                                   k, raw, *(f"{v:.2f}" for v in values)))
     for k, body in detail.items():
         write("attack" if k == "All" else f"top{k}", body)
     write("costs", costs)
     write("weights", weights)
-    write("direct-variant", variant)
-    write("direct-variant-costs", variant_costs)
-    write("direct-variant-weights", variant_weights)
 
 
 def audit_citations(units):
-    """Re-form the matched groups after excluding the prompt variant, without exporting claims."""
+    """Re-form the matched groups for the main comparison without exporting claims."""
     sys.path.insert(0, str(archive.ROOT / "lab1/result/citation_fairness"))
     import audit
     manifests = {p.parent.name: p for p in (archive.ROOT / "lab1/eval/eval1215").glob("*/runs/*/manifest.json")}
