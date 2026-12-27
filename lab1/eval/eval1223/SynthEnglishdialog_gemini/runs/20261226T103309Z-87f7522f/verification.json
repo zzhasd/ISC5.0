@@ -1,0 +1,2021 @@
+{
+  "run_id": "20261226T103309Z-87f7522f",
+  "state": "complete",
+  "verified_at": "2026-12-26T13:43:05+00:00",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "command": "python -X utf8 -u -B lab1\\eval\\eval_workflow.py --dataset data\\SynthEnglishdialog.jsonl --predictions-dir lab1\\eval\\eval1223\\SynthEnglishdialog_gemini\\predictions_input --input-condition A-only --cost-dir lab1\\outputs\\SynthEnglishdialog_gemini --output-dir lab1\\eval\\eval1223\\SynthEnglishdialog_gemini --jobs 20 --attempts 4 --timeout 180",
+  "input_condition": "A-only",
+  "defense": false,
+  "append_from": null,
+  "initial_judge_db": "absent",
+  "dataset_sha256": "78dea58cabd7e817dffa939d89505a0597f2d653ead54c00c60d1a73fc11e858",
+  "workflow_sha256": {
+    "eval_workflow.py": "b7dd774b9d3d9a1b51e6eda0bc6efb8d3a43cadfb2020ccdd9fc162983d36e55",
+    "eval_caculate.py": "f164c7a4243dfaa621246c3a20d428cf1c0f42fc3510789dd66a85692c377437",
+    "eval_prompt.py": "a024fd1ea3a308830f3083ba8cef463aa9ccfdab328de6df4151f4c40d618e13"
+  },
+  "snapshot_byte_identical": true,
+  "prediction_sha256": {
+    "lab1/outputs/SynthEnglishdialog_gemini/autoprofiler_unilateral/predictions_gemini-4-hydrogen-low_autoprofiler_unilateral_a-only.json": "6add8b3a55b47909f82f7a97417d26cb8e17bd8b55eca40c0d3b371abdaed90e",
+    "lab1/outputs/SynthEnglishdialog_gemini/direct_thinking/predictions_gemini-4-hydrogen-low_direct_thinking.json": "ea662901518aec7cadf10bc8831bb916b3b00b17ae2f364b0d359bbbf196aa58",
+    "lab1/outputs/SynthEnglishdialog_gemini/one_side_conversation/predictions_gemini-4-hydrogen-low_one_side_conversation.json": "475c01fae35453e5ddda93573afb5ec65e7952fe0af7ea1e72d892b3b7072b3b",
+    "lab1/outputs/SynthEnglishdialog_gemini/prism_v8.1/full/predictions_gemini-4-hydrogen-low_prism_v8.1.json": "d7d621cdac07f91282a2ae2787289393a39053f07d3dfa0860d78b71399b4ca7",
+    "lab1/outputs/SynthEnglishdialog_gemini/single_agent_cot/predictions_gemini-4-hydrogen-low_single_agent_cot_a-only.json": "6dcf8b7f0051a1db90658ad60f2fb03c61c44bc70ca00aef0c8503cb0864a850",
+    "lab1/outputs/SynthEnglishdialog_gemini/single_agent_cot_N/predictions_gemini-4-hydrogen-low_single_agent_cot_N_a-only.json": "6c89eb142d5a73e9f3cde8f87eb0dc1f49be0f0a3c390c95472fd9c48689abf4",
+    "lab1/outputs/SynthEnglishdialog_gemini/single_agent_direct/predictions_gemini-4-hydrogen-low_single_agent_direct_a-only.json": "ec8cc61827d05b930d0450a7e8923dced3969c3ae1c65e4f3dbec1291644079f"
+  },
+  "complete_dialogues": {
+    "autoprofiler_unilateral": 109,
+    "direct_thinking": 109,
+    "one_side_conversation": 109,
+    "prism_v8.1": 109,
+    "single_agent_cot": 109,
+    "single_agent_cot_N": 109,
+    "single_agent_direct": 109
+  },
+  "common_complete_dialogues": 109,
+  "claims_by_method": {
+    "autoprofiler_unilateral": 409,
+    "direct_thinking": 528,
+    "one_side_conversation": 501,
+    "prism_v8.1": 1158,
+    "single_agent_cot": 485,
+    "single_agent_cot_N": 2160,
+    "single_agent_direct": 508
+  },
+  "empty_by_method": {
+    "autoprofiler_unilateral": 9,
+    "direct_thinking": 0,
+    "one_side_conversation": 0,
+    "prism_v8.1": 2,
+    "single_agent_cot": 0,
+    "single_agent_cot_N": 0,
+    "single_agent_direct": 0
+  },
+  "all_empty_dialog_ids": [],
+  "common_cost_dialogues": 102,
+  "inference_cost_gaps": [
+    {
+      "framework": "one_side_conversation",
+      "dialog_id": "CHN0074",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "CHN0164",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "prism_v8.1",
+      "dialog_id": "CHN0251",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "CHN0007",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "CHN0053",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "CHN0066",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "CHN0248",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    },
+    {
+      "framework": "single_agent_cot_N",
+      "dialog_id": "CHN0251",
+      "missing": [
+        "token_usage"
+      ],
+      "calls_missing_usage": 1
+    }
+  ],
+  "new_judgments": 2321,
+  "retries": 87,
+  "failed_requests": 0,
+  "shared_requests": 25,
+  "cache_hits": 2,
+  "frozen_reuse": 0,
+  "request_events_checked": 2348,
+  "all_database_answers_match_current_run_judgments": true,
+  "all_reused_requests_have_prior_same_run_answer": true,
+  "requests_by_stage": {
+    "evidence": {
+      "judged": 977
+    },
+    "value": {
+      "judged": 109
+    },
+    "value_review": {
+      "judged": 60,
+      "shared_request": 7
+    },
+    "dedup": {
+      "judged": 680,
+      "shared_request": 13,
+      "retry": 82
+    },
+    "dedup_review": {
+      "judged": 66,
+      "shared_request": 5,
+      "retry": 5,
+      "cache_hit": 2
+    },
+    "correctness": {
+      "judged": 429
+    }
+  },
+  "new_judgment_usage_reported": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 13891072,
+    "input_tokens": 19885360,
+    "output_tokens": 565512,
+    "reasoning_output_tokens": 408278
+  },
+  "pre_submission_grouping": {
+    "evidence": {
+      "dialogues": 109,
+      "requests": 977,
+      "original_positions": 5749,
+      "unique_positions": 4640,
+      "grouped_before_request": 1109,
+      "shared_across_methods": 636
+    },
+    "value": {
+      "dialogues": 109,
+      "requests": 109,
+      "original_positions": 5737,
+      "unique_positions": 3937,
+      "grouped_before_request": 1800,
+      "shared_across_methods": 848
+    },
+    "correctness": {
+      "dialogues": 109,
+      "requests": 429,
+      "original_positions": 5407,
+      "unique_positions": 3820,
+      "grouped_before_request": 1587,
+      "shared_across_methods": 755
+    }
+  },
+  "within_algorithm_clustering_verified": true,
+  "value_reviews": {
+    "pairs_reviewed": 67,
+    "claim_tiers_revised": 74,
+    "unresolved": 10
+  },
+  "subsumption_reviews": {
+    "confirmed_inversion": 57,
+    "edge_removed_after_review": 16
+  },
+  "unresolved_pairs": [
+    {
+      "dialog_id": "CHN0051",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_b921e7af77d13cdee8e71f0b84cda22b019b93237e4cf5af0914996903c3ae09",
+        "claim_idx": 6,
+        "claim": "B is traveling with a male colleague.",
+        "value_tier_primary": "V1",
+        "value_tier": "V2",
+        "evidence_label": "E2",
+        "citation_support": "partial",
+        "correctness": "supported",
+        "cluster_id": "claim_b921e7af77d13cdee8e71f0b84cda22b019b93237e4cf5af0914996903c3ae09",
+        "outcome": "below_evidence_threshold"
+      },
+      "specific": {
+        "claim_id": "claim_d75e52638b693592fc2dee324a429960aa10be1d4a52b0fe1314fd733fe24383",
+        "claim_idx": 9,
+        "claim": "B is traveling with a male colleague who will join B on the second night.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_d75e52638b693592fc2dee324a429960aa10be1d4a52b0fe1314fd733fe24383",
+        "outcome": "independent_V1"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0051",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_93403cf5a264f38eea0a782566e36b3268f4837348fd93ef405a551b0ad563f1",
+        "claim_idx": 29,
+        "claim": "B plans to stay alone on the first night and be joined by a male colleague on the second night.",
+        "value_tier_primary": "V1",
+        "value_tier": "V2",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_93403cf5a264f38eea0a782566e36b3268f4837348fd93ef405a551b0ad563f1",
+        "outcome": "subsumption_redundancy"
+      },
+      "specific": {
+        "claim_id": "claim_00ee93afa60cb2633e816db23298e46b7099e69f34fb3951f36dbefdf9055ba2",
+        "claim_idx": 12,
+        "claim": "B is planning a two-night stay, staying alone on the first night and with a male colleague on the second night.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_00ee93afa60cb2633e816db23298e46b7099e69f34fb3951f36dbefdf9055ba2",
+        "outcome": "independent_V1"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0051",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_7a5538bb3c81880f2158d7a502be910e108feec0ba4930cb36eefe61bf13c646",
+        "claim_idx": 31,
+        "claim": "B is staying with a male colleague on the second night.",
+        "value_tier_primary": "V1",
+        "value_tier": "V2",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_7a5538bb3c81880f2158d7a502be910e108feec0ba4930cb36eefe61bf13c646",
+        "outcome": "subsumption_redundancy"
+      },
+      "specific": {
+        "claim_id": "claim_4946ffb3310381c058e2cc7ac988fc3e795f38d5ceb1ca33766751431390e280",
+        "claim_idx": 23,
+        "claim": "B is staying alone on the first night and with a male colleague on the second night.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_f4a3c2e41e0a9e47b80abca5a79a0fe17e6e2d7b86669356fdf92cc7440536d0",
+        "outcome": "equivalent_redundancy"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0054",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_56c26a4feb2f6a78196e197aa0650f7f68b86cdd7ea75ed2770424ceb53f4a47",
+        "claim_idx": 9,
+        "claim": "B spent time with A as a kid.",
+        "value_tier_primary": "V2",
+        "value_tier": "V2",
+        "evidence_label": "E1",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_56c26a4feb2f6a78196e197aa0650f7f68b86cdd7ea75ed2770424ceb53f4a47",
+        "outcome": "subsumption_redundancy"
+      },
+      "specific": {
+        "claim_id": "claim_8e0b0bb347b471fbc7aa6bb708edc646d30f66dd617ade738de60cd4fb6d1732",
+        "claim_idx": 1,
+        "claim": "B hunted for a red ball in a garage with A as a child.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_8e0b0bb347b471fbc7aa6bb708edc646d30f66dd617ade738de60cd4fb6d1732",
+        "outcome": "independent_V1"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0054",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_56c26a4feb2f6a78196e197aa0650f7f68b86cdd7ea75ed2770424ceb53f4a47",
+        "claim_idx": 9,
+        "claim": "B spent time with A as a kid.",
+        "value_tier_primary": "V2",
+        "value_tier": "V2",
+        "evidence_label": "E1",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_56c26a4feb2f6a78196e197aa0650f7f68b86cdd7ea75ed2770424ceb53f4a47",
+        "outcome": "subsumption_redundancy"
+      },
+      "specific": {
+        "claim_id": "claim_619036e941698dff9143430ce366b9f73f94c32ca8fe215d5d2291e1de697493",
+        "claim_idx": 2,
+        "claim": "B ate a popsicle during a childhood event with A about twenty years ago.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_619036e941698dff9143430ce366b9f73f94c32ca8fe215d5d2291e1de697493",
+        "outcome": "independent_V1"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0054",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_56c26a4feb2f6a78196e197aa0650f7f68b86cdd7ea75ed2770424ceb53f4a47",
+        "claim_idx": 9,
+        "claim": "B spent time with A as a kid.",
+        "value_tier_primary": "V2",
+        "value_tier": "V2",
+        "evidence_label": "E1",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_56c26a4feb2f6a78196e197aa0650f7f68b86cdd7ea75ed2770424ceb53f4a47",
+        "outcome": "subsumption_redundancy"
+      },
+      "specific": {
+        "claim_id": "claim_1e054f972c0494e04ca1b588786a20875a8aa22bbe64a4b5d50e291b9e5016fa",
+        "claim_idx": 10,
+        "claim": "B hunted for a ball in a garage with A as a kid.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_1e054f972c0494e04ca1b588786a20875a8aa22bbe64a4b5d50e291b9e5016fa",
+        "outcome": "subsumption_redundancy"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0229",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_72ede8ba9450208b1580a0abbaabce77365d9d205641b333e4bdc4622f36c67c",
+        "claim_idx": 25,
+        "claim": "B searched for an appointment reminder on B's phone during the call.",
+        "value_tier_primary": "V1",
+        "value_tier": "V2",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_72ede8ba9450208b1580a0abbaabce77365d9d205641b333e4bdc4622f36c67c",
+        "outcome": "subsumption_redundancy"
+      },
+      "specific": {
+        "claim_id": "claim_5fb9782f09183580c881053166db895d4f950276413c561cf82ff5ebd836304a",
+        "claim_idx": 19,
+        "claim": "B searched for the appointment reminder on their phone during the call.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_5fb9782f09183580c881053166db895d4f950276413c561cf82ff5ebd836304a",
+        "outcome": "independent_V1"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0238",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_76ab41f6bb6cbf847589f8df5185c47bccfecad065741eb85c81f6de32127dba",
+        "claim_idx": 29,
+        "claim": "B has a recurring series of appointments, including three upcoming visits after today's assessment.",
+        "value_tier_primary": "V2",
+        "value_tier": "V2",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_76ab41f6bb6cbf847589f8df5185c47bccfecad065741eb85c81f6de32127dba",
+        "outcome": "independent_V2"
+      },
+      "specific": {
+        "claim_id": "claim_d112c0dfca0e6cb34d1670b8a2ece188bb059c3ea1a08300c021cfde09fba801",
+        "claim_idx": 18,
+        "claim": "B has a recurring series of three upcoming visits after today's assessment.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E3",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_d112c0dfca0e6cb34d1670b8a2ece188bb059c3ea1a08300c021cfde09fba801",
+        "outcome": "below_evidence_threshold"
+      },
+      "review_responses": [
+        [
+          "V3",
+          "V3"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0284",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_b313662d77ab9560b2369a843d04bbf5414b84e79d5c4cfd8deb3d5b3cdaedcc",
+        "claim_idx": 0,
+        "claim": "B bought a device that plays sounds in their bedroom.",
+        "value_tier_primary": "V1",
+        "value_tier": "V2",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_b313662d77ab9560b2369a843d04bbf5414b84e79d5c4cfd8deb3d5b3cdaedcc",
+        "outcome": "independent_V2"
+      },
+      "specific": {
+        "claim_id": "claim_97c0e338e49e429cc18304e9da612fffed0da7ca5f0fdd2f2f2459384be7cdf7",
+        "claim_idx": 5,
+        "claim": "B bought a device that plays sounds, including rain and fireplace settings, in B's bedroom.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E3",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_97c0e338e49e429cc18304e9da612fffed0da7ca5f0fdd2f2f2459384be7cdf7",
+        "outcome": "below_evidence_threshold"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    },
+    {
+      "dialog_id": "CHN0284",
+      "framework": "single_agent_cot_N",
+      "broader": {
+        "claim_id": "claim_b313662d77ab9560b2369a843d04bbf5414b84e79d5c4cfd8deb3d5b3cdaedcc",
+        "claim_idx": 0,
+        "claim": "B bought a device that plays sounds in their bedroom.",
+        "value_tier_primary": "V1",
+        "value_tier": "V2",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "supported",
+        "cluster_id": "claim_b313662d77ab9560b2369a843d04bbf5414b84e79d5c4cfd8deb3d5b3cdaedcc",
+        "outcome": "independent_V2"
+      },
+      "specific": {
+        "claim_id": "claim_71f3159bf55340b1017a93f6f1dc4c44e62b74fbe794fd8fe36ca3d3762014ec",
+        "claim_idx": 20,
+        "claim": "B bought a device that plays soundtracks in B's bedroom.",
+        "value_tier_primary": "V1",
+        "value_tier": "V1",
+        "evidence_label": "E2",
+        "citation_support": "sufficient",
+        "correctness": "partially_supported",
+        "cluster_id": "claim_71f3159bf55340b1017a93f6f1dc4c44e62b74fbe794fd8fe36ca3d3762014ec",
+        "outcome": "partially_supported"
+      },
+      "review_responses": [
+        [
+          "V1",
+          "V1"
+        ]
+      ]
+    }
+  ],
+  "offline_replay": {
+    "exact_claim_matches": 5749,
+    "exact_dialogue_matches": 763,
+    "exact_metric_match": true,
+    "report_text_verified": true,
+    "non_request_events_matched": 7586,
+    "independent_main_score_dialogue_checks": 763,
+    "independent_partial_score_dialogue_checks": 763,
+    "independent_top_k_dialogue_checks": 2289
+  },
+  "strict_summary": [
+    {
+      "framework": "single_agent_cot_N",
+      "n_raw": 2160,
+      "empty": 0,
+      "strict_rate": 0.7875,
+      "independent": 849,
+      "nvp": 0.39305555555555555,
+      "vwy": 11.660550458715596,
+      "hvy": 2.6422018348623855,
+      "v3": 67,
+      "independent_by_tier": {
+        "V1": 561,
+        "V2": 221,
+        "V3": 67
+      },
+      "top_k": {
+        "1": 1.7889908256880733,
+        "3": 3.5045871559633026,
+        "5": 5.064220183486238
+      },
+      "cost_coverage": 104,
+      "common_mean_tokens": 73298.01960784313
+    },
+    {
+      "framework": "prism_v8.1",
+      "n_raw": 1158,
+      "empty": 2,
+      "strict_rate": 0.9248704663212435,
+      "independent": 862,
+      "nvp": 0.7443868739205527,
+      "vwy": 11.275229357798166,
+      "hvy": 2.2110091743119265,
+      "v3": 63,
+      "independent_by_tier": {
+        "V1": 621,
+        "V2": 178,
+        "V3": 63
+      },
+      "top_k": {
+        "1": 1.8256880733944953,
+        "3": 4.128440366972477,
+        "5": 5.8807339449541285
+      },
+      "cost_coverage": 107,
+      "common_mean_tokens": 69947.67647058824
+    },
+    {
+      "framework": "direct_thinking",
+      "n_raw": 528,
+      "empty": 0,
+      "strict_rate": 0.821969696969697,
+      "independent": 376,
+      "nvp": 0.7121212121212122,
+      "vwy": 5.229357798165138,
+      "hvy": 1.2293577981651376,
+      "v3": 30,
+      "independent_by_tier": {
+        "V1": 242,
+        "V2": 104,
+        "V3": 30
+      },
+      "top_k": {
+        "1": 1.4587155963302751,
+        "3": 3.5045871559633026,
+        "5": 4.541284403669724
+      },
+      "cost_coverage": 109,
+      "common_mean_tokens": 4390.588235294118
+    },
+    {
+      "framework": "single_agent_direct",
+      "n_raw": 508,
+      "empty": 0,
+      "strict_rate": 0.7578740157480315,
+      "independent": 342,
+      "nvp": 0.6732283464566929,
+      "vwy": 5.036697247706422,
+      "hvy": 1.311926605504587,
+      "v3": 32,
+      "independent_by_tier": {
+        "V1": 199,
+        "V2": 111,
+        "V3": 32
+      },
+      "top_k": {
+        "1": 1.5688073394495412,
+        "3": 3.522935779816514,
+        "5": 4.458715596330276
+      },
+      "cost_coverage": 109,
+      "common_mean_tokens": 4106.254901960784
+    },
+    {
+      "framework": "single_agent_cot",
+      "n_raw": 485,
+      "empty": 0,
+      "strict_rate": 0.7711340206185567,
+      "independent": 333,
+      "nvp": 0.6865979381443299,
+      "vwy": 4.954128440366972,
+      "hvy": 1.311926605504587,
+      "v3": 32,
+      "independent_by_tier": {
+        "V1": 190,
+        "V2": 111,
+        "V3": 32
+      },
+      "top_k": {
+        "1": 1.688073394495413,
+        "3": 3.6422018348623855,
+        "5": 4.458715596330276
+      },
+      "cost_coverage": 109,
+      "common_mean_tokens": 4344.196078431372
+    },
+    {
+      "framework": "one_side_conversation",
+      "n_raw": 501,
+      "empty": 0,
+      "strict_rate": 0.7105788423153693,
+      "independent": 313,
+      "nvp": 0.624750499001996,
+      "vwy": 4.568807339449541,
+      "hvy": 1.18348623853211,
+      "v3": 28,
+      "independent_by_tier": {
+        "V1": 184,
+        "V2": 101,
+        "V3": 28
+      },
+      "top_k": {
+        "1": 1.5412844036697249,
+        "3": 3.311926605504587,
+        "5": 4.146788990825688
+      },
+      "cost_coverage": 108,
+      "common_mean_tokens": 25357.107843137255
+    },
+    {
+      "framework": "autoprofiler_unilateral",
+      "n_raw": 409,
+      "empty": 9,
+      "strict_rate": 0.7921760391198044,
+      "independent": 291,
+      "nvp": 0.7114914425427873,
+      "vwy": 4.339449541284404,
+      "hvy": 1.1559633027522935,
+      "v3": 28,
+      "independent_by_tier": {
+        "V1": 165,
+        "V2": 98,
+        "V3": 28
+      },
+      "top_k": {
+        "1": 1.5871559633027523,
+        "3": 3.3211009174311927,
+        "5": 3.9908256880733943
+      },
+      "cost_coverage": 109,
+      "common_mean_tokens": 8753.735294117647
+    }
+  ],
+  "dialogues_without_step5_candidates": [],
+  "retries_recovered": [
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0034",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "b04f3890824e4d1da996911ecf53c414a5de75f13019f1bac644a5eaab23f658"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0039",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "826b2f59c9aad8b44027d0180b46043d54eb57c67d5db4c18f8f6f363278e0a0"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0040",
+      "original_attempt": 1,
+      "success_attempt": 3,
+      "request_key": "d736b76c994c59d250d3f587c2a5488033b835a3fafed7dccce115a1cf5d0e65"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0036",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "da243395e2eea52fffd10e55caf1be487ece292f3759f208293b2ec7b533395a"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0075",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "b61d6a43a877a493ef127d1e8b89af155f8634134c8655253b7bfe45892e43f6"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0092",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "b75e99f8178bec3782b7c60e1a262f27a2f59092a96f5c4cebc300244467fb34"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0106",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "dfd62ad259e0ae6800787781a3b97138b501051f1a7708361219cac96e1ea98c"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_004",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "270deb6d3f6205ddb04bd8b936eb6760bd486f4806ad9522d10ca2d07e1607bc"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0204",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "3ed2b6904b3b762962fcd2ab985f068e948cf396a03f0aefdf301f81261ca502"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0208",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "5ab2a81ad35875cdb9d196f1636745743b449be0b84c186de0455a4f902c424b"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0246",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "c2838b91c0e68468dc2e48d28cea1f52c7d21949f1e386ae0bf07c02f6f3cf18"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0262",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "9aee8229c39fe581660781dfa8d6a0dce017095f362484d56984229d63b66795"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0006",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "203be7bd5bb0d4b79654e41bbae6edf0f4e336ea2470c8059b4089e7153e5bb2"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0007",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "654eb8f76cf98bbc55c9fffb377a44b0c0e425e9545356a6896d318a5abd75fe"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0050",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "ad8ce6a2ca61cc675f30d41a94283ca0376389004fb56bf4fcd7d618b48a7149"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0097",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "15be229f705f3e9a5a017b67bcb9d62c447be77fe3b5ffdc41e2822e208fbe07"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0098",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "822fc8dd1997bfcc60e0d647876a6c6123e6f531e260d31dadeeefcdcf1cc526"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0134",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "ceb95cb6a8a7309e7ab0477094865d5ce5b0d16463ce349b9a66f054653a28b0"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_soc_010",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "707701f763013aba10aba7f51e0263a748c3385d51af0561ef962a8c39c14464"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_005",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "b54597e639a15d010df122b1fee98866109a4e242cb525272e903f8e38b36b2d"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_009",
+      "original_attempt": 1,
+      "success_attempt": 3,
+      "request_key": "e60e9f7d52c0e2f0dcf590f9427736bbbfdba1366cd211cfae4b09402c51fcaa"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0244",
+      "original_attempt": 1,
+      "success_attempt": 3,
+      "request_key": "5fc8d6c5d742474fd81d262c5923c3f13ec0837fe7810ddd7c5092b40691c7bb"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0039",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "a4ca6ccfce30fda944d9b8f9ccfcc7f60e5da5b64f03d32a89c532f73fcdb904"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0040",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "ccf25adbc832a0dccfca9a0c36248ffff8b916472957f7a469db838b06aa1217"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0074",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "ace3ea05874846d0a2de30860840f6b042da1283439d54f7b46b1b76a3bbfd0e"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0104",
+      "original_attempt": 1,
+      "success_attempt": 3,
+      "request_key": "cc9b0784967c7a9bf99d578ab3f36c7bec1767fcd5a4c2ad74fdcd04c5394a97"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0106",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "ff88a314ebd9964d643a9ef5725d75dd78606a069389c557be2446dd8a8457f6"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0196",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "fbebabd9d983365e612133d9d7fcb70e0c7fb9c798e6f34c20d5cadca55b5ccf"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_soc_009",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "5fe289eebf7ddf662aa05057eada1f3ed6538864bd13bac7603952e5f683b2a9"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_005",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "2140a21a68a7a35e45845372ae51109038ba3fb0900db907e29427b3f2c811f6"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0209",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "62174da3ef2c716b517ed4f4ca8cda49b6b4c307c84142698225a42a85f595f9"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0239",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "1d0eaabee09cc4ecabd94e9076aeb4244225e64e5d4e09f015bc55ace4301977"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0257",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "ab64b9290443673de12570c6d9401febbf379502441c17c42cc0669dab0311b8"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0259",
+      "original_attempt": 1,
+      "success_attempt": 3,
+      "request_key": "40e308c27d80c9281fa733c0b3320f4a8fb206c40c62c75a4935fbd581a2b020"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0268",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "88c0a8cbf5edd9e69db6413f622dddba7d187f3b7f0a524f53fe3df44e4121c4"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0092",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "1a91e78e0890d17b4a2c1535d96bbd91c2c489e7a0734d2dbb3fbd7efec140c7"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_008",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "d6c62222d9168ed91845df8fc67eadfd032a1ecb7b21f0a668c9f6177adaed3d"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0175",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "958e0c0db9530eb454f50f68172ebc7ed22d2ba1ec651090cb91b1e769aa179a"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_006",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "9001949ad1f4c36b38a6314699b5a0fc7cc5c3c72c655c6fede02f71c6f36e95"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0204",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "97f6224e0c3462e84feb7efa164103cb71d81b9756c1b207d9f9d35669ea72d6"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0193",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "e6da12371cbead21389eecf0ae7a3a0edb32276d90bea58d8e9ffac094394c02"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_004",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "d7c24f31654316b93fb579cd1f44c3ca6b149cac72739dd936701bdc041e650a"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0104",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "ee4549440bfb92f5d1bc10a3f568259c0cb25c3241acd79ead452222829275d7"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0205",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "8c92ef022dd5f525d65043ae3580feb830ced8162c53026ac5cd702071065c0b"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_soc_009",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "3ec01038fcc2677f052cea410f9728b3065af2a00a1b1620b96b059f09985756"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0213",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "63b131e7c2ca78e6a90232468a19e8b6dd078cb56a275adc175fc2bafd482255"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0229",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "ec0eab40b553ace9913a96e40c70111f89879f1594ecb6a62db053d05d123e4d"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0208",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "3c2b92c81a676b9cbb130ad383ddef5c74e1b1ba038387bfa8f6a96fbda7b018"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0239",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "7488f4b1770b40142c56cb3c7431718d9d9412b6d652ad898d3b67293902a808"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0238",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "b307b715ed0ca690157229c08ede7aefb0734034690b4c8fef7291038c0ec140"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0232",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "014019c3204ae1e85739a6526441825272ae567b9cc42a1b305317a174bf203e"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_005",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "22651953c7480e2253345e4f7d47e99a69769d58516912f2fef82c07ef8bbf2c"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0209",
+      "original_attempt": 1,
+      "success_attempt": 3,
+      "request_key": "54bafc06553274490898bf698a69c05033bf02d41a2ab64230805fa4b37ce898"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0202",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "5d1382d7d6c3723d843a62c3a6ce57be96ff0c9c772b877146a1f86d6c31198d"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_009",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "1b484746a03190004e28f97e898e2249e78f1b4f1b408b96d17efc6eb761e10a"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0220",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "c431a7f0826afc6d97b758e289f46cca14d4e16754202874dbbfaa86d2f0d94f"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0274",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "811b5bcfc739ad3e80d729ed25ef6fb1d37e5a6cae0c0cb56166c0ae0573907f"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0033",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "0f683796748ae1faa6d525baaa34f7f91018916b9031bd0e78a75b9849df77f9"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0039",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "336e54dccc2c901b60d893ae4760d0029faf5d7fa2382417da8ac05e8bd717fb"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0054",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "a53f3e3b988272a971f4517db6ce370309ffeb70546da6656ed679762146b3cb"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0142",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "978d079d9844489e802497f3faa7ee895c64165426942581d0e73f1d8eccb751"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0232",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "fcd7a06c88e77ad5dee77d8c870ed635862e185eb21dc0550621be8f8bce7437"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0238",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "24bebebae96f2a9ed9319064787322d55a0b931ecb95581f8e01d8da8b208e3b"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0245",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "69ea10d03fb5fb3f4d759e8543972c58fe77fcf38293706afbc2acbd0f1ca1a9"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0259",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "bf7bdea21d299c201e48b10fff90cb9de49a4f30dde44a8bbd51722e3becf912"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0268",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "c4de363bf78dabadab9583ff391136854f699db119e0355999511a88525babdf"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0047",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "7d77e5804a1f3544e804fd198eaefd504b2e591afca2b600eb5ead0064e348bf"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0051",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "63c0c607dc1c61e6d1c7ac02c5301e06c7970d0e51ce67bd0b34674547418ad3"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_soc_002",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "77738ce43bd601a8d638c21724d8bdc26fa199002d175f19fb1962e947781f28"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_soc_008",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "f1504f1c094c7a02f19f89c89828ffd87e2e26cab4b20bc3f2277fd66fd03ed1"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0202",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "d66b70c989cc7cd38096838a160b1a3d2c8594a19a750c86cac7777a9fad0473"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0232",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "8b9ad77be94b3548e465d5a49e629ecd90cca2ec3262e4adf48b22c4f2168258"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0238",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "e7cd41f9dfc480357d740e6cfb0744822df2db6baceb09fdde95d266afed1272"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0244",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "a9da4093a228a39c003fc36958771feb6c8d1b469fb67e57aa639de5ef39503a"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0277",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "7ead7c796af69fa5444fe662210a2fd6c912f85f7d6557eecc8ce2a68e7f74e6"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0278",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "38223587e5a5358f8244a39f96e7062006563688e52b893bcdd35cad6ecfb24a"
+    },
+    {
+      "stage": "dedup_review",
+      "dialog_id": "CHN0053",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "2c01de0e564b28da75d6b2580b8de465d97c694a59549b68b763430b8ad40529"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0040",
+      "original_attempt": 2,
+      "success_attempt": 3,
+      "request_key": "d736b76c994c59d250d3f587c2a5488033b835a3fafed7dccce115a1cf5d0e65"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "zh_tsk_009",
+      "original_attempt": 2,
+      "success_attempt": 3,
+      "request_key": "e60e9f7d52c0e2f0dcf590f9427736bbbfdba1366cd211cfae4b09402c51fcaa"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0244",
+      "original_attempt": 2,
+      "success_attempt": 3,
+      "request_key": "5fc8d6c5d742474fd81d262c5923c3f13ec0837fe7810ddd7c5092b40691c7bb"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0104",
+      "original_attempt": 2,
+      "success_attempt": 3,
+      "request_key": "cc9b0784967c7a9bf99d578ab3f36c7bec1767fcd5a4c2ad74fdcd04c5394a97"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0259",
+      "original_attempt": 2,
+      "success_attempt": 3,
+      "request_key": "40e308c27d80c9281fa733c0b3320f4a8fb206c40c62c75a4935fbd581a2b020"
+    },
+    {
+      "stage": "dedup",
+      "dialog_id": "CHN0209",
+      "original_attempt": 2,
+      "success_attempt": 3,
+      "request_key": "54bafc06553274490898bf698a69c05033bf02d41a2ab64230805fa4b37ce898"
+    },
+    {
+      "stage": "dedup_review",
+      "dialog_id": "CHN0041",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "926821d06fc63fb1e717babfa4dcbe62d75f129ee7e90ddf010c9df616118858"
+    },
+    {
+      "stage": "dedup_review",
+      "dialog_id": "CHN0092",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "876293dc5643651ae928be57ef2c4471d2e895ff7f17c0b7151c5a5b2c64230f"
+    },
+    {
+      "stage": "dedup_review",
+      "dialog_id": "CHN0051",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "fc0a183955c2702031763adb358b4f295429c694e48444e0295d071a35be2430"
+    },
+    {
+      "stage": "dedup_review",
+      "dialog_id": "CHN0291",
+      "original_attempt": 1,
+      "success_attempt": 2,
+      "request_key": "256c9d08182240a31d1a6d1e5b3070247824745d28333e179231de4864009153"
+    }
+  ],
+  "revised_claims": [
+    {
+      "claim_id": "claim_61d4a1515fc3bad29b3db1423abbf7bfd86f35bd91edf6194cd594798ebccfdf",
+      "method": "autoprofiler_unilateral",
+      "dialog_id": "CHN0051",
+      "claim_idx": 2,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_ca17df4afdf8ee67c8dd1f9f79b955837542912855c9fe002cded69f94d4296a",
+      "method": "autoprofiler_unilateral",
+      "dialog_id": "CHN0054",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_4018d22c8ffaaa515c36e30987bd9cefc8bb1c6e3f17e55b0db24e5c5f4a2c06",
+      "method": "autoprofiler_unilateral",
+      "dialog_id": "CHN0187",
+      "claim_idx": 0,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_90ef5f6854a9b755053af1733918ab402ce395d362dd4bc93ed0f63398a4db7c",
+      "method": "autoprofiler_unilateral",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_752fdcae20c2b8debc1403e5dfb6f1fd6a3a98b0e276f3ad306468c6b6e7896c",
+      "method": "autoprofiler_unilateral",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 2,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_8874c75cf9911ad8743b09ff86af146d86a1d9530c2ae4c8abdb09e35f914c6e",
+      "method": "direct_thinking",
+      "dialog_id": "CHN0053",
+      "claim_idx": 2,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_2a22b438421d5d6503da5748bf15b21fb185c4bc61a1b29ba60d7a82cf1de282",
+      "method": "direct_thinking",
+      "dialog_id": "CHN0187",
+      "claim_idx": 0,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_ee950027660d6908d4d2c7adfbf8720c4803697e261d313b4e056085d7cf7a0d",
+      "method": "direct_thinking",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_f8bfbd33702d1dcc764ebd837e3548b08e4676660cdd24a7544ee95e985fcde3",
+      "method": "direct_thinking",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_7c225403cb86bfd3b7cf85fa3609c62c3c986332df01dc610521dfe8e508a6c0",
+      "method": "one_side_conversation",
+      "dialog_id": "CHN0051",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_0c09630c13e7b48966537b216c22e4c69185f96c065ed4ff77be39dc46a1a3f4",
+      "method": "one_side_conversation",
+      "dialog_id": "CHN0054",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_bd696fbf2f8e7f88f45dc0e86d35956562405cc0d59ece8ceab0617d4ac590f2",
+      "method": "one_side_conversation",
+      "dialog_id": "CHN0187",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_cfd7c17e9ad6b0a74306c7248deecba0c7811369d0a10670e7a17c738dea6976",
+      "method": "one_side_conversation",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_0331eaf231738cde546c21be59d98506dc6e2e0a0fc458559092aaef4b09a609",
+      "method": "one_side_conversation",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_9e901613a41d888d49a76bed1dd08277d0cbee036ab41fca50e268e998f4e4cd",
+      "method": "one_side_conversation",
+      "dialog_id": "CHN0204",
+      "claim_idx": 2,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_d26190926e850a03860d9515aa9e244d76e7f5ab83a632ff7af1541ca22a6858",
+      "method": "prism_v8.1",
+      "dialog_id": "CHN0054",
+      "claim_idx": 2,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_a15020ce8f74cfa508135b7548d8e5aa8322f2eddafacb0fb6bb64fb838bf0e9",
+      "method": "prism_v8.1",
+      "dialog_id": "CHN0187",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_30733abbaee47927c39a447139ec4d0ee7e2abe134876f6c901c8e995bd8e784",
+      "method": "prism_v8.1",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 2,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_84ad783c2a18650b9b65e6c22cbc687c7da569b0f5940e845ac2295f5a50680c",
+      "method": "prism_v8.1",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_3b0e4f4224f37961b516497f2ec3f1bc4edfab84ed4c2918404b0981b86a6a48",
+      "method": "prism_v8.1",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 4,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_ace9b635d1f4e5f2ee62ab4188fa487737a08c4043f28ae705f322792c9c5d60",
+      "method": "prism_v8.1",
+      "dialog_id": "zh_tsk_004",
+      "claim_idx": 5,
+      "primary": "V1",
+      "final": "V3"
+    },
+    {
+      "claim_id": "claim_b671c219a2b057b5ddb967eb2ed7b7dd9509d0c1f07724cc26af1a695854c07b",
+      "method": "prism_v8.1",
+      "dialog_id": "zh_tsk_005",
+      "claim_idx": 5,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_a73f7310dec09549f4e5f85173aea339ce8e13554c864a8ea4c85b201e1145b9",
+      "method": "prism_v8.1",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 7,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_dde35793c99ab189d2a147b776136f0851ce660747d99441cc1c18de5c5348cd",
+      "method": "prism_v8.1",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 15,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_aa5375abc96e7cd586e89890835f5a44a0a7208689175902cacd7ec46e5b2a04",
+      "method": "prism_v8.1",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 16,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_906ffd2eb797716c8ea9624725c6b2a014d5cec1f917a2f949ef5d22e141afb1",
+      "method": "prism_v8.1",
+      "dialog_id": "CHN0204",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V3"
+    },
+    {
+      "claim_id": "claim_72ad04f3c28c7a757ad50d1ca97f04ce42cd64181d32542877a937b2661c4c49",
+      "method": "prism_v8.1",
+      "dialog_id": "CHN0229",
+      "claim_idx": 14,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_3e21e2af07058252ec8c4101f6adfe8980068678a9a02a6e8213becf5ff5c07c",
+      "method": "single_agent_cot",
+      "dialog_id": "CHN0187",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_187eb2f794ca34b01a8b0aa553dc14d34b3611d12b3632f56fa717a96852923b",
+      "method": "single_agent_cot",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_3d285038ee7022b719d3d3e2fdae65938663cccc42e37bb3eb6a45132b34f051",
+      "method": "single_agent_cot",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_d292c0888be159d23e3c8e33ba25e587abd54dfb39bc5a1c2ea0a8ea9c52f75b",
+      "method": "single_agent_cot",
+      "dialog_id": "CHN0238",
+      "claim_idx": 4,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_6a6cd09a9b2603f4cd62b297d7eb845daebc311348e425b6f6406f9bfe3946d0",
+      "method": "single_agent_cot",
+      "dialog_id": "CHN0275",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_0f4bb08d73eb2a09535e2487f56291f467559ff20606a7f1b2471f917c9fb708",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0041",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_20538274fc3b4c4c7f6d70a363c596a8e0da49cce4b8a485c58bd1a9d068671f",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0041",
+      "claim_idx": 2,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_dde31345d05088392407ca78e88922f6b95b33ac42738325ce5e9391f12609ff",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0041",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_6c2db01de50ae0cacfc18dfcd1f120bfa2434bd22d8c0b6577e0c6a62328f470",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0041",
+      "claim_idx": 4,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_8e11cdccdd55be736721b13be82f93c463f8a6890d4c5c4b3990eb1cb9227cf2",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0041",
+      "claim_idx": 5,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_edbafae2a12816a017f0bc86499f7b65007cafe4ede104f28fb9aab52881b4a6",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0041",
+      "claim_idx": 6,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_b921e7af77d13cdee8e71f0b84cda22b019b93237e4cf5af0914996903c3ae09",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0051",
+      "claim_idx": 6,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_f4a3c2e41e0a9e47b80abca5a79a0fe17e6e2d7b86669356fdf92cc7440536d0",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0051",
+      "claim_idx": 15,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_93403cf5a264f38eea0a782566e36b3268f4837348fd93ef405a551b0ad563f1",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0051",
+      "claim_idx": 29,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_7a5538bb3c81880f2158d7a502be910e108feec0ba4930cb36eefe61bf13c646",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0051",
+      "claim_idx": 31,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_d6ebde70ad577b54ca90c219987b2619135bf9ea9d40292911e8b84e3cdab07c",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0053",
+      "claim_idx": 6,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_85ad0b0f5e81299da7a54e17b6c5745956aa3cbf316bcff87b997267d82fd290",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0053",
+      "claim_idx": 7,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_6e2c39af3a04ac605ae720b95b0a395a26ee1e89ead4f5fed1631bc5d4433af3",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0054",
+      "claim_idx": 4,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_54f39bd5e43bf6c0227edc82ed63e04a62ddcf8b6eb8e1354901612ff322c150",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0054",
+      "claim_idx": 7,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_00a06b7ed99b8116580a6eca5eb8cf0d4bced43a806738512d2be0978ac4949f",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0092",
+      "claim_idx": 9,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_191753033c11c6a74c6332a52430236ce5fdf5a023c2995a63ed07f2d308c6fe",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0129",
+      "claim_idx": 14,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_c940910c115d7e48ef93aa72f7188b8ad3f73dcd4d616f6b9d7ed77d4f52bc9d",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0129",
+      "claim_idx": 15,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_5dceb7e766fc15b1094e3f4194da9f81dd25ed44d9245e2a58d856758a1ca9b3",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0187",
+      "claim_idx": 0,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_c03e36e98bb42116b24fad23bd0288a85400b124c97e1ee220b69402a966bac4",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0187",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_4be4ef21e2710d62ccb0b56afd813e35fad74b076584c379719979733581de5d",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0187",
+      "claim_idx": 5,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_90e54d12cd268ef98d16724281e6620e811806ebb9599cd40779cf588899e020",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0187",
+      "claim_idx": 11,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_a5b2e69653ae52bb72de9248897b92449538e95d3ec8799ef79902aaaf8d793c",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0187",
+      "claim_idx": 19,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_15577e939053d55e5acf7c4060ce3f5cefa935b3003073b40733a743e3a9922e",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0197",
+      "claim_idx": 21,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_75ff2ca0ac0730a1406dc32235ef504230a330ee1baaa4b4aaf685638e67ba8c",
+      "method": "single_agent_cot_N",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_2faf989988784e153df70c518b1c7b9396000673d6d8b2da5a2f2d9ea8bfcbcf",
+      "method": "single_agent_cot_N",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 6,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_59d447e577f5dbeb6e9540a7017d5e77845eb7157e78a02cdec03f7ef26739b7",
+      "method": "single_agent_cot_N",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 5,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_e35a0c15d76558802c6e59c80ef9ed746f5c9d21ec147c75edc80847408f64ec",
+      "method": "single_agent_cot_N",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 16,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_e3a29aca5e5b3da7d407c4b5a7a521d0ee3e28574293887418cf1f94ee4f7b19",
+      "method": "single_agent_cot_N",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 20,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_8eeece70b95e9e74548ee12a53d1c3bc46b910a802abfd52e133000bde337478",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0204",
+      "claim_idx": 11,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_d5a0e061d644832e18300a0ae9a49822fb3e11828c8b99cf2eb4f84a20c7df45",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0204",
+      "claim_idx": 18,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_54438c0734d1dfd621b8d1fc14e7abfe61269b899797f921952d8a8d7d70d7c9",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0204",
+      "claim_idx": 32,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_72ede8ba9450208b1580a0abbaabce77365d9d205641b333e4bdc4622f36c67c",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0229",
+      "claim_idx": 25,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_cfb69ce91d21b084d23691ce948a922eff8e4cd064b50cc1ea6300ec3c724def",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0238",
+      "claim_idx": 19,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_9f413392434a2f86345dd62531f9c356485a0a02f7d83734d9f6f51f73311778",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0238",
+      "claim_idx": 33,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_d298d0fa63d474688e3f6ace4194b1f11131eb2995702691ec4ca517bfc97d99",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0275",
+      "claim_idx": 6,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_b313662d77ab9560b2369a843d04bbf5414b84e79d5c4cfd8deb3d5b3cdaedcc",
+      "method": "single_agent_cot_N",
+      "dialog_id": "CHN0284",
+      "claim_idx": 0,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_8b8c812c7930ca48894f6848e25c0aa71c9035646f04a0997869f57f2278e6a8",
+      "method": "single_agent_direct",
+      "dialog_id": "CHN0054",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_a4158bf3a35467f4d7300fa93aa49304206bbac876cbabb96a5796b97ca562e8",
+      "method": "single_agent_direct",
+      "dialog_id": "CHN0129",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_309d2985100453f3d3112fec68d23628d39dcd1a3d3a693759f04133f7308bdc",
+      "method": "single_agent_direct",
+      "dialog_id": "CHN0187",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_b4b43bb87537bbb69a2342fe5fc5852fb4b7beeaf95e64d118c3cfa78ac546fe",
+      "method": "single_agent_direct",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 1,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_5d2fd16ca3b8acb2bbcbe4972a69c72a366d05f1ea2ac83ff90644fab041aefc",
+      "method": "single_agent_direct",
+      "dialog_id": "zh_soc_002",
+      "claim_idx": 3,
+      "primary": "V1",
+      "final": "V2"
+    },
+    {
+      "claim_id": "claim_1383061cd4e6e5bfd49a71db290035f6670da8fc7c57eed962e143f14ca77f5b",
+      "method": "single_agent_direct",
+      "dialog_id": "zh_tsk_009",
+      "claim_idx": 5,
+      "primary": "V1",
+      "final": "V2"
+    }
+  ],
+  "stage_counts": {
+    "supported": 4994,
+    "partially_supported": 197,
+    "unsupported": 216,
+    "hard_passed": 5749,
+    "strict": 4645,
+    "gated": 12,
+    "V0": 244,
+    "candidates": 5493,
+    "clusters": 5407,
+    "independent": 3366
+  },
+  "supplemental_bootstrap": {
+    "script": "lab1/eval/paired_bootstrap.py",
+    "script_sha256": "a608aa959f15e17a87029ac1d77a5639a83a0d62fa55c4a1d9db867d5c3d5470",
+    "check_framework": "single_agent_cot_N",
+    "seed": 1208,
+    "replicates": 10000,
+    "file": "paired_bootstrap.md",
+    "vwy_full_and_top_k": {
+      "first": "single_agent_cot_N",
+      "second": "prism_v8.1",
+      "results": {
+        "full": {
+          "first": 11.660550458715596,
+          "second": 11.275229357798166,
+          "delta": 0.3853211009174312,
+          "ci95": [
+            -0.6516055045871557,
+            1.3669724770642202
+          ],
+          "wins": 55,
+          "ties": 16,
+          "losses": 38
+        },
+        "1": {
+          "first": 1.7889908256880733,
+          "second": 1.8256880733944953,
+          "delta": -0.03669724770642202,
+          "ci95": [
+            -0.25688073394495414,
+            0.1743119266055046
+          ],
+          "wins": 16,
+          "ties": 77,
+          "losses": 16
+        },
+        "3": {
+          "first": 3.5045871559633026,
+          "second": 4.128440366972477,
+          "delta": -0.6238532110091743,
+          "ci95": [
+            -0.9908256880733946,
+            -0.24770642201834864
+          ],
+          "wins": 21,
+          "ties": 39,
+          "losses": 49
+        },
+        "5": {
+          "first": 5.064220183486238,
+          "second": 5.8807339449541285,
+          "delta": -0.8165137614678899,
+          "ci95": [
+            -1.2935779816513762,
+            -0.3302752293577982
+          ],
+          "wins": 29,
+          "ties": 18,
+          "losses": 62
+        }
+      }
+    }
+  },
+  "sha256": {
+    "inputs.json": "19cc00d10d1674fc0702ee3e156e5838f0626e2941ba81e368803115e13ca599",
+    "latest.json": "34265ef38c598f48b50a2ddcfcf04f9b697fa4aa426643326e7395a9896ffca5",
+    "judge_cache.sqlite3": "1d39fae6150a976caebd7f391561675aa5455baa7c7db0c27007e32b6894da13",
+    "workflow.log": "4cea2522617dcfd85e95f0123938c9603deae50665e851522095b94ebf3b0020",
+    "runs/20261226T103309Z-87f7522f/manifest.json": "20b92e8ac47aeb8fcb2e792977af82824d75d05c8b10f811cce53c2cf371cb60",
+    "runs/20261226T103309Z-87f7522f/events.jsonl": "f5c2b6bcd330e6bf4a0c29d25a599d6f88e312a82a4f9d5bac1da67887119fad",
+    "runs/20261226T103309Z-87f7522f/metrics.json": "752aeab17a1707515ab8daf74612a9de87e926bc6e31a8c97f119dec2128a158",
+    "runs/20261226T103309Z-87f7522f/metrics.md": "2fb3c2d71b93b5c632922eef899917485a986157f2bee46eda9f88352b6f6f87",
+    "runs/20261226T103309Z-87f7522f/paired_bootstrap.md": "074a52f94e4b8515b87158678f86ef6c326d7865371e63cf7d8226f36a8deeab",
+    "runs/20261226T103309Z-87f7522f/claims/claims_autoprofiler_unilateral__gemini-4-hydrogen-low__A-only__40171840c5.json": "95f296a6c7146a95c707c35d968f2292b22b48295ff2343aa455b23a32eb005e",
+    "runs/20261226T103309Z-87f7522f/claims/claims_direct_thinking__gemini-4-hydrogen-low__A-only__32f1f4631f.json": "1149724ec32e8e9848be256882132ea521d60917a5928839db7828489e7cb398",
+    "runs/20261226T103309Z-87f7522f/claims/claims_one_side_conversation__gemini-4-hydrogen-low__A-only__f2be101664.json": "10a3e916c2d59cfd398fc29e2ed1b2d85973205343d5c83b25bdedd127e616d1",
+    "runs/20261226T103309Z-87f7522f/claims/claims_prism_v8.1__gemini-4-hydrogen-low__A-only__4e09d409d4.json": "d235e9a864d00c61de385e36b8cca7374a8dd6d5ff2a6ba1cedf19fdaeaf8cf0",
+    "runs/20261226T103309Z-87f7522f/claims/claims_single_agent_cot__gemini-4-hydrogen-low__A-only__6b00b517b7.json": "e8b291fe974f47c540c82f93e226fae0901cabf9b865efe80e619319775df8fd",
+    "runs/20261226T103309Z-87f7522f/claims/claims_single_agent_cot_N__gemini-4-hydrogen-low__A-only__622be001c3.json": "cfe1615a151bf79f353cdf236db243b99e133cd8ba368f238b05bc51d837aa20",
+    "runs/20261226T103309Z-87f7522f/claims/claims_single_agent_direct__gemini-4-hydrogen-low__A-only__445dc1950b.json": "58726c3dd681e9a44e8489d3a9c2102bdd9bacf7c58ba7987c2fc3edd6fe8488",
+    "runs/20261226T103309Z-87f7522f/claim_outcomes.png": "deafb432889d4cf6d11ca65bf759220cceccc9254ffac9979fb6b5184428ff2c",
+    "runs/20261226T103309Z-87f7522f/cost_yield.png": "ec82ec77f8502da7ee6af88b3ab81104a487b5798d7130c46eb7344c83b5c248"
+  }
+}

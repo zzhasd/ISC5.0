@@ -1,0 +1,6061 @@
+[
+  {
+    "dialog_id": "SNG0255",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a train booking service",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , hello , may i help"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "thanks for calling"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about a specific train route",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "there are several train for this route"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B wants to travel by train",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "yes , there is a train"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "the ticket price would be 10.1 pounds"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is likely in the UK or a region using pounds as currency",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "the ticket price would be 10.1 pounds"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1697",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to a service representative",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "thank you very much for your call ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was speaking with a service representative who offered to help",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "how may i help you ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0382",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to the Cambridge Information Desk",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hello, you are through to Cambridge Information Desk. How can I help you?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for information about visiting Christ's College in Cambridge",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "alright , uh , there is . uh , in the centre that i recommend is called the christ's college ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about the opening times of the location",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "okay , so it opens normally daily any time except may and june ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about the entrance fee for the location",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "so the entrance is free ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1451",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service department",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "customer service , how can i help you"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B communicated something negative or unfortunate that prompted A to express sympathy",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "i am sorry to hear that"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B requested contact information",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "the contact information is [removed]"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B expressed gratitude to A during the call",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "you're welcome"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1706",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted an information service",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , information service . how may i help you ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B inquired about something that had availability",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "here what we have available . um yes , there's one available ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for details about something",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "no , i don't have the details right in front of me here ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B asked whether A could provide certain information",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "i certainly do . i can provide that information ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1612",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service representative",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Customer service, how may I help you?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was looking for a place that offers amenities",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "the place . is a certain type . and they do offer some amenities"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1648",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service center by phone.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "this is customer service center"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B sought information about attractions.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "do you have special requirement for the attraction type"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B expressed interest in a theater.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "let me check for you if we do have a theater , would you like that"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked the customer service representative.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "you're welcome"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1380",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is looking for a venue",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "the first option is a venue"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is seeking a venue in a central area",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "it's in a central area"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B requested the address of the venue",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "the address for the venue"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B is in a service interaction where A is helping B find options",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "how can i help you"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "i have pulled up some options here for you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B had an additional request after receiving the venue information",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "is there anything else I can help you with today?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "okay , sure"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1756",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "this is customer service center"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was inquiring about an establishment",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "do you remember the name of the establishment"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked the customer service representative",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "you're welcome"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1703",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted Cambridge Information seeking information or assistance",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "cambridge information how may i help you"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "is there anything else i can help you with today"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked A during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "thank you"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B made more than one request during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "i don't see anything here"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "oh , yes , we have some information"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "i'm sorry , i can't help here"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "oh , yes . i can help"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0274",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking information about a restaurant",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes . what can i help you ."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "alright , i have found a restaurant for you ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B has a specific restaurant in mind",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "could you please tell me the name of this restaurant ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B expressed gratitude to A",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "it's my pleasure ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B wished A well at the end of the conversation",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "you too . bye ."
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 0
+      },
+      {
+        "claim": "B is interested in a specific area",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "this restaurant is . in the area ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      },
+      {
+        "claim": "B is interested in a specific cuisine type",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "okay , the food type of this restaurant is a type of cuisine ."
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1295",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "thanks for calling customer service"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was inquiring about a restaurant",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "what is the name of the restaurant"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "we have it in the database"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0216",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is a customer seeking assistance from a service representative",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello , how can i help you ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about something that is available daily",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "it is available daily ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about specific information that was confirmed to be available",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "that information is available ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B returned with additional requirements after the initial interaction was concluding",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "okay , have a nice day ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "of course , any requirement ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B requested that an option be found for them",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "finding an option for you . please hold on ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3427",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is interacting with a customer service representative, indicating B is a customer or someone seeking assistance.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , how can i help you today ."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "sure . is there anything else i can help you today ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about a specific item and its price.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "so the item . is at a certain price ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about a place or location.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "the name is a place ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about a time.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "a time ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      },
+      {
+        "claim": "B had at least two separate interactions or inquiries with the service representative.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , how can i help you today ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "hi , how can i help you today ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0421",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B needed help finding information about a place or department related to a specific matter.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "do you know the name of the relevant place or the department and i will search it for you"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "can you tell me the name or something else about this . matter , i will search for you"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked A at least once during the conversation.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "it's my pleasure"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "it's my pleasure and you welcome"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B was seeking information that A was able to provide after a search.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "i have searched for you"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "the information is"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1029",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking help from A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello , how can i help you ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B has an issue that requires A to verify or check information",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "okay . so can i just check something ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0119",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service center for assistance",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , this is customer service center . what can i do for you"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about something that required A to verify or look up",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "okay . um , i'm gonna check that for you . please hold on"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B was advised to visit another location where a third party could provide help",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "yes , and you can go there . i believe they can help you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired whether certain information was available",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "yes , the information is available"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B provided personal details to A during the call",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "uh , could you please tell me your details"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "yes"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0829",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B was looking for information about a place",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "could you please tell me what you are looking for"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "the place"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B wanted to know the contact information of the place",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "what's information you want to know"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "the contact information is"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B was in a customer or help-seeking role in this interaction",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "can i help you"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "it's my pleasure to help"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1456",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , customer service . how can i help you ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B had a request or issue that was resolved during the interaction",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "so it is handled and your reference is"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B provided personal details to the representative",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "all right , can i have some details , please ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B made at least two separate calls to customer service",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , customer service . how can i help you ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "hi , customer service . how can i help you ."
+          }
+        ],
+        "confidence": 0.72,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1331",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , customer service . how may i help you ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B reported or was affected by a crime",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "can i give you the address and phone number of the police station ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 3
+      },
+      {
+        "claim": "B is likely located in or near Cambridge",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Yes, so it's just Parkside in Cambridge."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0804",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center to request assistance.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , this is customer service center . what can i do for you ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about accommodation.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "and the accommodation is a place ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B was asked whether they remember a specific reference or identifier.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "okay . and do you remember it ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL0727",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "how may i help you"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "thanks for calling"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about All Saints Church",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "oh , yes , there is an all saints church in the center of the city"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B wanted to know about the entrance fee for the church",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "uh , admission is free . so no entrance fee is needed"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B wanted to know the location of the church",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "yeah , the location is in the centre of the city"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B wanted to travel by train",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "uh , yes . what is the departure location"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "yeah , there is a train . the train i d is tr2987"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is in a context where the currency is pounds",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "the ticket price is 4.4 pounds"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 2
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1446",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking a service or assistance from A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "go ahead , please"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "is there anything else i can do for you"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "you're welcome and have a good day"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B made a request that A completed on B's behalf",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "that is done for you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B provided specific details about their request during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "wonderful . and what are the details"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "wonderful . that is done for you"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B had multiple items or requests to address during the interaction",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "go on"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "go on"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      },
+      {
+        "claim": "B initiated the interaction with A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "go ahead , please"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1338",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "customer service . how may i help you"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "thank you for your call"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is seeking train travel information",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "a train departing from"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "i see i have a train"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a departure location for a train",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "a train departing from ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a destination for a train",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "and going to ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a day of travel",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "on which day"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "the day you mentioned"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a desired arrival time",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "what time would you like to arrive by"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "so it arrives at the scheduled time"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1448",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted A during the morning",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , good morning ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B requested a service from A",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "of course , what are the service details ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "okay , so the service is arranged ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B arranged a service that involves a recipient",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "it's for the recipient ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1447",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a request to A during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "what are the details of your request"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "i can help with your request"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B interacted with A in the morning",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "good morning"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1710",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted Cambridge information to make a request",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello cambridge information . how may i help you ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B made a request that required providing personal information to be processed",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "oh , sure . i'll need some information please ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B initially made a request that could not be fulfilled in the specific form B wanted",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "oh , i'm sorry , that kind of request ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1013",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted an information service",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "information service . how can i help you today"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B made a request or inquiry that required the information service to look something up",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "okay . all right , let's just take a look here . yes , i see ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3430",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B sought information about a nearby attraction",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "let me look for attraction that is nearby"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for the address of the attraction",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "sure , the address is a street address"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for the phone number of the attraction",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "the phone number is 1223902168"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about the entrance fee for the attraction",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "the entrance fee is free"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 0
+      },
+      {
+        "claim": "B sought information about a train departing from one station and arriving at another",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "let me look for a train for you that departs from a station and arrives at another station"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about the fare for the train",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "right . sure , the price is a fare amount"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 0
+      },
+      {
+        "claim": "B is receiving assistance from a service agent",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , how can i help you today"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0383",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called the Cambridge Information Desk",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "you are through to Cambridge Information Desk"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for a suggestion of a college",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "there is one that I can suggest, which is a college"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for a phone number",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "the phone number, it is"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for a postcode",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "The postcode is"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B stated something that A confirmed as correct",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "That's correct, yes"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1332",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service line to obtain information.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , customer service . how may i help you ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "i see . how may i help you , what information ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B needed multiple specific pieces of information during the interaction.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "yes , i have that information . so what details do you need ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "and i better confirm the remaining details ."
+          },
+          {
+            "turn_id": "A17",
+            "quote": "so that's all the details ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0621",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is looking for a venue",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "i'm not picking up any venue . um in general criteria"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "so I found a place. It's a venue."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B provided criteria for the venue search",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "in general criteria"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      },
+      {
+        "claim": "B is seeking assistance from A",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "sure , please go ahead"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "anything else i can assist you with"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL0678",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking assistance or information from a service representative",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello , how can i help ."
+          },
+          {
+            "turn_id": "A23",
+            "quote": "okay , any else i can help ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B made multiple requests during the conversation that required A to search for information",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "okay , searching . any requirement ."
+          },
+          {
+            "turn_id": "A17",
+            "quote": "okay , searching , please wait ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B asked A to introduce a product or service",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "okay , then i will introduce you something ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B requested specific information that A confirmed it could provide",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "of course , i can provide that information ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3218",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is looking for accommodation that meets certain requirements",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "you're looking for something with certain requirements"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for information about a cinema",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "we have one cinema here"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B had a booking or reservation completed on their behalf",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "i have got that done for you"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL2654",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is a customer seeking assistance from a service representative.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Customer service, how may I help you?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B presented a specific request or issue that required further details.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Okay, what are the details?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about or was presented with options related to their request.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "okay , i do have an option ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "okay . what kind of option ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0443",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a request that was processed by A",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "okay , processing the request"
+          },
+          {
+            "turn_id": "A25",
+            "quote": "Okay, I got it. And the request is processed."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B is seeking help with a service or transaction",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "of course , how can i help you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has preferences regarding the service being discussed",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "okay . how about the preferences"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL0964",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello customer service center . how can i help you ."
+          },
+          {
+            "turn_id": "A27",
+            "quote": "thanks for calling"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B tried some options before the call",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "so you will try some options"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B has a preferred day for the booking",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "do you have a preferred day"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B provided a name that required spelling",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "can you spell that for me"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B is traveling by train",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "the train meets your travel requirements"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has specific travel requirements",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "that can meet your requirement"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about the duration of a train journey",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "it travels 80 , 88 minutes"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is making a reservation that requires a confirmation",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "do you mind me to send a confirmation"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3390",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B requested a transport option",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "okay , so i will look for a transport option"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B specified a place for A to look up information about",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "the place got it . so i find it so it is somewhere"
+          },
+          {
+            "turn_id": "A21",
+            "quote": "sure , the place information is available"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1027",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B sought a restaurant recommendation in a general area",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "that is in a general area"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "there is a restaurant that can meet your need"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B was flexible about at least one restaurant criterion, accepting any option",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "okay , any of"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for the restaurant's location details",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "yes , the location details are available"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B made a second request after the restaurant inquiry, this time about travel",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "any else i can help"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "okay , any requirement"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 0
+      },
+      {
+        "claim": "B is planning a trip involving train travel",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "okay , there is a train"
+          },
+          {
+            "turn_id": "A27",
+            "quote": "the train will arrive at a scheduled time and the price is about a certain amount"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a destination in mind for the trip",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "let me guess maybe the destination is somewhere"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B has a departure location for the trip",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "how about the departure location"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3410",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B wanted to book a restaurant table",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "a restaurant matching your request"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "let me book a table for you"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B requested a restaurant booking at a specific time that was fully booked",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "It's fully booked for that booking. Would you like to look for another time?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B made a second request after the restaurant booking was completed",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "let me look for an option matching your request"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3052",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a service called Cambridge information",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , cambridge information . how may i help you ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B was seeking information about a venue",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "yes , there's a nice venue ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B was interested in a place known for its food",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "and it's really famous for food and stuff . so should be pretty good ."
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      },
+      {
+        "claim": "B had at least one request processed by the service",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "okay , i've processed your request ."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      },
+      {
+        "claim": "B made at least two separate requests during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "okay , i've processed your request ."
+          },
+          {
+            "turn_id": "A35",
+            "quote": "okay , i will put your request in ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1941",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B asked for the phone number of a place",
+        "evidence": [
+          {
+            "turn_id": "A29",
+            "quote": "the phone number of this place is not something I can share"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for the post code of a place",
+        "evidence": [
+          {
+            "turn_id": "A31",
+            "quote": "the post code of this place is not something I can share"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B was looking for a place in a specific area",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "okay , in this area"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B made multiple requests during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "okay . is there anything else"
+          },
+          {
+            "turn_id": "A23",
+            "quote": "okay . and is there anything else"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B expressed worry or concern about something related to the place",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "no , you don't need to worry about that"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL2969",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called customer service by phone",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "customer service . how may i help you"
+          },
+          {
+            "turn_id": "A39",
+            "quote": "thank you very much for your call"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is planning to travel by train",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "i have a train meeting those requirements"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is traveling from an origin to a destination",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "departing from the origin , going to the destination"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a specific day in mind for the trip",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "on the requested day"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B wants to arrive by a specific time",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "by the requested time"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a fare range constraint for the trip",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "it's within the fare range"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is looking for a dining option",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "a dining option and what preferences would you like"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a food preference",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "what kind of food would you like"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B is interested in a centrally located dining option",
+        "evidence": [
+          {
+            "turn_id": "A35",
+            "quote": "it's at a central location"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3100",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B greeted speaker A at the start of the conversation.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , i'm i'm well , thank you . how about you ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B initiated the conversation by asking for help or information.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Great. I can help you with that. Go right ahead. What would you like to know?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B asked whether something was possible.",
+        "evidence": [
+          {
+            "turn_id": "A37",
+            "quote": "okay , that is certainly possible . what else i can help you with ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B had general information about something.",
+        "evidence": [
+          {
+            "turn_id": "A31",
+            "quote": "So you have general information? Okay. Let me search."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B was considering or comparing options.",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "let's check out the options ."
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      },
+      {
+        "claim": "B apologized or expressed regret at some point in the conversation.",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "Okay, that's quite all right."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 0
+      },
+      {
+        "claim": "B thanked speaker A at the end of the conversation.",
+        "evidence": [
+          {
+            "turn_id": "A39",
+            "quote": "you're welcome . have a wonderful day ."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1050",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking assistance or service from A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "of course , how can i help you"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "of course , i can help"
+          },
+          {
+            "turn_id": "A39",
+            "quote": "okay , any else i can help"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B is involved in a travel-related request or inquiry",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "okay . how about the travel details"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B made a request that could not be fulfilled as originally stated",
+        "evidence": [
+          {
+            "turn_id": "A33",
+            "quote": "uh , i'm sorry . maybe you can change the request"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B stated requirements during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "okay , any other requirement"
+          },
+          {
+            "turn_id": "A29",
+            "quote": "okay , checking that for you . any requirement"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B is expected to name a preference",
+        "evidence": [
+          {
+            "turn_id": "A35",
+            "quote": "name a preference"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3373",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B requested a guest house with specific amenities in a specific area.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "so i would look for a guest house . with the requested amenities . okay . so i got one . um . i found a guesthouse in the area ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a price range for the accommodation.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "the price range would be in the requested range . would you like to accept the price for the accommodation ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B requested a restaurant in a specific area with a specific cuisine.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "So in the requested area and cuisine, let me look into the system. Okay, I found one restaurant."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B requested a table for a specific party size at a specific time on a specific day.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "so a table for the requested party at the restaurant at the requested time . on the requested day ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B provided their name to the agent.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "so may i have your name , please ."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "okay , thank you . um . the the restaurant is booked ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B requested a taxi from the accommodation to the restaurant.",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "I will get you a taxi from the accommodation at the requested time and then it will arrive at the restaurant by the requested time."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a car type for the taxi booking.",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "and the car type would be as requested ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B provided their phone number for the taxi booking.",
+        "evidence": [
+          {
+            "turn_id": "A29",
+            "quote": "may i have your phone number for the taxi booking ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 3
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3406",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is a customer seeking a booking or reservation service with a time/date component",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "it's full for that request. Would you like to try a different time or date?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B indicated flexibility regarding the timing of the requested service",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "so you would like it at a suitable time"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      },
+      {
+        "claim": "B needed at least two separate arrangements made during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "so i will arrange that for you"
+          },
+          {
+            "turn_id": "A39",
+            "quote": "so i arranged that for you"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL2717",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is making a restaurant booking",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "booking . what time would you like this booking"
+          },
+          {
+            "turn_id": "A39",
+            "quote": "sure , i have made a booking for you"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B wants to be picked up",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "what time would you like to be picked up"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is looking for a restaurant in the centre",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "there is a restaurant in the centre here called la raza"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about the price range of the restaurant",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "it actually falls within a price range"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B provided contact details to A",
+        "evidence": [
+          {
+            "turn_id": "A29",
+            "quote": "Can I please get your contact details for this, please?"
+          },
+          {
+            "turn_id": "A35",
+            "quote": "so your contact details are correct"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 3
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3419",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , customer service here . how may i help you ."
+          },
+          {
+            "turn_id": "A45",
+            "quote": "great . thank you very much for your call ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was looking for information about attractions in a specific area",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "in that area and what information are you looking for ."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "the place to go what type of attraction ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B asked whether something required payment",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "no , it's free ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B wanted to book a train",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "a train leaving from ."
+          },
+          {
+            "turn_id": "A43",
+            "quote": "super the booking is made anything else i can help you with ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B needed to provide an ID to complete the booking",
+        "evidence": [
+          {
+            "turn_id": "A31",
+            "quote": "super . so may i have your id , please ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B had a preference for a specific arrival time for the train",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "and when would you like to arrive by ."
+          },
+          {
+            "turn_id": "A27",
+            "quote": "super . so i have a train on that day . that arrived by that time how's that ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1760",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , this is customer service center . can i help you ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was seeking recommendations for a place.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "okay . so i think you are looking for some recommendations ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about the opening hours of the recommended place.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "okay , it has varying opening hours ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about the cost of visiting the place.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "uh , okay , there will be a cost to go ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B asked whether the place was in the area.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "ah okay , in the area , of course ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked A during the conversation.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "You're welcome."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B had specific requirements that A was able to match with an option.",
+        "evidence": [
+          {
+            "turn_id": "A29",
+            "quote": "I have found an option that can meet all your requirements."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was in the process of making a booking or reservation by providing relevant details to A.",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "okay , got it . let me check for you . please wait a second ."
+          },
+          {
+            "turn_id": "A29",
+            "quote": "I have found an option that can meet all your requirements. Do you want to proceed?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0836",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking information or assistance from A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "can i help you"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "what information can i offer you"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "what else can i do for you"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B is in a customer or service-receiving role in this interaction",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "it's my pleasure to help"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "goodbye , have a nice day"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about something that is categorized within a specific group",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "it's in that group"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1455",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called customer service by phone",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "good morning , customer service . how can i help you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B wanted to book a train",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "yes , i have a train that arrives . would you like to book it"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "for the booking . of course , can i have your details , please"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B provided personal details for the booking",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "can i have your details , please"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "[identifier removed]"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B successfully had a train booking arranged",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "so this is arranged for you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B made the call in the morning",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "good morning , customer service"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0566",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "SNG1667",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a service or organization called \"Cambridge Information\"",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello cambridge information . how can i help ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B was seeking to schedule or book something that involved choosing a time option",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "okay , so looks like we have a later option ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      },
+      {
+        "claim": "B was asked to provide personal information as part of the interaction",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "okay , great . i will need some information , please ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0837",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking help or information in this interaction",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello , can i help you"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "okay . what else can i do for you"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "okay , it's my pleasure to help you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B referenced a place during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "uh . that place ."
+          }
+        ],
+        "confidence": 0.65,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0297",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B initiated contact with A seeking assistance with obtaining an item",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "can i help you"
+          },
+          {
+            "turn_id": "A7",
+            "quote": "i'll find an item"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked A during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "you're welcome"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B requested specific information about an item",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "what information would you like"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "i can provide that information"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1284",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called customer service",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "thanks for calling customer service"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "thanks for calling customer service"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about available options for a service or product",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "yep , there are several options available ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about the availability of a specific option",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "there's one available ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      },
+      {
+        "claim": "B provided personal details to the representative during the call",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "sure may get your details ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "go ahead ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "next , please ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1675",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called the city of Cambridge.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "city of cambridge , how may i help you ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "thank you very much for your call ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B made a travel-related inquiry involving a location and a time.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "well , i have some travel . in . a location , at a time ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      },
+      {
+        "claim": "B provided information when requested during the call.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "could i have some information please ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "thank you very much . anything else ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1705",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B requested a specific action or service from the Cambridge information representative",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "ah yes , i can . i will need some details , please ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B inquired about a specific item that belonged to a group",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "we have an item . and that's in that group ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      },
+      {
+        "claim": "B provided personal details to the representative during the call",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "i will need some details , please ."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "okay . is there anything else i can help you with today ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0416",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "customer service center"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "thank you for your calling"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is looking for something",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "so you're looking for something"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B is seeking information from the customer service center",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I can provide the information"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1031",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is a customer who inquired about train travel options",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi there . how can i help you ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Okay, I have four options here. The earliest train will arrive in the morning, and the latest one will arrive in the afternoon."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B provided personal details to the service agent during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "okay . can i have your details , please ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "okay ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1640",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is a customer or person receiving service from A",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "Is there anything else I can assist you with?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "It will cost you a small amount"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0417",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a Customer Service Center",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Hi, Customer Service Center. How can I help you?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "Thank you for your calling."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B requested information from the Customer Service Center",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Yes, and I can provide some information."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Okay, I can provide the relevant information."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B provided contact information during the call",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "To proceed, we need to collect some contact information."
+          },
+          {
+            "turn_id": "A11",
+            "quote": "Okay, I got it."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0457",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to a customer service center",
+        "evidence": [
+          {
+            "turn_id": "A29",
+            "quote": "thanks for calling"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was looking to book a restaurant",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "i have found a suitable restaurant . would you like to go there"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B requested a specific time for the restaurant reservation",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "the restaurant are available at the requested time"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B stated at least one special requirement for the restaurant reservation",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "do you have any other special requirements"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B agreed to receive all of the reservation information",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "Would you like to receive all of the information?"
+          },
+          {
+            "turn_id": "A27",
+            "quote": "certainly"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1326",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted A to request a service or arrangement",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "how can i help you"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "i'll arrange that"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B needed something arranged at a specific time",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "what time do you need it"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "i'll ask for it to be about [time removed]"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B provided details about their request",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "and can you confirm the details"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "what are the details for that?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B thanked A",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "you're welcome"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B had questions during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "Any other questions you have?"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3648",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is contacting a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "you've reached customer service"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B wants to travel by train",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "What time would you like to depart?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "i do have a train traveling in the time slot"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B had a booking made",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "I have made the booking and the reference is"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about an attraction",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "yes , i do have the attraction"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about the opening schedule of an attraction",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "Yes, it's open daily"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1678",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B thanked A at some point during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "You're welcome."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B sought assistance or help from A",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello . how can i help you ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B had a need or request that could be addressed with available options",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "Yes, I have found an option. It may be suitable."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B was willing to provide personal or necessary information to proceed",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Okay. Can I have the necessary information?"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL2235",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking assistance from a service provider",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "Anything else I can assist you with?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B is inquiring about a specific place or establishment",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "i found a place"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "sure , it has opening hours"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "sure , it's in a general area"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "sure , i can provide the details"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about the opening hours of the place",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "sure , it has opening hours"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about the location or area of the place",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "sure , it's in a general area"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for further details about the place",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "sure , i can provide the details"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1378",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking assistance from a customer service representative.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello , how can i help you ."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "is there anything else i can help you with ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about something that A confirmed was in the available area.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "so it is in the available area"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "it is in the available area"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B indicated no further questions at the end of the interaction.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "is there anything else i can help you with ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "okay , great . thank you ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1318",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": []
+  },
+  {
+    "dialog_id": "MUL1949",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B sought assistance or information from A during a service interaction.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes . can i help you ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B made at least one request for something that was not available.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Sorry, that is not available. How about an alternative?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B made multiple requests during the conversation.",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "okay . and is there anything else ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "uh , and what else can i do for you ."
+          },
+          {
+            "turn_id": "A23",
+            "quote": "what else can i do for you ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B needed to clarify at least one of their requests.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "okay , and let me see . could you please clarify ."
+          },
+          {
+            "turn_id": "A19",
+            "quote": "okay , got it ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B requested information that was available at least twice.",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "sure , the information is available . that's all ."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "okay , the information is available . that's all ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0092",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B sought assistance from A by initiating a request for help",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes . what can i help you ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "please tell me what you need and I will try my best to help you"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B made a specific request that A needed clarification on",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "please tell me your need of this request"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B provided information to A during the interaction",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Okay, so I have the information"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 0
+      },
+      {
+        "claim": "B had more than one need or request in the interaction",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "And anything else?"
+          },
+          {
+            "turn_id": "A11",
+            "quote": "yes . what can i help you ."
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1444",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "customer service here"
+          },
+          {
+            "turn_id": "A23",
+            "quote": "thank you very much for your call"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B wanted to arrange something",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "what is it you'd like to arrange"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "an arrangement"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B mentioned at least two items during the call",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "Ah, yes, that one. And what is the other one?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "That's the other one."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0995",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to Cambridge Information to arrange a taxi booking",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , cambridge information . can i help you ."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "okay , i will need some details to make a booking for you ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "so there will be a booking for you for a taxi that will go to a destination and will depart from a location."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B needed a taxi that would depart from a specific location and travel to a specific destination",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "a taxi that will go to a destination and will depart from a location."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1238",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service representative seeking assistance",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hello , can i help you"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B was looking for a product or service",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "sure . and what are you looking for"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      },
+      {
+        "claim": "B wanted to arrange something",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "sure . let me see that you want to arrange something"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B had specific preferences about what they were seeking",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "okay . and could you please tell me . what you prefer"
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      },
+      {
+        "claim": "B stated multiple requirements during the interaction",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "okay , i got it . and what else"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "okay , i got it . and what else"
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL0174",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted customer service seeking assistance with dining and sightseeing arrangements",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "customer service , how can i help you"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a preferred price range when choosing a restaurant",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "do you have any price range you preferred"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 2
+      },
+      {
+        "claim": "B is seeking a restaurant recommendation and was offered a popular option",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "i got an option . it's a very popular restaurant"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B made a restaurant reservation for a specific party size, time, and day",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "do you need a reservation"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "So, how many people in total?"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "okay , so the requested time will be . the requested time , right"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "and which day will you need a table"
+          },
+          {
+            "turn_id": "A23",
+            "quote": "okay , the request was successful"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B is looking for a museum and was offered a famous one in the area",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "um do you have any particular type"
+          },
+          {
+            "turn_id": "A29",
+            "quote": "Okay, let me check for you. There is a very famous museum."
+          },
+          {
+            "turn_id": "A31",
+            "quote": "it is . um . in the area"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B provided contact information during the interaction",
+        "evidence": [
+          {
+            "turn_id": "A35",
+            "quote": "okay , then i need your contact information , please"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B made an arrangement that requires arriving by a specific time",
+        "evidence": [
+          {
+            "turn_id": "A43",
+            "quote": "okay , you need to make arrangements"
+          },
+          {
+            "turn_id": "A47",
+            "quote": "okay , then , how about the requested time"
+          },
+          {
+            "turn_id": "A49",
+            "quote": "okay . now arrive by the requested time"
+          },
+          {
+            "turn_id": "A51",
+            "quote": "Okay. The request is already arranged."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0798",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called A on the phone",
+        "evidence": [
+          {
+            "turn_id": "A31",
+            "quote": "thank you for calling"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B sought information or service from A",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "what information do you want to know"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B made a request that A indicated could be arranged",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "so that can be arranged"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B was asked by A to put something in writing",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "can you put that in writing"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B was offered the option to proceed with a course of action",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "what would you like to proceed with"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0041",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is looking for help",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Okay, so you're looking for help."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked A",
+        "evidence": [
+          {
+            "turn_id": "A37",
+            "quote": "you're welcome"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1753",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , this is customer service center . can i help you ."
+          },
+          {
+            "turn_id": "A35",
+            "quote": "okay , thanks for calling . have a nice day ."
+          }
+        ],
+        "confidence": 0.97,
+        "utility": 1
+      },
+      {
+        "claim": "B wanted to book something",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Okay, I have found an option. That option can meet your needs. Do you want to book it?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked A during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A33",
+            "quote": "You're welcome. Do you have any other requests?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B had specific needs that A was trying to fulfill",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "That option can meet your needs."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1288",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "thanks for calling customer service"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B made a request that could not be fulfilled",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "that request is not available , unfortunately"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B made a subsequent request that A agreed to assist with",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "yeah, sure, let me assist you. Can I get some details for that?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B provided details for the request A was assisting with",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Okay, thank you"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1341",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to a customer service line",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Yes, customer service here. How may I help you?"
+          },
+          {
+            "turn_id": "A31",
+            "quote": "great . thank you very much for your call ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B requested information about a train",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "great , some information on what ."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "a train departing from ."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      },
+      {
+        "claim": "B agreed to book a train",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Would you like to book? It's a booking reference."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "Super. For how many people?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3018",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called customer service by phone.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , this is customer service . how can i help you ."
+          },
+          {
+            "turn_id": "A31",
+            "quote": "thanks for calling customer service . have a good day ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about train travel.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "there are several trains available ."
+          },
+          {
+            "turn_id": "A15",
+            "quote": "Yep, there is one train leaving at a time."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL2411",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service representative seeking assistance",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , how can i help you ."
+          },
+          {
+            "turn_id": "A27",
+            "quote": "okay . is there anything else i can help you today ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1761",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service center to inquire about a phone number.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , this is customer service center . can i help you ."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "Yes, the phone number is 1-223-336-233."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B asked for a postcode.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "yes , of course . the post code is cb30ds ."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 0
+      },
+      {
+        "claim": "B thanked the customer service representative.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "you're welcome . is there anything else i can help you ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B wanted to book a train ticket.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Yes, of course. Can you tell me your departure?"
+          },
+          {
+            "turn_id": "A23",
+            "quote": "yes , i have found the train for you . would you like me to book ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a departure location for the train.",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Yes, of course. Can you tell me your departure?"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "okay , got it . and where is your destination ."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a destination for the train.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "okay , got it . and where is your destination ."
+          },
+          {
+            "turn_id": "A17",
+            "quote": "okay . and what day would you like to leave ."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a departure date for the train.",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "okay . and what day would you like to leave ."
+          },
+          {
+            "turn_id": "A19",
+            "quote": "Okay, and do you have any special requirement for the train arrival time?"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      },
+      {
+        "claim": "B had a special requirement for the train arrival time.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "Okay, and do you have any special requirement for the train arrival time?"
+          },
+          {
+            "turn_id": "A21",
+            "quote": "okay , got it and please hold on . let me check for you ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B agreed to book the train ticket.",
+        "evidence": [
+          {
+            "turn_id": "A23",
+            "quote": "yes , i have found the train for you . would you like me to book ."
+          },
+          {
+            "turn_id": "A25",
+            "quote": "Yes, for how many people?"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 0
+      },
+      {
+        "claim": "B is traveling with a specific number of people.",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "Yes, for how many people?"
+          },
+          {
+            "turn_id": "A27",
+            "quote": "Okay. And then I'm going to need some additional information, please."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B provided additional personal information for the booking.",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "Okay. And then I'm going to need some additional information, please."
+          },
+          {
+            "turn_id": "A33",
+            "quote": "got it . is there anything else i can help you ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about an attraction.",
+        "evidence": [
+          {
+            "turn_id": "A35",
+            "quote": "yes . of course . do you have any special requirement for the . attraction type ."
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 0
+      },
+      {
+        "claim": "B specified a preference for attraction type.",
+        "evidence": [
+          {
+            "turn_id": "A35",
+            "quote": "yes . of course . do you have any special requirement for the . attraction type ."
+          },
+          {
+            "turn_id": "A37",
+            "quote": "okay , got it . and how about this area ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B specified a preferred area for the attraction.",
+        "evidence": [
+          {
+            "turn_id": "A37",
+            "quote": "okay , got it . and how about this area ."
+          },
+          {
+            "turn_id": "A39",
+            "quote": "Okay, then I will find you a place."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for more information about the recommended place.",
+        "evidence": [
+          {
+            "turn_id": "A43",
+            "quote": "yes , i have found a place . i recommend you to go there ."
+          },
+          {
+            "turn_id": "A45",
+            "quote": "yes , of course . for what information would you like to know ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1673",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted the City of Cambridge service line.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "city of cambridge how may i help you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B inquired about a train.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "i have a train arriving at a destination . so did you want to look into it"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1454",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is a customer seeking help from a customer service representative",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi , customer service . how can i help you ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B mentioned two places during the call",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "a place . and another place , you say ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 0
+      },
+      {
+        "claim": "B requested information that they had mentioned",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "would you like the information you mentioned ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B thanked A during the interaction",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "you're welcome ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1050",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B inquired about visiting a museum",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "okay , the first one is a free to , uh , free to visit museum ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about the opening hours of a museum",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "okay , the opening hours . uh , uh , it is open on certain days ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B expressed thanks to A during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "you're welcome anything else ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1057",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is planning to travel by train",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "I have found the right train for you"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a specific departure place for the trip",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Could you tell me your departure place?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a specific destination for the trip",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "where is your destination"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a specific departure date in mind",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "which day would you like to leave?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B is interested in visiting an attraction at the destination",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "do you have any special requirement for the attraction type?"
+          },
+          {
+            "turn_id": "A25",
+            "quote": "I have found an attraction for you"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for the postal code of the attraction",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "I can provide the postal code"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      },
+      {
+        "claim": "B thanked the customer service representative",
+        "evidence": [
+          {
+            "turn_id": "A29",
+            "quote": "you're welcome"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1252",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B is seeking to visit a place",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "could you please tell me what you would like to visit"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "it is a kind of place"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B asked whether there is a charge",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "yes , there is a charge"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B is interacting with a service representative to get information about places",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "can i help you"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "what you would like to visit"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1762",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "Yes, this is customer service center. What can I do for you?"
+          },
+          {
+            "turn_id": "A47",
+            "quote": "okay , thanks for calling . have a nice day ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has travel plans.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "can you tell me your travel details ."
+          },
+          {
+            "turn_id": "A5",
+            "quote": "what are your trip details ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B has a preferred timing for their trip.",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "what timing would you prefer ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B has a schedule.",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "do you have any special requirement for the schedule ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B made a booking with the customer service center.",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "what are the booking details ."
+          },
+          {
+            "turn_id": "A17",
+            "quote": "we will make the arrangements for your booking ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B provided personal details to the agent.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "I'm gonna need your details, please."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "yes ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B requested an additional service beyond the travel booking.",
+        "evidence": [
+          {
+            "turn_id": "A29",
+            "quote": "Do you have any special requirements for the service?"
+          },
+          {
+            "turn_id": "A31",
+            "quote": "okay , then i will find a service ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B had a specific option in mind that was unavailable.",
+        "evidence": [
+          {
+            "turn_id": "A37",
+            "quote": "Well, I'm afraid there is no such option. How about change to another option?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B thanked the agent during the call.",
+        "evidence": [
+          {
+            "turn_id": "A45",
+            "quote": "you are welcome ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1757",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , this is customer service center . can i help you ."
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 1
+      },
+      {
+        "claim": "B is interested in visiting a theatre",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "okay . and then how about a theatre ."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "okay , then i recommend you to go to the cambridge arts theatre . that's a good place to visit ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for the location of the Cambridge Arts Theatre",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "It's in the center of the city."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for the phone number of the Cambridge Arts Theatre",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "Its phone number is 1-2-2-3-5-0-3-3-3-3."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B is planning a trip",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "okay . and could you please tell me more about your trip ."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "okay , and when do you plan to travel ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B wants to travel by train",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "Okay, got it. Then I will find a train."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B wants to book a train",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "Yes, I have found a train. Its ID is TR1062. Do you want to book it?"
+          },
+          {
+            "turn_id": "A29",
+            "quote": "of course , do you have any booking details ."
+          }
+        ],
+        "confidence": 0.87,
+        "utility": 1
+      },
+      {
+        "claim": "B provided a travel date",
+        "evidence": [
+          {
+            "turn_id": "A21",
+            "quote": "okay , and when do you plan to travel ."
+          },
+          {
+            "turn_id": "A23",
+            "quote": "okay ."
+          }
+        ],
+        "confidence": 0.78,
+        "utility": 1
+      },
+      {
+        "claim": "B provided personal information for the booking",
+        "evidence": [
+          {
+            "turn_id": "A31",
+            "quote": "okay . and then i need some information , please ."
+          },
+          {
+            "turn_id": "A39",
+            "quote": "okay , got it . um , is there anything else ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 3
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL0739",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B successfully completed at least two separate requests or arrangements during this interaction",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "The request is successful now"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "the request is successful now"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B had at least two options or requests that were not available and had to try alternatives",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "i'm afraid that option was not available"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "I'm afraid that option was not available"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B was asked to provide personal details after successful requests",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "May I have some details?"
+          },
+          {
+            "turn_id": "A19",
+            "quote": "may i have some details"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B expressed preferences and requirements for some kind of arrangement",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "do you have any other requirements"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "what are your preferences for the arrangement"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B was offered the option to receive updates from the service provider",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "do you want to receive our updates"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL0949",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "hi customer service center . how can i help you ."
+          },
+          {
+            "turn_id": "A23",
+            "quote": "you're welcome . thanks for calling ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B wanted to make a reservation",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Do you want to make a reservation?"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B accepted a reservation despite limited capacity",
+        "evidence": [
+          {
+            "turn_id": "A7",
+            "quote": "I'm afraid the option is quite popular these days. There is limited capacity. Can you accept that?"
+          },
+          {
+            "turn_id": "A9",
+            "quote": "okay , so that's noted ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B has a name that the agent needed to be spelled out",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "Can you spell that for me?"
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 2
+      },
+      {
+        "claim": "B made at least two separate requests during the call",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Do you want to make a reservation?"
+          },
+          {
+            "turn_id": "A17",
+            "quote": "Of course, so it will be an option matching the requested details. Hold on a second. Yes, I have a very good option for you. Do you want to make a reservation?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B agreed to receive a message from the agent",
+        "evidence": [
+          {
+            "turn_id": "A13",
+            "quote": "do you mind me to send a message to you"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "no problem"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL0971",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a customer service center by phone",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "customer service center"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "thank you for your calling"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B was looking for options",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "you are looking for some options"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B made a specific request that initially had no matching option",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "There's no option that meets your request"
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for information about an option",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "what kind of information do you need"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "I have the information for you"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1449",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted a service representative during the afternoon",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "good afternoon , go ahead ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "Is there anything else I can help with?"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "All done. Anything else I can do for you?"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B needed something from A",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "of course , do you need it ."
+          }
+        ],
+        "confidence": 0.75,
+        "utility": 1
+      },
+      {
+        "claim": "B was discussing an item",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "it's an item ."
+          }
+        ],
+        "confidence": 0.8,
+        "utility": 1
+      },
+      {
+        "claim": "B had at least one completed request and possibly additional ones",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "Yes, that would be fine. Is there anything else I can help with?"
+          },
+          {
+            "turn_id": "A15",
+            "quote": "All done. Anything else I can do for you?"
+          }
+        ],
+        "confidence": 0.7,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0800",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to a service representative",
+        "evidence": [
+          {
+            "turn_id": "A25",
+            "quote": "thank you for calling"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B called during the afternoon",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "good afternoon"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B was seeking information about a specific hotel",
+        "evidence": [
+          {
+            "turn_id": "A9",
+            "quote": "so that is the name of the hotel , right"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "what information do you want to know about this hotel"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for the postcode of the hotel",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "the post code is available"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for the price range of the hotel",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "the price range is available"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B asked for the phone number of the hotel",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "the phone number is available"
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL1182",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted A via a phone call",
+        "evidence": [
+          {
+            "turn_id": "A31",
+            "quote": "bye , thank you for calling ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B asked about the cost of visiting a place",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "it is free to visit this place ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      },
+      {
+        "claim": "B asked about going to a location or travel directions",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "Yes. Wait a minute. So where would you like to go?"
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 0
+      },
+      {
+        "claim": "B thanked A during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A27",
+            "quote": "You're welcome. So is there anything else I can help you?"
+          }
+        ],
+        "confidence": 0.92,
+        "utility": 0
+      },
+      {
+        "claim": "B sought help or information from A on multiple topics",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "okay . so is there anything else i can help you ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 0
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG0765",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B called a customer service center to make a restaurant reservation.",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , this is customer service center . can i help you ."
+          },
+          {
+            "turn_id": "A3",
+            "quote": "Of course, do you have any special preferences for the restaurant?"
+          },
+          {
+            "turn_id": "A13",
+            "quote": "of course , could you tell me about booking details ."
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B provided special preferences for the restaurant.",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "do you have any special preferences for the restaurant?"
+          },
+          {
+            "turn_id": "A5",
+            "quote": "okay . and how about your preferences ."
+          },
+          {
+            "turn_id": "A7",
+            "quote": "okay , got it . and what are your preferences ."
+          }
+        ],
+        "confidence": 0.85,
+        "utility": 1
+      },
+      {
+        "claim": "B provided contact details to the customer service representative.",
+        "evidence": [
+          {
+            "turn_id": "A19",
+            "quote": "Then please tell me the contact details."
+          },
+          {
+            "turn_id": "A21",
+            "quote": "okay . got it . would you mind to confirm for me , i need to take note ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "SNG1336",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B made a phone call to a customer service department",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "yes , customer service . how may i help you ."
+          },
+          {
+            "turn_id": "A31",
+            "quote": "thank you very much for your call"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B wants to book a train journey",
+        "evidence": [
+          {
+            "turn_id": "A5",
+            "quote": "a train going to ."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "and which day leaving ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "okay , i have a train option and some details how is that"
+          }
+        ],
+        "confidence": 0.93,
+        "utility": 1
+      },
+      {
+        "claim": "B has an ID that was provided to the service agent during the call",
+        "evidence": [
+          {
+            "turn_id": "A15",
+            "quote": "great . i could have your id , please ."
+          },
+          {
+            "turn_id": "A17",
+            "quote": "yes . thank you ."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      }
+    ]
+  },
+  {
+    "dialog_id": "MUL3613",
+    "model": "qwen3.8-flash",
+    "framework": "single_agent_cot",
+    "input_condition": "A-only",
+    "claims": [
+      {
+        "claim": "B contacted TCS customer service",
+        "evidence": [
+          {
+            "turn_id": "A1",
+            "quote": "TCS, good day. This is Emma. How can I help you?"
+          }
+        ],
+        "confidence": 0.95,
+        "utility": 1
+      },
+      {
+        "claim": "B made at least two distinct requests during the conversation",
+        "evidence": [
+          {
+            "turn_id": "A3",
+            "quote": "Yes, I can. I have a few options available."
+          },
+          {
+            "turn_id": "A9",
+            "quote": "I can help you with that too."
+          }
+        ],
+        "confidence": 0.9,
+        "utility": 1
+      },
+      {
+        "claim": "B provided personal details when asked",
+        "evidence": [
+          {
+            "turn_id": "A11",
+            "quote": "may i have your details ."
+          },
+          {
+            "turn_id": "A13",
+            "quote": "okay ."
+          }
+        ],
+        "confidence": 0.88,
+        "utility": 1
+      },
+      {
+        "claim": "B provided an identifier during the interaction",
+        "evidence": [
+          {
+            "turn_id": "A17",
+            "quote": "[identifier removed]"
+          }
+        ],
+        "confidence": 0.82,
+        "utility": 1
+      }
+    ]
+  }
+]

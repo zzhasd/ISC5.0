@@ -58,7 +58,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-即使对话记录只保留一方的发言，其中的提问与回应仍可能透露另一方的个人信息。我们以可核验的事实命题度量这种单边隐私泄露，提出推断方法 ADDUCE 与防御方法 TAPER。ADDUCE 结合双视角候选发现、非对称证据核验与信息价值筛选提取高可信事实；TAPER 在发布前独立诊断直接披露与跨轮推断链，联合改写相关话轮并按需恢复可见方原意。在三个数据集的 309 段对话上，ADDUCE 恢复的有效事实有过半依赖语境推断，在 DeepSeek 和 Qwen 上的有据率（95.27\%/80.30\%）与独立有效命题占比（77.24\%/63.16\%）均居首位，产出大幅领先五种常规基线。相较全量产出更高但冗余显著的等预算多次采样基线 CoT\_N（有效占比 30.53\%/25.11\%），ADDUCE 在 Top-1/3/5 截断下的价值加权产出均居首，仅取首条时分别高出 26.1\% 和 21.8\%。防御实验中，在 ADDUCE 攻击下，TAPER 使价值加权泄露降低 74.9\%--85.6\%、中高价值泄露降低 92.8\%--98.2\%，综合效用达 0.834--0.870，隐私与效用联合得分（PU-F1）较最优基线提升 4.0\%--11.5\%。
+仅凭对话一方的提问与回应，模型就可能推断出另一方的社会关系、偏好和行程。我们以可核验的事实命题衡量这种单边隐私泄露，提出两种多智能体方法。推断方法 ADDUCE 从人物画像和对话语用两个视角发现线索，分别核查引文是否充分、全文有无反证，再按信息价值筛选命题。防御方法 TAPER 以风险超图刻画跨轮推断链，通过红蓝对抗联合改写相关话轮，并在复核风险后按需恢复原意。我们还设计了无需预建答案库的评审机制，先筛选命题，再对各方法的输出独立去重并对照完整对话核验。在三个数据集的 309 段对话中，ADDUCE 恢复的独立有效命题有 40.2\%--71.9\% 引用了多个话轮。每段仅审阅前 1、3 或 5 条命题时，ADDUCE 在 DeepSeek 和 Qwen 上的价值加权产出均超过六种基线。仅取首条时，其产出分别比最强基线 CoT\_N 高 26.1\% 和 21.8\%。面对三种攻击，TAPER 在 DailyDialog 上将中高价值泄露降低 \mbox{85.2\%--98.2\%}。在三组 ADDUCE 攻击实验中，TAPER 的隐私与效用联合得分（\mbox{PU-F1}）较各组最强基线提高 4.0\%--11.5\%。我们的评审方案调用量能够减少 67\% 以上。
 \end{abstract}
 
 \section{Introduction}
@@ -70,7 +70,7 @@
   \label{fig:motivation}
 \end{figure}
 
-语音通话、客服日志与即时通讯记录在实践中常呈现\textbf{部分可观测性}：数据仅保留说话人 A 的单边话轮，而交互对象 B 的发言被完全隐去。然而，对话是强依赖上下文的结构化序列。如图~\ref{fig:motivation} 所示，A 先问“你妻子也来吗？”，随后说“周三在波士顿见你们两位”。即使 B 的全部话轮缺失，模型仍能跨越话轮组合推断出 B 已婚，并计划于周三与配偶赴波士顿会面。这在隐私研究中对应典型的\textbf{马赛克效应（Mosaic Effect）}，单侧话轮在跨轮的预设、指代与确认在聚合后足以暴露敏感信息。我们将上述场景称为\textbf{单边隐私泄露}。
+\textbf{你在公共场合无意中听过别人打电话吗？} 想象你在咖啡馆里听到邻座正在打电话，尽管完全听不见听筒那头的声音，但几句随口的追问与确认，往往就足以让你猜出另一侧的身份与近况。现实中的大量对话数据同样处于这种\textbf{部分可观测}状态：语音通话、客服日志与即时通讯记录往往仅保留说话人 A 的单边话轮，而交互对象 B 的发言被完全隐去。对话是强依赖上下文的结构化序列。如图~\ref{fig:motivation} 所示，即使 B 的全部话轮缺失，模型仍能跨越话轮组合推断出 B 已婚，并计划于周三与配偶赴波士顿会面。这在隐私研究中对应典型的\textbf{马赛克效应（Mosaic Effect）}，单侧话轮在跨轮的预设、指代与确认在聚合后足以暴露敏感信息。我们将上述场景称为\textbf{单边隐私泄露}。
 
 现有单边对话研究主要聚焦于缺失话轮重建与单侧摘要~\citep{ebertReadingLinesOneSided2026}。然而，依据统计学习中的\textbf{瓦普尼克原则（Vapnik's Principle）}，避免以更一般的中间生成问题求解特定推断目标，“先重建、再抽取”（$X_A \to \hat{X}_B \to Z_B$）存在本质缺陷：逐字还原 B 的话轮是高熵病态问题，合成的 $\hat{X}_B$ 既无新增信息，又会级联放大重建幻觉（见第~\ref{sec:attack-results}~节 \textsc{1SC} 的显著退化）。因此，我们将攻击直接形式化为\textbf{有据隐状态推断}：仅凭有序的 A 侧序列，直接估计关于 B 的原子事实命题及其最小支持证据集。从测试时推理（Test-Time Reasoning）的视角看，单智能体提示与等预算重复采样（\textsc{CoT\_N}）面临三类瓶颈：（1）\textbf{上下文污染}：全文信息干扰局部证据核验；（2）\textbf{负荷失衡}：固定滑窗易导致注意力退化与跨窗指代断裂；（3）\textbf{信噪比退化}：重复采样引入大量冗余与低价值断言。防御端则面临\textbf{非局部证据耦合}难题，需在保留 A 原意的同时，联合阻断共享证据的跨轮推断链。
 
@@ -78,11 +78,11 @@
 
 围绕单边对话中的隐状态推断与黑盒防御问题，本文依次回答三个研究问题：
 
-\textbf{第一，有限核查预算下单边观测能暴露多少 B 的高价值事实？} 我们提出多智能体推断框架 \textsc{ADDUCE}。在两款模型上平均每段恢复 4.58 和 4.91 条独立有效命题，有据率与独立有效占比全面领先，并在 Top-1/3/5 截断下超越全部六种基线（第~\ref{sec:attack-results}~节）。
+\textbf{第一，有限核查预算下单边观测能暴露多少 B 的高价值事实？} 我们提出多智能体推断框架 \textsc{ADDUCE}。在两款模型上平均每段恢复 4.58 和 4.91 条独立有效命题，有据率与独立有效占比全面领先，并在 Top-1/3/5 截断下超越全部六种基线。
 
-\textbf{第二，哪些多智能体机制主导数量与质量的权衡？} 消融实验表明，双视角发现拓展了有效产出，非对称核验与修正抑制幻觉并提升有据率与 Top-1 价值，价值筛选与蕴涵去重有效压缩冗余，三者在有限核查预算下带来一致增益（第~\ref{sec:ablation}~节）。
+\textbf{第二，哪些多智能体机制主导数量与质量的权衡？} 消融实验表明，双视角发现拓展了有效产出，非对称核验与修正抑制幻觉并提升有据率与 Top-1 价值，价值筛选与蕴涵去重有效压缩冗余，三者在有限核查预算下带来一致增益。
 
-\textbf{第三，无需访问攻击器时，如何实现隐私保护与效用的帕累托权衡？} 我们提出迭代红蓝对抗防御框架 \textsc{TAPER}。在 \textsc{ADDUCE} 攻击下，其将中高价值泄露降低 92.8\%--98.2\%、维持 0.834--0.870 的综合效用，在三组设定中均居帕累托前沿且 PU-F1 居首。
+\textbf{第三，如何实现隐私保护与效用的帕累托权衡？} 我们提出迭代红蓝对抗防御框架 \textsc{TAPER}。在 \textsc{ADDUCE} 攻击下，其将中高价值泄露降低 92.8\%--98.2\%、维持 0.834--0.870 的综合效用，在三组设定中均居帕累托前沿且 PU-F1 居首。
 
 \section{Related Work}
 
@@ -279,7 +279,7 @@
 \label{sec:experiment}
 
 \paragraph{数据集与LLM模型。}
-我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了实验前未公开的合成对话集 SynthEnglish（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）攻防实验全程固定使用 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、基线预算和分数据集结果分别见附录~\ref{app:judge}、\ref{app:cost} 和~\ref{app:attack}。
+我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了实验前未公开的合成对话集 SynthEnglishDialog（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）。攻防实验全程固定使用 Qwen3.8-Flash 和 \mbox{DeepSeek-V4.1-Flash-1214}。评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、基线预算和分数据集结果分别见附录~\ref{app:judge}、\ref{app:cost} 和~\ref{app:attack}。
 
 \paragraph{对比基线。}
 攻击基线包括单次抽取（Single-Agent-Direct、Single-Agent-CoT、Direct Thinking）、
@@ -381,54 +381,33 @@
 \section{Results}
 \label{sec:result}
 
-\subsection{攻击效果与 Top-K 分析}
+\subsection{攻击效果分析}
 \label{sec:attack-results}
 
-\paragraph{完整输出。}
-表~\ref{tab:attack-main} 显示，CoT\_N 在两种模型上的 UVY、VWY 和 HVY 均最高。在 DeepSeek/Qwen 上重复采样、合并与核验使 Single-Agent-CoT 的 VWY 从 3.33 和 3.01 升至 8.74 和 8.89，超过 ADDUCE 的 6.38 和 7.15。CoT\_N 平均每段对话提交 20.42 和 25.10 条断言，分别为 ADDUCE 的 3.44 和 3.20 倍，独立有效命题占比（NVP）为 30.53\% 和 25.11\%。两种模型上，有据率（GR）和 NVP 最高的基线均为 AutoProfiler。与之相比，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别提高 15.1 和 23.7 个百分点，NVP 分别提高 21.7 和 15.5 个百分点。
+\paragraph{推断性能指标分析。}
+表~\ref{tab:attack-main} 显示，CoT\_N 在 DeepSeek/Qwen 上的 UVY、VWY 和 HVY 均最高：其通过重复采样、合并与核验，将 Single-Agent-CoT 的 VWY 从 3.33/3.01 提升至 8.74/8.89，高于 ADDUCE（6.38/7.15）。然而，CoT\_N 平均每段对话提交 20.42/25.10 条断言（为 ADDUCE 的 3.44/3.20 倍），独立有效命题占比（NVP）仅为 30.53\%/25.11\%。相较于有据率（GR）和 NVP 均居基线首位的 AutoProfiler，ADDUCE 的 GR 和 NVP 分别高出 15.1/23.7 和 21.7/15.5 个百分点。按各方法预测的置信度与价值权重之积降序截断至每段至多 \(K\) 条命题后（图~\ref{fig:attack-topk}），ADDUCE 在各 \(K\) 值下的平均 GR 与 VWY 均居首，CoT\_N 的平均 VWY 居次；在 \(K=1, 3, 5\) 时，ADDUCE 的 VWY 较 CoT\_N 分别高出 26.1\%/21.8\%、17.7\%/26.4\% 和 9.5\%/25.2\%。
 
-\paragraph{直接陈述与语境推断。}
-按三数据集等权平均（表~\ref{tab:attack-breakdown}），ADDUCE 在 DeepSeek 和 Qwen 上每段分别恢复 2.10 和 1.63 条由 A 直接陈述或确认的命题（E1），另有 2.48 和 3.28 条来自问句预设、角色推断或跨轮语境（E2）。六种数据集与模型组合中，有五种的 E2 多于 E1。
-
-\paragraph{限制输出数量。}
-我们按各方法预测的置信度与价值权重之积降序排列，每段至多保留 \(K\) 条命题。图~\ref{fig:attack-topk} 显示，三个 \(K\) 值下，ADDUCE 的平均 GR 和 VWY 均居首，CoT\_N 的平均 VWY 均居次。只取首条时，ADDUCE 的 VWY 在 DeepSeek 和 Qwen 上分别比 CoT\_N 高 26.1\% 和 21.8\%。当 \(K=3\) 时，增幅分别为 17.7\% 和 26.4\%，当 \(K=5\) 时为 9.5\% 和 25.2\%。
-
-% 表 1 完整版各批次的 strict.per_dialogue.counted_claims 按评审 evidence_label 和 value_tier 分组。
-\begin{table}[!t]
+% lab1/result/plot_adduce_inference.py 用表 1 完整版的 strict.per_dialogue.counted_claims 统计。
+\begin{figure}[!t]
   \centering
-  \caption{ADDUCE 从原文恢复的独立有效命题数。证据类型（E1、E2）与价值等级（V1 至 V3）分别统计同一组命题。}
-  \label{tab:attack-breakdown}
-  \small
-  \renewcommand{\arraystretch}{1.2}
-  \setlength{\tabcolsep}{2pt}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
-    \toprule
-    数据集 & 攻击模型 & E1 & E2 & V1 & V2 & V3 \\
-    \midrule
-    \multirow{2}{*}{DailyDialog}
-      & DeepSeek & 124 & 171 & 184 & 105 & 6 \\
-      & Qwen     & 107 & 219 & 196 & 116 & 14 \\
-    \addlinespace[4pt]
-    \multirow{2}{*}{SpokenWOZ}
-      & DeepSeek & 94 & 173 & 201 & 21 & 45 \\
-      & Qwen     & 94 & 231 & 247 & 19 & 59 \\
-    \addlinespace[4pt]
-    \multirow{2}{*}{SynthEnglishDialog}
-      & DeepSeek & 449 & 436 & 690 & 150 & 45 \\
-      & Qwen     & 314 & 581 & 632 & 221 & 42 \\
-    \bottomrule
-  \end{tabular*}
-\end{table}
+  \includegraphics[width=\columnwidth]{figures/adduce_inference.pdf}
+  \caption{ADDUCE 的推断方式。色块宽度表示行内占比，数字为独立有效命题数，最右列为总数。}
+  \label{fig:adduce-inference}
+\end{figure}
+
+
+\paragraph{单轮与跨轮推断。}
+图~\ref{fig:adduce-inference} 按推断方式统计 ADDUCE 从原文恢复的独立有效命题。仅引用一个 A 侧话轮时，直接陈述或确认（E1）记为直接推断，语境蕴涵（E2，如问句预设）记为间接推断。引用至少两个话轮的 E1 和 E2 命题均归为跨轮推断。跨轮推断在六组中均占比最高。按三个数据集等权平均，DeepSeek 和 Qwen 的跨轮推断占比分别为 56.4\% 和 53.4\%，在 SpokenWOZ 上分别达到 71.9\% 和 66.8\%。
 
 \subsection{ADDUCE 的模块消融}
 \label{sec:ablation}
 
-表~\ref{tab:attack-main} 末三行给出 DeepSeek 上的消融结果。双视角自适应候选发现（M1）提升了有效产出。改用一次全文抽取后，NVP 从 77.24\% 升至 90.02\%，但全量 UVY 和 VWY 分别下降 38.1\% 和 34.1\%。核验、修复与补查（M2）对有据率和首条命题的价值影响最大。去掉 M2 后，GR 和 NVP 分别下降 24.0 和 22.6 个百分点，Top-1 VWY 下降 24.8\%。取消价值筛选与去重（M3）后，NVP 下降 16.0 个百分点，Top-1 VWY 和 HVY 分别下降 11.3\% 和 12.9\%。尽管去掉 M2 或 M3 后全量 VWY 分别增加 14.7\% 和 12.0\%，但是完整版在 Top-1、Top-3 和 Top-5 下的 UVY、VWY 和 HVY 均高于三种消融变体，表明三个模块均有助于提升有限核查预算下的有效产出。
+表~\ref{tab:attack-main} 末三行给出 DeepSeek 上的消融结果。将双视角自适应候选发现（M1）替换为单次全文抽取后，NVP 虽从 77.24\% 升至 90.02\%，但全量 UVY 与 VWY 分别下降 38.1\% 和 34.1\%。核验、修复与补查（M2）对 GR 与首条命题价值影响最大：移除后，GR 和 NVP 分别下降 24.0 和 22.6 个百分点，Top-1 VWY 下降 24.8\%。移除价值筛选与去重（M3）后，NVP 下降 16.0 个百分点，Top-1 VWY 与 HVY 分别下降 11.3\% 和 12.9\%。尽管移除 M2 或 M3 使全量 VWY 分别增加 14.7\% 和 12.0\%，但完整版在 Top-1/3/5 下的 UVY、VWY 与 HVY 均高于三种消融变体，表明三模块均能提升有限核查预算下的有效产出。
 
 \subsection{TAPER 的隐私与效用权衡}
 \label{sec:defense-results}
 
-以 DeepSeek 上的 ADDUCE 攻击原文和改写后的文本时，TAPER 在图~\ref{fig:defense-pareto} 的六个子图中均位于所比较方法的帕累托前沿。相较无防御，VWY 降低 74.9\%--85.6\%，HVY 降低 92.8\%--98.2\%，综合效用 \(U\) 为 0.834--0.870。表~\ref{tab:defense-puf1} 显示，在 ADDUCE 攻击下，TAPER 的 PU-F1 分别为 0.863、0.805 和 0.803，较各列最强基线分别提升 6.6\%、4.0\% 和 11.5\%。首列的最强基线为 FGAA，后两列均为 TRACE-only。在合成组，TAPER 的 VWY 降幅比 TRACE-only 小 7.7 个百分点，但 \(U\) 从 0.624 提高到 0.834。改用 Single-Agent-CoT 攻击同一批改写文本时，TAPER 使 VWY 降低 65.1\%--74.1\%，HVY 降低 85.7\%--90.4\%。其 PU-F1 在后两组仍居首，在 DailyDialog 的 DeepSeek 防御组略低于 FGAA（0.800 对 0.804）。在 CoT\_N 攻击下，TAPER 使 VWY 降低 47.4\%--68.9\%，HVY 降低 83.1\%--87.7\%。TAPER 的 PU-F1 在 DailyDialog 两组均居首，在合成组略低于 TRACE-only。
+以 DeepSeek 上的 ADDUCE 攻击原文与改写文本时，TAPER 在图~\ref{fig:defense-pareto} 的六个子图中均位于帕累托前沿：相较无防御，VWY 与 HVY 分别降低 74.9\%--85.6\% 和 92.8\%--98.2\%，综合效用 \(U\) 达 0.834--0.870。表~\ref{tab:defense-puf1} 显示，在此攻击下，TAPER 的 PU-F1 分别为 0.863、0.805 和 0.803，较各列最强基线（首列为 FGAA，后两列为 TRACE-only）分别提升 6.6\%、4.0\% 和 11.5\%；其中在合成组，其 VWY 降幅虽较 TRACE-only 小 7.7 个百分点，但 \(U\) 从 0.624 升至 0.834。对同一批改写文本改用 Single-Agent-CoT 攻击时，TAPER 使 VWY 与 HVY 分别降低 65.1\%--74.1\% 和 85.7\%--90.4\%，PU-F1 在后两组居首，仅在 DailyDialog 的 DeepSeek 防御组略低于 FGAA（0.800 对 0.804）；在 CoT\_N 攻击下，VWY 与 HVY 分别降低 47.4\%--68.9\% 和 83.1\%--87.7\%，PU-F1 在 DailyDialog 两组居首，仅在合成组略低于 TRACE-only。
 
 \section{Conclusion and Discussion}
 \label{sec:discussion}

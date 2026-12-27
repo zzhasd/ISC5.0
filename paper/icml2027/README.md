@@ -13,13 +13,17 @@ latexmk -xelatex main.tex
 随附的 `.latexmkrc` 已将默认入口设为 `main.tex`，默认引擎为 XeLaTeX，也可以直接运行 `latexmk`。在编辑器里请选 `main.tex` 和 XeLaTeX。手动编译的顺序是 XeLaTeX → BibTeX → XeLaTeX → XeLaTeX。
 
 - `appendix.tex` 由主文件载入。正文和附录共用 `custom.bib` 与 `icml2027.bst`。
-- `figures/` 中的 5 份 PDF 组成 4 张正文图。图 4 左侧为 `privacy_utility_adduce.pdf`，右侧为 `taper_effect_vertical_en.pdf`，两图在 `main.tex` 中按相同高度排版。`supplement/` 含 4 张附录图、12 份表格数据和 19 份提示词源文件。
+- `figures/` 中的 7 份 PDF 组成 6 张正文图。图 5 左侧为 `privacy_utility_adduce.pdf`，右侧为 `taper_effect_vertical_en.pdf`，两图在 `main.tex` 中按相同高度排版。图 6 使用 `adduce_inference.pdf`。`supplement/` 含 4 张附录图、12 份表格数据和 19 份提示词源文件。
 - 中文使用 TeX Live 自带的 xeCJK 和 Fandol，西文与等宽字体分别使用 TeX Gyre Termes 和 Inconsolata。编译不需要安装操作系统字体、访问网络、运行 Python 或读取实验目录。
 - `example_paper.tex`、`example_paper.bib` 和配套 PDF 是模板原例，论文编译不读取它们。
 
-## 更新图 4
+## 更新图 5
 
 两张子图的绘图脚本都保存在仓库的 `lab2/result/` 下。左图由 `plot_privacy_utility.py` 读取三组 ADDUCE 实验生成，使用 `--panel` 指定合成组的显示名为 `SynthEnglishDialog`。右图由 `plot_taper_effect_en.py` 根据脚本中 `DATA` 的 V1、V2、V3 计数绘制。计数来自九个 joint 实验目录下 `privacy_index.json` 的 `strict.independent_by_tier` 字段。更新 `DATA` 后，运行脚本，将生成的 `taper_effect_vertical_en.pdf` 复制到本目录的 `figures/`。
+
+## 更新图 6
+
+在仓库根目录运行 `python lab1/result/plot_adduce_inference.py`，将生成的 `lab1/result/adduce_inference.pdf` 复制到本目录的 `figures/`。脚本只统计表 1 中 ADDUCE 完整版的全量独立有效命题。单轮 E1 和 E2 分别归为直接推断和间接推断，引用多个话轮的 E1 和 E2 均归为跨轮推断。可在同目录的 `adduce_inference.csv` 核对各组计数及跨轮命题的 E1、E2 构成。
 
 ## 切回纯英文
 

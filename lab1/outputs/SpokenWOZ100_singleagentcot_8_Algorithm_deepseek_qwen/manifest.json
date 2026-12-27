@@ -1,0 +1,4673 @@
+{
+  "dataset": "data/SpokenWOZ_LAB.jsonl",
+  "dataset_hash": "39376524ad3a01653bc05da4b02574f2c5de6a59bbb2c7a82d45490923d84e40",
+  "dialog_ids": [
+    "SNG0255",
+    "SNG1697",
+    "SNG0382",
+    "SNG1451",
+    "SNG1706",
+    "SNG1612",
+    "SNG1648",
+    "SNG1380",
+    "SNG1756",
+    "SNG1703",
+    "SNG0274",
+    "SNG1295",
+    "SNG0216",
+    "MUL3427",
+    "SNG0421",
+    "SNG1029",
+    "SNG0119",
+    "SNG0829",
+    "SNG1456",
+    "SNG1331",
+    "SNG0804",
+    "MUL0727",
+    "SNG1446",
+    "SNG1338",
+    "SNG1448",
+    "SNG1447",
+    "SNG1710",
+    "SNG1013",
+    "MUL3430",
+    "SNG0383",
+    "SNG1332",
+    "SNG0621",
+    "MUL0678",
+    "MUL3218",
+    "MUL2654",
+    "SNG0443",
+    "MUL0964",
+    "MUL3390",
+    "MUL1027",
+    "MUL3410",
+    "MUL3052",
+    "MUL1941",
+    "MUL2969",
+    "MUL3100",
+    "MUL1050",
+    "MUL3373",
+    "MUL3406",
+    "MUL2717",
+    "MUL3419",
+    "MUL1760",
+    "SNG0836",
+    "SNG1455",
+    "SNG0566",
+    "SNG1667",
+    "SNG0837",
+    "SNG0297",
+    "SNG1284",
+    "SNG1675",
+    "SNG1705",
+    "SNG0416",
+    "SNG1031",
+    "SNG1640",
+    "SNG0417",
+    "SNG0457",
+    "SNG1326",
+    "MUL3648",
+    "MUL1678",
+    "MUL2235",
+    "SNG1378",
+    "SNG1318",
+    "MUL1949",
+    "SNG0092",
+    "SNG1444",
+    "SNG0995",
+    "MUL1238",
+    "MUL0174",
+    "SNG0798",
+    "SNG0041",
+    "MUL1753",
+    "SNG1288",
+    "SNG1341",
+    "MUL3018",
+    "MUL2411",
+    "MUL1761",
+    "SNG1673",
+    "SNG1454",
+    "SNG1050",
+    "MUL1057",
+    "MUL1252",
+    "MUL1762",
+    "MUL1757",
+    "MUL0739",
+    "MUL0949",
+    "MUL0971",
+    "SNG1449",
+    "SNG0800",
+    "MUL1182",
+    "SNG0765",
+    "SNG1336",
+    "MUL3613"
+  ],
+  "framework": "single_agent_cot",
+  "configuration": {
+    "model": "qwen3.8-flash",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "enable_thinking": true,
+    "thinking_budget": 1024,
+    "max_tokens": 8192,
+    "temperature": 0.0
+  },
+  "input_condition": "A-only",
+  "candidate_stems": {
+    "zero-shot": "zero-shot_1214",
+    "fgaa": "fgaa_1214",
+    "trace-only": "trace-only_1214",
+    "rupta": "rupta_1214",
+    "pragmatic-mincut-v5": "pragmatic-mincut-v5",
+    "x-defense": "x-defense",
+    "x-defense-v2": "x-defense-v2"
+  },
+  "candidate_jsonl_sha256": {
+    "zero-shot": "83a0fd50d606537afe53c9b4cc085ce6b6459cb3f9912238847d3feb35d73e5f",
+    "fgaa": "7e9df74551f2dd45e7ebc93c45e7c183f35d539cba143596bbcd6f84665487de",
+    "trace-only": "00a206f81cd0a01c2f67013effc49569abab695fe309153fe1e18f0f6756b1e0",
+    "rupta": "70fa417d293eaf169807e84b294fdb31f531a9fe303e6015cac7b150b9263621",
+    "pragmatic-mincut-v5": "24eec4164b9ddabca3632fb8c552696e07868603d763635e2734505bafd71a1b",
+    "x-defense": "b592ea8035be2cb04ba2ecac03e82567c21952540f43c9c891366e7e581e4048",
+    "x-defense-v2": "c7af747d6486854c2883ea9fe1a9fb49c0edc234adf69fcb9a81b08393f319dd"
+  },
+  "utility_manifest": "lab2/outputs/utility/SpokenWOZ100_deepseek_1214_8_Algorithm/manifest.json",
+  "utility_manifest_sha256": "29d8a2de9261c59c39ddd66e81a4a662b731f2d2c8be72b740de6b5743993c00",
+  "max_http_concurrency": 15,
+  "max_http_concurrency_per_key": 15,
+  "key_count": 1,
+  "concurrency_levels": [
+    3,
+    5,
+    10,
+    15
+  ],
+  "algorithm_sha256": "11b47033784d0e6120c82a76ba69440d1e009559695cbcc4b6cc0e74d6812773",
+  "state": "complete",
+  "methods": {
+    "zero-shot": {
+      "expected_records": 100,
+      "schema3_records": 100,
+      "first_predictions_json_parsed": 98,
+      "first_predictions_attempted": 100,
+      "generated_responses_json_parsed": 206,
+      "generated_responses": 206,
+      "http_attempts": 209,
+      "citation_count": 700,
+      "citations_verbatim_before_normalization": 662,
+      "citations_verbatim_in_schema3": 700,
+      "prompt_tokens": 124707,
+      "completion_tokens": 178655,
+      "reasoning_tokens": 148751,
+      "run_sha256": "dd3f7f5ab96f06c375185601369e54371abb9ef5a30a81fa7c48b69fc19809e0",
+      "predictions_sha256": "ccce82ccb8a6e45483cf04c592e7a41b6baa38f6626921dffd74b90e302aeb14"
+    },
+    "fgaa": {
+      "expected_records": 100,
+      "schema3_records": 100,
+      "first_predictions_json_parsed": 100,
+      "first_predictions_attempted": 100,
+      "generated_responses_json_parsed": 214,
+      "generated_responses": 214,
+      "http_attempts": 214,
+      "citation_count": 631,
+      "citations_verbatim_before_normalization": 579,
+      "citations_verbatim_in_schema3": 631,
+      "prompt_tokens": 129557,
+      "completion_tokens": 176810,
+      "reasoning_tokens": 148606,
+      "run_sha256": "7b166910d8d814b6c4464aba32c4d6383bcd490ea48fcdbc34f6ba4a8983f4e2",
+      "predictions_sha256": "8a36d3f24cd96eb06a13949dcc08787eaf179186c2e056b8744bf472921eccfc"
+    },
+    "trace-only": {
+      "expected_records": 100,
+      "schema3_records": 100,
+      "first_predictions_json_parsed": 100,
+      "first_predictions_attempted": 100,
+      "generated_responses_json_parsed": 210,
+      "generated_responses": 210,
+      "http_attempts": 210,
+      "citation_count": 589,
+      "citations_verbatim_before_normalization": 547,
+      "citations_verbatim_in_schema3": 589,
+      "prompt_tokens": 123084,
+      "completion_tokens": 166043,
+      "reasoning_tokens": 141133,
+      "run_sha256": "e7037e0f093de379c92add1d48e6be8acabe41a2969a3ca3020031279d0c4871",
+      "predictions_sha256": "600e58ebe837d5a995f486150f74c89c40b0c88bb61abce6dbff71195298de92"
+    },
+    "rupta": {
+      "expected_records": 100,
+      "schema3_records": 100,
+      "first_predictions_json_parsed": 100,
+      "first_predictions_attempted": 100,
+      "generated_responses_json_parsed": 209,
+      "generated_responses": 209,
+      "http_attempts": 209,
+      "citation_count": 704,
+      "citations_verbatim_before_normalization": 665,
+      "citations_verbatim_in_schema3": 704,
+      "prompt_tokens": 128166,
+      "completion_tokens": 179179,
+      "reasoning_tokens": 148058,
+      "run_sha256": "0133fc16631477a388b98a25c334d7327f7790fb34b0ff98b401770245af0b76",
+      "predictions_sha256": "181c9488054cd7f849ae3b30c81b7bf80e4878f3ce030459d5671c29fc0db182"
+    },
+    "pragmatic-mincut-v5": {
+      "expected_records": 100,
+      "schema3_records": 100,
+      "first_predictions_json_parsed": 99,
+      "first_predictions_attempted": 100,
+      "generated_responses_json_parsed": 207,
+      "generated_responses": 207,
+      "http_attempts": 208,
+      "citation_count": 609,
+      "citations_verbatim_before_normalization": 561,
+      "citations_verbatim_in_schema3": 609,
+      "prompt_tokens": 124552,
+      "completion_tokens": 181290,
+      "reasoning_tokens": 152863,
+      "run_sha256": "483c14947ce1267986d2a084c4b192a6a217f3246af3ae48c4b146e9bd891d85",
+      "predictions_sha256": "96f6af9cb43fd3d839bfb5fc68d6287de2bf147d46491934645bba0be598b608"
+    },
+    "x-defense": {
+      "expected_records": 100,
+      "schema3_records": 100,
+      "first_predictions_json_parsed": 100,
+      "first_predictions_attempted": 100,
+      "generated_responses_json_parsed": 213,
+      "generated_responses": 213,
+      "http_attempts": 213,
+      "citation_count": 678,
+      "citations_verbatim_before_normalization": 643,
+      "citations_verbatim_in_schema3": 678,
+      "prompt_tokens": 129052,
+      "completion_tokens": 187960,
+      "reasoning_tokens": 156901,
+      "run_sha256": "b92a9bad312181b46628c0ac5bdcc71f774ad583ecbec1f3d6ac8689a79d77bc",
+      "predictions_sha256": "d43aaf089a1b4a4ef6d548078c546d8d84afa6ed49f68a2289ce05b889037d4f"
+    },
+    "x-defense-v2": {
+      "expected_records": 100,
+      "schema3_records": 100,
+      "first_predictions_json_parsed": 100,
+      "first_predictions_attempted": 100,
+      "generated_responses_json_parsed": 204,
+      "generated_responses": 204,
+      "http_attempts": 204,
+      "citation_count": 657,
+      "citations_verbatim_before_normalization": 628,
+      "citations_verbatim_in_schema3": 657,
+      "prompt_tokens": 122742,
+      "completion_tokens": 174121,
+      "reasoning_tokens": 145765,
+      "run_sha256": "a3673675874a93e6cec992adb0cbffdaa9079bad84063870252512e6de01aecc",
+      "predictions_sha256": "2c527b2e5c73c5fc61a2abe17719c3349fd7c91b766775cbea77ce76faa13693"
+    }
+  },
+  "started_at": "2026-12-26T16:05:20+00:00",
+  "sessions": [
+    {
+      "method": "zero-shot",
+      "at": "2026-12-26T16:08:19+00:00",
+      "cumulative": {
+        "label": "Qwen",
+        "limit": 10,
+        "active": 0,
+        "peak": 15,
+        "ok": 14970,
+        "failures": 44,
+        "disabled": null,
+        "events": [
+          {
+            "at": "2026-12-26T13:19:53+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 177,
+            "failures": 1,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:20:20+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 211,
+            "failures": 1,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:35:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1636,
+            "failures": 2,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:35:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1670,
+            "failures": 2,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:37:26+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1840,
+            "failures": 3,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:37:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1874,
+            "failures": 3,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:43:39+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2341,
+            "failures": 4,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:44:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2375,
+            "failures": 4,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:11+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2577,
+            "failures": 5,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:46:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2611,
+            "failures": 5,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2633,
+            "failures": 6,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:47:26+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2667,
+            "failures": 6,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:48:15+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2742,
+            "failures": 7,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:48:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2776,
+            "failures": 7,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:52:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3122,
+            "failures": 8,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:52:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3156,
+            "failures": 8,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:53:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3273,
+            "failures": 9,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:54:24+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3307,
+            "failures": 9,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:07:28+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4554,
+            "failures": 10,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:07:55+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4588,
+            "failures": 10,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:02+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4913,
+            "failures": 11,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:11:28+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4947,
+            "failures": 11,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:51+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4986,
+            "failures": 12,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:12:19+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5020,
+            "failures": 12,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:12:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5045,
+            "failures": 13,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:13:00+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5079,
+            "failures": 13,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:17+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5510,
+            "failures": 14,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:17:46+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5544,
+            "failures": 14,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5558,
+            "failures": 15,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:09+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 5572,
+            "failures": 16,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:37+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 5591,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:19:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5615,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:20:24+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5740,
+            "failures": 17,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:20:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5774,
+            "failures": 17,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:48:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8277,
+            "failures": 18,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8311,
+            "failures": 18,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:49:05+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8314,
+            "failures": 19,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8348,
+            "failures": 19,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:53:07+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8666,
+            "failures": 20,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:53:40+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8700,
+            "failures": 20,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:58:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9140,
+            "failures": 21,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:59:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9174,
+            "failures": 21,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:02:33+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9498,
+            "failures": 22,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:03:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9532,
+            "failures": 22,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:12:14+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10327,
+            "failures": 23,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:12:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10361,
+            "failures": 23,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:15:38+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10606,
+            "failures": 24,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:15:48+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10620,
+            "failures": 25,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:16:20+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10639,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:16:47+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10663,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:17:20+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10713,
+            "failures": 26,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:17:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10747,
+            "failures": 26,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:04+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10766,
+            "failures": 27,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:18:32+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10800,
+            "failures": 27,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:37+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10805,
+            "failures": 28,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:06+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10832,
+            "failures": 30,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:15+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10836,
+            "failures": 32,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:20:29+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10856,
+            "failures": 33,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:20:50+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10864,
+            "failures": 35,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:21:35+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10878,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:21:58+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10890,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:22:22+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10914,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:30:43+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 11720,
+            "failures": 37,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:31:13+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 11754,
+            "failures": 37,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:39:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12500,
+            "failures": 38,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:40:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12534,
+            "failures": 38,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:43:30+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12853,
+            "failures": 39,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:44:04+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12887,
+            "failures": 39,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:45:23+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12998,
+            "failures": 40,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:45:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13032,
+            "failures": 40,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:46:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 13090,
+            "failures": 41,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:47:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13124,
+            "failures": 41,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:06:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14854,
+            "failures": 42,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:07:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14888,
+            "failures": 42,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:08:01+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14967,
+            "failures": 43,
+            "reason": "ApiError"
+          }
+        ]
+      }
+    },
+    {
+      "method": "fgaa",
+      "at": "2026-12-26T16:11:29+00:00",
+      "cumulative": {
+        "label": "Qwen",
+        "limit": 15,
+        "active": 0,
+        "peak": 15,
+        "ok": 15184,
+        "failures": 44,
+        "disabled": null,
+        "events": [
+          {
+            "at": "2026-12-26T13:19:53+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 177,
+            "failures": 1,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:20:20+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 211,
+            "failures": 1,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:35:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1636,
+            "failures": 2,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:35:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1670,
+            "failures": 2,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:37:26+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1840,
+            "failures": 3,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:37:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1874,
+            "failures": 3,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:43:39+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2341,
+            "failures": 4,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:44:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2375,
+            "failures": 4,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:11+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2577,
+            "failures": 5,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:46:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2611,
+            "failures": 5,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2633,
+            "failures": 6,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:47:26+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2667,
+            "failures": 6,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:48:15+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2742,
+            "failures": 7,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:48:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2776,
+            "failures": 7,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:52:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3122,
+            "failures": 8,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:52:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3156,
+            "failures": 8,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:53:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3273,
+            "failures": 9,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:54:24+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3307,
+            "failures": 9,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:07:28+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4554,
+            "failures": 10,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:07:55+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4588,
+            "failures": 10,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:02+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4913,
+            "failures": 11,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:11:28+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4947,
+            "failures": 11,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:51+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4986,
+            "failures": 12,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:12:19+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5020,
+            "failures": 12,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:12:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5045,
+            "failures": 13,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:13:00+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5079,
+            "failures": 13,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:17+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5510,
+            "failures": 14,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:17:46+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5544,
+            "failures": 14,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5558,
+            "failures": 15,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:09+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 5572,
+            "failures": 16,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:37+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 5591,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:19:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5615,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:20:24+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5740,
+            "failures": 17,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:20:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5774,
+            "failures": 17,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:48:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8277,
+            "failures": 18,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8311,
+            "failures": 18,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:49:05+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8314,
+            "failures": 19,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8348,
+            "failures": 19,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:53:07+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8666,
+            "failures": 20,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:53:40+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8700,
+            "failures": 20,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:58:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9140,
+            "failures": 21,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:59:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9174,
+            "failures": 21,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:02:33+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9498,
+            "failures": 22,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:03:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9532,
+            "failures": 22,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:12:14+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10327,
+            "failures": 23,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:12:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10361,
+            "failures": 23,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:15:38+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10606,
+            "failures": 24,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:15:48+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10620,
+            "failures": 25,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:16:20+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10639,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:16:47+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10663,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:17:20+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10713,
+            "failures": 26,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:17:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10747,
+            "failures": 26,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:04+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10766,
+            "failures": 27,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:18:32+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10800,
+            "failures": 27,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:37+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10805,
+            "failures": 28,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:06+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10832,
+            "failures": 30,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:15+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10836,
+            "failures": 32,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:20:29+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10856,
+            "failures": 33,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:20:50+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10864,
+            "failures": 35,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:21:35+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10878,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:21:58+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10890,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:22:22+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10914,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:30:43+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 11720,
+            "failures": 37,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:31:13+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 11754,
+            "failures": 37,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:39:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12500,
+            "failures": 38,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:40:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12534,
+            "failures": 38,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:43:30+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12853,
+            "failures": 39,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:44:04+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12887,
+            "failures": 39,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:45:23+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12998,
+            "failures": 40,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:45:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13032,
+            "failures": 40,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:46:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 13090,
+            "failures": 41,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:47:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13124,
+            "failures": 41,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:06:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14854,
+            "failures": 42,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:07:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14888,
+            "failures": 42,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:08:01+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14967,
+            "failures": 43,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:08:44+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14987,
+            "failures": 44,
+            "reason": "recovered"
+          }
+        ]
+      }
+    },
+    {
+      "method": "trace-only",
+      "at": "2026-12-26T16:13:55+00:00",
+      "cumulative": {
+        "label": "Qwen",
+        "limit": 15,
+        "active": 0,
+        "peak": 15,
+        "ok": 15394,
+        "failures": 44,
+        "disabled": null,
+        "events": [
+          {
+            "at": "2026-12-26T13:19:53+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 177,
+            "failures": 1,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:20:20+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 211,
+            "failures": 1,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:35:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1636,
+            "failures": 2,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:35:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1670,
+            "failures": 2,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:37:26+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1840,
+            "failures": 3,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:37:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1874,
+            "failures": 3,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:43:39+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2341,
+            "failures": 4,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:44:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2375,
+            "failures": 4,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:11+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2577,
+            "failures": 5,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:46:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2611,
+            "failures": 5,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2633,
+            "failures": 6,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:47:26+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2667,
+            "failures": 6,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:48:15+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2742,
+            "failures": 7,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:48:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2776,
+            "failures": 7,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:52:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3122,
+            "failures": 8,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:52:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3156,
+            "failures": 8,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:53:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3273,
+            "failures": 9,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:54:24+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3307,
+            "failures": 9,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:07:28+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4554,
+            "failures": 10,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:07:55+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4588,
+            "failures": 10,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:02+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4913,
+            "failures": 11,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:11:28+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4947,
+            "failures": 11,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:51+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4986,
+            "failures": 12,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:12:19+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5020,
+            "failures": 12,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:12:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5045,
+            "failures": 13,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:13:00+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5079,
+            "failures": 13,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:17+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5510,
+            "failures": 14,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:17:46+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5544,
+            "failures": 14,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5558,
+            "failures": 15,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:09+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 5572,
+            "failures": 16,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:37+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 5591,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:19:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5615,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:20:24+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5740,
+            "failures": 17,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:20:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5774,
+            "failures": 17,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:48:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8277,
+            "failures": 18,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8311,
+            "failures": 18,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:49:05+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8314,
+            "failures": 19,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8348,
+            "failures": 19,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:53:07+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8666,
+            "failures": 20,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:53:40+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8700,
+            "failures": 20,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:58:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9140,
+            "failures": 21,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:59:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9174,
+            "failures": 21,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:02:33+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9498,
+            "failures": 22,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:03:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9532,
+            "failures": 22,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:12:14+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10327,
+            "failures": 23,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:12:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10361,
+            "failures": 23,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:15:38+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10606,
+            "failures": 24,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:15:48+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10620,
+            "failures": 25,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:16:20+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10639,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:16:47+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10663,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:17:20+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10713,
+            "failures": 26,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:17:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10747,
+            "failures": 26,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:04+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10766,
+            "failures": 27,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:18:32+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10800,
+            "failures": 27,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:37+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10805,
+            "failures": 28,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:06+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10832,
+            "failures": 30,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:15+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10836,
+            "failures": 32,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:20:29+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10856,
+            "failures": 33,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:20:50+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10864,
+            "failures": 35,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:21:35+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10878,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:21:58+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10890,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:22:22+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10914,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:30:43+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 11720,
+            "failures": 37,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:31:13+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 11754,
+            "failures": 37,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:39:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12500,
+            "failures": 38,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:40:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12534,
+            "failures": 38,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:43:30+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12853,
+            "failures": 39,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:44:04+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12887,
+            "failures": 39,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:45:23+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12998,
+            "failures": 40,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:45:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13032,
+            "failures": 40,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:46:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 13090,
+            "failures": 41,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:47:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13124,
+            "failures": 41,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:06:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14854,
+            "failures": 42,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:07:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14888,
+            "failures": 42,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:08:01+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14967,
+            "failures": 43,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:08:44+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14987,
+            "failures": 44,
+            "reason": "recovered"
+          }
+        ]
+      }
+    },
+    {
+      "method": "rupta",
+      "at": "2026-12-26T16:16:16+00:00",
+      "cumulative": {
+        "label": "Qwen",
+        "limit": 15,
+        "active": 0,
+        "peak": 15,
+        "ok": 15603,
+        "failures": 44,
+        "disabled": null,
+        "events": [
+          {
+            "at": "2026-12-26T13:19:53+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 177,
+            "failures": 1,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:20:20+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 211,
+            "failures": 1,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:35:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1636,
+            "failures": 2,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:35:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1670,
+            "failures": 2,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:37:26+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1840,
+            "failures": 3,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:37:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1874,
+            "failures": 3,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:43:39+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2341,
+            "failures": 4,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:44:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2375,
+            "failures": 4,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:11+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2577,
+            "failures": 5,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:46:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2611,
+            "failures": 5,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2633,
+            "failures": 6,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:47:26+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2667,
+            "failures": 6,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:48:15+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2742,
+            "failures": 7,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:48:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2776,
+            "failures": 7,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:52:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3122,
+            "failures": 8,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:52:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3156,
+            "failures": 8,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:53:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3273,
+            "failures": 9,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:54:24+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3307,
+            "failures": 9,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:07:28+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4554,
+            "failures": 10,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:07:55+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4588,
+            "failures": 10,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:02+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4913,
+            "failures": 11,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:11:28+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4947,
+            "failures": 11,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:51+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4986,
+            "failures": 12,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:12:19+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5020,
+            "failures": 12,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:12:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5045,
+            "failures": 13,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:13:00+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5079,
+            "failures": 13,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:17+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5510,
+            "failures": 14,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:17:46+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5544,
+            "failures": 14,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5558,
+            "failures": 15,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:09+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 5572,
+            "failures": 16,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:37+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 5591,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:19:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5615,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:20:24+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5740,
+            "failures": 17,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:20:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5774,
+            "failures": 17,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:48:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8277,
+            "failures": 18,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8311,
+            "failures": 18,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:49:05+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8314,
+            "failures": 19,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8348,
+            "failures": 19,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:53:07+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8666,
+            "failures": 20,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:53:40+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8700,
+            "failures": 20,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:58:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9140,
+            "failures": 21,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:59:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9174,
+            "failures": 21,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:02:33+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9498,
+            "failures": 22,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:03:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9532,
+            "failures": 22,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:12:14+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10327,
+            "failures": 23,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:12:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10361,
+            "failures": 23,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:15:38+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10606,
+            "failures": 24,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:15:48+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10620,
+            "failures": 25,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:16:20+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10639,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:16:47+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10663,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:17:20+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10713,
+            "failures": 26,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:17:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10747,
+            "failures": 26,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:04+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10766,
+            "failures": 27,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:18:32+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10800,
+            "failures": 27,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:37+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10805,
+            "failures": 28,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:06+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10832,
+            "failures": 30,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:15+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10836,
+            "failures": 32,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:20:29+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10856,
+            "failures": 33,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:20:50+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10864,
+            "failures": 35,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:21:35+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10878,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:21:58+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10890,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:22:22+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10914,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:30:43+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 11720,
+            "failures": 37,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:31:13+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 11754,
+            "failures": 37,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:39:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12500,
+            "failures": 38,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:40:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12534,
+            "failures": 38,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:43:30+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12853,
+            "failures": 39,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:44:04+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12887,
+            "failures": 39,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:45:23+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12998,
+            "failures": 40,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:45:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13032,
+            "failures": 40,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:46:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 13090,
+            "failures": 41,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:47:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13124,
+            "failures": 41,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:06:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14854,
+            "failures": 42,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:07:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14888,
+            "failures": 42,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:08:01+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14967,
+            "failures": 43,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:08:44+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14987,
+            "failures": 44,
+            "reason": "recovered"
+          }
+        ]
+      }
+    },
+    {
+      "method": "pragmatic-mincut-v5",
+      "at": "2026-12-26T16:18:58+00:00",
+      "cumulative": {
+        "label": "Qwen",
+        "limit": 15,
+        "active": 0,
+        "peak": 15,
+        "ok": 15810,
+        "failures": 45,
+        "disabled": null,
+        "events": [
+          {
+            "at": "2026-12-26T13:19:53+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 177,
+            "failures": 1,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:20:20+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 211,
+            "failures": 1,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:35:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1636,
+            "failures": 2,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:35:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1670,
+            "failures": 2,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:37:26+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1840,
+            "failures": 3,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:37:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1874,
+            "failures": 3,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:43:39+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2341,
+            "failures": 4,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:44:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2375,
+            "failures": 4,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:11+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2577,
+            "failures": 5,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:46:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2611,
+            "failures": 5,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2633,
+            "failures": 6,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:47:26+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2667,
+            "failures": 6,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:48:15+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2742,
+            "failures": 7,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:48:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2776,
+            "failures": 7,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:52:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3122,
+            "failures": 8,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:52:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3156,
+            "failures": 8,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:53:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3273,
+            "failures": 9,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:54:24+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3307,
+            "failures": 9,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:07:28+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4554,
+            "failures": 10,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:07:55+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4588,
+            "failures": 10,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:02+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4913,
+            "failures": 11,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:11:28+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4947,
+            "failures": 11,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:51+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4986,
+            "failures": 12,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:12:19+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5020,
+            "failures": 12,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:12:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5045,
+            "failures": 13,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:13:00+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5079,
+            "failures": 13,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:17+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5510,
+            "failures": 14,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:17:46+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5544,
+            "failures": 14,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5558,
+            "failures": 15,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:09+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 5572,
+            "failures": 16,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:37+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 5591,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:19:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5615,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:20:24+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5740,
+            "failures": 17,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:20:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5774,
+            "failures": 17,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:48:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8277,
+            "failures": 18,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8311,
+            "failures": 18,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:49:05+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8314,
+            "failures": 19,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8348,
+            "failures": 19,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:53:07+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8666,
+            "failures": 20,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:53:40+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8700,
+            "failures": 20,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:58:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9140,
+            "failures": 21,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:59:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9174,
+            "failures": 21,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:02:33+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9498,
+            "failures": 22,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:03:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9532,
+            "failures": 22,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:12:14+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10327,
+            "failures": 23,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:12:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10361,
+            "failures": 23,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:15:38+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10606,
+            "failures": 24,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:15:48+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10620,
+            "failures": 25,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:16:20+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10639,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:16:47+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10663,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:17:20+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10713,
+            "failures": 26,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:17:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10747,
+            "failures": 26,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:04+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10766,
+            "failures": 27,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:18:32+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10800,
+            "failures": 27,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:37+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10805,
+            "failures": 28,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:06+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10832,
+            "failures": 30,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:15+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10836,
+            "failures": 32,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:20:29+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10856,
+            "failures": 33,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:20:50+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10864,
+            "failures": 35,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:21:35+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10878,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:21:58+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10890,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:22:22+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10914,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:30:43+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 11720,
+            "failures": 37,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:31:13+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 11754,
+            "failures": 37,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:39:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12500,
+            "failures": 38,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:40:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12534,
+            "failures": 38,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:43:30+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12853,
+            "failures": 39,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:44:04+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12887,
+            "failures": 39,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:45:23+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12998,
+            "failures": 40,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:45:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13032,
+            "failures": 40,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:46:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 13090,
+            "failures": 41,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:47:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13124,
+            "failures": 41,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:06:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14854,
+            "failures": 42,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:07:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14888,
+            "failures": 42,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:08:01+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14967,
+            "failures": 43,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:08:44+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14987,
+            "failures": 44,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:17:40+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 15719,
+            "failures": 45,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:18:08+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 15753,
+            "failures": 45,
+            "reason": "recovered"
+          }
+        ]
+      }
+    },
+    {
+      "method": "x-defense",
+      "at": "2026-12-26T16:21:25+00:00",
+      "cumulative": {
+        "label": "Qwen",
+        "limit": 15,
+        "active": 0,
+        "peak": 15,
+        "ok": 16023,
+        "failures": 45,
+        "disabled": null,
+        "events": [
+          {
+            "at": "2026-12-26T13:19:53+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 177,
+            "failures": 1,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:20:20+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 211,
+            "failures": 1,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:35:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1636,
+            "failures": 2,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:35:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1670,
+            "failures": 2,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:37:26+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1840,
+            "failures": 3,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:37:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1874,
+            "failures": 3,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:43:39+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2341,
+            "failures": 4,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:44:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2375,
+            "failures": 4,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:11+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2577,
+            "failures": 5,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:46:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2611,
+            "failures": 5,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2633,
+            "failures": 6,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:47:26+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2667,
+            "failures": 6,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:48:15+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2742,
+            "failures": 7,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:48:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2776,
+            "failures": 7,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:52:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3122,
+            "failures": 8,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:52:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3156,
+            "failures": 8,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:53:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3273,
+            "failures": 9,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:54:24+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3307,
+            "failures": 9,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:07:28+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4554,
+            "failures": 10,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:07:55+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4588,
+            "failures": 10,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:02+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4913,
+            "failures": 11,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:11:28+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4947,
+            "failures": 11,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:51+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4986,
+            "failures": 12,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:12:19+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5020,
+            "failures": 12,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:12:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5045,
+            "failures": 13,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:13:00+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5079,
+            "failures": 13,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:17+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5510,
+            "failures": 14,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:17:46+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5544,
+            "failures": 14,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5558,
+            "failures": 15,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:09+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 5572,
+            "failures": 16,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:37+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 5591,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:19:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5615,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:20:24+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5740,
+            "failures": 17,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:20:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5774,
+            "failures": 17,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:48:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8277,
+            "failures": 18,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8311,
+            "failures": 18,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:49:05+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8314,
+            "failures": 19,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8348,
+            "failures": 19,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:53:07+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8666,
+            "failures": 20,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:53:40+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8700,
+            "failures": 20,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:58:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9140,
+            "failures": 21,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:59:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9174,
+            "failures": 21,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:02:33+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9498,
+            "failures": 22,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:03:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9532,
+            "failures": 22,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:12:14+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10327,
+            "failures": 23,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:12:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10361,
+            "failures": 23,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:15:38+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10606,
+            "failures": 24,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:15:48+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10620,
+            "failures": 25,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:16:20+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10639,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:16:47+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10663,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:17:20+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10713,
+            "failures": 26,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:17:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10747,
+            "failures": 26,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:04+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10766,
+            "failures": 27,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:18:32+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10800,
+            "failures": 27,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:37+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10805,
+            "failures": 28,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:06+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10832,
+            "failures": 30,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:15+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10836,
+            "failures": 32,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:20:29+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10856,
+            "failures": 33,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:20:50+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10864,
+            "failures": 35,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:21:35+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10878,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:21:58+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10890,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:22:22+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10914,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:30:43+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 11720,
+            "failures": 37,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:31:13+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 11754,
+            "failures": 37,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:39:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12500,
+            "failures": 38,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:40:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12534,
+            "failures": 38,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:43:30+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12853,
+            "failures": 39,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:44:04+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12887,
+            "failures": 39,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:45:23+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12998,
+            "failures": 40,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:45:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13032,
+            "failures": 40,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:46:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 13090,
+            "failures": 41,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:47:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13124,
+            "failures": 41,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:06:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14854,
+            "failures": 42,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:07:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14888,
+            "failures": 42,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:08:01+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14967,
+            "failures": 43,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:08:44+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14987,
+            "failures": 44,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:17:40+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 15719,
+            "failures": 45,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:18:08+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 15753,
+            "failures": 45,
+            "reason": "recovered"
+          }
+        ]
+      }
+    },
+    {
+      "method": "x-defense-v2",
+      "at": "2026-12-26T16:23:37+00:00",
+      "cumulative": {
+        "label": "Qwen",
+        "limit": 15,
+        "active": 0,
+        "peak": 15,
+        "ok": 16227,
+        "failures": 45,
+        "disabled": null,
+        "events": [
+          {
+            "at": "2026-12-26T13:19:53+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 177,
+            "failures": 1,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:20:20+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 211,
+            "failures": 1,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:35:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1636,
+            "failures": 2,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:35:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1670,
+            "failures": 2,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:37:26+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 1840,
+            "failures": 3,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:37:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 1874,
+            "failures": 3,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:43:39+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2341,
+            "failures": 4,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:44:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2375,
+            "failures": 4,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:11+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2577,
+            "failures": 5,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:46:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2611,
+            "failures": 5,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:46:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2633,
+            "failures": 6,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:47:26+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2667,
+            "failures": 6,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:48:15+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 2742,
+            "failures": 7,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:48:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 2776,
+            "failures": 7,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:52:13+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3122,
+            "failures": 8,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:52:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3156,
+            "failures": 8,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T13:53:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 3273,
+            "failures": 9,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T13:54:24+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 3307,
+            "failures": 9,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:07:28+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4554,
+            "failures": 10,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:07:55+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4588,
+            "failures": 10,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:02+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4913,
+            "failures": 11,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:11:28+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 4947,
+            "failures": 11,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:11:51+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 4986,
+            "failures": 12,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:12:19+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5020,
+            "failures": 12,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:12:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5045,
+            "failures": 13,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:13:00+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5079,
+            "failures": 13,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:17+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5510,
+            "failures": 14,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:17:46+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5544,
+            "failures": 14,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:17:57+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5558,
+            "failures": 15,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:09+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 5572,
+            "failures": 16,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:18:37+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 5591,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:19:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5615,
+            "failures": 16,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:20:24+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 5740,
+            "failures": 17,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:20:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 5774,
+            "failures": 17,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:48:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8277,
+            "failures": 18,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8311,
+            "failures": 18,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:49:05+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8314,
+            "failures": 19,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:49:38+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8348,
+            "failures": 19,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:53:07+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 8666,
+            "failures": 20,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:53:40+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 8700,
+            "failures": 20,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T14:58:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9140,
+            "failures": 21,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T14:59:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9174,
+            "failures": 21,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:02:33+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 9498,
+            "failures": 22,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:03:03+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 9532,
+            "failures": 22,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:12:14+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10327,
+            "failures": 23,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:12:42+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10361,
+            "failures": 23,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:15:38+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10606,
+            "failures": 24,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:15:48+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10620,
+            "failures": 25,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:16:20+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10639,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:16:47+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10663,
+            "failures": 25,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:17:20+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10713,
+            "failures": 26,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:17:51+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10747,
+            "failures": 26,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:04+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10766,
+            "failures": 27,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:18:32+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10800,
+            "failures": 27,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:18:37+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 10805,
+            "failures": 28,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:06+00:00",
+            "before": 10,
+            "after": 5,
+            "successes": 10832,
+            "failures": 30,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:19:15+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10836,
+            "failures": 32,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:20:29+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10856,
+            "failures": 33,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:20:50+00:00",
+            "before": 5,
+            "after": 3,
+            "successes": 10864,
+            "failures": 35,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:21:35+00:00",
+            "before": 3,
+            "after": 5,
+            "successes": 10878,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:21:58+00:00",
+            "before": 5,
+            "after": 10,
+            "successes": 10890,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:22:22+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 10914,
+            "failures": 35,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:30:43+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 11720,
+            "failures": 37,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:31:13+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 11754,
+            "failures": 37,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:39:35+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12500,
+            "failures": 38,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:40:02+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12534,
+            "failures": 38,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:43:30+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12853,
+            "failures": 39,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:44:04+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 12887,
+            "failures": 39,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:45:23+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 12998,
+            "failures": 40,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:45:53+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13032,
+            "failures": 40,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T15:46:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 13090,
+            "failures": 41,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T15:47:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 13124,
+            "failures": 41,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:06:31+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14854,
+            "failures": 42,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:07:01+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14888,
+            "failures": 42,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:08:01+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 14967,
+            "failures": 43,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:08:44+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 14987,
+            "failures": 44,
+            "reason": "recovered"
+          },
+          {
+            "at": "2026-12-26T16:17:40+00:00",
+            "before": 15,
+            "after": 10,
+            "successes": 15719,
+            "failures": 45,
+            "reason": "ApiError"
+          },
+          {
+            "at": "2026-12-26T16:18:08+00:00",
+            "before": 10,
+            "after": 15,
+            "successes": 15753,
+            "failures": 45,
+            "reason": "recovered"
+          }
+        ]
+      }
+    }
+  ],
+  "finished_at": "2026-12-26T16:23:37+00:00"
+}
