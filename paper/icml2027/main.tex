@@ -279,7 +279,7 @@
 \label{sec:experiment}
 
 \paragraph{数据集与模型。}
-我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了经人工核校的未公开合成对话集 SynthDialog（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）。防御实验涵盖表~\ref{tab:defense-puf1} 所列四组“改写$\to$攻击”配置，每组均以三种攻击器评估同一批改写。评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、预算及攻防明细见附录~\ref{app:judge}--\ref{app:defense}。
+我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了经人工核校的未公开合成对话集 SynthDialog（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）。防御实验涵盖表~\ref{tab:defense-puf1} 所列四组“改写$\to$攻击”配置，每组均以三种攻击器评估同一批改写。实验模型使用 DeepSeek-V4.1-Flash-1214 和 Qwen3.8-Flash，评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、预算及攻防明细见附录~\ref{app:judge}--\ref{app:defense}。
 
 \paragraph{对比基线。}
 五种攻击基线包括单次抽取的 Direct 和 CoT、等预算多次采样与核验的 CoT\_N、多角色流水线 AutoProfiler~\citep{du-etal-2026-automated} 和基于单边话轮重建的 1SC~\citep{ebertReadingLinesOneSided2026}。沿用 1SC 的实验设置，我们向该方法额外提供 B 侧每个话轮的词数。
