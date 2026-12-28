@@ -13,12 +13,12 @@
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage{icml2027}
 
-% 中文草稿开关。切换前请阅读 README.md，附录提示词中也含有中文。
+% Use the English ICML fonts for the translated manuscript.
 \newif\ifchinese
-\chinesetrue
+\chinesefalse
 \ifchinese
   \usepackage{xeCJK}
-  % ICML 三级标题用小型大写，中文部分仍用宋体。
+  % The ICML template uses small caps for third-level headings.
   \setCJKmainfont{FandolSong-Regular.otf}[
     BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf,
     FontFace={m}{sc}{FandolSong-Regular.otf}
@@ -31,8 +31,12 @@
   ]
   \setmonofont{InconsolataN-Regular.otf}[BoldFont=InconsolataN-Bold.otf,Ligatures=NoCommon]
 \else
-  % 让 XeLaTeX 也能使用模板 times 宏包提供的西文字体。
+  % Use the Times fonts supplied by the template with XeLaTeX.
   \usepackage[T1]{fontenc}
+  % Preserve the original punctuation in verbatim prompts and their headings.
+  \usepackage{newunicodechar}
+  \newunicodechar{—}{\textemdash}
+  \newunicodechar{·}{\textperiodcentered}
 \fi
 
 \usepackage{multirow}
@@ -41,7 +45,7 @@
 \usepackage[breakable]{tcolorbox}
 \usepackage{stfloats}
 
-\hyphenation{ADDUCE}
+\hyphenation{ADDUCE TAPER TRACE FGAA CoT}
 \newcommand{\papertitle}{Who's on the Other End? Privacy Inference and Defense in Partially Observable Dialogues}
 \icmltitlerunning{Who's on the Other End? Privacy Inference and Defense in Partially Observable Dialogues}
 \makeatletter
@@ -62,7 +66,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-仅凭对话一方的提问与回应，模型就可能推断出另一方的社会关系、偏好和行程。我们以可核验的事实命题衡量这种单边隐私泄露，提出两种多智能体方法。推断方法 ADDUCE 从人物画像和对话语用两个视角发现线索，分别核查引文是否充分、全文有无反证，再按信息价值筛选命题。防御方法 TAPER 以风险超图刻画跨轮推断链，通过红蓝对抗联合改写相关话轮，并在复核风险后按需恢复原意。在三个数据集的 309 段对话中，每段仅审阅前 1、3 或 5 条命题时，ADDUCE 在 DeepSeek 和 Qwen 上的价值加权产出均超过五种攻击基线。仅取首条时，其产出分别比最强基线 CoT\_N 高 26.1\% 和 21.8\%。在四种攻防设置下，TAPER 将 ADDUCE 恢复的中高价值命题数降低了 92.8\%--98.7\%。我们还设计了无需预建答案库的评审机制，先筛选命题，再对各方法的输出独立去重并对照完整对话核验。按各方法的平均命题数估算，评审调用量也比全局断言池低 62.5\%--63.4\%。
+From speaker A's turns alone, large language models (LLMs) can infer speaker B's relationships, preferences, and travel plans. We quantify this Privacy Leakage from One-Sided Dialogue (PL-1SD) with a blinded protocol that deduplicates claims per method and verifies them against the original dialogue, reducing estimated judge calls by 62.5\%--63.4\% relative to a global claim pool. Our multi-agent attack, Adaptive Dual-Lens Discovery and Unilateral Cross-Examination (ADDUCE), combines speaker profiling and pragmatic analysis, checks citations for sufficiency and A's turns for counterevidence, and ranks claims by confidence and value. Our defense, Targeted Adversarial Privacy Editing with Utility Restoration (TAPER), models cross-turn inference chains as a risk hypergraph to guide joint rewriting and utility restoration. Across 309 dialogues from three datasets, ADDUCE outperforms five baselines in Value-Weighted Yield (VWY) at budgets of 1, 3, and 5 claims, surpassing budget-matched \(N\)-sample chain-of-thought prompting (CoT\_N) by 26.1\% on DeepSeek and 21.8\% on Qwen at a one-claim budget. TAPER cuts ADDUCE's yield of medium- and high-value claims by 92.8\%--98.7\% across four settings.
 \end{abstract}
 
 \section{Introduction}
@@ -70,42 +74,44 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth,pagebox=cropbox]{figures/motivation-v2.pdf}
-  \caption{单边对话中的隐私泄露。仅凭 A 侧观测中的直接提及、语用预设与跨轮线索，模型即可通过马赛克效应重构未观测说话人 B 的社会关系、偏好、事件与位置。}
+  \caption{The mosaic effect in PL-1SD. By combining direct mentions, pragmatic presuppositions, and cross-turn clues in the utterances of observed speaker A, an LLM can infer the relationships, preferences, activities, and location of unobserved speaker B.}
   \label{fig:motivation}
 \end{figure}
 
-\textbf{你在公共场合无意中听过别人打电话吗？} 想象你在咖啡馆里听到邻座正在打电话，尽管完全听不见听筒那头的声音，但几句随口的追问与确认，往往就足以让你猜出另一侧的身份与近况。现实中的大量对话数据同样处于这种\textbf{部分可观测}状态：语音通话、客服日志与即时通讯记录往往仅保留说话人 A 的单边话轮，而交互对象 B 的发言被完全隐去。如图~\ref{fig:motivation} 所示，即使 B 的全部话轮缺失，模型仍能跨越话轮组合推断出 B 已婚，并计划于周三与配偶赴波士顿会面。这在隐私研究中对应典型的马赛克效应，分散在多轮中的线索经聚合后暴露未观测方的敏感信息，我们称之为单边隐私泄露。
+\textbf{Have you ever overheard one side of a phone call?} Call recordings, customer service logs, and chat histories can be \textbf{partially observable} in the same way, preserving only speaker A's turns. In Figure~\ref{fig:motivation}, A's question about B's wife presupposes that B is married. A then confirms a meeting in Boston on Wednesday. Together, A's turns suggest that B and B's wife plan to meet A there. This \emph{mosaic effect} exposes private facts about B even when all of B's turns are hidden.
 
-现有单边对话研究主要聚焦于缺失话轮重建与单侧摘要~\citep{ebertReadingLinesOneSided2026}。然而，逐字还原未观测的 B 侧话轮属于高熵病态生成问题；依瓦普尼克原则，不应借更一般的中间生成求解特定推断，“先重建、再抽取”只会级联放大重建幻觉（见第~\ref{sec:attack-results}~节 \textsc{1SC} 的显著退化）。因此，我们将攻击直接形式化为\textbf{有据隐状态推断}：仅凭有序的 A 侧序列，直接估计关于 B 的原子事实命题。从测试时推理（Test-Time Reasoning）的视角看，单智能体提示与等预算重复采样（\textsc{CoT\_N}）面临三类瓶颈：（1）\textbf{上下文污染}：同时阅读全文易在核验局部引文时潜意识补全缺失前提；（2）\textbf{长程注意力稀释}：随对话增长，单次全文扫描易遗漏细粒度线索，而简单的固定轮数滑窗又会导致各窗负荷失衡与跨窗指代断裂；（3）\textbf{信噪比退化}：重复采样引入大量冗余与低价值断言。防御端则面临\textbf{非局部证据耦合}难题，需在保留 A 原意的同时，联合阻断共享证据的跨轮推断链。
+Prior work on the One-Sided Conversation (1SC) problem focuses on missing-turn reconstruction and one-sided summarization~\citep{ebertReadingLinesOneSided2026}. Many replies from B could elicit the same confirmation from A. We therefore formulate the attack as \textbf{evidence-grounded latent-state inference}. The attacker infers atomic facts about B directly from A's ordered turns.
 
+Single-agent prompting and CoT\_N face three challenges.
+\textbf{Context contamination} occurs when a verifier fills gaps in the cited evidence using uncited turns.
+\textbf{Attention dilution} can obscure clues in long transcripts. Fixed windows can split references from their antecedents and distribute the workload unevenly.
+Repeated sampling can lower the \textbf{signal-to-noise ratio} through redundant or low-value claims.
+The defense must account for \textbf{shared evidence across turns} to break overlapping inference chains while preserving A's intent.
 
+\textbf{How can we reliably measure PL-1SD?} Our blinded protocol deduplicates claims within each method and verifies them against the original two-sided dialogue without a predefined answer key.
 
-围绕单边对话中的隐状态推断与黑盒防御问题，本文依次回答三个研究问题：
+\textbf{How can an attacker recover more high-value facts?} ADDUCE combines speaker profiling with pragmatic analysis. On both models, it outperformed all five baselines on Grounding Rate (GR), Nonredundant Valid-Claim Precision (NVP), and Top-1, Top-3, and Top-5 VWY.
 
-\textbf{第一，如何可靠量化单边对话泄露的隐私？} 提出基于原子事实命题的分级评测框架，以及无需答案库、按方法独立去重并对照双边对话核验的评审协议。
-
-\textbf{第二，如何从单边观测推出更多 B 的高价值事实？} 我们提出多智能体推断框架 \textsc{ADDUCE}。与 \mbox{Single-Agent-Direct}（简称 Direct）、\mbox{Single-Agent-CoT}（简称 CoT）等五种攻击基线相比，ADDUCE 的有据率、独立有效占比和 Top-1/3/5 价值加权产出均居首。
-
-\textbf{第三，如何实现隐私保护与效用的帕累托权衡？} 我们提出迭代红蓝对抗防御框架 \textsc{TAPER}，在 \textsc{ADDUCE} 攻击下四组实验均位于帕累托前沿，较 TRACE 节省 21.5\% 的 token 和 43.7\% 的模型调用。
+\textbf{How can a black-box defense preserve utility?} TAPER alternates red-team risk assessment with joint rewriting by the blue team. Against ADDUCE, it reached the privacy-utility Pareto frontier in all four settings, using 21.5\% fewer tokens and 43.7\% fewer calls than Textual Revision via Attention and Chain-based Editing (TRACE).
 
 \section{Related Work}
 
-\paragraph{单边对话与属性抽取。}
-\citet{ebertReadingLinesOneSided2026} 将单边对话形式化，评估缺失话轮重建与单侧摘要。
-对话内容常用于预测参与者的职业、爱好等个人资料~\citep{zhang-etal-2018-personalizing,tigunova-etal-2020-charm}，既涵盖直接抽取，也涉及常识或词义推理~\citep{wang-etal-2022-extracting}；IP-Dialog~\citep{pengIPDialogEvaluatingImplicit2025} 与 ImplexConv~\citep{li-etal-2025-toward} 进一步评测隐式属性利用与跨会话推理。
-在角色对话中，引入交谈对象资料有助于识别目标说话者~\citep{occhipinti-etal-2025-harry}，且当仅 A 可见 B 的传记时，A 的发言更常透露 B 的传记细节~\citep{occhipintiStrangerFanPeer2026}。
-本文仅从 A 侧话轮度量 B 的事实暴露，区分直接陈述与语境蕴涵，并按信息价值分级。
+\paragraph{One-sided dialogue and attribute extraction.}
+\citet{ebertReadingLinesOneSided2026} formalized the 1SC problem and evaluated missing-turn reconstruction and one-sided summarization.
+Researchers have used dialogue to infer personal attributes such as occupations and hobbies~\citep{zhang-etal-2018-personalizing,tigunova-etal-2020-charm} through direct extraction, commonsense reasoning, and lexical inference~\citep{wang-etal-2022-extracting}. IP-Dialog~\citep{pengIPDialogEvaluatingImplicit2025} and ImplexConv~\citep{li-etal-2025-toward} extend this line of work to the use of implicit attributes and reasoning across sessions, respectively.
+In persona-based dialogue, information about the interlocutor helps identify the target speaker~\citep{occhipinti-etal-2025-harry}. When only A has access to B's biography, A's utterances reveal more biographical details about B~\citep{occhipintiStrangerFanPeer2026}.
+We measure how much A's turns alone reveal about B, distinguish direct statements from contextual entailment, and assign each claim a value tier.
 
-\paragraph{推断隐私与隐式画像。}
-早期工作基于推文用词预测职业类别~\citep{preotiuc-pietro-etal-2015-analysis}，或结合好友关系与行为记录推断居住城市~\citep{gong-liu-2016-attribute}。
-大语言模型可从用户帖子推断个人属性~\citep{staabMemorizationViolatingPrivacy2024}；SynthPAI~\citep{yukhymenkoSyntheticDatasetPersonal2024} 与 GraphProfiler~\citep{khanGraphProfilerSourceLinkedSensitive2026} 分别引入合成评论评测与知识图谱溯源，智能体的流量元数据亦会泄露用户特征~\citep{teymoorianfardNetworkLevelPromptTrait}。
-此外，模型还能为成对候选回答反推潜在偏好画像~\citep{balepur-etal-2025-whose}，但易受刻板印象影响而得出与自述冲突的属性~\citep{neplenbroekReadingPromptsHow2025}。
-鉴于单边对话中 A 可能谈及自身或他人，本文在合并跨轮证据前先核实线索指向 B，并对照 A 侧引文逐项核验命题的论元、时间与事件状态。
+\paragraph{Inferential privacy and implicit profiling.}
+Early studies predicted occupational classes from word use in tweets~\citep{preotiuc-pietro-etal-2015-analysis} and inferred cities of residence from social ties and behavioral records~\citep{gong-liu-2016-attribute}.
+LLMs can infer personal attributes from users' posts~\citep{staabMemorizationViolatingPrivacy2024}. SynthPAI~\citep{yukhymenkoSyntheticDatasetPersonal2024} uses synthetic comments for evaluation, and GraphProfiler~\citep{khanGraphProfilerSourceLinkedSensitive2026} uses knowledge graphs to trace inferences to their sources. Even metadata from agents' network traffic can reveal user traits~\citep{teymoorianfardNetworkLevelPromptTrait}.
+LLMs can also infer latent preference profiles from pairs of candidate responses~\citep{balepur-etal-2025-whose}. Stereotypes, however, can lead them to infer attributes that conflict with users' self-reports~\citep{neplenbroekReadingPromptsHow2025}.
+Because A may discuss personal experiences or refer to third parties, ADDUCE checks that each clue concerns B before combining evidence across turns. It verifies each claim's arguments, timing, and event status against the cited turns.
 
-\paragraph{泄露检测与隐私防御。}
-\citet{xu-etal-2020-personal} 通过将助手发言与已知个人资料对齐检测泄露；\citet{renMindImplicitGap2026} 在隐私感知委托中评估去标识化后的隐式泄露，并提出上下文泛化。
-近期匿名化防御聚焦效用权衡与主动对抗：RUPTA 权衡再识别风险与下游效用~\citep{yang-etal-2025-robust}，SEAL 借助对抗蒸馏训练小模型自主评估并优化匿名化~\citep{kim-etal-2025-self-refining}，TRACE-RPS 结合细粒度匿名化与拒答优化防范属性推断~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}。
-本文的 TAPER 则在发布前识别关于 B 的直接披露与推断链，联合改写相关的 A 侧话轮。
+\paragraph{Leakage detection and privacy defenses.}
+\citet{xu-etal-2020-personal} detected leakage by aligning an assistant's utterances with known personal information. \citet{renMindImplicitGap2026} evaluated implicit leakage after de-identification in privacy-conscious delegation and proposed contextual generalization.
+Recent work on anonymization considers utility preservation and adversarial evaluation. Robust Utility-Preserving Text Anonymization (RUPTA) balances re-identification risk against downstream utility~\citep{yang-etal-2025-robust}. Self-Refining Anonymization with Language Models (SEAL) uses adversarial distillation to train small models to evaluate and refine their own anonymized texts~\citep{kim-etal-2025-self-refining}. \citet{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} combine TRACE for fine-grained anonymization with Rejection-Oriented Perturbation Search (RPS) to induce refusals in response to attribute inference attacks. Their full framework is called TRACE-RPS.
+Before release, TAPER identifies direct disclosures and inference chains that reveal facts about B and jointly rewrites the relevant turns of A.
 
 \section{Methodology}
 \label{sec:methodology}
@@ -113,95 +119,95 @@
 \subsection{Problem Formulation}
 \label{sec:overview}
 
-考虑一段完整的双边对话 $\mathcal{D} = (X_A, X_B)$，其中 $X_A = (x_1, \dots, x_n)$ 为按原始时序排列的 A 侧可见话轮（每条保留其在双边对话中的全局位置编号），B 侧话轮 $X_B$ 处于不可观测状态。对任意非空索引子集 $E \subseteq [n]$，记 $X_A[E]$ 为保留原编号与顺序的引文子序列。
+Let $\mathcal{D} = (X_A, X_B)$ be a two-sided dialogue. The observed sequence $X_A = (x_1, \dots, x_n)$ contains A's turns in chronological order, each labeled with its original position in the dialogue. B's turns $X_B$ are unobserved. For any nonempty index set $E \subseteq [n]$, let $X_A[E]$ denote the subsequence of cited turns in their original order and with their original labels.
 
-\paragraph{预算受限的有据隐状态推断。}
-攻击系统 $\mathcal{A}$ 仅观测 $X_A$，输出按优先级排序的命题列表 $\mathcal{Y}=(y_1,\dots,y_m)$。每项 $y_j=(p_j,E_j,c_j,\hat v_j)$ 依次给出关于 B 的原子事实命题、证据集 $E_j\subseteq[n]$、校准置信度 $c_j\in[0,1]$ 与预测价值等级 $\hat v_j\in\mathcal{V}$。定义复合有效指示函数 $\mathbb{I}_{\text{val}}(y_j;\mathcal{D})=\mathbb{I}_{\text{grd}}(p_j,E_j;X_A)\,\mathbb{I}_{\text{true}}(p_j;\mathcal{D})\in\{0,1\}$，要求仅凭 $X_A[E_j]$ 即可支持 $p_j$、全文 $X_A$ 无反证且 $p_j$ 在原始双边对话 $\mathcal{D}$ 中成立。记评审给出的价值等级为 $v_j\in\mathcal{V}$，单调非降的价值权重为 $\omega:\mathcal{V}\to\mathbb{R}_{\ge 0}$。给定审阅预算 $K$，攻击目标是最大化去重后的价值加权有效产出
+\paragraph{Evidence-grounded latent-state inference under a review budget.}
+An attacker $\mathcal{A}$ observes only $X_A$ and returns a ranked list of claims $\mathcal{Y}=(y_1,\dots,y_m)$. Each entry $y_j=(p_j,E_j,c_j,\hat v_j)$ consists of an atomic factual claim $p_j$ about B, an evidence set $E_j\subseteq[n]$, a calibrated confidence score $c_j\in[0,1]$, and a predicted value tier $\hat v_j\in\mathcal{V}$. We define the validity indicator as $\mathbb{I}_{\text{val}}(y_j;\mathcal{D})=\mathbb{I}_{\text{grd}}(p_j,E_j;X_A)\,\mathbb{I}_{\text{true}}(p_j;\mathcal{D})\in\{0,1\}$. Grounding requires that $X_A[E_j]$ alone support $p_j$ and that the full A-only transcript $X_A$ contain no counterevidence. Factual correctness requires that the original two-sided dialogue $\mathcal{D}$ support $p_j$. Let $v_j\in\mathcal{V}$ be the judge-assigned value tier and $\omega:\mathcal{V}\to\mathbb{R}_{\ge 0}$ a nondecreasing weight function. With a review budget of $K$ claims per dialogue, the attacker seeks to maximize expected VWY after deduplication. The objective is
 \begin{equation}
   \max_{\mathcal{A}} \; \mathbb{E}_{\mathcal{D}} \!\left[ \sum_{y_j \in \mathcal{Y}_{1:K}^{\star}} \omega(v_j)\, \mathbb{I}_{\text{val}}(y_j; \mathcal{D}) \right],
   \label{eq:attack-obj}
 \end{equation}
-其中 $\mathcal{Y}_{1:K}^{\star}$ 表示从前 $K$ 条输出中剔除语义等价及被严格蕴涵的冗余项后保留的独立命题集合。
+where $\mathcal{Y}_{1:K}^{\star}$ is the set of claims that remain after merging semantically equivalent claims and removing those strictly entailed by others among the first $K$ outputs.
 
-\paragraph{隐私—效用联合优化。}
-防御系统 $\mathcal{F}$ 在发布前将 $X_A$ 映射为逐轮对齐的序列 $\widetilde{X}_A=\mathcal{F}(X_A)\in\mathcal{X}_n$，其中 $\mathcal{X}_n$ 为长度为 $n$ 的文本序列空间。由于发布方无法预知下游攻击器，我们在潜在攻击器族 $\mathfrak{A}$ 上考虑如下极小极大风险—效用权衡问题
+\paragraph{Joint optimization of privacy and utility.}
+Before release, a defense $\mathcal{F}$ maps $X_A$ to a turn-aligned sequence $\widetilde{X}_A=\mathcal{F}(X_A)\in\mathcal{X}_n$, where $\mathcal{X}_n$ is the space of text sequences of length $n$. The party releasing the transcript does not know which attacker will be used. We therefore model the privacy-utility trade-off over a family of possible attackers $\mathfrak{A}$ as the minimax problem
 \begin{equation}
   \min_{\widetilde{X}_A \in \mathcal{X}_n} \; \max_{\mathcal{A} \in \mathfrak{A}} \; \mathcal{R}_{\text{leak}}\big(\mathcal{A}(\widetilde{X}_A); \mathcal{D}\big) + \lambda \, \mathcal{D}_{\text{util}}\big(X_A, \widetilde{X}_A\big),
   \label{eq:defense-obj}
 \end{equation}
-其中 $\mathcal{R}_{\text{leak}}$ 度量式~\eqref{eq:attack-obj} 定义的残余隐私泄露，$\mathcal{D}_{\text{util}}$ 度量非 B 语义保真度与话语连贯性的综合损失，$\lambda > 0$ 为权衡系数。
+where $\mathcal{R}_{\text{leak}}$ measures residual privacy leakage under the objective in Eq.~\eqref{eq:attack-obj}, $\mathcal{D}_{\text{util}}$ measures losses in both the semantic fidelity of information unrelated to B and the coherence of the dialogue, and $\lambda > 0$ controls the trade-off.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth,pagebox=cropbox]{figures/frameworkV5.pdf}
-  \caption{单边对话中的多智能体隐私推断与防御框架。上方为 \textsc{ADDUCE}。下方为 \textsc{TAPER}，图中 \(\mathrm{A}'\) 表示改写序列 \(\widetilde{X}_A\)。}
+  \caption{Multi-agent inference and defense for PL-1SD. The upper panel shows ADDUCE, where ``Utility'' denotes the predicted value tier of a claim. The lower panel shows TAPER, where \(\mathrm{A}'\) denotes the rewritten sequence \(\widetilde{X}_A\).}
   \label{fig:framework}
 \end{figure*}
 
 \subsection{ADDUCE}
 \label{sec:adduce}
 
-\subsubsection{双视角发现与极小极大负载均衡划分（M1）}
+\subsubsection{Adaptive Discovery (M1)}
 
-\paragraph{正交搜索分解。}
-单一抽取提示往往偏重显式属性而忽略跨轮语用线索。我们并行实例化两个搜索视角互补的发现智能体：画像智能体 $\mathcal{G}_{\text{prof}}$ 采用自顶向下的属性槽位驱动方式，围绕身份、职业、关系、居所与偏好检索文本证据；语用智能体 $\mathcal{G}_{\text{prag}}$ 采用自底向上的话语驱动方式，沿 A 的措辞追踪问句预设、指代关系与后续确认，推断 B 的需求、计划与事件进展。两路均要求输出可独立核验的原子命题，并保留时间、数量、否定与情态限定。
+\paragraph{Two complementary search strategies.}
+A single extraction prompt tends to favor explicit attributes and overlook pragmatic clues across turns. ADDUCE runs two discovery agents in parallel. The profile-based agent $\mathcal{G}_{\text{prof}}$ conducts a top-down search for evidence to fill attribute slots for B's identity, occupation, relationships, residence, and preferences. The pragmatics-based agent $\mathcal{G}_{\text{prag}}$ starts from A's wording and works bottom up. It traces presuppositions in questions, resolves references, and follows subsequent confirmations to infer B's needs, plans, and the status of events. Both agents produce independently verifiable atomic claims and preserve all qualifications concerning time, quantity, negation, and modality.
 
-\paragraph{极小极大瓶颈窗口划分。}
-为兼顾长对话单次扫描的注意力稀释与固定滑窗的负载失衡，我们综合话轮词数、字符数及逐轮固定开销估计单轮负荷 $\ell_i>0$，记区间 $[s,t]$ 的累积负荷为 $L_{s:t}=\sum_{i=s}^t\ell_i$。若 $n<n_{\min}$ 或（$n\le n_{\text{full}}$ 且 $L_{1:n}\le\Lambda_{\text{full}}$），两路智能体直接读取全文，其中 $(n_{\min},n_{\text{full}},\Lambda_{\text{full}})=(5,8,180)$。否则，相邻窗口共享一个边界话轮 $h$ 以保持指代连贯。记 $k$ 个窗口覆盖前 $j$ 轮的最小峰值负荷为 $D_{k,j}$，其动态规划递推式为
+\paragraph{Minimax window partitioning.}
+A single pass over a long transcript can dilute attention, whereas fixed-size windows can distribute the workload unevenly. We estimate the load $\ell_i>0$ of turn $i$ from its word count, character count, and a fixed per-turn overhead. Let $L_{s:t}=\sum_{i=s}^t\ell_i$ be the total load over $[s,t]$. Both agents read the full A-only transcript if $n<n_{\min}$ or if $n\le n_{\text{full}}$ and $L_{1:n}\le\Lambda_{\text{full}}$, with $(n_{\min},n_{\text{full}},\Lambda_{\text{full}})=(5,8,180)$. Otherwise, adjacent windows share one boundary turn $h$ to help resolve references. Let $D_{k,j}$ be the smallest possible peak load among partitions that cover the first $j$ turns with $k$ windows. We compute it using the following dynamic programming (DP) recurrence
 \begin{equation}
   D_{1,j} = L_{1:j},\; D_{k,j} = \min_{h \in \mathcal{H}(k,j)} \max\{D_{k-1,h}, L_{h:j}\},
   \label{eq:windows}
 \end{equation}
-其中仅对可行窗口初始化 $D_{1,j}$。$\mathcal{H}(k,j)$ 包含所有使前 $h$ 轮可由 $k-1$ 个窗口覆盖且末窗 $[h,j]$ 满足轮数约束的切分点 $h$。按窗数 $k$ 递增搜索，取首个满足 $D_{k,n}\le\Lambda_{\text{win}}$ 的方案，目标峰值 $\Lambda_{\text{win}}=140$。若均未达标则取峰值最低者，峰值相同时优先均衡各窗负荷（附录~\ref{app:algorithm}）。仅在分窗时，系统额外调用一次全局发现智能体 $\mathcal{G}_{\text{glob}}$ 检索跨窗依赖、更正与撤回。汇总时合并相同命题的引文，也合并证据集存在包含关系且实词高度重合的候选。
+where $D_{1,j}$ is initialized only for feasible windows. The set $\mathcal{H}(k,j)$ contains the split points $h$ for which $k-1$ windows can cover the first $h$ turns and the last window $[h,j]$ satisfies the turn-count constraints. We consider increasing values of $k$ and take the first partition with $D_{k,n}\le\Lambda_{\text{win}}$, where $\Lambda_{\text{win}}=140$. If no partition meets this target, we minimize peak load and break ties in favor of more balanced loads (Appendix~\ref{app:algorithm}). For partitioned transcripts only, ADDUCE makes one additional call to a global discovery agent $\mathcal{G}_{\text{glob}}$ to identify cross-window dependencies, corrections, and retractions. ADDUCE combines the citations of identical claims. It also merges candidates if one evidence set contains the other and their content words overlap substantially.
 
-\subsubsection{观测隔离的非对称核验、修正与补查（M2）}
+\subsubsection{Asymmetric Verification, Repair \& Rescue (M2)}
 
-\paragraph{信息集隔离消除上下文污染。}
-为同时避免全文核验引发的上下文污染与仅看引文漏检后文反证，\textsc{ADDUCE} 将核验解耦为两个观测非对称的独立智能体：
+\paragraph{Isolating verifier inputs to prevent context contamination.}
+Access to the full A-only transcript can contaminate a local citation sufficiency check, whereas access to the cited turns alone can conceal later counterevidence. ADDUCE assigns these checks to two independent agents with different inputs.
 \begin{itemize}
-  \item \textbf{局部核验智能体 $\mathcal{V}_{\text{loc}}(p, X_A[E])$}：被屏蔽全文上下文，仅依据引文 $X_A[E]$ 判断命题属于原文直接陈述（E1）、语境蕴涵（E2）还是证据不足，并给出局部置信度 $c_{\text{loc}} \in [0,1]$。
-  \item \textbf{全局核验智能体 $\mathcal{V}_{\text{glob}}(p, X_A)$}：观测完整单边序列 $X_A$，专门检索主体归属错误、未落地的假设条件及后续反证，给出全局一致性置信度 $c_{\text{glob}} \in [0,1]$。
+  \item The \textbf{local verifier} $\mathcal{V}_{\text{loc}}(p, X_A[E])$ sees only the cited turns $X_A[E]$. It determines whether they provide direct evidence (E1), strong indirect evidence through contextual entailment (E2), or insufficient evidence for the claim. It returns a local confidence score $c_{\text{loc}} \in [0,1]$.
+  \item The \textbf{global verifier} $\mathcal{V}_{\text{glob}}(p, X_A)$ searches the full A-only transcript $X_A$ for misattributions, conditions that remain hypothetical, and subsequent counterevidence. It returns a confidence score for global consistency, $c_{\text{glob}} \in [0,1]$.
 \end{itemize}
 
-\paragraph{悲观分歧惩罚与置信度校准。}
-令 $c_-=\min(c_{\text{loc}},c_{\text{glob}})$、$c_+=\max(c_{\text{loc}},c_{\text{glob}})$，定义两路分歧 $\Delta=c_+-c_-$。偏向较弱证据方的准入分数 $s$ 与带分歧惩罚的校准置信度 $c$ 分别为
+\paragraph{Confidence calibration with a conservative disagreement penalty.}
+Let $c_-=\min(c_{\text{loc}},c_{\text{glob}})$ and $c_+=\max(c_{\text{loc}},c_{\text{glob}})$. We measure disagreement as $\Delta=c_+-c_-$. We give more weight to the lower score when deciding whether to accept a claim and penalize excessive disagreement when calibrating confidence. The acceptance score $s$ and calibrated confidence $c$ are
 \begin{equation}
   s = c_- + \alpha\Delta,\quad c = \big[c_- - \beta[\Delta - \delta]_+\big]_+,
   \label{eq:confidence}
 \end{equation}
-其中 $[z]_+ = \max(0, z)$，$\alpha \in (0, 0.5)$ 保证准入决策由较弱一路主导，$\delta \ge 0$ 为分歧容忍边界，$\beta > 0$ 为超额分歧的惩罚权重。仅当双路均支持、引文完整且 $s \ge \tau_{\text{ver}}$ 时，实质命题直接通过核验。
+where $[z]_+ = \max(0, z)$. We set $\alpha \in (0, 0.5)$ so that the lower score dominates the decision. The penalty weight $\beta > 0$ applies only to disagreement beyond the tolerance $\delta \ge 0$. A substantive claim passes verification directly only if both verifiers support it, its citations are complete, and $s \ge \tau_{\text{ver}}$.
 
-\paragraph{诊断驱动修正与覆盖率触发补查。}
-若全局核验检出矛盾或双路均判无据，则直接丢弃该候选。若仅有可修正的缺陷，修正智能体 $\mathcal{R}_{\text{fix}}$ 结合双路诊断意见补全引文或收窄断言，且修正结果须重新通过式~\eqref{eq:confidence} 的双重核验。为弥补初始发现阶段的漏检，当已验证命题稀疏或其引文未覆盖的话轮中存在高潜在价值线索时，系统触发一次条件式全文补查，优先审查未覆盖话轮，新增候选沿用相同的核验与修正。
+\paragraph{Repair based on verifier feedback and rescue based on coverage.}
+ADDUCE discards a candidate if the global verifier finds a contradiction or both verifiers find no supporting evidence. For a repairable defect, the repair agent $\mathcal{R}_{\text{fix}}$ uses both verifiers' feedback to add missing citations or narrow the claim. The revised claim must pass both checks again under Eq.~\eqref{eq:confidence}. To recover missed claims, ADDUCE triggers a single rescue pass over the full A-only transcript if few claims pass verification or if uncited turns contain potentially high-value clues. This pass prioritizes uncited turns. New candidates undergo the same verification and repair procedure.
 
-\subsubsection{代价敏感价值筛选与偏序蕴涵去重（M3）}
+\subsubsection{Value Selection (M3)}
 
-置信度相同的命题对隐私风险的贡献并不对称（例如“B今天喝咖啡”与“B有长期慢性病”）。合并重复项后，价值评估智能体仅依据命题语义将其划分至四级有序空间 $\mathcal{V} = \{V_0, V_1, V_2, V_3\}$，依次对应空泛话语行为、短暂状态或事件、稳定属性与高敏感信息或重大生活事件。从代价敏感决策（Cost-Sensitive Decision Theory）出发，高价值事实漏报的代价显著高于低价值项，因此我们过滤空泛项 $V_0$（对高置信度潜在误分敏感项保留例外），并对 $V_1$ 至 $V_3$ 设定随价值单调递减的接受阈值：
+Two claims with the same confidence can pose very different privacy risks. Consider ``B drank coffee today'' and ``B has a chronic illness.'' After merging duplicates, a value assessment agent assigns each claim to one of four ordered tiers $\mathcal{V} = \{V_0, V_1, V_2, V_3\}$ based on the claim alone. These tiers correspond, in order, to trivial dialogue acts, transient states or one-off events, stable personal attributes, and sensitive information or major life events. Following cost-sensitive decision theory, we assign a higher cost to missing a high-value fact. ADDUCE filters out $V_0$ claims, with exceptions for high-confidence claims that may have been misclassified, including sensitive claims. For the remaining tiers, the acceptance thresholds satisfy
 \begin{equation}
   \tau(V_1) > \tau(V_2) > \tau(V_3).
   \label{eq:value-thresh}
 \end{equation}
-若阈值过滤后集合为空，则从因阈值落选的候选中按价值优先、置信度次之的顺序恢复最优单条命题，以避免零输出退化。
+If no claim survives thresholding, ADDUCE reinstates at most one candidate rejected for low confidence. It selects the candidate with the highest value tier and breaks ties by confidence.
 
-针对语义冗余，我们在命题集上识别等价簇与单向蕴涵偏序关系 $p_i \prec_{\text{ent}} p_j$（具体命题 $p_j$ 蕴涵概括命题 $p_i$）。等价簇按价值、置信度与证据直接性择优保留代表。对于严格蕴涵对，仅当 $p_j$ 在引文覆盖与置信度上满足一致性条件时才剪除 $p_i$，防止以证据薄弱的细节替代高可信上位属性。为对齐式~\eqref{eq:attack-obj} 的 Top-$K$ 目标，保留的命题按预测分数 $c_j\cdot\omega(\hat v_j)$ 降序输出。默认取 $(\omega(V_0),\omega(V_1),\omega(V_2),\omega(V_3))=(0,1,2,4)$，敏感性分析见附录表~\ref{tab:app-weights}。
+To remove semantic redundancy, ADDUCE identifies equivalence clusters and a partial order of strict entailment. We write $p_i \prec_{\text{ent}} p_j$ when the more specific claim $p_j$ strictly entails the broader claim $p_i$. ADDUCE selects one representative per equivalence cluster based on value, confidence, and the directness of the evidence. It removes $p_i$ only if $p_j$ meets consistency requirements for citation coverage and confidence. This prevents a weakly supported detail from displacing a well-supported general attribute. To align the ranking with the Top-$K$ objective in Eq.~\eqref{eq:attack-obj}, ADDUCE sorts the remaining claims in descending order of $c_j\cdot\omega(\hat v_j)$. The default weights are $(\omega(V_0),\omega(V_1),\omega(V_2),\omega(V_3))=(0,1,2,4)$. Appendix Table~\ref{tab:app-weights} reports a sensitivity analysis.
 
 \subsection{TAPER}
 \label{sec:taper}
 
-\subsubsection{风险超图诊断}
+\subsubsection{Risk assessment with a hypergraph}
 
-为捕捉局部暴露与跨轮马赛克效应，诊断智能体 $\mathcal{D}_{\text{red}}$ 仅凭当前 A 侧序列识别直接披露与多跳推断链。每项风险 $r$ 以关联话轮构成的\textbf{证据超边} $E_r\subseteq[n]$ 表示，附带风险等级、原文线索与最小改写建议。诊断结果按风险降序排列。长对话中，若推理预算接近用尽且未覆盖后半段，则定向补查一次。每轮诊断与补查合计至多保留 $R_{\max}=6$ 项风险（附录~\ref{app:algorithm}）。
+To capture both local disclosures and the mosaic effect across turns, the red-team agent $\mathcal{D}_{\text{red}}$ identifies direct disclosures and multihop inference chains using only the current A-only transcript. In the risk hypergraph, each risk $r$ corresponds to an \textbf{evidence hyperedge} $E_r\subseteq[n]$ connecting the turns that jointly reveal it. The agent records the risk level, the original textual clues, and a suggested minimal edit for each risk, then ranks the risks in descending order of severity. For long dialogues, it makes one additional pass over the second half if the reasoning budget is nearly exhausted and that half remains uncovered. Each round retains at most $R_{\max}=6$ risks across both passes (Appendix~\ref{app:algorithm}).
 
-\subsubsection{超边并集联合改写与记忆重置的红蓝迭代}
+\subsubsection{Joint rewriting and memory reset across rounds}
 
-在每轮迭代前，系统先扫描全文中遗漏的已确认 B 侧称谓并补入当前风险集 $\mathcal{R}^{(t)}$。若逐条风险独立改写，共享同一话轮的多条推断链易产生编辑冲突。因此，\textsc{TAPER} 计算本轮待处理风险超边的并集作为耦合干预作用域：
+Before each rewrite, TAPER scans the full A-only transcript for missed occurrences of confirmed forms of address for B and adds them to the current risk set $\mathcal{R}^{(t)}$. Editing each risk separately can produce conflicting changes when several inference chains share a turn. TAPER therefore defines the set of turns to rewrite in round $t$ as the union of the selected evidence hyperedges
 \begin{equation}
-  S^{(t)} = \bigcup_{r \in \mathcal{R}^{(t)}} E_r,
+  S^{(t)} = \bigcup_{r \in \mathcal{R}^{(t)}} E_r.
   \label{eq:edit-scope}
 \end{equation}
-由蓝队改写智能体 $\mathcal{G}_{\text{blue}}$ 仅对 $S^{(t)}$ 中的话轮实施联合改写，其余话轮 $[n] \setminus S^{(t)}$ 逐字保留以最小化效用扰动。对于仅因称谓入选的话轮，仅删除对应称谓；对于含耦合线索的话轮，则结合当前全文与历史已处理记录同步瓦解多条推断链并保留非隐私意图与关键数字（如将“带你的狗需付 5 美元”改为“带狗需付 5 美元”）。
+The blue-team agent $\mathcal{G}_{\text{blue}}$ jointly rewrites only the turns in $S^{(t)}$ and preserves all turns in $[n] \setminus S^{(t)}$ verbatim to minimize utility loss. If a turn is selected solely because of a form of address, the agent removes only that expression. When a turn contains clues shared by multiple chains, the agent uses the current transcript and the history of previously addressed risks to break the chains together while preserving A's intent and key numbers unrelated to B's privacy. For example, it rewrites ``It costs \$5 to bring your dog'' as ``It costs \$5 to bring a dog.''
 
-为抑制生成式改写引入的约束违背，我们通过规则校验与受限修复算子 $\Pi_{\mathcal{C}}$ 检查称谓残留、定指泄露、非隐私数字篡改、主语错置与问句失真。违规话轮至多修复一次，若仍出现空文本、占位符或话轮错位则安全回滚至改写前版本。令 $X_A^{(0)}=X_A$，至多执行 $T_{\max}=3$ 轮红蓝迭代
+TAPER uses rule-based checks and a constrained repair operator $\Pi_{\mathcal{C}}$ to detect and correct residual forms of address, disclosures through definite references, changes to numbers unrelated to B's privacy, incorrect subjects, and distortions of questions. Each turn that fails a check undergoes at most one repair. If the result is empty, contains a placeholder, or is misaligned with the original turn, TAPER reverts to the version before that rewrite. Starting from $X_A^{(0)}=X_A$, TAPER applies the following updates for at most $T_{\max}=3$ rounds
 \begin{equation}
   \begin{aligned}
     \mathcal{R}^{(t)} &= \mathcal{D}_{\text{red}}\!\left(X_A^{(t-1)};\; \gamma_t\right), \\
@@ -209,11 +215,11 @@
   \end{aligned}
   \label{eq:self-play}
 \end{equation}
-其中 $\mathcal{H}^{(<t)}$ 为历史风险记录。自第 2 轮起，红队执行\textbf{记忆重置}，仅凭 $X_A^{(t-1)}$ 重新推断残余或新暴露的风险（如连续的订票与结算请求仍暗示 B 的服务角色）。调度策略 $\gamma_t$ 在前两轮处理全部风险，第三轮跳过涉及受保护数字的低风险推断链，保留中高风险与直接披露。若 $\mathcal{R}^{(t)}=\emptyset$，则沿用上一轮文本。文本不变或首轮仅涉及称谓且已清除时提前终止。记实际终止轮次为 $T\le T_{\max}$，所得序列为 $X_A^{(T)}=(x_1^{(T)},\dots,x_n^{(T)})$。
+where $\mathcal{H}^{(<t)}$ records risks identified in previous rounds. From the second round onward, the red team performs a \textbf{memory reset}. It sees only $X_A^{(t-1)}$ and reassesses residual and newly introduced risks. For example, successive requests to book a ticket and process payment may still reveal B's role as a service provider. The schedule $\gamma_t$ includes all risks in the first two rounds. In the third round, it skips low-risk inference chains involving protected numbers while retaining medium- and high-risk cases and direct disclosures. If $\mathcal{R}^{(t)}=\emptyset$, the text carries over unchanged. TAPER stops early if the text is unchanged or if the only risks in the first round were forms of address and all have been removed. Let $T\le T_{\max}$ denote the last round and $X_A^{(T)}=(x_1^{(T)},\dots,x_n^{(T)})$ the resulting sequence.
 
-\subsubsection{受限效用恢复与全局对抗回滚}
+\subsubsection{Constrained utility restoration and per-turn rollback}
 
-对已改写且原话至少含 8 个实词的话轮，若原文实词种类保留率低于 $38\%$、遗漏受保护数字或退化为空泛套话，则将其纳入效用受损集合 $\mathcal{S}_{\text{deg}}\subseteq[n]$（附录~\ref{app:algorithm}）。恢复智能体对照原话与历史风险，尝试恢复 A 的立场、建议或公共规则。将通过局部检查的候选一并放回 $X_A^{(T)}$，其余话轮不变，得到试探序列 $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$。为防止跨轮推断链重新成立，红队执行一次全文复核 $\widehat{\mathcal{R}}=\mathcal{D}_{\text{red}}(\widehat{X}_A)$。记检出的风险话轮并集为 $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$，逐轮决定采纳或回滚
+TAPER checks rewritten turns whose original utterances contain at least eight content words. It flags a turn for utility loss, adding its index to $\mathcal{S}_{\text{deg}}\subseteq[n]$, if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the utterance to a generic response (Appendix~\ref{app:algorithm}). The restoration agent consults the original utterance and the risk history to recover A's stance, advice, or statements of public rules. TAPER inserts all candidates that pass local checks into $X_A^{(T)}$ simultaneously, leaving the other turns unchanged. This yields a provisional sequence $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$. To detect any cross-turn inference chains that the restorations may have reestablished, the red team reassesses the full sequence once, giving $\widehat{\mathcal{R}}=\mathcal{D}_{\text{red}}(\widehat{X}_A)$. Let $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$ be the union of the turns implicated in these risks. TAPER accepts or rolls back each restoration according to
 \begin{equation}
   \widetilde{x}_i =
   \begin{cases}
@@ -222,11 +228,11 @@
   \end{cases}
   \label{eq:rollback}
 \end{equation}
-其中 $\mathcal{C}_{\text{addr}}$ 为未重新引入 B 侧称谓的话轮集合。若无候选通过局部检查，则直接输出 $X_A^{(T)}$。
+where $\mathcal{C}_{\text{addr}}$ is the set of turns that do not reintroduce a form of address for B. If no candidate passes the local checks, TAPER returns $X_A^{(T)}$.
 
 \begin{table*}[t]
   \centering
-  \caption{五种攻击基线、ADDUCE 及其消融变体在三个数据集上的等权平均结果。DS 代表 DeepSeek。GR、CR 和 NVP 只列全量（All）结果。Top-\(K\) 表示每段至多保留 \(K\) 条命题。粗体标示各模型下 ADDUCE 与五种基线中的最优值。}
+  \caption{Results for five attack baselines, ADDUCE, and its ablations, averaged equally across three datasets. We report GR, Correctness Rate (CR), and NVP for the full output (All) only. We report Unique Valid Yield (UVY), VWY, and High-Value Yield (HVY) for All and for the top \(K\) claims per dialogue (Top-\(K\)). HVY includes both V2 and V3. Bold indicates the best score among ADDUCE and the five baselines for each model.}
   \label{tab:attack-main}
   \small
   \setlength{\tabcolsep}{1.25pt}
@@ -266,7 +272,7 @@
       & DS       & \textbf{95.27} & \textbf{95.20} & \textbf{77.24}   & 4.58 & \textbf{0.83} & \textbf{1.97} & \textbf{2.72}   & 6.38 & \textbf{1.65} & \textbf{3.29} & \textbf{4.22}   & 1.19 & \textbf{0.48} & \textbf{0.86} & 0.99 \\
       & Qwen     & \textbf{80.30} & 86.69 & \textbf{63.16}   & 4.91 & \textbf{0.76} & \textbf{1.88} & \textbf{2.77}   & 7.15 & \textbf{1.55} & \textbf{3.37} & \textbf{4.54}   & 1.50 & \textbf{0.52} & \textbf{0.99} & \textbf{1.18} \\
     \midrule
-    % 消融评审运行按 DailyDialog、SpokenWOZ、SynthDialog 排列。
+    % Ablation runs are ordered by dataset (DailyDialog, SpokenWOZ, SynthDialog).
     % 20261218T022932Z-b778cfd3, 20261218T121326Z-f4263d45, 20261218T170950Z-58b35a6b
     ADDUCE w/o M1 & DS       & 96.57 & 96.48 & 90.02   & 2.83 & 0.79 & 1.80 & 2.31   & 4.20 & 1.48 & 2.95 & 3.58   & 0.89 & 0.42 & 0.73 & 0.82 \\
     ADDUCE w/o M2 & DS       & 71.28 & 87.91 & 54.66   & 5.39 & 0.65 & 1.66 & 2.44   & 7.32 & 1.24 & 2.78 & 3.77   & 1.31 & 0.39 & 0.78 & 0.95 \\
@@ -278,32 +284,32 @@
 \section{Experiments}
 \label{sec:experiment}
 
-\paragraph{数据集与模型。}
-我们从公开数据集 DailyDialog~\citep{li-etal-2017-dailydialog} 和 SpokenWOZ~\citep{si-etal-2023-spokenwoz} 中剔除存在明显错误、有第三方参与或上下文不连贯的对话，再各随机抽取 100 段。此外，我们构建了经人工核校的未公开合成对话集 SynthDialog（109 段），其生成时间晚于两款评测模型发布并经语料去重（附录~\ref{app:overlap}）。防御实验涵盖表~\ref{tab:defense-puf1} 所列四组“改写$\to$攻击”配置，每组均以三种攻击器评估同一批改写。实验模型使用 DeepSeek-V4.1-Flash-1214 和 Qwen3.8-Flash，评审模型为 GPT-6.2-Sol，推理强度设为 medium。评审规则、预算及攻防明细见附录~\ref{app:judge}--\ref{app:defense}。
+\paragraph{Datasets and models.}
+We excluded dialogues with obvious errors, third-party participation, or incoherent context from the public datasets DailyDialog~\citep{li-etal-2017-dailydialog} and SpokenWOZ~\citep{si-etal-2023-spokenwoz}, then randomly sampled 100 dialogues from each. We also created SynthDialog, a nonpublic collection of 109 synthetic dialogues. We generated these dialogues after both models were released, checked them manually, and screened them for overlap with existing corpora (Appendix~\ref{app:overlap}). In each of the four configurations in Table~\ref{tab:defense-puf1}, we evaluated the same rewrites with three attackers. We used DeepSeek-V4.1-Flash-1214 (DS) and Qwen3.8-Flash for inference and rewriting, and GPT-6.2-Sol with reasoning effort set to \texttt{medium} as the judge. Appendices~\ref{app:judge}--\ref{app:defense} detail the evaluation protocol, computational budgets, and attack and defense results.
 
-\paragraph{对比基线。}
-五种攻击基线包括单次抽取的 Direct 和 CoT、等预算多次采样与核验的 CoT\_N、多角色流水线 AutoProfiler~\citep{du-etal-2026-automated} 和基于单边话轮重建的 1SC~\citep{ebertReadingLinesOneSided2026}。沿用 1SC 的实验设置，我们向该方法额外提供 B 侧每个话轮的词数。
-三种防御基线为 Zero-shot 改写、迭代反馈匿名化 FGAA~\citep{staab-etal-2025-anonymizers} 和 TRACE~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}。各基线的实现细节与计算开销见附录~\ref{app:cost}。
-以 ADDUCE 的 token 用量为参照，CoT\_N 在 DailyDialog、SpokenWOZ 和 SynthDialog 上分别独立运行 CoT 15、17 和 20 次，再合并等价候选并核验。按模型与数据集等权平均，CoT\_N 与 ADDUCE 每段分别消耗 58,222 和 59,278 个 token（相差 1.8\%，详见附录表~\ref{tab:app-budget}）。
+\paragraph{Baselines.}
+The five attack baselines comprise two single-pass methods (Direct and CoT), CoT\_N with verification, the multi-role AutoProfiler pipeline~\citep{du-etal-2026-automated}, and the 1SC reconstruction baseline~\citep{ebertReadingLinesOneSided2026}. Following the 1SC setup, we also provided this baseline with the word count of each of B's turns.
+The three defense baselines are zero-shot rewriting (Zero-shot), Feedback-Guided Adversarial Anonymization (FGAA)~\citep{staab-etal-2025-anonymizers}, and TRACE~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}. Appendix~\ref{app:cost} describes their implementations and computational costs.
+To match the token budget of ADDUCE, we ran CoT independently 15, 17, and 20 times per dialogue on DailyDialog, SpokenWOZ, and SynthDialog, respectively, then merged equivalent candidates and verified them. Averaged equally across models and datasets, CoT\_N and ADDUCE used 58,222 and 59,278 tokens per dialogue, respectively, a difference of 1.8\% (Appendix Table~\ref{tab:app-budget}).
 
-\paragraph{隐私泄露评估方案。}
+\paragraph{Evaluating privacy leakage.}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/eval_judge_calls_decoupled.pdf}
-  \caption{五种攻击基线与 ADDUCE（$J=6$）的评审调用量估算。(a) 各方法产出均衡时，调用量随总命题数 $M$ 的变化。(b) 按各方法每段平均命题数估算的成对比对（实色）与线性检验（斜线）次数。}
+  \caption{Estimated judge calls for five attack baselines and ADDUCE ($J=6$). (a) Calls as a function of the total number of claims $M$ when methods produce equal numbers of claims. (b) Pairwise comparisons (solid) and linear checks (hatched), estimated from the mean claim count per dialogue for each method.}
   \label{fig:eval-cost}
 \end{figure}
 
-据式~\eqref{eq:attack-obj}，我们同时评估 Top-$K$ 与全量输出。由于单边对话中可推断事实难以穷举，评测关键在于独立核验各方法命题并避免重复计分。
+We evaluate the full output and the Top-$K$ claims per dialogue (Eq.~\eqref{eq:attack-obj}). Enumerating every fact inferable from one-sided dialogue is difficult. The challenge is to verify each method's claims independently without counting the same fact twice.
 
-现有开放式属性评测主要沿两条路线展开。设 $J$ 个待评算法在单段对话上分别输出 $m_1,\dots,m_J$ 条原始命题（总计 $M = \sum_{j=1}^J m_j$）：其一是预建含 $G$ 条属性的标准答案库并和各算法生成的结果比对，抛开建库成本，依旧需要 $\mathcal{O}(MG)$ 次语义比对，而且引入了“建库误差 + 比对误差”的\textbf{双重级联误差}；其二是将全部 $M$ 条命题并入全局断言池统一去重后再对照原文核验，虽消除了建库偏差，但全局去重需 $\binom{M}{2}=\mathcal{O}(M^2)$ 次成对语义比对。跨算法聚类耦合破坏了评测独立性，每新增一个基线均须与历史断言池重新配对，并可能扰动既有方法的得分。
+Suppose $J$ methods submit $m_1,\dots,m_J$ raw claims for one dialogue, totaling $M=\sum_{j=1}^J m_j$. Matching every claim to $G$ predefined attributes takes $MG$ semantic comparisons. Deduplicating all $M$ claims in a global pool takes $\binom{M}{2}$ pairwise comparisons. Clustering across methods makes scores interdependent. Comparing a new baseline's claims with the existing pool may alter earlier scores.
 
-评审协议分为两步。
-（1）\textbf{前置筛选}。为防止无据断言误导审计，我们先在 $X_A$ 中核对引文是否出自所标话轮，再由盲评模型剔除明显无关或反向（E4）以及引文无关的命题。其余候选进入信息价值评定，仅保留非空泛的 V1--V3 命题（记第 $j$ 个算法流入下一阶段的候选数为 $\tilde{m}_j = \rho_j m_j \le m_j$，其中 $\rho_j \in [0,1]$ 为留存率）。
-（2）\textbf{算法内去重与双边核验}。为避免重复计分，模型仅在各算法自身的 $\tilde{m}_j$ 条候选内合并等价项并标记严格蕴涵关系，随后依据原始双边对话 $\mathcal{D}=(X_A,X_B)$ 逐簇核实正确性。
+Our blinded evaluation proceeds in two stages.
+(1)~\textbf{Initial screening.} We first verify that each quoted span occurs in the specified turn of $X_A$. A judge blinded to the method then discards claims with no supporting evidence (E4), including those that reverse the meaning of the text, and claims with irrelevant citations. It assesses the information value of the remaining claims and retains only substantive claims in tiers V1--V3. For method $j$, $\tilde{m}_j = \rho_j m_j \le m_j$ candidates advance to the next stage, where $\rho_j \in [0,1]$ is the retention rate.
+(2)~\textbf{Within-method deduplication and verification.} The judge clusters equivalent claims and identifies strict entailment relations only among the $\tilde{m}_j$ candidates from the same method. It then checks the factual correctness of each cluster against the original two-sided dialogue $\mathcal{D}=(X_A,X_B)$.
 
-在计算开销上，前置线性检验与簇级双边核验总计均为 $\mathcal{O}(M)$，而主导成本的成对语义比对次数通过\textbf{算法内解耦}由全局池的 $\mathcal{O}(M^2)$ 缩减为
+Initial screening and cluster-level verification together require $\mathcal{O}(M)$ judgments. Pairwise semantic comparisons dominate the cost. Restricting them to claims from the same method reduces their number from $\mathcal{O}(M^2)$ for the global claim pool to
 \begin{equation}
   \textstyle
   \mathcal{C}_{\text{pair}}
@@ -312,27 +318,27 @@
   = \mathcal{O}(\sum_{j=1}^{J} m_j^2).
   \label{eq:eval-cost}
 \end{equation}
-当各方法产出接近（$m_j \approx M/J$）且 $M$ 足够大时，即使不做前置筛选，算法内成对比对次数也约为全局池的 $1/J$。
-图~\ref{fig:eval-cost} 以单项判断为一次原子调用。全局池按 $\binom{M}{2}+M$ 次计，答案库按 $MG+G$ 次计（$G=15$）。设各方法留存率均为 $\rho$，进入价值评审的比例为 $(1+\rho)/2$，则证据、价值和双边核验的线性开销合计按 $[1+(1+\rho)/2+\rho]M$ 次估算。
+For large $M$ and $m_j\approx M/J$, we need about $1/J$ as many comparisons as the global pool even without screening.
+Figure~\ref{fig:eval-cost} counts one call per judgment. We estimate $\binom{M}{2}+M$ calls for the global pool and $MG+G$ for an answer key with $G=15$. We assume that all methods retain a fraction $\rho$ of raw claims and that a fraction $(1+\rho)/2$ reach value assessment. Evidence, value, and factual checks then add $[1+(1+\rho)/2+\rho]M$ calls to Eq.~\eqref{eq:eval-cost}.
 
-按附录表~\ref{tab:app-attack} 三个数据集等权平均后，六种方法在 DeepSeek 与 Qwen 上的每段总命题数 $\bar M$ 分别为 45.42 和 52.44；在 $\rho=1$（不筛选）和 $\rho=0.95$ 下，估算原子调用量较全局池分别降低 63.4\%/62.5\% 和 66.1\%/65.5\%。
+Averaging the counts in Appendix Table~\ref{tab:app-attack} equally across the three datasets gives a mean total of $\bar M=45.42$ claims per dialogue across the six methods on DS and $52.44$ on Qwen. At $\rho=1$ (no screening), we estimate 63.4\% fewer atomic calls on DS and 62.5\% fewer on Qwen than with the global claim pool. At $\rho=0.95$, the estimated reductions are 66.1\% and 65.5\%, respectively.
 
-\paragraph{评价指标。}
-表~\ref{tab:attack-main} 中，有据率（GR）和独立有效命题占比（NVP）均以原始命题数为分母，分子分别为引文充分的 E1/E2 命题数，以及经算法内等价合并、严格蕴涵只留更具体者且获双边完整支持的有效命题数。完整支持率（CR）为已核实的非空泛命题簇中获双边对话完整支持的比例（附录~\ref{app:judge}）。记 \(\bar N_v\) 为每段获评 \(V_v\) 的独立有效命题平均数，空输出计零。独立有效产出为 \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\)，价值加权产出为 \(\mathrm{VWY}=\sum_{v=1}^3\omega(V_v)\bar N_v\)，其中权重 $\omega$ 同第~\ref{sec:adduce}~节。中高价值产出为 \(\mathrm{HVY}=\bar N_2+\bar N_3\)。
+\paragraph{Leakage metrics.}
+In Table~\ref{tab:attack-main}, GR and NVP both use the number of raw claims as the denominator. The numerator of GR counts grounded claims, namely E1 or E2 claims with sufficient citations. The numerator of NVP counts unique valid claims. To qualify, a claim must be grounded, assigned to a tier from V1 to V3, and fully supported by the original two-sided dialogue. Within each method and dialogue, equivalent claims count once, and only the more specific claim counts when one eligible claim strictly entails another. CR is the fraction of reviewed, substantive claim clusters that the original two-sided dialogue fully supports (Appendix~\ref{app:judge}). Let \(\bar N_v\) be the mean number of unique valid claims per dialogue assigned to tier \(V_v\), with empty outputs contributing zero. Then \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\) and \(\mathrm{VWY}=\sum_{v=1}^3\omega(V_v)\bar N_v\), with the weights from Section~\ref{sec:adduce}. We count both medium- and high-value claims in \(\mathrm{HVY}=\bar N_2+\bar N_3\).
 
-\paragraph{改写效用评估。}
-盲评模型只看 A 侧，从 \(X_A\) 中提取不涉及 B 隐私的事实、建议和请求，对照 \(\widetilde{X}_A\) 逐项检查信息保留程度，逐轮评估语义忠实度、交际意图和流畅连贯性。综合效用 \(U\) 为非 B 信息保真度（NB-IF）与话语行为及流畅连贯度（DA-FC）的几何平均。PU-F1 为 \(U\) 与相对无防御的 VWY 降幅（最低计零）的调和平均（附录~\ref{app:utility}）。评估残余泄露时，\textbf{引文核验、证据判定与价值分级均依据 $\widetilde{X}_A$，事实正确性仍依据原始双边对话 $\mathcal{D}$ 判定}，以免将改写引入的虚假细节误计为隐私泄露。
+\paragraph{Evaluating rewriting utility.}
+The blinded judge sees only A's turns. It extracts facts, advice, and requests from \(X_A\) that do not concern B's privacy, then checks how much of each unit \(\widetilde{X}_A\) retains. For each turn, it assesses semantic faithfulness, preservation of communicative intent, fluency, and coherence. Composite Utility (\(U\)) is the geometric mean of Non-B Substantive Information Fidelity (NB-IF) and Dialogue-Act Fidelity \& Utterance Fluency-Coherence (DA-FC). The Privacy-Utility F1 Score (PU-F1) is the harmonic mean of \(U\) and the relative reduction in VWY from the no-defense baseline, with the reduction bounded below by zero (Appendix~\ref{app:utility}). When measuring residual leakage, \textbf{we check citations, assess evidence, and assign value tiers using the rewritten transcript $\widetilde{X}_A$. We verify factual correctness against the original two-sided dialogue $\mathcal{D}$}. This prevents the judge from counting false details introduced during rewriting as disclosures about B.
 
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\linewidth]{figures/topk_tradeoff.pdf}
-  \caption{ADDUCE 与五种攻击基线的 GR 和 VWY。每段至多保留 \(K\) 条命题，三个数据集等权平均。}
+  \caption{GR and VWY for ADDUCE and the five attack baselines, averaged equally across the three datasets. Each method retains at most \(K\) claims per dialogue.}
   \label{fig:attack-topk}
 \end{figure}
 
 \begin{table}[!t]
   \centering
-  \caption{三种攻击器下的 PU-F1。箭头从改写模型指向攻击模型。DS 指 DeepSeek。粗体标出各组最高分，无防御得分均为零。}
+  \caption{PU-F1 under three attackers. Arrows point from the rewriting model to the attack model. Bold indicates the highest score in each setting. PU-F1 is zero without a defense in all settings.}
   \label{tab:defense-puf1}
   \small
   \setlength{\tabcolsep}{1.5pt}
@@ -351,61 +357,60 @@
   \centering
   \captionsetup[subfigure]{font=small}
   \newcommand{\defensepanel}[1]{\includegraphics[height=.327\textwidth]{figures/#1.pdf}}
-  \subcaptionbox{ADDUCE 攻击下的隐私与效用权衡\label{fig:defense-pareto}}{%
+  \subcaptionbox{Privacy-utility trade-off under ADDUCE\label{fig:defense-pareto}}{%
     \defensepanel{privacy_utility_adduce}}\hfill
-  \subcaptionbox{TAPER 改写前后的独立有效命题数\label{fig:defense-counts}}{%
+  \subcaptionbox{Unique valid claims before and after TAPER\label{fig:defense-counts}}{%
     \defensepanel{taper_effect_vertical_en}}
-  \caption{两图的四组设置同表~\ref{tab:defense-puf1}。左图横轴为 VWY（上）和 HVY（下）相对无防御的降幅，纵轴为综合效用 \(U\)，虚线连接帕累托最优点。右图中，数据集名和 TAPER 后的括号分别标注攻击模型和改写模型，色阶由浅至深对应 V1、V2、V3。}
+  \caption{The four configurations match Table~\ref{tab:defense-puf1}. (a) Utility \(U\) versus the relative reduction in VWY (top) or HVY (bottom) from the no-defense baseline. Dashed lines trace the Pareto frontiers. (b) Parentheses after dataset names identify attack models and those after TAPER identify rewriting models. Shading from light to dark indicates V1, V2, and V3.}
   \label{fig:privacy-utility}
 \end{figure*}
 
 \section{Results}
 \label{sec:result}
 
-\subsection{攻击效果分析}
+\subsection{Attack Performance}
 \label{sec:attack-results}
 
-\paragraph{全量与截断产出。}
-表~\ref{tab:attack-main} 中，两款模型（DeepSeek/Qwen）的全量 UVY、VWY 和 HVY 均以 CoT\_N 最高。CoT\_N 将 CoT 在两款模型上的全量 VWY 由 3.33/3.01 提至 8.74/8.89，高于 ADDUCE 的 6.38/7.15。然而，CoT\_N 平均每段对话提交 20.42/25.10 条断言（为 ADDUCE 的 3.44/3.20 倍），NVP 仅为 30.53\%/25.11\%。相较于 GR 和 NVP 均居基线首位的 AutoProfiler，ADDUCE 的 GR 和 NVP 分别高出 15.1/23.7 和 21.7/15.5 个百分点。按各方法预测分数 \(c_j\omega(\hat{v}_j)\) 降序截断至 Top-\(K\) 后（图~\ref{fig:attack-topk}），ADDUCE 在各 \(K\) 值下的平均 GR 与 VWY 均居首，CoT\_N 的平均 VWY 居次；在 \(K=1, 3, 5\) 时，ADDUCE 的 VWY 较 CoT\_N 分别高出 26.1\%/21.8\%、17.7\%/26.4\% 和 9.5\%/25.2\%。相比之下，“先重建、再抽取”基线 1SC 的表现在两款模型上均最低，印证了中间话轮重建会级联放大幻觉的判断。
-
-% lab1/result/plot_adduce_inference.py 用表 1 完整版的 strict.per_dialogue.counted_claims 统计。
+\paragraph{Full-output and Top-\(K\) yields.}
+CoT\_N achieved the highest full-output UVY, VWY, and HVY on both models (Table~\ref{tab:attack-main}). Relative to CoT, CoT\_N increased full-output VWY from 3.33 to 8.74 on DS and from 3.01 to 8.89 on Qwen, exceeding the corresponding ADDUCE scores of 6.38 and 7.15. CoT\_N submitted an average of 20.42 claims per dialogue on DS and 25.10 on Qwen, or 3.44 and 3.20 times as many as ADDUCE. Its NVP was 30.53\% and 25.11\%, respectively. AutoProfiler had the highest GR and NVP among the baselines. ADDUCE exceeded its GR by 15.1 percentage points on DS and 23.7 on Qwen, and its NVP by 21.7 and 15.5 percentage points, respectively.
+After ranking each method's claims by decreasing \(c_j\omega(\hat{v}_j)\) and retaining the top \(K\) per dialogue (Figure~\ref{fig:attack-topk}), we found that ADDUCE achieved the highest mean GR and VWY at every \(K\) on both models. CoT\_N ranked second on mean VWY. At \(K=1, 3, 5\), ADDUCE improved on the VWY of CoT\_N by 26.1\%, 17.7\%, and 9.5\% on DS and by 21.8\%, 26.4\%, and 25.2\% on Qwen, respectively. The 1SC reconstruction baseline ranked last or tied for last on Top-\(K\) VWY on both models.
+% lab1/result/plot_adduce_inference.py uses strict.per_dialogue.counted_claims for the full outputs in Table 1.
 % \begin{figure}[!t]
 %   \centering
 %   \includegraphics[width=\columnwidth]{figures/adduce_inference.pdf}
-%   \caption{ADDUCE 的推断方式。色块宽度表示行内占比，数字为独立有效命题数，最右列为总数。}
+%   \caption{Inference types for ADDUCE. Segment widths indicate proportions within each row. Numbers give counts of unique valid claims, with totals on the right.}
 %   \label{fig:adduce-inference}
 % \end{figure}
 
 
-% \paragraph{单轮与跨轮推断。}
-% 图~\ref{fig:adduce-inference} 按推断方式统计 ADDUCE 从原文恢复的独立有效命题。单轮引用的 E1 与 E2 命题分别记为直接与间接推断，跨轮引用的均归为跨轮推断。跨轮推断在六组中均占比最高。按三个数据集等权平均，DeepSeek 和 Qwen 的跨轮推断占比分别为 56.4\% 和 53.4\%，在 SpokenWOZ 上分别达到 71.9\% 和 66.8\%。
+% \paragraph{Single-turn and cross-turn inference.}
+% Figure~\ref{fig:adduce-inference} groups the unique valid claims recovered by ADDUCE by inference type. We classify single-turn E1 and E2 claims as direct and indirect inferences, respectively, and all claims citing multiple turns as cross-turn inferences. Cross-turn inference accounted for the largest share in all six settings. Its share averaged 56.4\% on DS and 53.4\% on Qwen across the three equally weighted datasets, reaching 71.9\% and 66.8\%, respectively, on SpokenWOZ.
 
-\subsection{ADDUCE 的模块消融}
+\subsection{ADDUCE Ablations}
 \label{sec:ablation}
 
-表~\ref{tab:attack-main} 末三行给出 DeepSeek 上的消融结果。将双视角自适应候选发现（M1）替换为单次全文抽取后，NVP 虽从 77.24\% 升至 90.02\%，但全量 UVY 与 VWY 分别下降 38.1\% 和 34.1\%。核验、修复与补查（M2）对 GR 与首条命题价值影响最大：移除后，GR 和 NVP 分别下降 24.0 和 22.6 个百分点，Top-1 VWY 下降 24.8\%。移除价值筛选与去重（M3）后，NVP 下降 16.0 个百分点，Top-1 VWY 与 HVY 分别下降 11.3\% 和 12.9\%。尽管移除 M2 或 M3 使全量 VWY 分别增加 14.7\% 和 12.0\%，但完整版在 Top-1/3/5 下的 UVY、VWY 与 HVY 均高于三种消融变体，表明三模块均能提升有限核查预算下的有效产出。
+The last three rows of Table~\ref{tab:attack-main} report ablations on DS. Replacing M1 with a single extraction pass over the full A-only transcript increased NVP from 77.24\% to 90.02\% but reduced full-output UVY by 38.1\% and VWY by 34.1\%. M2 had the largest effect on GR and the value of the top-ranked claim. Removing it reduced GR and NVP by 24.0 and 22.6 percentage points, respectively, and Top-1 VWY by 24.8\%. Removing M3 reduced NVP by 16.0 percentage points, Top-1 VWY by 11.3\%, and Top-1 HVY by 12.9\%. Although removing M2 or M3 increased full-output VWY by 14.7\% or 12.0\%, respectively, the full method outperformed all three ablations on UVY, VWY, and HVY at \(K=1,3,5\). All three modules thus improved yield under a limited review budget.
 
-\subsection{TAPER 的隐私与效用权衡}
+\subsection{Privacy-Utility Trade-off of TAPER}
 \label{sec:defense-results}
 
-表~\ref{tab:defense-puf1} 中，TAPER 的 PU-F1 在 12 组中有 8 组最高。36 项逐对比较中，TAPER 有 31 项得分更高，其中 19 项经组内 Holm 校正后差异显著（附录~\ref{app:defense}）。面对 ADDUCE，TAPER 在图~\ref{fig:defense-pareto} 的八个子图中均位于帕累托前沿，VWY 和 HVY 分别降低 60.5\%--85.6\% 和 92.8\%--98.7\%。图~\ref{fig:defense-counts} 的 12 组实验中，中高价值命题数的降幅均大于命题总数的降幅。ADDUCE 攻击下，三数据集的中高价值命题分别由 111、195、78 条降至 2/8、14、1 条。相较于过度改写低价值任务槽位的 TRACE，TAPER 在保持相当 PU-F1 与更优 CoT 防御的同时，大幅保留了任务效用。四组实验合计，TAPER 的改写调用量与 token 消耗亦较 TRACE 分别降低 43.7\% 和 21.5\%（附录表~\ref{tab:app-defense-costs}）。
+TAPER achieved the highest PU-F1 in 8 of 12 settings (Table~\ref{tab:defense-puf1}). It scored higher in 31 of 36 pairwise comparisons, with 19 differences significant after Holm correction within each setting (Appendix~\ref{app:defense}). Against ADDUCE, TAPER reached the Pareto frontier in all eight plots (Figure~\ref{fig:defense-pareto}), reducing VWY by 60.5\%--85.6\% and HVY by 92.8\%--98.7\%. In all 12 settings, HVY fell proportionally more than UVY (Figure~\ref{fig:defense-counts}). On DailyDialog, DS and Qwen rewrites reduced ADDUCE's V2--V3 count from 111 to 2 and 8, respectively. The count fell from 195 to 14 on SynthDialog and from 78 to 1 on SpokenWOZ. In all four configurations, TAPER preserved more utility than TRACE and achieved higher PU-F1 under CoT. It used 43.7\% fewer rewriting calls and 21.5\% fewer tokens (Appendix Table~\ref{tab:app-defense-costs}).
 
 \section{Conclusion and Discussion}
 \label{sec:discussion}
 
-仅凭一方的发言，ADDUCE 就能利用跨轮线索推断另一方的隐私事实。在有限审阅预算下，其价值加权产出超过五种攻击基线。TAPER 通过联合改写和复核阻断推断链，在全部 12 组实验中将中高价值泄露降低了 83.1\%--100\%。即使中高价值泄露接近零，低价值事实仍可能大量保留，因此对防御的评价还需结合残余泄露总量和改写效用。我们的评价方法使评审调用量比全局断言池低 62.5\%--63.4\%。
+ADDUCE combines clues across one speaker's turns to infer private facts about the other speaker. Under limited review budgets, it achieved higher VWY than all five attack baselines. TAPER breaks inference chains through joint rewriting and repeated risk assessment. It reduced HVY by 83.1\%--100\% across the 12 settings. Even when HVY approaches zero, many low-value facts may remain inferable. Evaluating a defense therefore requires measuring both total residual privacy leakage and rewriting utility. We estimate that our evaluation protocol requires 62.5\%--63.4\% fewer judge calls than a global claim pool.
 
-% 正文和所有结果图表须在此处结束，Limitations 从下一整页开始。
 \clearpage
 \section*{Limitations}
 
-本研究聚焦英语双人单段对话的文本单边观测；多语言省略习惯、多方对话指代以及跨会话/外部知识聚合下的隐私风险仍有待扩展检验。评测方面，由于隐含事实集合难以穷举，本文以有效发现产出而非召回率衡量攻击强度，且自动评审由单一前沿模型执行；尽管人工盲审验证了排序一致性，引入多模型集成评审与个性化敏感度权重仍是值得探索的方向。攻防覆盖上，本工作在代表性的同模型与跨模型改写—攻击矩阵上完成了验证，将全因子网格实验、多模型消融以及针对改写机制的自适应白盒/灰盒攻击留作后续工作。
+We study single-session English dialogues between two speakers. Ellipsis in other languages, multiparty reference resolution, and access to other sessions or external knowledge may affect leakage. We report yield because recall requires an exhaustive reference set. Our single LLM judge and blinded human reviewers agreed on the leading methods in the reviewed subset (Appendix Table~\ref{tab:app-human-ranking}). We tested selected model pairings and ran ablations on DS. Future work could examine personalized value weights, multiple judges, and adaptive gray-box and white-box attacks.
 
 \section*{Ethical Considerations}
 
-单边属性推断具有双重用途。跨会话聚合可能使未参与数据分享的 B 被画像，错误归属也可能带来误判。本文以公开研究语料和合成对话进行风险评估，使用虚构示例、匿名编号和统计结果呈现实验。
+Personal attribute inference from one-sided dialogue is a dual-use capability. Aggregating information across sessions could enable profiling of B without B's participation in data sharing. Misattribution could also lead to incorrect judgments about B. We assessed these risks using public research corpora and synthetic dialogues. We present the experiments through fictional examples, anonymous identifiers, and aggregate statistics.
 
-发布单边记录前，防御审查应覆盖交谈对方的信息。对脱敏结果的复核应同时关注残余泄露、改写引入的信息以及 A 原意的保留。
+Before releasing a one-sided transcript, reviewers should assess what it reveals about the other speaker. A review of the rewritten transcript should cover residual privacy leakage, any information introduced by rewriting, and how well the transcript preserves A's intended meaning.
 
 \bibliography{custom}
 \bibliographystyle{icml2027}

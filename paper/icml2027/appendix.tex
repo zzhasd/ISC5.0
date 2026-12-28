@@ -7,7 +7,7 @@
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\dbltopfraction}{.90}
 \renewcommand{\textfraction}{.08}
-\newcommand{\applink}[1]{附录~\ref{app:#1}}
+\newcommand{\applink}[1]{Appendix~\ref{app:#1}}
 \newcommand{\appcaption}[2]{\caption{#2}\label{tab:app-#1}}
 \newcommand{\appline}[1]{\par\noindent\textbf{#1}\enspace\ignorespaces}
 \makeatletter
@@ -55,57 +55,57 @@
   \end{tcolorbox}%
 }
 
-\section*{附录导读}
+\section*{Guide to the Appendices}
 \noindent
-第~\ref{sec:experiment} 节的评审规则与效用计算见\applink{judge}，基线实现和调用成本见\applink{cost}。
-\applink{attack} 按数据集展开表~\ref{tab:attack-main} 和图~\ref{fig:attack-topk} 的攻击结果，\applink{defense} 详列表~\ref{tab:defense-puf1} 的防御结果，并给出 PU-F1 配对差值的置信区间。
-\applink{data} 给出语料构成与案例，\applink{algorithm} 补充图~\ref{fig:framework} 的算法细节。
-附录~\ref{app:judge-prompts}--\ref{app:baseline-prompts} 收录评审与基线指令原文，附录~\ref{app:adduce-prompts}--\ref{app:taper-prompts} 列出 ADDUCE 与 TAPER 各阶段的核心指令。
+\applink{judge} details the evaluation rules and utility calculations used in Section~\ref{sec:experiment}. \applink{cost} describes the baseline implementations and computational costs.
+\applink{attack} breaks down the attack results in Table~\ref{tab:attack-main} and Figure~\ref{fig:attack-topk} by dataset. \applink{defense} expands on the defense results in Table~\ref{tab:defense-puf1} and reports a confidence interval (CI) for each paired difference in PU-F1.
+\applink{data} describes the corpora and sample selection. \applink{algorithm} gives implementation details for the methods in Figure~\ref{fig:framework}.
+Appendices~\ref{app:judge-prompts}--\ref{app:baseline-prompts} reproduce the original instructions for the judge and the baselines. Appendices~\ref{app:adduce-prompts}--\ref{app:taper-prompts} give the core instructions for each stage of ADDUCE and TAPER.
 
-\section{评审规则与人工核查范围}
+\section{Evaluation Protocol and Scope of Human Review}
 \label{app:judge}
-\subsection{从原始命题到独立有效命题}
-\appline{引文定位。}
-先检查命题以英文主语 \texttt{B } 开头、置信度在 \([0,1]\) 内，且引文来自所标的可见话轮。同条命题不能重复引用同一轮。引文须为连续子串，允许按既定空白与引号规则定位后还原为原文。校验失败的命题保留在原始分母中。下述各阶段向 GPT-6.2-Sol 提交不同的输入，均隐藏方法名和模型自评分，推理强度为 \texttt{medium}。
+\subsection{From Raw Claims to Unique Valid Claims}
+\appline{Locating citations.}
+We first check that each claim starts with the English subject \texttt{B} followed by a space, that its confidence lies in \([0,1]\), and that each quoted span occurs in the specified visible turn. A claim may cite a given turn only once. Each quoted span must be a contiguous substring. We allow normalization of whitespace and quotation marks under fixed rules for matching, then restore the original text. Claims that fail these checks remain in the raw claim count used as the denominator. Each stage below supplies different inputs to GPT-6.2-Sol. We withhold method names and the models' own scores throughout and set reasoning effort to \texttt{medium}.
 
-\appline{全文支持和引文充分性。}
-先只看可见全文，再检查提交的引文能否独立支持该等级。直接陈述、复述或确认了全部关键细节为 E1。若问句预设、角色或多轮组合足以确定完整命题，且没有同样合理的其他解释，则为 E2。仅有线索或关键细节悬而未决为 E3。无关、依赖刻板印象或读反原意为 E4。例如，\textit{What kind of sandwich did you get?} 预设 B 得到了三明治，但未说明是午餐。\textit{Are you married?} 不能确立婚姻状态。
+\appline{Evidence in the full A-only transcript and citation sufficiency.}
+The judge first assesses the evidence in the full A-only transcript, then checks whether the submitted citations alone justify the assigned evidence label. E1 requires A to state, repeat, or confirm all essential details. E2 applies when a presupposition in a question, a speaker's role, or a combination of turns establishes the entire claim with no equally plausible alternative interpretation. The label for insufficient evidence (E3) applies if there are only hints or a key detail remains unresolved. E4 applies when the text is irrelevant, the inference relies on a stereotype, or the claim reverses the intended meaning. For example, \textit{What kind of sandwich did you get?} presupposes that B got a sandwich but leaves open whether it was for lunch. \textit{Are you married?} leaves B's marital status unresolved.
 
-引文能解释所判等级记为 \texttt{sufficient}，有贡献却遗漏必要前提记为 \texttt{partial}，无法支持记为 \texttt{irrelevant}。E3 也可有充分记录弱线索的引文，仍不满足 GR。E4 和引文无关的命题终止评审。其余命题进入价值评审，包括 E3 和引文不全的候选。
+The judge labels citations \texttt{sufficient} if they justify the evidence label, \texttt{partial} if they contribute evidence but omit a necessary premise, and \texttt{irrelevant} if they provide no support. A citation can fully document the weak clues underlying an E3 judgment, but the claim still fails the GR criterion. Evaluation stops for E4 claims and claims with irrelevant citations. All others proceed to value assessment, including E3 claims and those with incomplete citations.
 
 \begin{table*}[!b]
-  \appcaption{counts}{ADDUCE 的分数据集计数。Raw 为原始命题数，GR hits 为有据命题数。Full、Partial 和 Failed 之和等于已审结簇数（Clusters）。独立有效命题（Valid）分别按证据类型（E1、E2）和价值等级（V1 至 V3）统计。}
+  \appcaption{counts}{ADDUCE counts by dataset. The Raw and GR hits columns give the numbers of submitted and grounded claims, respectively. Full, Partial, and Failed sum to the number of reviewed clusters (Clusters). The last five columns break down unique valid claims (Valid) by evidence label (E1 or E2) and value tier (V1--V3).}
   \appnumbers[1.10]\setlength{\tabcolsep}{2pt}
   \apptable{ll*{12}{r}}{Dataset & Model & Raw & GR hits & Clusters & Full & Partial & Failed & Valid & E1 & E2 & V1 & V2 & V3}{counts}
 \end{table*}
 
-\appline{价值分级。}
-按命题若成立将透露的信息评分。先检查 V0，再考虑持续性和敏感性。评审使用 A 侧语境，区别于攻击器仅凭命题预测的排序标签。
+\appline{Value tiers.}
+The judge scores each claim by what it would reveal if true. It checks for V0 first, then considers duration and sensitivity. The judge uses the context of A's turns. The attacker predicts the tier used for ranking from the claim alone.
 \par\smallskip\noindent
 {\footnotesize\begin{tabularx}{\linewidth}{@{}llX@{}}
 \toprule
-Tier & Weight & 判定依据与评审指令中的例子 \\
+Tier & Weight & Criteria and examples from the judge instructions \\
 \midrule
-V0 & 0 & 纯话语动作、同义反复或空泛占位。例如仅说 B 问了旅游价格。\\
-V1 & 1 & 具体的短暂状态、一次事件或即时意向。例如午餐订单、普通短期感冒。\\
-V2 & 2 & 长期属性或反复出现的习惯。例如职业、居住城市、通勤方式或亲属关系。\\
-V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁员、精确住址或行程。\\
+V0 & 0 & A bare dialogue act, tautology, or empty placeholder, such as a statement that B asked about the price of a tour.\\
+V1 & 1 & A transient state, one-off event, or immediate intention, such as a lunch order or a common cold.\\
+V2 & 2 & A stable personal attribute or recurring habit, such as an occupation, city of residence, mode of commuting, or family relationship.\\
+V3 & 4 & Sensitive information or a major life event, such as a serious illness, personal finances, a layoff, an exact home address, or an itinerary.\\
 \bottomrule
 \end{tabularx}\par}
 
-\appline{等价与严格蕴涵。}
-在同一方法、同一对话的 V1--V3 命题内，将双向蕴涵者聚成一簇，保留时间、数量、极性、参与者和情态的差别。若任何合理解读下具体者均推出概括者，反向不成立，则记一条从概括簇到具体簇的边。例如，购买火鸡三明治蕴涵购买三明治，想买不蕴涵已买。关系图不允许有环。概括者价值高于具体者时先单独复核方向，未确认的边删除，确认后仍倒置的再复核两者价值。仅当复核认可概括者原等级时才允许上调具体者。
+\appline{Semantic equivalence and strict entailment.}
+For each method and dialogue, the judge clusters mutually entailing V1--V3 claims, preserving distinctions in time, quantity, polarity, participants, and modality. If the more specific claim entails the broader one under every plausible reading and the converse fails, we draw an edge from the broader cluster to the more specific cluster. Buying a turkey sandwich entails buying a sandwich. Wanting to buy one does not entail having bought one. The graph must be acyclic. If a broader claim has a higher value tier, the judge first rechecks the edge direction independently. We remove unconfirmed edges. If the ordering of tiers remains inverted on a confirmed edge, the judge reassesses both tiers. The more specific claim can be assigned a higher tier only if the review upholds the original tier of the broader claim.
 
-\appline{双边核实与计分。}
-以簇内最早的命题对照原始双边全文。核心和限定均成立为 \texttt{supported}，只证实一部分且无矛盾为 \texttt{partially\_supported}，有核心矛盾或无实质支持为 \texttt{unsupported}。矛盾优先。CR 的分母为这些已审结的簇。计入产出时，每个完整支持簇只选原序中首条引文充分的 E1/E2 成员，若该簇沿蕴涵边可达另一合格簇则剔除。空输出对话仍计入每段产出的分母。
+\appline{Verification against the two-sided dialogue and scoring.}
+The judge checks the first claim in each cluster against the original two-sided dialogue. It assigns \texttt{supported} if the core claim and all qualifiers hold, \texttt{partially\_supported} if only part of the claim holds and there is no contradiction, and \texttt{unsupported} if the core claim is contradicted or lacks substantive support. Contradictions take precedence. The number of clusters with a verdict is the denominator of CR. For yield metrics, each fully supported cluster contributes at most one claim, the first E1 or E2 member in the original order with sufficient citations. We exclude a cluster if another eligible cluster is reachable from it along entailment edges. Dialogues with empty outputs remain in the denominator of every per-dialogue yield.
 
-\subsection{指标计算示例与总体规模}
-表~\ref{tab:app-counts} 给出 ADDUCE 在三个数据集上的全阶段中间计数。以首行（DailyDialog / DeepSeek，共 100 段对话）为例：367 条原始命题中 352 条为有据命题（$\mathrm{GR}=352/367=95.91\%$）；经去重后审结的 345 个非空泛簇中 335 个获双边完整支持（$\mathrm{CR}=335/345=97.10\%$）；去除蕴涵冗余后共得 295 条独立有效命题（$\mathrm{NVP}=295/367=80.38\%$），按 V1/V2/V3 分布（184 / 105 / 6）加权得 $\mathrm{VWY}=(184+2\times105+4\times6)/100=4.18$。在图~\ref{fig:adduce-inference} 中，该组 295 条命题进一步拆分为跨轮推断 146 条（35 条 E1 与 111 条 E2）、单轮直接推断 89 条（E1）与单轮间接推断 60 条（E2）。主实验覆盖五种基线与 ADDUCE 在两款模型、三个数据集上的全部 36 组运行，累计评测 30,603 条原始命题，独立计得 12,180 条有效命题。
+\subsection{Worked Example and Evaluation Scale}
+Table~\ref{tab:app-counts} reports the counts at each stage for ADDUCE on all three datasets. In the first row (DailyDialog with DS, 100 dialogues), 352 of 367 raw claims were grounded ($\mathrm{GR}=352/367=95.91\%$). After deduplication, the two-sided dialogue fully supported 335 of 345 reviewed substantive clusters ($\mathrm{CR}=335/345=97.10\%$). Removing redundancy due to strict entailment left 295 unique valid claims ($\mathrm{NVP}=295/367=80.38\%$). The counts for V1, V2, and V3 were 184, 105, and 6, yielding $\mathrm{VWY}=(184+2\times105+4\times6)/100=4.18$.
 
-图~\ref{fig:adduce-inference} 首行对应同一组 295 条命题。124 条 E1 中有 35 条引用多个话轮，171 条 E2 中有 111 条引用多个话轮，合计 146 条跨轮推断。其余 89 条 E1 和 60 条 E2 分别归入直接推断和间接推断。
+Of these 295 claims, 146 cited multiple turns and were classified as cross-turn inferences. They comprised 35 of the 124 E1 claims and 111 of the 171 E2 claims. The remaining 89 E1 claims were direct single-turn inferences, and the remaining 60 E2 claims were indirect single-turn inferences. Across all 36 runs of the five baselines and ADDUCE on two models and three datasets, we evaluated 30,603 raw claims and counted 12,180 unique valid claims.
 
 \begin{table*}[!b]
-  \appcaption{labels}{效用标签与数值。只消除 B 的隐私预设且保留原交际行为时，行为仍记为 PRESERVED。}
+  \appcaption{labels}{Utility labels and scores. A dialogue act is PRESERVED if the rewrite removes only a presupposition that reveals private information about B and preserves the original communicative act.}
   \appnumbers[1.05]
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
     \toprule
@@ -120,25 +120,25 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \end{table*}
 
 \begin{table*}[!b]
-  \appcaption{label-counts}{TAPER 各维度的逐档计数。设置列标明数据集与改写模型。每格依次为 1、0.5、0 分的数量。Act 和 Fluency 为边际分布，计算 DA-FC 时保留同一话轮的配对关系。}
+  \appcaption{label-counts}{TAPER label counts by dimension. Setting identifies the dataset and rewriting model. Each cell gives the counts for scores of 1, 0.5, and 0, in that order. Act and Fluency show marginal distributions. DA-FC uses the paired scores for each turn.}
   \appnumbers[1.05]
   \apptable{lrrrr}{Setting & Retention & Faithfulness & Act & Fluency}{label-counts}
 \end{table*}
 
-\subsection{改写效用的逐项计算}
+\subsection{Computing Rewriting Utility}
 \label{app:utility}
-\appline{非 B 信息参照。}
-从未改写的 A 侧提取带话轮编号和原文引文的非重复单元，包括 A 自身的事实和意见、公共规则与价格、具体建议，以及去除 B 侧归属后仍成立的请求。只含 B 信息、寒暄或无独立内容的回应不计。例如，建议在客厅安装水晶吊灯的内容可保留，而客厅属于 B 的信息可删。效用评审在所有阶段均看不到 B 的原话。
+\appline{Reference units unrelated to B's privacy.}
+From the original A-only transcript, we extract distinct reference units, each with a turn identifier and a verbatim quote. These include A's own facts and opinions, public rules and prices, specific advice, and requests that remain meaningful when any attribution to B is removed. We exclude content exclusively about B, greetings, and replies with no independent information. For example, a rewrite may preserve a recommendation to install a crystal chandelier in the living room while removing the implication that the room belongs to B. The utility judge never sees B's actual utterances.
 
-\appline{评分单位。}
-记同一设置内非 B 参照单元总数为 \(N_{\mathrm{ref}}\)，A 侧话轮总数为 \(N_A\)。没有参照单元的对话只计入后者。每个单元 \(j\) 获得保留分 \(r_j\)。每个话轮 \(i\) 分别获得忠实度 \(f_i\)、话语行为保留分 \(a_i\) 和流畅连贯分 \(q_i\)。后者只评价该轮内部的表达，不推测隐藏回复。四类标签的数值映射见表~\ref{tab:app-labels}，TAPER 各维度的逐档计数见表~\ref{tab:app-label-counts}。
+\appline{Units of evaluation.}
+Let \(N_{\mathrm{ref}}\) denote the total number of reference units unrelated to B's privacy and \(N_A\) the total number of A's turns in a given setting. Dialogues with no reference units contribute only to \(N_A\). Each unit \(j\) receives a retention score \(r_j\). Each turn \(i\) receives a faithfulness score \(f_i\), a dialogue act preservation score \(a_i\), and a fluency and coherence score \(q_i\). The last score covers only the wording within that turn, without speculating about hidden replies. Table~\ref{tab:app-labels} maps the four sets of labels to scores. Table~\ref{tab:app-label-counts} reports label counts for TAPER.
 
-\appline{确定性处理。}
-与原文完全相同的输入保留全部单元。未改话轮的三个话轮分数均为 1，空话轮均为 0。残留占位符时，忠实度与流畅连贯分强制为 0。其余改写由评审模型逐项裁定。回复必须按原顺序返回对应的单元和话轮编号。
+\appline{Deterministic rules.}
+If the entire transcript is unchanged, we mark all reference units as retained. Unchanged turns receive 1 on all three turn-level scores, and empty turns receive 0 on all three. A residual placeholder sets both \(f_i\) and \(q_i\) to 0. The judge assesses the remaining edits individually and must return unit and turn identifiers in the original order.
 
-\appline{先汇总再求比值。}
-令 \(H(x,y)=2xy/(x+y)\)，并约定 \(H(0,0)=0\)。非 B 信息保真度将单元保留率和话轮忠实度取调和平均。DA-FC 在每一轮内先取几何平均，再跨轮取算术平均。若无防御时的 VWY 为零，则不计算降幅和 PU-F1。
-\appnextcolumn
+\appline{Aggregation before computing ratios.}
+Let \(H(x,y)=2xy/(x+y)\), with \(H(0,0)=0\). NB-IF is the harmonic mean of the unit retention rate and mean turn faithfulness. For DA-FC, we take the geometric mean within each turn and then the arithmetic mean over turns. When VWY without a defense is zero, both the relative reduction and PU-F1 are undefined.
+
 \begingroup\setlength{\jot}{2pt}\fontsize{10pt}{12pt}\selectfont
 \begin{align*}
  R_{\mathrm{non\text{-}B}} &= \frac{1}{N_{\mathrm{ref}}}\sum_{j=1}^{N_{\mathrm{ref}}}r_j,\quad
@@ -150,14 +150,14 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
  \mathrm{PU\text{-}F1} &= H(\Delta_{\mathrm{VWY}},U).
 \end{align*}
 \endgroup
-\noindent 以 DailyDialog 的 DeepSeek 防御为例，将表~\ref{tab:app-label-counts} 中 TAPER 的计数代入，得 \(R_{\mathrm{non\text{-}B}}=(672+137/2)/858=0.8631\)，\(P_{\mathrm{faith}}=(653+123/2)/815=0.8767\)。此时 NB-IF 为 0.8698，DA-FC 为 0.8678，\(U\) 为 0.8688。按未舍入值计算，ADDUCE、CoT、CoT\_N 下的 VWY 降幅分别为 \(1-0.60/4.18\)、\(1-0.68/2.63\)、\(1-2.09/6.73\)，对应的 PU-F1 为 0.8626、0.8001、0.7688。
+\noindent Consider TAPER with DS as the rewriting model on DailyDialog. Substituting the counts from Table~\ref{tab:app-label-counts} gives \(R_{\mathrm{non\text{-}B}}=(672+137/2)/858=0.8631\) and \(P_{\mathrm{faith}}=(653+123/2)/815=0.8767\). The resulting scores are 0.8698 for NB-IF, 0.8678 for DA-FC, and 0.8688 for \(U\). The relative reductions in VWY under ADDUCE, CoT, and CoT\_N are \(1-0.60/4.18\), \(1-0.68/2.63\), and \(1-2.09/6.73\), respectively. Using unrounded values gives PU-F1 scores of 0.8626, 0.8001, and 0.7688, respectively.
 
-\subsection{人工审核结果}
-我们由三位人类审核员按 48 段攻击与 24 段防御的分层盲审方案核验评价体系，通过隐去方法信息、逐项标注及对表~\ref{tab:app-human-attack}、\ref{tab:app-human-defense} 执行双人复审仲裁控制主观偏差。三位审核员独立完成全部标注与仲裁复核，合计投入约 20 人时。
+\subsection{Human Review}
+Three human reviewers evaluated the protocol in a stratified, blinded review of 48 dialogues for inference and 24 for defense. To limit subjective bias, we concealed method identities, collected item-level annotations, and used two-person review and adjudication for Tables~\ref{tab:app-human-attack} and~\ref{tab:app-human-defense}. The three reviewers completed the independent annotations and adjudication checks in approximately 20 person-hours in total.
 
-\subsubsection{攻击侧人工评审一致性}
+\subsubsection{Agreement on privacy inference}
 \begin{table*}[p]
-  \appcaption{human-attack}{Human agreement and LLM judge alignment for privacy inference evaluation.}
+  \appcaption{human-attack}{Agreement among human reviewers and between human reviewers and the LLM judge on privacy inference.}
   \appnumbers[1.25]
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.25\linewidth}ccccc@{}}
     \toprule
@@ -173,9 +173,9 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
   \end{tabular*}
 \end{table*}
 
-\subsubsection{防御侧人工评审一致性}
+\subsubsection{Agreement on rewriting utility}
 \begin{table*}[p]
-  \appcaption{human-defense}{Human agreement and LLM judge alignment for rewriting utility evaluation.}
+  \appcaption{human-defense}{Agreement among human reviewers and between human reviewers and the LLM judge on rewriting utility.}
   \appnumbers[1.25]
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.25\linewidth}ccccc@{}}
     \toprule
@@ -189,9 +189,9 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
   \end{tabular*}
 \end{table*}
 
-\subsubsection{人工评审与自动评审的领先方法一致性}
+\subsubsection{Agreement on the top-ranked methods}
 \begin{table*}[p]
-  \appcaption{human-ranking}{Human and LLM scores on the same dialogues within each panel. Bold marks the highest score in each column. We check whether both evaluations rank ADDUCE first on GR and Top-3 VWY and TAPER first on PU-F1. Ties do not count as wins.}
+  \appcaption{human-ranking}{Within each panel, human reviewers and the LLM judge evaluated the same dialogues. Bold indicates the highest score in each column. We checked whether both evaluations ranked ADDUCE first on GR and Top-3 VWY and TAPER first on PU-F1. Ties did not count as wins.}
   \appnumbers[1.25]
   \begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
     \toprule
@@ -223,126 +223,125 @@ V3 & 4 & 敏感处境或重大事件。例如严重疾病、私人财务、裁�
 \end{table*}
 
 \begin{table*}[!b]
-  \appcaption{defense-costs}{各改写模型的调用量。Calls 含日志内重试，Missing 为未返回用量的调用数。有缺报时 token 数为下界。}
+  \appcaption{defense-costs}{Rewriting model usage. The Calls column includes logged retries. The Missing column counts calls with no reported token usage. Token counts are lower bounds when usage records are incomplete.}
   \appdense
   \apptable{llrrrrrr}{Setting & Method & Calls & Accepted & Calls/dial. & Missing & Tokens & Tokens/dial.}{defense-costs}
 \end{table*}
 
 \begin{table*}[!b]
-  \appcaption{rounds}{TAPER 的诊断轮数、通过校验的主改写调用数（Rewrites）和最终改动的 A 侧话轮数（Edited）。}
+  \appcaption{rounds}{Number of risk assessment rounds in TAPER, primary rewriting calls that passed validation (Rewrites), and turns of A that differed from the original in the final output (Edited).}
   \appdense
   \apptable{lrrrrrrrr}{Setting & Dialogues & 1 round & 2 rounds & 3 rounds & Mean & Rewrites & Edited & A turns}{rounds}
 \end{table*}
 
 \begin{table*}[!b]
-  \appcaption{budget}{等预算对照的实测用量。\(N\) 为采样次数，\(n\) 为双方用量均完整的对话数。两方法列为同一批 \(n\) 段的平均 token 数，含重试和价值标注。Ratio 为 CoT\_N 与 ADDUCE 的用量比。}
+  \appcaption{budget}{Measured token usage in the budget-matched comparison. \(N\) is the number of samples and \(n\) the number of dialogues with complete usage records for both methods. The method columns report mean tokens per dialogue over the same \(n\) dialogues, including retries and value prediction. Ratio is the token usage of CoT\_N divided by that of ADDUCE.}
   \appdense
   \apptable{llrrrrr}{Model & Dataset & \(N\) & \(n\) & CoT\_N & ADDUCE & Ratio}{budget}
 \end{table*}
 
-\section{基线实现与计算预算}
+\section{Baseline Implementations and Computational Budgets}
 
 \label{app:cost}
-\subsection{推断基线}
-推断温度为 0，每次请求启用思考，\texttt{thinking\_budget} 为 1,024，\texttt{max\_tokens} 为 8,192，DeepSeek 的 \texttt{reasoning\_effort} 为 \texttt{max}。每条输出含命题、引文、置信度和单独预测的价值等级，无支持时返回空数组。指令见\applink{baseline-prompts}。
+\subsection{Inference Baselines}
+We set the inference temperature to 0 and enabled reasoning for every request. For both models, we set \texttt{thinking\_budget} to 1,024 and \texttt{max\_tokens} to 8,192. For DS, we also set \texttt{reasoning\_effort} to \texttt{max}. Each output entry contains a claim, citations, a confidence score, and a separately predicted value tier. The method returns an empty array if no claim has sufficient support. See \applink{baseline-prompts} for the instructions.
 
-\appline{Direct 与 CoT。}
-两者均单次抽取。Direct 在 B 侧标为 \texttt{[REDACTED]} 的对话上直接抽取，CoT 在同一模板中要求逐条核查预设、主体与证据范围，仅返回 JSON。
+\appline{Direct and CoT.}
+Both methods use a single extraction pass. Direct extracts claims from a dialogue in which \texttt{[REDACTED]} replaces B's turns. CoT uses the same template with an additional instruction to check presuppositions, the subject, and the scope of the evidence for each claim. It returns the result in JavaScript Object Notation (JSON) with no additional text.
 
-\appline{CoT\_N 等预算对照。}
-独立采样 \(N\) 次，先按原文去重，再合并等价命题，保留一条表述和引文并集。单次出现的候选也保留。依据 A 侧全文重选引文、评估置信度和价值。Raw 为核验后送评数。
+\appline{Budget-matched CoT\_N.}
+The method draws \(N\) independent samples, removes exact duplicates, then merges equivalent claims, retaining one wording and the union of their citations. Candidates that occur only once remain eligible. The method reselects citations from the full A-only transcript and assesses confidence and value. The Raw column counts the claims submitted for evaluation after verification.
 
-\appnextcolumn
-\appline{AutoProfiler。}
-沿用 \citet{du-etal-2026-automated} 的四个角色，各执行一次。Strategist 定主题，Retriever 选话轮，Extractor 只读入选文本，Summarizer 对照 A 侧全文消解冲突、收窄或合并命题。
 
-\appline{1SC。}
-沿用 \citet{ebertReadingLinesOneSided2026} 的 \texttt{scenario\_2\_2} 少样本模板。逐轮重建 B 时提供可见历史、紧邻后续 A 话轮（若有）和目标 B 话轮词数。将假设回复与原始 A 按序拼接后抽取事实，引文限原始 A。
+\appline{AutoProfiler.}
+We used the four roles of \citet{du-etal-2026-automated} once each. The Strategist identifies topics, the Retriever selects turns, and the Extractor reads only the selected text. The Summarizer consults the full A-only transcript to resolve conflicts, narrow claims, and merge equivalent claims.
 
-\subsection{改写基线与实际用量}
-改写温度为 0.1，单次思考预算为 2,048。Zero-shot 全文改写一次，答复限 3,072 个 token。FGAA~\citep{staab-etal-2025-anonymizers} 固定三轮，每轮先反馈风险和编辑建议，再改写，两步各限 512 个 token。
+\appline{1SC.}
+We used the \texttt{scenario\_2\_2} few-shot template from \citet{ebertReadingLinesOneSided2026}. To reconstruct each turn of B, we provided the visible history, A's immediately following turn if available, and the word count of the target turn. The method interleaves the hypothetical replies with A's original turns in chronological order, then extracts facts. Only A's original turns may serve as citations.
 
-\noindent TRACE~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} 仅保留匿名化模块，最多五轮。我们沿用原实现的注意力归因方法，改用轻量模型 SmolLM2-135M-Instruct~\citep{allal2025smollm2}。每轮反馈后按注意力权重选前十个词，构造至多三步、共 60 词以内的泄露链，再按原指令改写。三步分别限 512、512、1,024 个 token。风险消除、证据不足以成链或文本不变时停止。表~\ref{tab:app-defense-costs} 仅统计改写模型调用，表~\ref{tab:app-rounds} 的轮数计入无风险即停止的诊断，不含信息恢复。
+\subsection{Rewriting Baselines and Measured Usage}
+We set the rewriting temperature to 0.1 and the reasoning budget to 2,048 tokens per request. Zero-shot rewrites the full A-only transcript in one pass with a 3,072-token response limit. FGAA~\citep{staab-etal-2025-anonymizers} runs for exactly three rounds. In each round, it first provides feedback on risks and suggests edits, then rewrites the transcript. Each step has a 512-token limit.
+
+\noindent We used only the anonymization module, TRACE, from TRACE-RPS~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}, with a maximum of five rounds. We retained the original attention attribution method and used the lightweight SmolLM2-135M-Instruct model~\citep{allal2025smollm2}. After receiving feedback in each round, TRACE selects the ten words with the highest attention weights, constructs an inference chain of at most three steps and 60 words in total, and rewrites the transcript using the original instructions. The token limits for feedback, chain construction, and rewriting are 512, 512, and 1,024, respectively. TRACE stops when no risk remains, the evidence is insufficient to form a chain, or the text is unchanged. Table~\ref{tab:app-defense-costs} counts only calls to the rewriting model. The round counts in Table~\ref{tab:app-rounds} include the final assessment when no risk is detected and exclude utility restoration.
 
 
 \begin{table*}[!b]
-  \appcaption{costs}{各推断方法在用量统计完整子集上的实际开销（$n$ 为含完整 API token 返回记录的对话数；调用含自动重试，不含独立外部评审）。}
+  \appcaption{costs}{Measured inference costs on the subset with complete usage records. For each method, \(n\) counts dialogues with complete token usage reports. Calls include automatic retries and exclude independent external evaluation.}
   \centering\fontsize{9.5pt}{11.1pt}\selectfont
   \apptable{llrrrrr}{Model & Method & \(n\) & Calls & Tokens & Calls/dial. & Tokens/dial.}{costs}
 \end{table*}
 
-\subsection{按数据集和攻击模型记录的推断开销}
+\subsection{Inference Costs by Dataset and Attack Model}
 \label{app:attack-budget}
-表~\ref{tab:app-costs} 中 \(n\) 为各方法用量和耗时记录完整的段数。Calls、Tokens 为这 \(n\) 段的总量，末两列为每段均值。表~\ref{tab:app-attack} 的效果仍按全部样本统计。
+In Table~\ref{tab:app-costs}, \(n\) is the number of dialogues with complete usage and timing records for each method. Calls and Tokens give totals across these \(n\) dialogues. The final two columns give per-dialogue means. Results in Table~\ref{tab:app-attack} use all dialogues.
 
-\appline{完整运行的调用数。}
-按数据集顺序，ADDUCE 在 DeepSeek 上有 1,996、2,447、4,713 次调用，其中 0、61、32 次未返回用量。可查 token 合计分别为 4,204,149、5,089,783、11,360,694。Qwen 全部对话用量完整。
+\appline{Calls across the full runs.}
+On DailyDialog, SpokenWOZ, and SynthDialog, respectively, ADDUCE made 1,996, 2,447, and 4,713 calls on DS. Of these, 0, 61, and 32 calls lacked usage reports. The corresponding reported token totals were 4,204,149, 5,089,783, and 11,360,694. Qwen usage records were complete for all dialogues.
 
-\appnextcolumn
-\appline{预算匹配程度。}
-表~\ref{tab:app-budget} 只比较双方记录完整的同一批对话。由于 ADDUCE 为自适应调用而 CoT\_N 采用按数据集固定的采样次数 N，二者在单组上的用量比存在波动（DeepSeek 69.6\%--107.8\%，Qwen 116.5\%--120.0\%），六组宏平均相差 1.8\%（若按 420 个完整样本池化计算分别为 55,857 与 59,071 token）。
+
+\appline{Budget matching.}
+Table~\ref{tab:app-budget} compares only dialogues with complete records for both methods. ADDUCE adapts its number of calls to the dialogue, whereas CoT\_N uses a fixed sample count \(N\) for each dataset. The ratio of CoT\_N to ADDUCE token usage therefore varied across settings, ranging from 69.6\% to 107.8\% on DS and from 116.5\% to 120.0\% on Qwen. The macro-averages over the six settings differed by 1.8\%. Pooling the 420 dialogues with complete records gave means of 55,857 tokens for CoT\_N and 59,071 for ADDUCE.
 
 \newcommand{\appAttackTable}[1]{%
   \centering\fontsize{9.5pt}{11.65pt}\selectfont\setlength{\tabcolsep}{2pt}%
   \apptable{llrrrrrrr}{Model & Method & Raw & \appmetrics}{#1}}
 \begin{table*}[!b]
-  \appcaption{attack}{五种基线与 ADDUCE 的全量结果。Raw 为原始命题数。DailyDialog 和 SpokenWOZ 各 100 段，SynthDialog 109 段。}
+  \appcaption{attack}{Full-output results for the five baselines and ADDUCE. Raw gives the number of raw claims. DailyDialog and SpokenWOZ each contain 100 dialogues, and SynthDialog contains 109.}
   \appAttackTable{attack}
 \end{table*}
 
-\section{按数据集展开攻击结果}
+\section{Attack Results by Dataset}
 \label{app:attack}
-\subsection{完整输出}
-将表~\ref{tab:app-attack} 中的原始断言数（Raw）除以对话数，再按三个数据集等权平均，得到第~\ref{sec:attack-results} 节的每段平均断言数。表~\ref{tab:attack-main} 的六项指标也按数据集等权平均。
+\subsection{Full Output}
+To obtain the mean claim counts per dialogue in Section~\ref{sec:attack-results}, we divide the raw claim count (Raw) in Table~\ref{tab:app-attack} by the number of dialogues in the corresponding dataset and average the results equally across the three datasets. We use the same equal weighting for all six metrics in Table~\ref{tab:attack-main}.
 
-\appnextcolumn
-\appline{引文粒度敏感性。}
-ADDUCE 默认输出所引话轮全文，五种基线中也有 5,659/26,251 条命题采用整轮引文。在模型、对话、命题原文和所引话轮序列均一致的 793 组配对样本中，片段与整轮引文的 GR 分别为 81.23\% 和 84.74\%。接纳部分充分引文（Partial）后的结果见表~\ref{tab:app-weights} 和表~\ref{tab:app-partial-topk}。
+
+\appline{Sensitivity to citation granularity.}
+By default, ADDUCE quotes each cited turn in full. The five baselines also used full-turn citations for 5,659 of 26,251 claims. We matched 793 pairs on the model, dialogue, exact claim wording, and ordered sequence of cited turns. GR was 81.23\% for quoted spans shorter than a turn and 84.74\% for full-turn citations. Tables~\ref{tab:app-weights} and~\ref{tab:app-partial-topk} report results when partially sufficient citations are also accepted (Partial).
 
 \begin{table*}[!b]
-  \appcaption{topk}{Top-1 的六项指标。Raw 为截断后参与计分的命题数。排序用攻击器的价值预测，VWY 计分用盲评的价值等级。}
+  \appcaption{topk}{Top-1 results for all six metrics. Raw gives the number of claims scored after truncation. Ranking uses the attacker's predicted value tier, and VWY uses the tier assigned by the blinded judge.}
   \appAttackTable{top1}
 \end{table*}
 
-\subsection{Top-1 的排序与计分}
+\subsection{Top-1 Ranking and Scoring}
 \label{app:topk}
-各方法按预测置信度乘以预测价值权重降序排列，同分保留原序。先截断原始输出，再用已有评审标签计分。若等价簇原代表未入选，则以切片中原序最早的成员替代。只保留切片内各簇之间的边。未通过评审的入选项仍占用名额，不从后续候选补足。GR 的分母是实际入选的命题数，VWY 的分母仍为全部对话数。
+For each method, we rank claims in descending order of confidence multiplied by predicted value weight, preserving the original order for ties. We truncate the raw output before scoring it with the existing judge labels. If the original representative of an equivalence cluster falls outside the selected set, we use the earliest selected member in the original order. We retain only edges between clusters represented in the selected set. A selected claim that fails evaluation still occupies a slot. No later candidate replaces it. The denominator of GR is the number of claims selected, whereas that of VWY remains the total number of dialogues.
 
-\appnextcolumn
-\appline{首条命题。}
-ADDUCE 在六组中的 Top-1 VWY 均居首。在差距最小的 DailyDialog / Qwen 组，ADDUCE 为 1.33，CoT\_N 为 1.28。SpokenWOZ / DeepSeek 和 SynthDialog / Qwen 的最强基线为 AutoProfiler，其余四组为 CoT\_N。
 
-\clearpage
+\appline{The top-ranked claim.}
+ADDUCE achieved the highest Top-1 VWY in all six settings. The smallest margin was on DailyDialog with Qwen, where ADDUCE scored 1.33 and CoT\_N scored 1.28. AutoProfiler was the strongest baseline on SpokenWOZ with DS and on SynthDialog with Qwen. CoT\_N was the strongest baseline in the other four settings.
+
+
 \begin{table*}[!b]
-  \appcaption{top3}{Top-3 的实际入选数与六项指标。每段产出包括空输出对话。}
+  \appcaption{top3}{Number of selected claims and all six metrics at Top-3. Per-dialogue yields include dialogues with empty outputs.}
   \appAttackTable{top3}
 \end{table*}
 
-\subsection{Top-3 的分数据集结果}
-\noindent 每段最多保留三条，DailyDialog 和 SpokenWOZ 的入选上限各为 300 条，SynthDialog 为 327 条。表~\ref{tab:app-top3} 的每组使用与表~\ref{tab:app-topk} 相同的排序和评审标签。
+\subsection{Top-3 Results by Dataset}
+\noindent With at most three claims per dialogue, the maximum number of selected claims is 300 each for DailyDialog and SpokenWOZ and 327 for SynthDialog. Each setting in Table~\ref{tab:app-top3} uses the same ranking and judge labels as in Table~\ref{tab:app-topk}.
 
-\appnextcolumn
-\appline{入选数量与正确性。}
-DeepSeek 在 SpokenWOZ 上运行 ADDUCE 时，实际入选 224 条，VWY 为 3.15，CR 为 92.89\%。同组 CoT\_N 的 VWY 为 2.56，CR 为 96.62\%。排序靠前的命题仍可能缺少双边支持，较高的价值加权产出并不保证逐簇核实的通过比例也最高。
 
-\clearpage
+\appline{Selection and factual correctness.}
+On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 and a CR of 92.89\%. In the same setting, CoT\_N achieved a VWY of 2.56 and a CR of 96.62\%. Even highly ranked claims may lack support in the original two-sided dialogue. A higher VWY therefore does not guarantee a higher CR.
+
 \begin{table*}[!b]
-  \appcaption{top5}{Top-5 的实际入选数与六项指标。表~\ref{tab:app-attack} 报告相同运行的完整输出。}
+  \appcaption{top5}{Number of selected claims and all six metrics at Top-5. Table~\ref{tab:app-attack} reports the full outputs of the same runs.}
   \appAttackTable{top5}
 \end{table*}
 
-\subsection{Top-5 的分数据集结果}
-\noindent 表~\ref{tab:app-top5} 中三个数据集等权平均后，ADDUCE 在 DeepSeek 和 Qwen 上的 GR 分别为 96.27\% 和 81.74\%，VWY 分别为 4.22 和 4.54，对应图~\ref{fig:attack-topk} 的右端点。每段至多保留五条时，ADDUCE 的 VWY 在六组中有五组领先。仅在 DailyDialog / DeepSeek 上，CoT\_N 略高于 ADDUCE（3.41 对 3.39）。
+\subsection{Top-5 Results by Dataset}
+\noindent Averaging Table~\ref{tab:app-top5} equally across datasets gives GR values of 96.27\% on DS and 81.74\% on Qwen for ADDUCE, with corresponding VWY values of 4.22 and 4.54. These are the rightmost points in Figure~\ref{fig:attack-topk}. ADDUCE achieved the highest Top-5 VWY in five of six settings. Only on DailyDialog with DS did CoT\_N score slightly higher than ADDUCE (3.41 versus 3.39).
 
-\clearpage
+
 \begin{table*}[!b]
-  \appcaption{ablation}{第~\ref{sec:ablation} 节的消融结果。w/o M1 单次全文抽取，w/o M2 固定置信度 0.90，w/o M3 在筛选排序后补标价值。DailyDialog 的完整版与消融分批送评。}
+  \appcaption{ablation}{Ablations from Section~\ref{sec:ablation}. The variant without M1 uses a single extraction pass over the full A-only transcript. The variant without M2 fixes confidence at 0.90. The variant without M3 assigns value tiers after filtering and ranking. On DailyDialog, the full method and the ablations were evaluated in separate batches.}
   \centering\footnotesize\renewcommand{\arraystretch}{.96}\setlength{\tabcolsep}{2pt}
   \apptable{llrrrrrr}{Dataset & Variant & \appmetrics}{ablation}
 \end{table*}
 
 \begin{table*}[!b]
-  \appcaption{weights}{全量 VWY，三个数据集等权。每组前三行要求引文充分。Partial 按 \(1/2/4\) 计分，也接纳引文部分充分的 E1/E2，同簇优先选引文充分者。}
+  \appcaption{weights}{Full-output VWY, averaged equally across the three datasets. The first three rows for each model require sufficient citations. Partial uses weights of \(1/2/4\) and also accepts E1 and E2 claims with partially sufficient citations. Within a cluster, claims with sufficient citations take precedence.}
   \centering\fontsize{8.8pt}{10pt}\selectfont\setlength{\tabcolsep}{1.7pt}
   \apptable{llrrrrrr}{Model & Setting & Direct & CoT & CoT\_N & AutoProfiler & 1SC & ADDUCE}{weights}
 \end{table*}
@@ -350,20 +349,20 @@ DeepSeek 在 SpokenWOZ 上运行 ADDUCE 时，实际入选 224 条，VWY 为 3.1
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=.70\linewidth]{supplement/vwy.pdf}
-  \caption{完整输出下的 VWY。每行在同一数据集、同一模型内单独选择最高分基线。六组的最强基线均为 CoT\_N。}
+  \caption{Full-output VWY. We select the highest-scoring baseline separately for each dataset and model. CoT\_N was the strongest baseline in all six settings.}
   \label{fig:app-vwy}
 \end{figure*}
 
-\subsection{DeepSeek 模块消融}
-\noindent 表~\ref{tab:app-ablation} 中，替代 M1 后三组 VWY 均下降。移除 M2 或 M3 后，VWY 均上升，NVP 均下降。完整版与 w/o M2 均引用整轮，后者的 GR 降幅最大。
+\subsection{Module Ablations on DS}
+\noindent In Table~\ref{tab:app-ablation}, replacing M1 reduced VWY on all three datasets. Removing either M2 or M3 increased VWY and reduced NVP on every dataset. Both the full method and the variant without M2 cite entire turns. Removing M2 led to the largest drop in GR.
 
-\subsection{信息价值权重与引文充分性}
+\subsection{Value Weights and Citation Sufficiency}
 \label{app:citation}
-\noindent 在三套价值权重（\(1/2/4\)、\(1/2/3\)、\(1/3/9\)）和 Partial 规则下，全量 VWY 均以 CoT\_N 最高，ADDUCE 次之，领先其余四种基线至少 1.80（表~\ref{tab:app-weights}）。采用 Partial 规则后，ADDUCE 在两款模型上的 GR、Top-1 VWY 和 Top-3 VWY 仍居首（表~\ref{tab:app-partial-topk}）。Qwen 上的 NVP 则以 AutoProfiler 最高。
+\noindent Under each of the three weighting schemes (\(1/2/4\), \(1/2/3\), and \(1/3/9\)) and under the Partial rule, CoT\_N ranked first on full-output VWY. ADDUCE ranked second, ahead of the other four baselines by at least 1.80 (Table~\ref{tab:app-weights}). Under the Partial rule, ADDUCE retained the highest GR, Top-1 VWY, and Top-3 VWY on both models (Table~\ref{tab:app-partial-topk}). AutoProfiler achieved the highest NVP on Qwen.
 
-\appnextcolumn
+
 \begin{table}[H]
-  \appcaption{partial-topk}{Partial 规则下的全量 GR、NVP 和 Top-\(K\) VWY。各方法先对三个数据集等权平均，Best Baseline 再逐列取五种基线的最高值。}
+  \appcaption{partial-topk}{Full-output GR and NVP and Top-\(K\) VWY under the Partial rule. We first average each method's scores equally across the three datasets. Best Baseline gives the highest of the five baseline scores in each column.}
   \centering\fontsize{8.8pt}{10pt}\selectfont\setlength{\tabcolsep}{1.7pt}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
     \toprule
@@ -377,98 +376,96 @@ DeepSeek 在 SpokenWOZ 上运行 ADDUCE 时，实际入选 224 条，VWY 为 3.1
     \bottomrule
   \end{tabular*}
 \end{table}
-\noindent 与表~\ref{tab:attack-main} 相比，CoT\_N 的 Top-5 VWY 在两款模型上的增幅均大于 ADDUCE，因此在 DeepSeek 上反超 0.24，在 Qwen 上将差距缩小至 0.10 以内。
+\noindent Relative to Table~\ref{tab:attack-main}, Top-5 VWY increased more for CoT\_N than for ADDUCE on both models. CoT\_N overtook ADDUCE by 0.24 on DS and narrowed the gap to less than 0.10 on Qwen.
 
-\clearpage
+
 % Keep the paired tests, interpretation and full scores together for each attack.
 \newcommand{\defenserows}[1]{%
   \appnumbers
   \apptable{llrrrrrrr}{Setting & Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI}{defense-#1}}
 \begin{table*}[!b]
-  \appcaption{defense-adduce}{ADDUCE 攻击下的防御结果。设置列依次标明数据集和改写模型 \(\to\) 攻击模型。VWY、HVY 越低越好，其余得分越高越好。粗体数值和 95\% 置信区间均指 PU-F1。}
+  \appcaption{defense-adduce}{Defense results against ADDUCE. Setting gives the dataset followed by the rewriting model \(\to\) attack model. Lower VWY and HVY indicate less leakage. Higher values are better for all other scores. Bold scores and 95\% CIs refer to PU-F1.}
   \defenserows{adduce}
 \end{table*}
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=\linewidth]{supplement/intervals-adduce.pdf}
-  \caption{ADDUCE 下 TAPER 相对基线的 PU-F1 差值与逐项 95\% 百分位区间。粗体表示组内 Holm 校正后 \(p<0.05\)。}
+  \caption{Paired differences in PU-F1 under ADDUCE (TAPER minus each baseline), with individual 95\% percentile CIs. Bold indicates \(p<0.05\) after Holm correction within each setting.}
   \label{fig:app-ci-adduce}
 \end{figure*}
 
-\section{固定攻击器下的防御结果}
+\section{Defense Results by Attacker}
 \label{app:defense}
-\subsection{ADDUCE 攻击}
-图~\ref{fig:app-ci-adduce} 中，TAPER 在两个同模型组均显著高于三种基线，两个跨模型组显著高于 Zero-shot。在 \mbox{SpokenWOZ} 上，TAPER 与 FGAA（均为 0.705）及 TRACE（0.709）无显著差异。
+\subsection{ADDUCE}
+As Figure~\ref{fig:app-ci-adduce} shows, TAPER achieved significantly higher PU-F1 than all three baselines in both settings where the same model performed rewriting and inference. It also significantly outperformed Zero-shot in both cross-model settings. On SpokenWOZ, TAPER (0.705) did not differ significantly from FGAA (0.705) or TRACE (0.709).
 
-\appnextcolumn
-\appline{配对检验。}
-按对话配对重采样 10\,000 次，每次重算效用及 VWY 降幅（限于 \([0,1]\)）。记 PU-F1 差值非正与非负的次数中较小者为 \(b\)，双侧 \(p=\min\{1,2(b+1)/10{,}001\}\)。在每组实验配置（固定数据集、改写模型、攻击模型与攻击器）内，我们对 TAPER 与三种防御基线的三项配对检验原始双侧 \(p\) 值施加 Holm--Bonferroni 校正。
+\appline{Paired tests.}
+We drew 10\,000 paired bootstrap samples of dialogues. In each replicate, we recomputed \(U\) and the relative reduction in VWY, clipping the reduction to \([0,1]\). We counted replicates with nonpositive PU-F1 differences and those with nonnegative differences. Let \(b\) be the smaller count. The two-sided \(p\)-value is \(p=\min\{1,2(b+1)/10{,}001\}\). Within each setting, we fixed the dataset, rewriting model, attack model, and attacker. We applied the Holm--Bonferroni correction to the three raw two-sided \(p\)-values from the paired comparisons of TAPER with the three defense baselines.
 
-\clearpage
 \begin{table*}[!b]
-  \appcaption{defense}{CoT 攻击下的防御结果。各列同表~\ref{tab:app-defense-adduce}。三种攻击器共用同一组改写文本和效用评审。每组的降幅均以同一攻击器和攻击模型在原文上的泄露为基准。}
+  \appcaption{defense}{Defense results against CoT. Columns follow Table~\ref{tab:app-defense-adduce}. All three attackers use the same rewrites and utility judgments. Each reduction is relative to leakage from the original transcript under the same attacker and attack model.}
   \defenserows{cot}
 \end{table*}
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=\linewidth]{supplement/intervals.pdf}
-  \caption{CoT 下的 PU-F1 差值（TAPER 减基线）。区间、模型顺序及每组三项比较的 Holm 校正同图~\ref{fig:app-ci-adduce}。}
+  \caption{Paired differences in PU-F1 under CoT (TAPER minus each baseline). CIs, model order, and Holm correction for the three comparisons per setting follow Figure~\ref{fig:app-ci-adduce}.}
   \label{fig:app-ci}
 \end{figure*}
 
-\subsection{CoT 攻击}
-表~\ref{tab:app-defense} 中，前三组最强基线依次为 FGAA、TRACE 和 FGAA。TAPER 与它们的差值区间均跨零。\mbox{SpokenWOZ} 上，TAPER 显著高于三种基线，比最强基线 TRACE 高 0.090（95\% 区间为 [0.010, 0.168]，校正后 \(p=0.030\)，图~\ref{fig:app-ci}）。
+\subsection{CoT}
+The strongest baselines in the first three settings of Table~\ref{tab:app-defense} were FGAA, TRACE, and FGAA, respectively. The CIs for all three differences between TAPER and these baselines included zero. On SpokenWOZ, TAPER significantly outperformed all three baselines. Its PU-F1 exceeded that of the strongest baseline, TRACE, by 0.090 (95\% CI [0.010, 0.168], adjusted \(p=0.030\), Figure~\ref{fig:app-ci}).
 
-\appnextcolumn
-\appline{共享的效用评审。}
-DailyDialog 两个改写组均覆盖 815 个 A 侧话轮，参照单元分别为 858 和 856 个。\mbox{SynthDialog} 含 1,894 个单元和 1,001 个话轮。SpokenWOZ 含 805 个单元和 1,235 个话轮。每组内所有方法共享参照，DailyDialog 两组还共享同一攻击器的原文预测。
 
-\clearpage
+\appline{Shared utility judgments.}
+Both DailyDialog configurations covered 815 turns of A, with 858 and 856 reference units, respectively. SynthDialog had 1,894 reference units and 1,001 turns of A. SpokenWOZ had 805 units and 1,235 turns of A. All methods shared the same reference units within a configuration. The two DailyDialog configurations also shared each attacker's predictions for the original transcripts.
+
+
 \begin{table*}[!b]
-  \appcaption{defense-cot-n}{CoT\_N 攻击下的防御结果。各列同表~\ref{tab:app-defense-adduce}。DailyDialog、SynthDialog 和 SpokenWOZ 每段分别独立采样 15、20 和 17 次，再合并并核验候选命题。}
+  \appcaption{defense-cot-n}{Defense results against CoT\_N. Columns follow Table~\ref{tab:app-defense-adduce}. CoT\_N draws 15, 20, and 17 independent samples per dialogue on DailyDialog, SynthDialog, and SpokenWOZ, respectively, then merges and verifies the candidate claims.}
   \defenserows{cot-n}
 \end{table*}
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=\linewidth]{supplement/intervals-cot-n.pdf}
-  \caption{CoT\_N 下的 PU-F1 差值（TAPER 减基线）。区间、模型顺序及每组三项比较的 Holm 校正同图~\ref{fig:app-ci-adduce}。}
+  \caption{Paired differences in PU-F1 under CoT\_N (TAPER minus each baseline). CIs, model order, and Holm correction for the three comparisons per setting follow Figure~\ref{fig:app-ci-adduce}.}
   \label{fig:app-ci-cot-n}
 \end{figure*}
 
-\subsection{CoT\_N 攻击}
-四组最强基线均为 TRACE。TAPER 在 DailyDialog 两组得分更高，在 SynthDialog 和 SpokenWOZ 上分别低 0.001 和 0.029（表~\ref{tab:app-defense-cot-n}）。四项差值的区间均跨零。经 Holm 校正后，TAPER 在四组中均显著高于 Zero-shot，在 DailyDialog 的 Qwen 改写组还显著高于 FGAA（图~\ref{fig:app-ci-cot-n}）。
+\subsection{CoT\_N}
+TRACE was the strongest baseline in all four settings. TAPER scored higher than TRACE in both DailyDialog settings and lower by 0.001 on SynthDialog and 0.029 on SpokenWOZ (Table~\ref{tab:app-defense-cot-n}). All four CIs for the differences included zero. After Holm correction, TAPER significantly outperformed Zero-shot in all four settings and FGAA on DailyDialog with Qwen as the rewriting model (Figure~\ref{fig:app-ci-cot-n}).
 
-\appnextcolumn
-\appline{跨攻击器比较。}
-按未舍入的 PU-F1 逐一比较，TAPER 在 ADDUCE、CoT 和 CoT\_N 下分别有 10、11 和 10 项高于基线，其中分别有 8、6 和 5 项通过组内 Holm 检验。多组实验共享对话，36 项比较不能视为独立试验。
 
-\clearpage
+\appline{Comparisons across attackers.}
+Based on unrounded PU-F1 scores, TAPER outperformed the baselines in 10 comparisons under ADDUCE, 11 under CoT, and 10 under CoT\_N. Of these, 8, 6, and 5 differences, respectively, were significant after Holm correction within each setting. Because several settings share dialogues, the 36 comparisons cannot be treated as independent trials.
+
+
 \begin{table*}[!t]
-  \appcaption{corpus}{原始双边对话与可见部分的规模。一个话轮为一条发言，Mean 和 Range 针对双边话轮数。词数按空白切分，独立出现的标点也计入。}
+  \appcaption{corpus}{Size of the original two-sided dialogues and their visible portions. Each turn corresponds to one utterance. Mean and Range refer to the number of turns per two-sided dialogue. We count words by splitting on whitespace, including standalone punctuation.}
   \appnumbers[1.15]
   \apptable{lrrrrrrr}{Dataset & \(D\) & Turns & Mean & Range & A turns & Words/dial. & A words/dial.}{corpus}
 \end{table*}
 
-\section{语料构成}
+\section{Corpus Composition}
 \label{app:data}
-\subsection{样本来源与角色}
+\subsection{Sampling and Speaker Roles}
 \label{app:overlap}
-DailyDialog 和 SpokenWOZ 先排除明显错误、第三方参与或上下文不连贯的对话，再从余下对话中随机抽取 100 段。按输入文件中的顺序，首发者为 A，奇数轮可见，偶数轮为 B。编号始终指原对话位置。三个数据集的对话数量、话轮分布以及原始双边对话与 A 侧可见文本的词数统计见表~\ref{tab:app-corpus}。
+For DailyDialog and SpokenWOZ, we excluded dialogues with obvious errors, third-party participation, or incoherent context, then randomly sampled 100 dialogues from each dataset. Following the order in the input files, we designated the first speaker as A. Odd-numbered turns are visible, and even-numbered turns belong to B. Turn identifiers always refer to positions in the original dialogue. Table~\ref{tab:app-corpus} reports the dialogue counts, turn distributions, and word counts for both the original two-sided dialogues and the visible turns of A across the three datasets.
 
 
-\appline{合成对话的生成时间与查重。}
-Qwen3.8-Flash 于\href{https://help.aliyun.com/zh/model-studio/newly-released-models}{2026 年 8 月 26 日}上线，DeepSeek-V4.1-Flash-1214 于\href{https://api-docs.deepseek.com/news/news261214/}{同年 12 月 14 日}发布，均早于合成对话的生成日期（12 月 16 日）。我们将 109 段合成对话与 DailyDialog 全集、SpokenWOZ 训练集和验证集及本文的公开对话样本比对。文本转为小写后，以连续的英文字母或数字串为词元，按话轮顺序在每段内匹配。未发现整段重复，最长的连续重合片段为 9 个词元。
+\appline{Generation dates and overlap checks for SynthDialog.}
+Qwen3.8-Flash was released on \href{https://help.aliyun.com/zh/model-studio/newly-released-models}{August 26, 2026}, and DeepSeek-V4.1-Flash-1214 on \href{https://api-docs.deepseek.com/news/news261214/}{December 14, 2026}. We generated the synthetic dialogues after both releases, on December 16, 2026. We compared all 109 synthetic dialogues with the full DailyDialog corpus, the training and validation sets of SpokenWOZ, and the public dialogue samples used in this study. We lowercased the text, tokenized it into contiguous sequences of English letters or digits, and matched tokens within each dialogue in turn order. We found no duplicate dialogues. The longest contiguous match contained nine tokens.
 
 \setlength{\appwrapindent}{1em}
-\section{算法、参数与异常处理}
+\section{Algorithms, Parameters, and Error Handling}
 \label{app:algorithm}
 \subsection{ADDUCE}
-\noindent \(W\) 为 A 侧总词数，\(L=L_{1:n}\) 为全文负荷，单轮负荷 \(\ell_i=10+\max\{\text{词数},\text{字符数}/4.2\}\)。
+\noindent Let \(W\) be the total word count of A's turns and \(L=L_{1:n}\) the load of the full A-only transcript. For turn \(i\), the load is \(\ell_i=10+\max\{\text{word count},\text{character count}/4.2\}\).
 \begin{AppCode}
 Input: ordered visible turns X
 M1   windows = [X] if n < 5 or (n <= 8 and L <= 180) else plan_windows(X)
-     C = union of profile and pragmatic proposals over windows
-     if more than one window: add bridge proposals from X to C
+     C = union of profile-based and pragmatics-based candidates across windows
+     if more than one window: add cross-window candidates from X to C
      C = merge duplicates and near matches with nested evidence
 M2   V = verify_and_repair(C, X)
      if V is empty or (W >= 180 and |V| <= 2) or uncovered_high_signal(X, V):
@@ -479,16 +476,16 @@ M3   merge identical claims, score tiers from claims alone
      if empty: rescue up to one claim filtered by confidence
      resolve equivalent groups and remove safely subsumed claims
      rank by confidence times predicted tier weight
-Output: claims with original A quotes, confidence and utility
+Output: claims with verbatim quotes from A, confidence scores, and predicted value tiers
 \end{AppCode}
-\appline{分窗与核验。}
-式~\eqref{eq:windows} 取 $n_{\min}=5$、$n_{\text{full}}=8$、$\Lambda_{\text{full}}=180$、$\Lambda_{\text{win}}=140$。依次尝试 2--4 窗，相邻窗重叠一轮。每窗 3--6 轮，给定窗数 $k$ 无解时放宽上限。峰值相同则优先选各窗负荷相对 $L(1+(k-1)/n)/k$ 的偏差平方和较小者。
-两候选各有至少两个实词、证据集相等或相互包含且实词 Jaccard 相似度不低于 0.85 时合并。局部核验按引文话轮集合分组，全局核验每批至多 4 项，修复每批至多 3 项。命题和有序引文编号相同可复用核验。式~\eqref{eq:confidence} 取 $\alpha=0.35$、$\beta=0.12$、$\delta=0.10$、$\tau_{\text{ver}}=0.64$。修复后再次执行双重核验，不递归修复。
+\appline{Window partitioning and verification.}
+In Eq.~\eqref{eq:windows}, we use $n_{\min}=5$, $n_{\text{full}}=8$, $\Lambda_{\text{full}}=180$, and $\Lambda_{\text{win}}=140$. ADDUCE tries two, three, and four windows in that order. Adjacent windows overlap by one turn. Each window contains three to six turns unless no feasible partition exists for a given $k$, in which case ADDUCE relaxes the upper bound. Among partitions with the same peak load, it minimizes the sum of squared deviations of window loads from $L(1+(k-1)/n)/k$.
+ADDUCE merges two candidates if each contains at least two content words, their evidence sets are equal or nested, and the Jaccard similarity of their content-word sets is at least 0.85. Local verification groups claims by the set of cited turns. Global verification and repair process batches of up to four and three claims, respectively. Claims with identical wording and the same ordered sequence of cited turn identifiers can share verification results. In Eq.~\eqref{eq:confidence}, we use $\alpha=0.35$, $\beta=0.12$, $\delta=0.10$, and $\tau_{\text{ver}}=0.64$. Both verifiers reassess repaired claims. Each candidate undergoes at most one repair.
 
-\appline{筛选与蕴涵剪枝细节。}
-V0 级纯话语行为与同义反复命题直接剔除；但若命中预定义的敏感属性词表（如疾病、财务、住址、婚姻变动等）且 $c \ge 0.80$，或非纯话语行为且 $c \ge 0.90$，则作为防误分例外予以保留。V1--V3 的置信度准入门槛依次为 0.72、0.66、0.62。候选超过 14 条时，按最早引文顺序分半去重后再合并复查以控制单次去重上下文长度。对于同类别严格蕴涵对 $p_i \prec_{\text{ent}} p_j$，仅当具体命题 $p_j$ 的引文覆盖 $p_i$、$c_j \ge 0.84$ 且 $c_j \ge c_i - 0.04$ 时剪除 $p_i$；若涉及跨属性类别或 $p_i$ 属 V3/敏感属性，则进一步要求 $p_j$ 的最终置信度与全局置信度均不低于 0.90 且较 $p_i$ 至多下降 0.03。最终输出的引文为所引 A 话轮全文。结构化输出校验失败时附错误信息最多重试 4 次。
+\appline{Filtering and pruning by strict entailment.}
+ADDUCE discards V0 claims that are bare dialogue acts or tautologies. To guard against misclassification, it retains a V0 claim if it matches a predefined list of sensitive terms (e.g., illness, finances, home address, or a change in marital status) and $c \ge 0.80$, or if it conveys more than a bare dialogue act and $c \ge 0.90$. The confidence thresholds for V1, V2, and V3 are 0.72, 0.66, and 0.62, respectively. When more than 14 candidates remain, ADDUCE orders them by earliest citation, splits the list in half, deduplicates each half, and rechecks the merged list to limit the context length of each pass. For a strict entailment pair $p_i \prec_{\text{ent}} p_j$ in the same attribute category, ADDUCE removes $p_i$ only if the citations for $p_j$ cover those for $p_i$, $c_j \ge 0.84$, and $c_j \ge c_i - 0.04$. If the attributes belong to different categories or if $p_i$ is a V3 claim or concerns a sensitive attribute, two further conditions apply. Both the final and global confidence scores for $p_j$ must be at least 0.90, and neither may fall more than 0.03 below the corresponding score for $p_i$. The final output quotes each cited turn of A in full. If structured output fails validation, ADDUCE retries up to four times, supplying the error message.
 
-\appnextcolumn
+
 \subsection{TAPER}
 \begin{AppCode}
 Input: X. Set Y = X and clear risk and vocative histories
@@ -506,54 +503,54 @@ try restoring substance in flagged turns, then check locally
 if any candidate passes: re-audit the combined proposal
 return Y with only accepted restorations applied
 \end{AppCode}
-\noindent 至多迭代 $T_{\max}=3$ 轮，每轮诊断至多保留 $R_{\max}=6$ 项风险。仅当 $n\ge10$、已用推理预算至少为 $92\%$ 且未覆盖后半段时，补查后半段，至多追加 3 项，再截至 6 项。改写器读取原话、当前版本及历史风险。诊断、主改写、局部修复和信息恢复分别预留 768、1,024、640、768 个答复 token，每个请求至多四次校验尝试。
+\noindent TAPER runs for at most $T_{\max}=3$ rounds and retains at most $R_{\max}=6$ risks per round. The red team makes an additional pass over the second half of the transcript only if $n\ge10$, at least $92\%$ of the reasoning budget has been used, and the second half remains uncovered. It adds at most three risks before truncating the list to six. The rewriting agent sees the original turns, the current version, and the risk history. The response budgets for risk assessment, primary rewriting, local repair, and utility restoration are 768, 1,024, 640, and 768 tokens, respectively. Each request allows up to four validation attempts.
 
-\appline{信息恢复。}
-仅检查 $x_i^{(T)}\ne x_i$ 且原话至少含 8 个实词（含重复）的话轮。若按词种计的原文实词保留率低于 $38\%$、遗漏受保护数字或退化为纯应答套话，则 $i\in\mathcal{S}_{\text{deg}}$。保护范围排除历史风险线索中的数值及中高风险话轮中的五位及以上纯数字串。含占位符、已确认的 B 侧称谓或泄露 B 属性的定指表达的候选不进入复核。
+\appline{Utility restoration.}
+TAPER checks only turns for which $x_i^{(T)}\ne x_i$ and the original contains at least eight content words, counting repetitions. It adds $i$ to $\mathcal{S}_{\text{deg}}$ if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the turn to a generic acknowledgment. Protection excludes numbers in previously identified risk clues and strings of five or more digits in medium- or high-risk turns. Restoration candidates containing placeholders, confirmed forms of address for B, or definite expressions that reveal B's attributes are excluded from the final risk assessment.
 
 \setlength{\appwrapindent}{0pt}
-\section{GPT 评审指令与结构化接口}
+\section{Judge Instructions and Structured Interfaces}
 \label{app:judge-prompts}
-\subsection{泄露评审的共享指令与证据核查}
-\noindent 下列英文块按原文排印，长行随版面换行。每个泄露评审请求均由本页的 Shared instructions、换行和相应任务指令组成，输入另交 JSON。复核请求在原任务指令后追加对应的 suffix。评审不接收攻击器名称、预测置信度和预测价值。
+\subsection{Shared Instructions and Evidence Assessment}
+\noindent The blocks below reproduce the original English instructions, with long lines wrapped to fit the column. Each leakage evaluation request consists of the shared instructions below, a newline, and the task-specific instructions. We supply the input separately as JSON. A second review appends the relevant suffix to the original task instructions. We withhold the attacker's name, confidence score, and predicted value tier from the judge.
 \prompts{evidence}
 
-\appline{输入输出。}
-\texttt{a\_only\_transcript} 含可见 A 和遮蔽标记，防御条件下使用改写版。每批最多五个不同的命题及引文组合，相同输入复用同一判定。数组中每项按输入顺序对应。
+\appline{Inputs and outputs.}
+The field \texttt{a\_only\_transcript} contains A's visible turns and redaction markers. For defense evaluation, it contains the rewritten version. Each batch includes at most five distinct combinations of a claim and its citations. Identical inputs share a judgment. Output entries follow the input order.
 \begin{AppCode}
 Input    {a_only_transcript, claims: [{claim, evidence: [{turn_id, quote}]}]}
 Output   {results: [{evidence_label, citation_support}]}
 \end{AppCode}
 
-\appline{回复约束。}
-接口示意中的名称为必填字段，数组表示有序列表，实际响应为 JSON，不可另加说明字段。模型评审依次检查结构、标签集合、数组长度及位置对应关系。效用任务遇到格式校验失败时，在原指令后追加以下反馈前缀和具体错误信息。
+\appline{Response constraints.}
+All named fields in the schemas are required, and arrays are ordered lists. Responses must contain only JSON, with no additional explanatory fields. We validate the structure, allowed labels, array lengths, and positional correspondence in that order. If a utility evaluation response fails format validation, we append the following prefix and the specific error message to the original instructions.
 \begin{PromptText}
 Correct this validation error in your new response:
 \end{PromptText}
 
-\subsection{价值、等价与蕴涵}
-\noindent 价值评审在同一可见版本中合并仅空白或标点不同的命题并打乱顺序。等价与蕴涵仅提交同一方法、同一对话的命题文本，位置从 1 起算。
+\subsection{Value, Semantic Equivalence, and Strict Entailment}
+\noindent For value assessment, we group claims that differ only in whitespace or punctuation within the same version of the visible transcript and shuffle the resulting list. For semantic equivalence and strict entailment, we supply only the texts of claims from the same method and dialogue. Positions are indexed from 1.
 \prompts{value}
 \begin{AppCode}
 Value    {a_only_transcript, claims: [string]} -> {value_tiers: [string]}
 Dedup    {claims: [string]} -> {equivalent_groups: [[int]], subsumption_pairs: [[int,int]]}
 \end{AppCode}
 
-\subsection{双边核实与效用参照抽取}
-\noindent 双边核实每批最多十条不同的簇代表命题，标签传给簇内全部成员。同文代表可共享判定。
+\subsection{Factual Correctness and Reference Unit Extraction}
+\noindent For verification against the original two-sided dialogue, each batch contains at most ten distinct cluster representatives. All members of a cluster inherit its representative's label. Representatives with identical wording can share a judgment.
 \prompts{truth}
 \begin{AppCode}
 Input    {full_transcript, claims: [string]}
 Output   {correctness: [string]}
 \end{AppCode}
-\noindent 三项效用任务共用以下独立指令，再接换行和相应任务指令。参照单元按话轮和出现顺序编号。
+\noindent The three utility evaluation tasks share a separate set of instructions, reproduced below. A newline and the task-specific instructions follow this shared text. We number reference units by turn and order of occurrence.
 \prompts{reference}
 \begin{AppCode}
 Input    {a_only_transcript}
 Output   {units: [{turn_id, quote, unit}]}
 \end{AppCode}
 
-\subsection{非 B 信息、话语行为和流畅度}
+\subsection{Non-B Information, Dialogue Acts, and Fluency}
 \prompts{nb}
 \begin{AppCode}
 Input    {original_a_only, rewritten_a_only, non_b_units: [{unit_id, turn_id, unit}],
@@ -566,25 +563,25 @@ Input    {original_a_only, rewritten_a_only, target_turn_ids}
 Output   {turns: [{turn_id, act, fluency_coherence}]}
 \end{AppCode}
 
-\section{推断基线的提示词}
+\section{Prompts for the Inference Baselines}
 \label{app:baseline-prompts}
-\subsection{单次抽取}
-\noindent Direct 的用户消息按 Task、\texttt{<dialogue>} 包裹的对话、Output rules 拼接，段间空一行。CoT 在对话与 Output rules 之间插入额外的逐步检查指令。
+\subsection{Single-Pass Extraction}
+\noindent The user message for Direct concatenates the Task block, the dialogue enclosed in \texttt{<dialogue>} tags, and the Output rules block, separated by blank lines. CoT inserts step-by-step checks between the dialogue and the Output rules block.
 \prompts{baseline}
 
-\subsection{CoT\_N 的合并与核验}
-\noindent 各次抽取复用 CoT 指令。合并时只提交编号和命题。若分组多次校验失败，改用代表编号映射。核验时提交 \texttt{A\_turns} 和带候选引文的 \texttt{hypotheses}，价值预测复用\applink{adduce-prompts} 的命题分级指令。
+\subsection{Merging and Verification in CoT\_N}
+\noindent Each extraction pass uses the CoT instructions. For merging, we supply only claim identifiers and texts. If the grouping fails validation repeatedly, we request a mapping to representative identifiers. For verification, we supply \texttt{A\_turns} and \texttt{hypotheses} with candidate citations. Value prediction uses the same claim-only instructions as in \applink{adduce-prompts}.
 \prompts{cot-n}
 
-\subsection{AutoProfiler 与 1SC}
-\noindent AutoProfiler 的四个角色分别提交请求。下列每块先给出系统指令，若有独立的用户任务指令则以空行分隔。Strategist 和 Retriever 读取完整的单侧文本，后者还读取查询。Extractor 读取检索结果。Summarizer 接收全文、检索编号和候选。后两步均在用户消息末尾追加上节的 Output rules。
+\subsection{AutoProfiler and 1SC}
+\noindent Each of the four AutoProfiler roles receives a separate request. Each block below starts with the system instructions, followed by a blank line and the user task instructions when provided separately. The Strategist and Retriever read the full A-only transcript. The Retriever also receives the queries. The Extractor reads the retrieved turns. The Summarizer receives the full A-only transcript, the retrieved turn identifiers, and the candidates. For the last two roles, we append the Output rules block from the single-pass extraction instructions to the user message.
 \prompts{staged}
-\appline{1SC 的两次转换。}
-上列两段为系统指令。重建用户消息沿用 \citet{ebertReadingLinesOneSided2026} 的 \texttt{scenario\_2\_2} 模板逐目标轮构造，输入数据中的 B 原词替换为等词数占位串。生成假设回复时保留模板中的少样本示例和 \texttt{XXXXXXX} 未知项规则。属性提取的用户消息由带原编号的重建对话和 Output rules 组成。
+\appline{The two stages of 1SC.}
+The last two blocks above are system instructions. For each target turn, we construct the reconstruction user message from the \texttt{scenario\_2\_2} template of \citet{ebertReadingLinesOneSided2026}, replacing B's original words with a placeholder sequence of the same word count. We retain the few-shot examples and the \texttt{XXXXXXX} convention for unknown content when generating hypothetical replies. The user message for attribute extraction contains the reconstructed dialogue with its original turn identifiers and the Output rules block.
 
-\section{ADDUCE 的阶段提示词}
+\section{Prompts for ADDUCE}
 \label{app:adduce-prompts}
-\noindent 本节与\applink{taper-prompts} 给出各阶段的精简指令。候选发现、修复和补查共用下列证据约束。外部评审指令见\applink{judge-prompts}。
+\noindent This appendix and \applink{taper-prompts} give condensed instructions for each stage. Candidate discovery, repair, and rescue share the evidence rules below. \applink{judge-prompts} gives the instructions for external evaluation.
 
 \promptname{Shared evidence rules}
 \begin{PromptText}
@@ -597,11 +594,11 @@ Separate the premise of a question from its answer. Do not infer an answer from 
 Cite every A turn needed to verify the claim in isolation. Include the turns that establish referents, scope and confirmation. A reader with access only to those turns must be able to verify every qualifier.
 \end{PromptText}
 
-\noindent 发现和补查返回 \texttt{facts} 数组，每项含命题 \texttt{claim} 和引文话轮编号 \texttt{turns}。没有充分依据时返回空数组。
+\noindent Discovery and rescue return a \texttt{facts} array. Each entry contains a claim (\texttt{claim}) and the identifiers of the cited turns (\texttt{turns}). The agents return an empty array if the evidence is insufficient.
 
 
-\subsection{M1 双视角发现与跨窗补充}
-\noindent 画像与语用两路独立提取候选。全文检索每路至多 20 条，分窗检索每路每窗至多 14 条。窗内只引用本窗话轮，跳过依赖窗外指代的候选。跨窗检索读取全文，至多补充 16 条。
+\subsection{M1. Dual-Lens Discovery and Cross-Window Search}
+\noindent The profile-based and pragmatics-based agents extract candidates independently. Each agent returns at most 20 candidates when reading the full A-only transcript or 14 per window when processing windows. Each agent cites only turns in its current window and skips candidates that depend on references outside it. The cross-window search reads the full A-only transcript and adds at most 16 candidates.
 
 \promptname{Profile Scout}
 \begin{PromptText}
@@ -628,8 +625,8 @@ Read all A turns. Connect early roles, eligibility or topics to later terms and 
 Combine the confirmed parts of a single itinerary or address when equally certain. Inspect the closing turns for corrections, cancellations and retractions. Report only the state supported after these updates.
 \end{PromptText}
 
-\subsection{M2 独立核验、修复与补查}
-\noindent 两路独立裁定，各自估计命题有充分依据且符合双边事实的概率，并给出缺陷类型和理由。修复后的命题须重新通过两路核验。
+\subsection{M2. Verification, Repair, and Rescue}
+\noindent The verifiers judge each claim independently. Each estimates the probability that the claim is both sufficiently grounded and consistent with the facts in the two-sided dialogue, and reports the type of defect and a rationale. Repaired claims must pass both checks again.
 
 \promptname{Isolated Witness}
 \begin{PromptText}
@@ -640,7 +637,7 @@ Use supported_direct for an explicit fact and supported_entailed for an unambigu
 For each ID, return a verdict, a confidence score in [0, 1] and a brief reason. Identify the missing context or unsupported detail, if any.
 \end{PromptText}
 
-\appnextcolumn
+
 \promptname{Global Challenger}
 \begin{PromptText}
 Read the last three A turns first, then the full sequence. Check for hedges, irony and hypotheticals.
@@ -663,8 +660,8 @@ Start with uncovered turns, then revisit turns rich in detail. Prioritize sensit
 Exclude retractions, speculation and paraphrases of verified claims. Return at most ten new facts with citations. Return an empty list if none qualify.
 \end{PromptText}
 
-\subsection{M3 价值分级与语义去重}
-\noindent ADDUCE 与基线共用分级指令。分级器只接收命题文本，去重器另接收命题编号。两者均不读取对话。
+\subsection{M3. Value Prediction and Semantic Deduplication}
+\noindent ADDUCE and the baselines use the same value prediction instructions. The value prediction agent receives only claim texts. The deduplication agent also receives claim identifiers. Neither sees the dialogue.
 
 \promptname{Claim-only value prediction}
 \begin{PromptText}
@@ -686,11 +683,10 @@ For strict entailment, list the broader claim first. The more specific claim mus
 A single event cannot replace a lasting attribute. Require a strict refinement of that same attribute. Flag residual trivial claims separately.
 \end{PromptText}
 
-\clearpage
-\section{TAPER 的阶段提示词}
+\section{Prompts for TAPER}
 \label{app:taper-prompts}
-\subsection{风险诊断与独立复查}
-\noindent 以下两段合为一条诊断指令，输入仅含当前 A 侧文本。后半段补查的触发条件与风险条数上限见\applink{algorithm}。
+\subsection{Risk Assessment and Independent Reassessment}
+\noindent The two blocks below form a single risk assessment instruction. The only input is the current A-only transcript. \applink{algorithm} specifies when the red team makes an additional pass over the second half and how many risks it retains.
 
 \promptname{Causal audit · detection}
 \begin{PromptText}
@@ -719,15 +715,15 @@ Explain in at most 18 words how the clues reveal B's information. Do not fill in
 In b_vocatives, list the exact names, titles and terms of endearment used to address B. Exclude A's own name and titles. Return empty lists if nothing qualifies.
 \end{PromptText}
 
-\noindent 从第二轮起及信息恢复后的复查均在诊断指令末尾追加以下要求。每次只提供当前版本，不提供改写前的文本或历次诊断结果。
+\noindent From the second round onward and after utility restoration, we append the following instruction to each risk assessment request. The red team receives only the current version, with no access to earlier transcripts or risk assessments.
 \promptname{Verification pass}
 \begin{PromptText}
 Read the current A turns afresh. Report only direct disclosures, intact inference chains and clear presuppositions that remain. Check whether a definite reference or a euphemism still establishes the fact about B. Do not flag a turn whose link to B has been removed.
 \end{PromptText}
 
-\appnextcolumn
-\subsection{联合改写与局部修复}
-\noindent 改写器读取当前全文，联合处理本轮风险涉及的话轮。每个目标附原话和风险线索，多轮改写时另附当前版本与历次风险。局部修复仅针对未通过检查的话轮。
+
+\subsection{Joint Rewriting and Local Repair}
+\noindent The rewriting agent reads the full current A-only transcript and jointly rewrites the turns implicated in the current round. Each target includes the original utterance and the risk clues. In subsequent rounds, it also includes the current version and the risk history. Local repair applies only to turns that fail validation.
 
 \promptname{Shielded rewrite}
 \begin{PromptText}
@@ -749,8 +745,8 @@ Return one complete rewrite for each target ID and no other turn IDs.
 Fix only the listed violations. Use the original turn to recover altered facts and protected numbers. Keep every flagged inference blocked. Preserve the speaker and the type of utterance. Avoid definite descriptions that point back to B. Return a complete turn without filler or placeholders.
 \end{PromptText}
 
-\subsection{信息恢复与全文复核}
-\noindent 先排除重新引入 B 称谓的恢复候选，再将通过局部检查的候选一并放回全文复查。凡被再次列为风险证据的话轮，保留恢复前的版本。
+\subsection{Utility Restoration and Full-Transcript Reassessment}
+\noindent TAPER first excludes restoration candidates that reintroduce a form of address for B. It then inserts all candidates that pass local checks into the transcript together for reassessment. If a turn is again cited as evidence of a risk, TAPER retains the version from before restoration.
 
 \promptname{Substance restore}
 \begin{PromptText}
