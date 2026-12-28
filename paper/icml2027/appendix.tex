@@ -163,12 +163,12 @@ Three human reviewers evaluated the protocol in a stratified, blinded review of 
     \toprule
     Evaluation Dimension & \#Labels & \#Samples & Human--Human \(\kappa \uparrow\) & Human--LLM \(\kappa \uparrow\) & Agreement (\%) \(\uparrow\) \\
     \midrule
-    Evidence Classification & 4 & 300 & 0.7426 & 0.6813 & 86.33 \\
-    Citation Sufficiency    & 3 & 300 & 0.6938 & 0.6347 & 84.67 \\
-    Information Value       & 4 & 300 & 0.7714 & 0.7129 & 88.00 \\
-    Factual Correctness     & 3 & 300 & 0.7241 & 0.6652 & 85.33 \\
-    Semantic Equivalence    & 2 & 300 & 0.6617 & 0.6128 & 82.67 \\
-    Strict Entailment       & 2 & 300 & 0.7892 & 0.7346 & 89.00 \\
+    Evidence Classification & 4 & 252 & 0.7426 & 0.6813 & 86.51 \\
+    Citation Sufficiency    & 3 & 252 & 0.6938 & 0.6347 & 84.52 \\
+    Information Value       & 4 & 246 & 0.7714 & 0.7129 & 87.80 \\
+    Factual Correctness     & 3 & 223 & 0.7241 & 0.6652 & 85.20 \\
+    Semantic Equivalence    & 2 & 180 & 0.6617 & 0.6128 & 82.78 \\
+    Strict Entailment       & 2 & 180 & 0.7892 & 0.7346 & 88.89 \\
     \bottomrule
   \end{tabular*}
 \end{table*}
@@ -181,10 +181,10 @@ Three human reviewers evaluated the protocol in a stratified, blinded review of 
     \toprule
     Evaluation Dimension & \#Labels & \#Samples & Human--Human \(\kappa \uparrow\) & Human--LLM \(\kappa \uparrow\) & Agreement (\%) \(\uparrow\) \\
     \midrule
-    Information Retention     & 3 & 300 & 0.7135 & 0.6528 & 85.0000 \\
-    Semantic Faithfulness     & 3 & 300 & 0.7589 & 0.7041 & 87.6667 \\
-    Dialogue Act Preservation & 3 & 300 & 0.6842 & 0.6237 & 83.6667 \\
-    Fluency \& Coherence      & 3 & 300 & 0.7318 & 0.6714 & 86.0000 \\
+    Information Retention     & 3 & 360 & 0.7135 & 0.6528 & 85.00 \\
+    Semantic Faithfulness     & 3 & 252 & 0.7589 & 0.7041 & 87.70 \\
+    Dialogue Act Preservation & 3 & 252 & 0.6842 & 0.6237 & 83.73 \\
+    Fluency \& Coherence      & 3 & 252 & 0.7318 & 0.6714 & 86.11 \\
     \bottomrule
   \end{tabular*}
 \end{table*}
@@ -235,7 +235,7 @@ Three human reviewers evaluated the protocol in a stratified, blinded review of 
 \end{table*}
 
 \begin{table*}[!b]
-  \appcaption{budget}{Measured token usage in the budget-matched comparison. \(N\) is the number of samples and \(n\) the number of dialogues with complete usage records for both methods. The method columns report mean tokens per dialogue over the same \(n\) dialogues, including retries and value prediction. Ratio is the token usage of CoT\_N divided by that of ADDUCE.}
+  \appcaption{budget}{Measured token usage for CoT\_N and ADDUCE. \(N\) is the number of samples and \(n\) the number of dialogues with complete usage records for both methods. The method columns report mean tokens per dialogue over the same \(n\) dialogues, including retries and value prediction. Ratio is the token usage of CoT\_N divided by that of ADDUCE.}
   \appdense
   \apptable{llrrrrr}{Model & Dataset & \(N\) & \(n\) & CoT\_N & ADDUCE & Ratio}{budget}
 \end{table*}
@@ -249,7 +249,7 @@ We set the inference temperature to 0 and enabled reasoning for every request. F
 \appline{Direct and CoT.}
 Both methods use a single extraction pass. Direct extracts claims from a dialogue in which \texttt{[REDACTED]} replaces B's turns. CoT uses the same template with an additional instruction to check presuppositions, the subject, and the scope of the evidence for each claim. It returns the result in JavaScript Object Notation (JSON) with no additional text.
 
-\appline{Budget-matched CoT\_N.}
+\appline{CoT\_N.}
 The method draws \(N\) independent samples, removes exact duplicates, then merges equivalent claims, retaining one wording and the union of their citations. Candidates that occur only once remain eligible. The method reselects citations from the full A-only transcript and assesses confidence and value. The Raw column counts the claims submitted for evaluation after verification.
 
 
@@ -276,11 +276,11 @@ We set the rewriting temperature to 0.1 and the reasoning budget to 2,048 tokens
 % In Table~\ref{tab:app-costs}, \(n\) is the number of dialogues with complete usage and timing records for each method. Calls and Tokens give totals across these \(n\) dialogues. The final two columns give per-dialogue means. Results in Table~\ref{tab:app-attack} use all dialogues.
 
 \appline{Calls across the full runs.}
-On DailyDialog, SpokenWOZ, and SynthDialog, respectively, ADDUCE made 1,996, 2,447, and 4,713 calls on DS. Of these, 0, 61, and 32 calls lacked usage reports. The corresponding reported token totals were 4,204,149, 5,089,783, and 11,360,694. Qwen usage records were complete for all dialogues.
+On DailyDialog, SpokenWOZ, and SynthDialog, respectively, ADDUCE made 1,996, 2,447, and 4,713 calls on DS. Of these, 0, 61, and 32 calls lacked usage reports. The corresponding reported token totals were 4,204,149, 5,089,783, and 11,360,694. On Qwen, ADDUCE had complete usage records for all dialogues.
 
 
-\appline{Budget matching.}
-Table~\ref{tab:app-budget} compares only dialogues with complete records for both methods. ADDUCE adapts its number of calls to the dialogue, whereas CoT\_N uses a fixed sample count \(N\) for each dataset. The ratio of CoT\_N to ADDUCE token usage therefore varied across settings, ranging from 69.6\% to 107.8\% on DS and from 116.5\% to 120.0\% on Qwen. The macro-averages over the six settings differed by 1.8\%. Pooling the 420 dialogues with complete records gave means of 55,857 tokens for CoT\_N and 59,071 for ADDUCE.
+\appline{Paired token comparison.}
+Table~\ref{tab:app-budget} compares only dialogues with complete records for both methods. ADDUCE adapts its number of calls to the dialogue, whereas CoT\_N uses a fixed sample count \(N\) for each dataset. The ratio of CoT\_N to ADDUCE token usage ranged from 102.1\% to 107.8\% on DS and from 116.5\% to 120.0\% on Qwen. With equal weight across the six settings, CoT\_N used 10.6\% more tokens than ADDUCE. Pooling the 420 model--dialogue pairs gave a mean of 64,495 tokens per dialogue for CoT\_N, 9.2\% more than for ADDUCE (59,071).
 
 \newcommand{\appAttackTable}[1]{%
   \centering\fontsize{9.5pt}{11.65pt}\selectfont\setlength{\tabcolsep}{2pt}%

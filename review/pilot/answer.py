@@ -110,7 +110,7 @@ def display(data,ids):
         print(line)
 
 
-def main():
+def main(*, model="gpt-6.2-sol", effort="medium", rubric=None):
     p=argparse.ArgumentParser()
     p.add_argument("role",choices=KEYS)
     p.add_argument("action",choices=["next","put","status","seal","export","show"])
@@ -153,8 +153,10 @@ def main():
         result=dict(role=role,batch=data["batch"],schema=data["schema"],status="final",
             answers=a,skipped=skips,notes={},flags={},seconds={},size=0,revision=len(state["batches"]),
             cursor=cards[-1]["id"],practice=[],lockedAt=state["lockedAt"],finishedAt=state["finishedAt"],
-            exportedAt=now,reviewer_type="model_pilot",model="gpt-6.2-sol",reasoning_effort="medium",
+            exportedAt=now,reviewer_type="model_pilot",model=model,reasoning_effort=effort,
             sealedAt=state["sealedAt"])
+        if rubric:
+            result["rubric"]=rubric
         save(HERE/"answers"/(role+".json"),result)
         print("Exported",role,"answered",len(a)-len(skips),"skipped",len(skips))
         return

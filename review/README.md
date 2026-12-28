@@ -1,6 +1,6 @@
 # 48 / 24 段对话离线审核
 
-统计人可查看 [三代理试做报告](pilot/试做报告.html) 和 [复核记录与复算说明](pilot/README.md)。`pilot/` 含模型答卷、解盲结果和讨论材料，正式分发时只发对应的单个 HTML。当前问卷已补充引文、稳定属性和语义泛化提示，试做分数保留修订前的独立判断。
+统计人可查看 [GPT-6.3 Astra Max 试做报告](pilot_astra/results/report.html)、[两轮试做对照](pilot_astra/两轮试做对照.html) 和 [本轮复算说明](pilot_astra/README.md)。[首轮 Sol 报告](pilot/试做报告.html)和[首轮复核记录](pilot/README.md)保留了修订提示前的独立判断。两轮使用同一批任务。本轮使用已补充引文、稳定属性和语义泛化提示的问卷。`pilot/` 与 `pilot_astra/` 都含模型答卷、解盲结果和讨论材料，正式分发时只发对应的单个 HTML。
 
 ## 分发与回收
 

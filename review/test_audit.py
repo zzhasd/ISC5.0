@@ -174,6 +174,20 @@ class Audit(unittest.TestCase):
         for path in ("table8.csv","table9.csv","table10.csv","layers.csv","attack.csv","defense.csv"):
             self.assertNotIn("Human",(out/path).read_text(encoding="utf-8-sig"))
 
+    def test_astra_pilot(self):
+        astra = {k:dict(v,reviewer_type="model_pilot",model="gpt-6.3-astra",reasoning_effort="max")
+                 for k,v in self.subs.items()}
+        out = self.folder/"astra"
+        summary = a.aggregate(self.db,save_mock(self.folder,astra),out)
+        self.assertEqual(summary["model"],"GPT-6.3-Astra · Max")
+        self.assertEqual(summary["archive_model"],"GPT-6.2-Sol · Medium")
+        report = (out/"report.html").read_text(encoding="utf-8")
+        self.assertIn(summary["model"],report)
+        self.assertIn(summary["archive_model"],report)
+        mixed = dict(astra,R2=dict(astra["R2"],model="gpt-6.2-sol",reasoning_effort="medium"))
+        with self.assertRaises(ValueError):
+            a.validate(self.db,save_mock(self.folder,mixed))
+
     def test_graph(self):
         group = {"pairs":{"0:1":"a", "0:2":"b", "1:2":"c"}}
         candidates = {i:dict(card=str(i), top=i!=1, id=str(i)) for i in range(3)}

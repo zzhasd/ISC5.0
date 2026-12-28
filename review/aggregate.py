@@ -15,6 +15,11 @@ from statistics import mean
 
 HERE = Path(__file__).resolve().parent
 ROLES = ["R1", "R2", "R3"]
+ARCHIVE_MODEL = "GPT-6.2-Sol · Medium"
+PILOT_MODELS = {
+    ("gpt-6.2-sol", "medium"): ARCHIVE_MODEL,
+    ("gpt-6.3-astra", "max"): "GPT-6.3-Astra · Max",
+}
 ATTACK = ["Single-Agent-CoT", "AutoProfiler", "CoT_N", "ADDUCE"]
 DEFENSE = ["Zero-shot", "FGAA", "TRACE-only", "TAPER"]
 ORDER = {
@@ -170,6 +175,10 @@ def validate(db, files):
         submissions[role] = data
     kinds = {s.get("reviewer_type", "human") for s in submissions.values()}
     check(kinds in ({"human"}, {"model_pilot"}), "禁止混合模型试做答卷与人工答卷")
+    if kinds == {"model_pilot"}:
+        models = {(s.get("model"), s.get("reasoning_effort")) for s in submissions.values()}
+        check(len(models) == 1 and models <= PILOT_MODELS.keys(),
+              "三份试做答卷须使用同一组已登记的模型和推理强度")
     return submissions
 
 
@@ -587,8 +596,9 @@ def report(summary):
     note = ""
     if pilot:
         model = html.escape(summary["model"])
+        archive = html.escape(summary["archive_model"])
         note = (f"<section><strong>仅供问卷试运行 · {model}</strong><br>"
-                "Agent 为三个独立子代理的盲审结果，Archive 为同型号评审模型的冻结归档。"
+                f"Agent 为本轮三个独立子代理的盲审结果，Archive 为 {archive} 的冻结归档。"
                 "首审、复审与第三判均由模型完成。此处的 κ 不能用作人际一致性或人工验证结果。</section>")
     def table(rows, winners=False):
         result = ["<div><table><thead><tr>"]
@@ -681,11 +691,10 @@ def aggregate(db, files, out, resolution=None):
                        submitted=s["finishedAt"], seconds=sum(s["seconds"].values()) if s.get("seconds") else None,
                        practice=s.get("practice", [])) for role, s in submissions.items()})
     if pilot:
-        models = {(s.get("model"), s.get("reasoning_effort")) for s in submissions.values()}
-        check(models == {("gpt-6.2-sol", "medium")}, "本次试做要求三份答卷均由 gpt-6.2-sol medium 生成")
-        summary["model"] = "GPT-6.2-Sol · Medium"
-        summary["archive_model"] = "GPT-6.2-Sol · Medium"
-        summary["notice"] = "仅供模型试做。H1/H2/H 是独立代理首审、复审与定稿，L 为同模型原始归档。"
+        first = submissions["R1"]
+        summary["model"] = PILOT_MODELS[first["model"], first["reasoning_effort"]]
+        summary["archive_model"] = ARCHIVE_MODEL
+        summary["notice"] = f"仅供模型试做。H1/H2/H 是独立代理首审、复审与定稿，L 为 {ARCHIVE_MODEL} 原始归档。"
     out.mkdir(exist_ok=True, parents=True)
     check(not (out/"report.html").exists(), "输出目录已有报告，请换一个 --out 目录以保留历史。")
     for num, rows in tables.items():

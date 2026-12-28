@@ -90,7 +90,7 @@ def check_means():
     return checked
 
 
-if __name__=="__main__":
+def main():
     summary=json.loads((ROOT/"summary.json").read_text(encoding="utf-8"))
     assert summary["reviewer_type"]=="model_pilot"
     assert summary["pending"]==0, "Unresolved records require review before complete score verification"
@@ -102,3 +102,7 @@ if __name__=="__main__":
                 cross_checked_metric_cells=cells,offline_replay=checks)
     (ROOT/"verification.json").write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
     print("20 kappas, 10 agreement percentages, 32 score cells and 3 offline HTML ballots verified.")
+
+
+if __name__=="__main__":
+    main()
