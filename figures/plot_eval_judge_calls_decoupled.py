@@ -20,9 +20,10 @@ with plt.rc_context():
     from build_attack import METHODS, MODELS, archive, counts
 
 N_METHODS = len(METHODS)
+REFERENCE_SIZE = 15
 # ICML column width: (6.75 in text width - 0.25 in gutter) / 2.
 COLUMN_WIDTH_IN = 3.25
-LINEAR_HATCH = "/" * 8
+OTHER_HATCH = "/" * 8
 INK = "#202631"
 
 # Set type at its final printed size. Tight cropping changes the PDF width.
@@ -31,6 +32,9 @@ plt.rcParams.update({
     "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
     "font.size": 7.1,
     "font.weight": "bold",
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Arial:bold",
+    "mathtext.it": "Arial:italic:bold",
     "text.color": INK,
     "pdf.fonttype": 42,   # Embed TrueType fonts (avoid Type 3 font issues in ICML)
     "ps.fonttype": 42,
@@ -51,10 +55,8 @@ plt.rcParams.update({
     "ytick.labelsize": 7,
     "xtick.color": "#303741",
     "ytick.color": "#303741",
-    "legend.fontsize": 7,
-    "legend.facecolor": "white",
-    "legend.edgecolor": "none",
-    "legend.framealpha": 1,
+    "legend.fontsize": 6.5,
+    "legend.frameon": False,
     "legend.handletextpad": 0.38,
     "legend.borderpad": 0.15,
     "legend.borderaxespad": 0.2,
@@ -64,7 +66,7 @@ plt.rcParams.update({
 
 # Panel (a) uses color for the evaluation method.
 C_POOL   = "#C44E52"  # Muted brick red: Global Claim Pool
-C_REF    = "#DD8452"  # Warm ochre: Reference-Bank Alignment
+C_REF    = "#DD8452"  # Warm ochre: Matching against a reference claim set
 C_NOFILT = "#5B84B1"  # Medium steel blue: Ours upper bound (rho = 1.0, 0% filter)
 C_OURS   = "#1F4E79"  # Deep academic navy: Ours realistic (rho = 0.95, 5% filter)
 
@@ -73,7 +75,7 @@ C_DEEPSEEK = C_NOFILT
 C_QWEN = C_POOL
 
 
-def theoretical_calls(M, J=N_METHODS, G=15, rho=0.95):
+def theoretical_calls(M, J=N_METHODS, G=REFERENCE_SIZE, rho=0.95):
     """
     Closed-form atomic LLM-as-a-Judge call counts per dialogue for J evaluated
     methods producing M total raw claims (balanced m_j = M / J).
@@ -92,28 +94,28 @@ def theoretical_calls(M, J=N_METHODS, G=15, rho=0.95):
     return pool, ref, ours_100, ours_095
 
 
-def empirical_breakdown(m_arr, G=15, rho=0.95):
+def empirical_breakdown(m_arr, G=REFERENCE_SIZE, rho=0.95):
     """
-    Decompose atomic judge evaluations into (linear_calls, pairwise_calls)
-    using the dataset-balanced mean counts for Table 1's main comparison.
+    Return (other checks, matching or pairwise comparisons) for each protocol.
+    With a fixed reference set, G checks are constant and M*G matches scale with M.
     """
     M = m_arr.sum()
     gp = (M, M * (M - 1.0) / 2.0)
-    rb = (float(G), M * G)
+    ref = (float(G), M * G)
 
     pair_100 = np.sum(m_arr * np.maximum(m_arr - 1.0, 0.0) / 2.0)
-    lin_100 = 3.0 * M
+    other_100 = 3.0 * M
 
     rho1 = (1.0 + rho) / 2.0
     m_tilde = rho * m_arr
     pair_095 = np.sum(m_tilde * np.maximum(m_tilde - 1.0, 0.0) / 2.0)
-    lin_095 = (1.0 + rho1 + rho) * M
+    other_095 = (1.0 + rho1 + rho) * M
 
     return {
         "Global Pool": gp,
-        "Ref. Bank": rb,
-        "Ours (rho=1.0)": (lin_100, pair_100),
-        "Ours (rho=0.95)": (lin_095, pair_095),
+        "Reference set": ref,
+        "Ours (rho=1.0)": (other_100, pair_100),
+        "Ours (rho=0.95)": (other_095, pair_095),
     }
 
 
@@ -122,10 +124,11 @@ def draw_scaling(ax):
     pool, ref, ours_100, ours_095 = theoretical_calls(M)
 
     ax.plot(M, pool, color=C_POOL, lw=1.5, label="Global pool")
-    ax.plot(M, ref, color=C_REF, lw=1.4, ls=(0, (3, 1.45)), label="Bank (G=15)")
+    ax.plot(M, ref, color=C_REF, lw=1.4, ls=(0, (3, 1.45)),
+            label=f"Reference set\n($G={REFERENCE_SIZE}$)")
     ax.plot(M, ours_100, color=C_NOFILT, lw=1.5, ls=(0, (3, 1.1, 0.7, 1.1)),
-            label="Ours, ρ=1")
-    ax.plot(M, ours_095, color=C_OURS, lw=1.4, label="Ours, ρ=0.95")
+            label=r"Ours, $\rho=1$")
+    ax.plot(M, ours_095, color=C_OURS, lw=1.4, label=r"Ours, $\rho=0.95$")
     ax.fill_between(M, ours_095, ours_100, color=C_NOFILT, alpha=0.2)
 
     # Keep the arrow at M=80 and offset its label slightly to clear the pool curve.
@@ -144,8 +147,8 @@ def draw_scaling(ax):
         bbox=dict(facecolor="white", edgecolor="none", pad=0),
     )
 
-    ax.set_title(f"(a) Scaling (J = {N_METHODS})")
-    ax.set_xlabel("Total raw claims (M)", labelpad=2)
+    ax.set_title(f"(a) Scaling ($J={N_METHODS}$)")
+    ax.set_xlabel(r"Total raw claims ($M\,$)", labelpad=2)
     ax.set_ylabel("Atomic calls / dialogue", labelpad=2.25)
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 5200)
@@ -153,7 +156,7 @@ def draw_scaling(ax):
     ax.set_yticks([0, 1000, 3000, 5000], ["", "1k", "3k", "5k"])
     # Place a single zero just below and to the left of the shared origin.
     ax.get_xticklabels()[0].set_ha("right")
-    ax.legend(loc="upper left", handlelength=1.3)
+    ax.legend(loc="upper left", handlelength=1.25)
 
 
 def draw_breakdown(ax):
@@ -162,42 +165,42 @@ def draw_breakdown(ax):
     ds_res, qw_res = map(empirical_breakdown, (ds_m, qw_m))
     for model, raw, result in zip(MODELS, (ds_m, qw_m), (ds_res, qw_res)):
         pool = sum(result["Global Pool"])
-        print(f"{model} M={raw.sum():.2f}, J={len(raw)}")
+        print(f"{model} mean M={raw.sum():.2f}, J={len(raw)}")
         for label, parts in result.items():
             print(f"  {label}: {sum(parts):.2f} calls, {1-sum(parts)/pool:.1%} reduction")
 
     model_colors = [C_DEEPSEEK, C_QWEN]
+    # Leave space on both sides of the longer "Reference" tick label.
     methods = [
-        ("Global Pool", "Global\npool"),
-        ("Ref. Bank", "Ref.\nbank"),
-        ("Ours (rho=1.0)", "Ours\nρ=1"),
-        ("Ours (rho=0.95)", "Ours\nρ=0.95"),
+        (0.0, "Global Pool", "Global\npool"),
+        (1.2, "Reference set", "Reference\nset"),
+        (2.3, "Ours (rho=1.0)", "Ours\n$\\rho=1$"),
+        (3.26, "Ours (rho=0.95)", "Ours\n$\\rho=0.95$"),
     ]
-    for i, (method, _) in enumerate(methods):
-        ds_lin, ds_pair = ds_res[method]
-        qw_lin, qw_pair = qw_res[method]
-        centers = [i - 0.225, i + 0.225]
-        pairs = [ds_pair, qw_pair]
-        ax.bar(centers, pairs, width=0.39, color=model_colors)
+    for x, method, _ in methods:
+        other, comparisons = zip(ds_res[method], qw_res[method])
+        centers = [x - 0.21, x + 0.21]
+        ax.bar(centers, comparisons, width=0.37, color=model_colors)
         ax.bar(
-            centers, [ds_lin, qw_lin], width=0.39, bottom=pairs, color=model_colors,
-            edgecolor="white", linewidth=0.34, hatch=LINEAR_HATCH,
+            centers, other, width=0.37, bottom=comparisons, color=model_colors,
+            edgecolor="white", linewidth=0.20, hatch=OTHER_HATCH,
         )
 
     handles = [
-        mpatches.Patch(facecolor=C_DEEPSEEK, label=f"DS (M≈{ds_m.sum():.0f})"),
-        mpatches.Patch(facecolor=C_QWEN, label=f"Qwen (M≈{qw_m.sum():.0f})"),
-        mpatches.Patch(facecolor="#646F80", label="Pairwise"),
+        mpatches.Patch(facecolor=C_DEEPSEEK, label=rf"DS ($\bar M\approx {ds_m.sum():.0f}$)"),
+        mpatches.Patch(facecolor=C_QWEN, label=rf"Qwen ($\bar M\approx {qw_m.sum():.0f}$)"),
+        mpatches.Patch(facecolor="#646F80", label="Matching / pairwise"),
         mpatches.Patch(facecolor="#646F80", edgecolor="white", linewidth=0.34,
-                       hatch=LINEAR_HATCH, label="Linear"),
+                       hatch=OTHER_HATCH, label="Other checks"),
     ]
     ax.legend(
-        handles=handles, loc="upper right", handlelength=1.2, handletextpad=0.4,
+        handles=handles, loc="upper right", handlelength=1.1, handletextpad=0.35,
     )
     ax.set_title("(b) Call breakdown")
-    ax.set_xmargin(0.04)
-    ax.set_ylim(0, 1500)
-    ax.set_xticks(range(len(methods)), [label for _, label in methods], linespacing=1.1)
+    ax.set_xlim(-0.52, 3.82)
+    ax.set_ylim(0, 1550)
+    ax.set_xticks([x for x, _, _ in methods], [label for _, _, label in methods],
+                  linespacing=1.1, fontsize=6.6)
     ax.set_yticks([0, 500, 1000, 1500], ["0", "0.5k", "1k", "1.5k"])
 
 

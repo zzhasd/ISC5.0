@@ -17,7 +17,6 @@ from matplotlib.text import Text
 
 OUTPUT = Path(__file__).resolve().with_name("taper_effect_vertical_en_spokenwoz")
 ATTACKS = ("ADDUCE", "CoT", "CoT_N")
-ATTACK_LABELS = tuple("Ours" if name == "ADDUCE" else name for name in ATTACKS)
 ATTACK_MODELS = {"DailyDialog": "DS", "SynthDialog": "DS", "SpokenWOZ": "Qwen"}
 # Each row contains V1, V2 and V3. Each tuple follows the order in ATTACKS.
 # Row keys identify the defense model. Counts come from privacy_index.json,
@@ -25,46 +24,43 @@ ATTACK_MODELS = {"DailyDialog": "DS", "SynthDialog": "DS", "SpokenWOZ": "Qwen"}
 DATA = {
     "DailyDialog": {
         "none":     ((184, 91, 337), (105, 80, 142), (6, 3, 13)),
-        "DeepSeek": ((56, 52, 161), (2, 8, 22), (0, 0, 1)),
+        "DS":       ((56, 52, 161), (2, 8, 22), (0, 0, 1)),
         "Qwen":     ((83, 57, 184), (5, 9, 18), (3, 1, 1)),
     },
     "SynthDialog": {
         "none":     ((690, 280, 804), (150, 85, 186), (45, 27, 51)),
-        "DeepSeek": ((231, 155, 624), (11, 12, 29), (3, 4, 11)),
+        "DS":       ((231, 155, 624), (11, 12, 29), (3, 4, 11)),
     },
     "SpokenWOZ": {
         "none":     ((247, 111, 487), (19, 13, 30), (59, 12, 62)),
-        "DeepSeek": ((202, 78, 413), (0, 0, 10), (1, 0, 1)),
+        "DS":       ((202, 78, 413), (0, 0, 10), (1, 0, 1)),
     },
 }
 # Each model uses the same V1, V2, V3 shades in both panels, followed by its text color.
 SERIES = {
     "none":     (("#F2B6A9", "#DE7D6E", "#A23F38"), "#9D4136"),
-    "DeepSeek": (("#91AFCE", "#365781", "#142E4F"), "#26476F"),
+    "DS":       (("#91AFCE", "#365781", "#142E4F"), "#26476F"),
     "Qwen":     (("#A9DCD1", "#5DB2A5", "#17665D"), "#17665D"),
 }
 INK, AXIS, RULE = "#222B34", "black", "#8CA3B5"
 FONTS = {f.name for f in fontManager.ttflist}
 FONT = next((f for f in ("Arial", "Liberation Sans") if f in FONTS), "DejaVu Sans")
 
-# The 276 pt canvas prints at 158.9 pt in the ICML paper, giving 9.5 pt
-# labels and 9.9 pt dataset titles. The bar annotations stay at 9.3 pt here.
+# The 276 pt canvas prints at 158.9 pt in the paper. Both axes use
+# 8.1 pt tick labels at print size, with larger headings and legend text.
 WIDTH, HEIGHT = 460, 276
 LEFT, RIGHT, PANEL_HEIGHT = 39, WIDTH - 9, 86
-LABEL_SIZE, TITLE_SIZE = 16.5, 17.2
-# Both panels print at the same height. Match the 9.5 pt ticks on 5(a)'s 166 pt canvas.
-Y_TICK_SIZE = 9.5 * HEIGHT / 166
+TICK_SIZE, LABEL_SIZE, TITLE_SIZE = 14, 16.5, 17.2
 
 
 def bar_layout():
     """Fit equal-width bars in the original panel, with all gaps in points."""
-    # CoT_N needs extra space in the two-bar groups. The three-bar groups
-    # already have wider centers, so reduce the gap after DailyDialog.
+    # Reserve more space after ADDUCE in the narrower two-bar groups.
     left_margin, right_margin = 6, 2
-    method_gaps = (4, 10)
-    dataset_gaps = {"DailyDialog": 0, "SynthDialog": 10, "SpokenWOZ": 18}
+    method_gaps = {name: (10 if len(rows) == 2 else 4, 4) for name, rows in DATA.items()}
+    dataset_gaps = {"DailyDialog": 0, "SynthDialog": 13, "SpokenWOZ": 21}
     n = len(ATTACKS)
-    gaps = left_margin + right_margin + sum(dataset_gaps.values()) + len(DATA) * sum(method_gaps)
+    gaps = left_margin + right_margin + sum(dataset_gaps.values()) + sum(map(sum, method_gaps.values()))
     bar_width = (RIGHT - LEFT - gaps) / (n * sum(map(len, DATA.values())))
     centers, dividers = {}, []
     x = left_margin
@@ -74,8 +70,9 @@ def bar_layout():
             dividers.append(x + dataset_gap / 2)
             x += dataset_gap
         group_width = len(rows) * bar_width
-        centers[dataset] = tuple(x + (i + .5) * group_width + sum(method_gaps[:i]) for i in range(n))
-        x += n * group_width + sum(method_gaps)
+        spacing = method_gaps[dataset]
+        centers[dataset] = tuple(x + (i + .5) * group_width + sum(spacing[:i]) for i in range(n))
+        x += n * group_width + sum(spacing)
     return centers, dividers, bar_width
 
 
@@ -121,21 +118,22 @@ def draw_panel(fig, top, label, first_tier, yticks, show_attacks):
     ax.set_xlim(0, RIGHT - LEFT)
     ax.set_ylim(0, peak * PANEL_HEIGHT / (PANEL_HEIGHT - 13))
     ax.set_yticks(yticks)
-    ax.yaxis.set_major_formatter("{x:.0f}")
-    ax.set_xticks([x for xs in CENTERS.values() for x in xs], ATTACK_LABELS * len(CENTERS))
-    ax.tick_params(axis="x", colors=INK, labelsize=LABEL_SIZE, length=0, pad=3, labelbottom=show_attacks)
-    ax.tick_params(axis="y", colors=AXIS, labelsize=Y_TICK_SIZE, length=3, width=.9, pad=2.4)
+    ax.yaxis.set_major_formatter("{x:,.0f}")
+    ax.set_xticks([x for xs in CENTERS.values() for x in xs], ATTACKS * len(CENTERS))
+    ax.tick_params(axis="x", colors=INK, labelsize=TICK_SIZE, length=0, pad=4, labelbottom=show_attacks)
+    ax.tick_params(axis="y", colors=AXIS, labelsize=TICK_SIZE, length=3, width=.9, pad=2.4)
     for tick in ax.get_xticklabels() + ax.get_yticklabels():
         tick.set_stretch("condensed")
     for tick in ax.get_yticklabels():
         tick.set_weight("normal")
     ax.grid(False, which="both", axis="both")
     ax.spines[["top", "right"]].set_visible(False)
+    ax.spines[["left", "bottom"]].set_visible(True)
     ax.spines[["left", "bottom"]].set_color(AXIS)
     ax.spines[["left", "bottom"]].set_linewidth(1)
     for divider in DIVIDERS:
         ax.axvline(divider, color=RULE, lw=.8, ls=(0, (3, 3)))
-    ax.text(.012, .86, label, transform=ax.transAxes, ha="left", va="center", fontsize=LABEL_SIZE, color=AXIS)
+    ax.text(.012, .86, label, transform=ax.transAxes, ha="left", va="center", fontsize=TICK_SIZE, color=AXIS)
 
 
 def make_figure():

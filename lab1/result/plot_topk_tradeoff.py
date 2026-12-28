@@ -163,7 +163,7 @@ def draw_figure(curves):
     draw_order = ("CoT", "1SC", "Direct", "AutoProfiler", OURS)
     handles = {}
     for col, model in enumerate(MODEL_IDS):
-        axes[0, col].set_title(model, fontsize=9.6, pad=3.2)
+        axes[0, col].set_title("DS" if model == "DeepSeek" else model, fontsize=9.6, pad=3.2)
         for row, metric in enumerate(METRICS):
             ax = axes[row, col]
             for method in draw_order:
@@ -196,7 +196,7 @@ def draw_figure(curves):
     for ax, metric in zip(axes[:, 0], METRICS):
         ax.set_ylabel(metric, fontsize=8.9, labelpad=3.3)
     fig.align_ylabels(axes[:, 0])
-    fig.text((left + right) / 2, 0.034, "Top K", ha="center", fontsize=8.9)
+    fig.text((left + right) / 2, 0.034, "Top-K", ha="center", fontsize=8.9)
 
     # Matplotlib fills the two rows column by column.
     names = (OURS, "AutoProfiler", "Direct", "CoT_N", "CoT", "1SC")

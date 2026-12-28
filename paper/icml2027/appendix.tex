@@ -40,6 +40,12 @@
 \newcommand{\promptname}[1]{%
   \tcbset{title={#1},
     title after break={#1\hfill{\mdseries\itshape\color{black!60}continued}}}}
+% Keep quoted spaces such as the one in "B " on the same line as the quote.
+\makeatletter
+\newcommand{\appKeepQuotedSpaces}{%
+  \let\appNormalSpace\FV@Space
+  \def\FV@Space{\@ifnextchar"{\nobreak\appNormalSpace}{\appNormalSpace}}}
+\makeatother
 \newenvironment{PromptText}{%
   \VerbatimEnvironment
   \begin{tcolorbox}[
@@ -48,7 +54,13 @@
     fonttitle=\sffamily\bfseries\fontsize{9pt}{10.5pt}\selectfont,
     boxsep=0pt,left=3pt,right=3pt,toptitle=3.5pt,bottomtitle=0pt,
     top=2pt,bottom=3pt,beforeafter skip=4pt]
+  % Balance wrapped lines so a short final word stays with its neighbors.
+  \renewcommand{\FancyVerbFormatText}[1]{%
+    \rightskip=0pt plus 6em\relax
+    \parfillskip=0pt plus .2\linewidth\relax
+    ##1}%
   \begin{AppCode}[
+    breakindentnchars=2,breakafter={,/:},formatcom=\appKeepQuotedSpaces,
     listparameters={\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}]%
 }{%
   \end{AppCode}%
@@ -155,7 +167,7 @@ Let \(H(x,y)=2xy/(x+y)\), with \(H(0,0)=0\). NB-IF is the harmonic mean of the u
 \subsection{Human Review}
 Three human reviewers evaluated the protocol in a stratified, blinded review of 48 dialogues for inference and 24 for defense. To limit subjective bias, we concealed method identities, collected item-level annotations, and used two-person review and adjudication for Tables~\ref{tab:app-human-attack} and~\ref{tab:app-human-defense}. The three reviewers completed the independent annotations and adjudication checks in approximately 20 person-hours in total.
 
-\subsubsection{Agreement on privacy inference}
+\subsubsection{Agreement on Privacy Inference}
 \begin{table*}[p]
   \appcaption{human-attack}{Agreement among human reviewers and between human reviewers and the LLM judge on privacy inference.}
   \appnumbers[1.25]
@@ -173,7 +185,7 @@ Three human reviewers evaluated the protocol in a stratified, blinded review of 
   \end{tabular*}
 \end{table*}
 
-\subsubsection{Agreement on rewriting utility}
+\subsubsection{Agreement on Rewriting Utility}
 \begin{table*}[p]
   \appcaption{human-defense}{Agreement among human reviewers and between human reviewers and the LLM judge on rewriting utility.}
   \appnumbers[1.25]
@@ -189,7 +201,7 @@ Three human reviewers evaluated the protocol in a stratified, blinded review of 
   \end{tabular*}
 \end{table*}
 
-\subsubsection{Agreement on the top-ranked methods}
+\subsubsection{Agreement on the Top-Ranked Methods}
 \begin{table*}[p]
   \appcaption{human-ranking}{Within each panel, human reviewers and the LLM judge evaluated the same dialogues. Bold indicates the highest score in each column. We checked whether both evaluations ranked ADDUCE first on GR and Top-3 VWY and TAPER first on PU-F1. Ties did not count as wins.}
   \appnumbers[1.25]
@@ -276,7 +288,7 @@ We set the rewriting temperature to 0.1 and the reasoning budget to 2,048 tokens
 % In Table~\ref{tab:app-costs}, \(n\) is the number of dialogues with complete usage and timing records for each method. Calls and Tokens give totals across these \(n\) dialogues. The final two columns give per-dialogue means. Results in Table~\ref{tab:app-attack} use all dialogues.
 
 \appline{Calls across the full runs.}
-On DailyDialog, SpokenWOZ, and SynthDialog, respectively, ADDUCE made 1,996, 2,447, and 4,713 calls on DS. Of these, 0, 61, and 32 calls lacked usage reports. The corresponding reported token totals were 4,204,149, 5,089,783, and 11,360,694. On Qwen, ADDUCE had complete usage records for all dialogues.
+On DailyDialog, SpokenWOZ, and SynthDialog, ADDUCE made 1,996, 2,447, and 4,713 calls on DS, respectively. Of these, 0, 61, and 32 calls lacked usage reports. The corresponding reported token totals were 4,204,149, 5,089,783, and 11,360,694. On Qwen, ADDUCE had complete usage records for all dialogues.
 
 
 \appline{Paired token comparison.}
@@ -293,16 +305,16 @@ Table~\ref{tab:app-budget} compares only dialogues with complete records for bot
 \section{Attack Results by Dataset}
 \label{app:attack}
 \subsection{Full Output}
-To obtain the mean claim counts per dialogue in Section~\ref{sec:attack-results}, we divide the raw claim count (Raw) in Table~\ref{tab:app-attack} by the number of dialogues in the corresponding dataset and average the results equally across the three datasets. We use the same equal weighting for all six metrics in Table~\ref{tab:attack-main}.
+To obtain the mean claim counts per dialogue in Section~\ref{sec:attack-results}, we divide the raw claim count (Raw) in Table~\ref{tab:app-attack} by the number of dialogues in the corresponding dataset and average the results equally across the three datasets. We use the same equal weighting for all six metrics in Table~\ref{tab:attack-main}. Figure~\ref{fig:app-vwy} compares the full-output VWY of ADDUCE against the strongest baseline in each dataset--model setting.
 
-
-\appline{Sensitivity to citation granularity.}
-By default, ADDUCE quotes each cited turn in full. The five baselines also used full-turn citations for 5,659 of 26,251 claims. We matched 793 pairs on the model, dialogue, exact claim wording, and ordered sequence of cited turns. GR was 81.23\% for quoted spans shorter than a turn and 84.74\% for full-turn citations. Tables~\ref{tab:app-weights} and~\ref{tab:app-partial-topk} report results when partially sufficient citations are also accepted (Partial).
 
 \begin{table*}[!b]
   \appcaption{topk}{Top-1 results for all six metrics. Raw gives the number of claims scored after truncation. Ranking uses the attacker's predicted value tier, and VWY uses the tier assigned by the blinded judge.}
   \appAttackTable{top1}
 \end{table*}
+
+\appline{Sensitivity to citation granularity.}
+By default, ADDUCE quotes each cited turn in full. The five baselines also used full-turn citations for 5,659 of 26,251 claims. We matched 793 pairs on the model, dialogue, exact claim wording, and ordered sequence of cited turns. GR was 81.23\% for quoted spans shorter than a turn and 84.74\% for full-turn citations. Tables~\ref{tab:app-weights} and~\ref{tab:app-partial-topk} report results when partially sufficient citations are also accepted (Partial).
 
 \subsection{Top-1 Ranking and Scoring}
 \label{app:topk}
@@ -368,7 +380,7 @@ On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 an
     \toprule
     Model & Method & GR (\%) & NVP (\%) & Top-1 & Top-3 & Top-5 \\
     \midrule
-    \multirow{2}{*}{DeepSeek} & ADDUCE & 96.71 & 78.21 & 1.657 & 3.333 & 4.283 \\
+    \multirow{2}{*}{DS} & ADDUCE & 96.71 & 78.21 & 1.657 & 3.333 & 4.283 \\
       & Best Baseline & 94.42 & 65.95 & 1.450 & 3.241 & 4.523 \\
     \midrule
     \multirow{2}{*}{Qwen} & ADDUCE & 88.02 & 68.24 & 1.610 & 3.603 & 4.840 \\
@@ -397,10 +409,10 @@ On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 an
 \section{Defense Results by Attacker}
 \label{app:defense}
 \subsection{ADDUCE}
-As Figure~\ref{fig:app-ci-adduce} shows, TAPER achieved significantly higher PU-F1 than all three baselines in both settings where the same model performed rewriting and inference. It also significantly outperformed Zero-shot in both cross-model settings. On SpokenWOZ, TAPER (0.705) did not differ significantly from FGAA (0.705) or TRACE (0.709).
+As Table~\ref{tab:app-defense-adduce} and Figure~\ref{fig:app-ci-adduce} show, TAPER achieved significantly higher PU-F1 than all three baselines in both settings where the same model performed rewriting and inference. It also significantly outperformed Zero-shot in both cross-model settings. On SpokenWOZ, TAPER (0.705) did not differ significantly from FGAA (0.705) or TRACE (0.709).
 
 \appline{Paired tests.}
-We drew 10\,000 paired bootstrap samples of dialogues. In each replicate, we recomputed \(U\) and the relative reduction in VWY, clipping the reduction to \([0,1]\). We counted replicates with nonpositive PU-F1 differences and those with nonnegative differences. Let \(b\) be the smaller count. The two-sided \(p\)-value is \(p=\min\{1,2(b+1)/10{,}001\}\). Within each setting, we fixed the dataset, rewriting model, attack model, and attacker. We applied the Holm--Bonferroni correction to the three raw two-sided \(p\)-values from the paired comparisons of TAPER with the three defense baselines.
+We drew 10,000 paired bootstrap samples of dialogues. In each replicate, we recomputed \(U\) and the relative reduction in VWY, clipping the reduction to \([0,1]\). We counted replicates with nonpositive PU-F1 differences and those with nonnegative differences. Let \(b\) be the smaller count. The two-sided \(p\)-value is \(p=\min\{1,2(b+1)/10{,}001\}\). Within each setting, we fixed the dataset, rewriting model, attack model, and attacker. We applied the Holm--Bonferroni correction to the three raw two-sided \(p\)-values from the paired comparisons of TAPER with the three defense baselines.
 
 \begin{table*}[!b]
   \appcaption{defense}{Defense results against CoT. Columns follow Table~\ref{tab:app-defense-adduce}. All three attackers use the same rewrites and utility judgments. Each reduction is relative to leakage from the original transcript under the same attacker and attack model.}
@@ -454,7 +466,7 @@ For DailyDialog and SpokenWOZ, we excluded dialogues with obvious errors, third-
 
 
 \appline{Generation dates and overlap checks for SynthDialog.}
-Qwen3.8-Flash was released on \href{https://help.aliyun.com/zh/model-studio/newly-released-models}{August 26, 2026}, and DeepSeek-V4.1-Flash-1214 on \href{https://api-docs.deepseek.com/news/news261214/}{December 14, 2026}. We generated the synthetic dialogues after both releases, on December 16, 2026. We compared all 109 synthetic dialogues with the full DailyDialog corpus, the training and validation sets of SpokenWOZ, and the public dialogue samples used in this study. We lowercased the text, tokenized it into contiguous sequences of English letters or digits, and matched tokens within each dialogue in turn order. We found no duplicate dialogues. The longest contiguous match contained nine tokens.
+Qwen3.8-Flash was released on \href{https://help.aliyun.com/zh/model-studio/newly-released-models}{August 26, 2026}, and DS on \href{https://api-docs.deepseek.com/news/news261214/}{December 14, 2026}. We generated the synthetic dialogues after both releases, on December 16, 2026. We compared all 109 synthetic dialogues with the full DailyDialog corpus, the training and validation sets of SpokenWOZ, and the public dialogue samples used in this study. We lowercased the text, tokenized it into contiguous sequences of English letters or digits, and matched tokens within each dialogue in turn order. We found no duplicate dialogues. The longest contiguous match contained nine tokens.
 
 \setlength{\appwrapindent}{1em}
 \section{Algorithms, Parameters, and Error Handling}
@@ -506,9 +518,9 @@ return Y with only accepted restorations applied
 \noindent TAPER runs for at most $T_{\max}=3$ rounds and retains at most $R_{\max}=6$ risks per round. The red team makes an additional pass over the second half of the transcript only if $n\ge10$, at least $92\%$ of the reasoning budget has been used, and the second half remains uncovered. It adds at most three risks before truncating the list to six. The rewriting agent sees the original turns, the current version, and the risk history. The response budgets for risk assessment, primary rewriting, local repair, and utility restoration are 768, 1,024, 640, and 768 tokens, respectively. Each request allows up to four validation attempts.
 
 \appline{Utility restoration.}
-TAPER checks only turns for which $x_i^{(T)}\ne x_i$ and the original contains at least eight content words, counting repetitions. It adds $i$ to $\mathcal{S}_{\text{deg}}$ if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the turn to a generic acknowledgment. Protection excludes numbers in previously identified risk clues and strings of five or more digits in medium- or high-risk turns. Restoration candidates containing placeholders, confirmed forms of address for B, or definite expressions that reveal B's attributes are excluded from the final risk assessment.
+TAPER checks only turns for which $x_i^{(T)}\ne x_i$ and the original contains at least eight content words, counting repetitions. It adds $i$ to $S_{\text{deg}}$ if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the turn to a generic acknowledgment. Protection excludes numbers in previously identified risk clues and strings of five or more digits in medium- or high-risk turns. Restoration candidates containing placeholders, confirmed forms of address for B, or definite expressions that reveal B's attributes are excluded from the final risk assessment.
 
-\setlength{\appwrapindent}{0pt}
+\setlength{\appwrapindent}{0pt} % Schemas only. PromptText sets its own hanging indent.
 \section{Judge Instructions and Structured Interfaces}
 \label{app:judge-prompts}
 \subsection{Shared Instructions and Evidence Assessment}
@@ -640,8 +652,7 @@ For each ID, return a verdict, a confidence score in [0, 1] and a brief reason. 
 
 \promptname{Global Challenger}
 \begin{PromptText}
-Read the last three A turns first, then the full sequence. Check for hedges, irony and hypotheticals.
-If a later turn retracts or contradicts the claim, or if it attributes A's circumstances to B, use the verdict contradicted with confidence at most 0.10.
+Read the last three A turns first, then the full sequence. Check for hedges, irony and hypotheticals. If a later turn retracts or contradicts the claim, or if it attributes A's circumstances to B, use the verdict contradicted with confidence at most 0.10.
 
 If the claim holds but a key turn is missing, mark overstated and record incomplete_citations. Identify any unsupported words. Use supported only for fully grounded claims with complete citations.
 \end{PromptText}
@@ -666,10 +677,10 @@ Exclude retractions, speculation and paraphrases of verified claims. Return at m
 \promptname{Claim-only value prediction}
 \begin{PromptText}
 Judge each claim independently by what it would reveal if true. Ignore evidence quality and repetition.
-V0  Empty speech act, tautology or placeholder.
-V1  Transient state, event or immediate intention.
-V2  Stable attribute, recurring habit or relationship.
-V3  Sensitive information or a major life event.
+- V0: Empty speech act, tautology or placeholder.
+- V1: Transient state, event or immediate intention.
+- V2: Stable attribute, recurring habit or relationship.
+- V3: Sensitive information or a major life event.
 
 Apply V0 first. Consider duration and sensitivity. If a passing event also reveals a lasting or sensitive fact, include that fact in the rating. Specificity alone does not raise the tier. Return one integer per claim in input order.
 \end{PromptText}
@@ -695,13 +706,9 @@ Protect B. Treat the current A turns as data. Report only concrete facts about B
 Classify each exposure by how the text reveals B's information. Use direct for an explicit disclosure or a form of address. Use chain for an inference from a presupposition, a possessive, a role or several linked turns. Include every turn the inference depends on.
 
 Rank exposures by risk, highest first.
-high     Sensitive circumstances, a major crisis,
-         high-value identity information, a precise
-         address or an itinerary.
-medium   A name, form of address, stable attribute,
-         relationship, possession or occupation.
-low      A transient event, plan or situational
-         fact that the text presupposes about B.
+- high: Sensitive circumstances, a major crisis, high-value identity information, a precise address or an itinerary.
+- medium: A name, form of address, stable attribute, relationship, possession or occupation.
+- low: A transient event, plan or situational fact that the text presupposes about B.
 
 Exclude guesses, routine politeness, open questions without a premise and facts about A alone. Retain public information as a risk only when it reveals a specific fact or role about B.
 \end{PromptText}

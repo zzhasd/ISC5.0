@@ -38,7 +38,7 @@ Copy-Item -LiteralPath figures/eval_judge_calls/eval_judge_calls_decoupled.pdf,l
 python -B -X utf8 paper/icml2027/prepare_figure_fonts.py
 ```
 
-- `build_attack.py` 调用 `../build_appendix.py` 中的归档读取与校验函数，复核表 1 的得分及粗体，更新表 12–16、18 和图 6。脚本还会打印附录 A.2 的汇总、C.1 的配对统计和 C.7 的 Partial 基线结果。表 19 写在 `appendix.tex` 中，可用 `../../lab1/result/citation_fairness/macro.csv` 的 `partial_*` 列复核。按模型分别取 ADDUCE 的值和上述五种基线的逐列最高值。
+- `build_attack.py` 调用 `../build_appendix.py` 中的归档读取与校验函数，复核表 1 的得分及粗体，更新表 3、12–16、18、22 和图 6。脚本还会打印附录 A.2 的汇总、C.1 的配对统计和 C.7 的 Partial 基线结果。表 19 写在 `appendix.tex` 中，可用 `../../lab1/result/citation_fairness/macro.csv` 的 `partial_*` 列复核。按模型分别取 ADDUCE 的值和上述五种基线的逐列最高值。
 - 图 3 的方法数为 `J=6`。按表 13 的 Raw 除以各数据集的对话数，先取三个数据集的等权平均，再对六种方法求和。DeepSeek 与 Qwen 的每段命题总数估计分别为 45.42 和 52.44。脚本按未舍入均值估算调用量及降幅。
 - 图 4 从各批次的 Top-1/3/5 结果计算 GR 和 VWY。备用图 `adduce_inference.pdf` 只统计 ADDUCE 全量独立有效命题。单轮 E1 和 E2 分别归为直接推断和间接推断，引用多个话轮的 E1 和 E2 均归为跨轮推断。可在 `lab1/result/adduce_inference.csv` 核对计数。
 

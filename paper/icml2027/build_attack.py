@@ -11,7 +11,7 @@ import build_appendix as archive
 
 # Resolve the five baselines by name to preserve the archive's run indices.
 DATASETS = ("DailyDialog", "SpokenWOZ", "SynthDialog")
-MODELS = archive.MODELS
+MODELS = tuple("DS" if name == "DeepSeek" else name for name in archive.MODELS)
 BASELINES = tuple(archive.NAMES.index(k) for k in ("Direct", "CoT", "CoT_N", "AutoProfiler", "1SC"))
 METHODS = (*BASELINES, archive.ADDUCE)
 SLICES = ("All", "1", "3", "5")
@@ -68,7 +68,7 @@ def tables(units):
                 costs.append(row(label, name, *cost_cells(u)))
                 for k, body in detail.items():
                     s = scores(u, k)
-                    body.append(row(label, name, s["n_raw"], *(f"{v:.2f}" for v in archive.metrics(s))))
+                    body.append(row(label, name, f"{s['n_raw']:,}", *(f"{v:.2f}" for v in archive.metrics(s))))
     for m, model in enumerate(MODELS):
         if m:
             weights.append(r"\midrule")
@@ -79,6 +79,8 @@ def tables(units):
         write("attack" if k == "All" else f"top{k}", body)
     write("costs", costs)
     write("weights", weights)
+    write("counts", archive.adduce_counts(units, labels=DATASETS, model_labels=MODELS))
+    write("corpus", archive.corpus_rows(labels=DATASETS))
 
 
 def audit_citations(units):
@@ -120,4 +122,4 @@ if __name__ == "__main__":
     archive.verify_attack_table(units, source=HERE / "main.tex", methods=METHODS, first="Direct")
     audit_citations(units)
     tables(units)
-    archive.plot_vwy(units, baselines=BASELINES, labels=DATASETS, out=OUT)
+    archive.plot_vwy(units, baselines=BASELINES, labels=DATASETS, model_labels=MODELS, out=OUT)

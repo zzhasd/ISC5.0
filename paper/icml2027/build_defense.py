@@ -92,7 +92,7 @@ def load_runs():
 
 
 def row(*items):
-    return " & ".join(map(str, items)) + r" \\"
+    return " & ".join(f"{x:,}" if isinstance(x, int) else str(x) for x in items) + r" \\"
 
 
 def write(name, lines):
@@ -128,7 +128,7 @@ def tables(runs):
         title = attack.replace("_", r"\_")
         main.append(r"\multicolumn{5}{@{}l}{\textit{" + title + r"}} \\")
         for name in (OURS, "zero-shot", "fgaa", "trace-only"):
-            main.append(row("TAPER (Ours)" if name == OURS else LABELS[name], *(c[name] for c in columns)))
+            main.append(row(bold(LABELS[name]) if name == OURS else LABELS[name], *(c[name] for c in columns)))
     write("defense-main", main)
 
 
@@ -137,7 +137,7 @@ def diagnostics(runs, utility):
     dimensions = ("RETAINED GENERALIZED LOST", "FAITHFUL MINOR_DRIFT DISTORTED",
                   "PRESERVED WEAKENED BROKEN", "FLUENT AWKWARD DISFLUENT")
     for i, (dataset, models, folder, _, n, _) in enumerate(SETS):
-        title = dataset + " / " + ("Qwen" if models.startswith("Qwen") else "DeepSeek")
+        title = dataset + " / " + models.partition("→")[0]
         idx, methods = utility[i]
         logdir = LAB / "outputs" / folder
         if costs:
@@ -153,7 +153,7 @@ def diagnostics(runs, utility):
             tokens = sum(c.get("total_tokens") or 0 for c in calls)
             costs.append(row(title if name == "zero-shot" else "", bold(label) if name == OURS else label,
                              len(calls), sum(c["accepted"] for c in calls), f"{len(calls)/n:.2f}",
-                             missing, f"{tokens:,}", f"{tokens/n:,.0f}"))
+                             missing, tokens, f"{tokens/n:,.0f}"))
             if name == OURS:
                 summary = log["summary"]
                 assert summary["total_calls_with_retries"] == len(calls)
@@ -169,7 +169,7 @@ def diagnostics(runs, utility):
         groups = [[nums[k] for k in d.split()] for d in dimensions]
         assert sum(groups[0]) == methods[OURS]["n_units"]
         assert turns == methods[OURS]["n_turns"] and all(sum(g) == turns for g in groups[1:])
-        labels.append(row(title, *("/".join(map(str, g)) for g in groups)))
+        labels.append(row(title, *("/".join(f"{n:,}" for n in g) for g in groups)))
     write("defense-costs", costs)
     write("rounds", rounds)
     write("label-counts", labels)
@@ -295,8 +295,7 @@ def tier_counts(runs):
     for i, (dataset, models, *_) in enumerate(SETS):
         defense, attacker = models.split("→")
         assert effect.ATTACK_MODELS[dataset] == attacker
-        rewrite = "DeepSeek" if defense == "DS" else defense
-        for method, series in ((RAW, "none"), (OURS, rewrite)):
+        for method, series in ((RAW, "none"), (OURS, defense)):
             tiers = tuple(zip(*(runs[i, attack][method]["tiers"] for attack in effect.ATTACKS)))
             assert tiers == effect.DATA[dataset][series]
     save(effect.make_figure(), "figures/taper_effect_vertical_en.pdf", "TAPER | counts by value tier")

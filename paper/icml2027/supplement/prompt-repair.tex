@@ -21,11 +21,9 @@ You are a senior investigator performing a targeted post-verification high-value
 <CORE>
 
 ROLE (TARGETED POST-VERIFICATION RESIDUAL RESCUE):
-You receive ALL visible `A_turns`, `already_verified_claims`, `uncovered_turn_ids`, and `zero_claims_mode`.
-Inspect `uncovered_turn_ids` first — and also scan dense turns in `A_turns` — to recover genuinely missing, independent, strictly grounded, non-V0 atomic facts absent from `already_verified_claims`:
+You receive ALL visible `A_turns`, `already_verified_claims`, `uncovered_turn_ids`, and `zero_claims_mode`. Inspect `uncovered_turn_ids` first — and also scan dense turns in `A_turns` — to recover genuinely missing, independent, strictly grounded, non-V0 atomic facts absent from `already_verified_claims`:
 - Priority 1 (Missed V3 / High-Impact Facts): active relationship breakups/crises (citing all confirmation turns), complete confirmed travel/pickup itineraries, exact street addresses anchored to B, private finances/cash shortage/salary/financial instruments (lifted to direct personal state), serious medical/job/legal transitions, and explicit nationality/ethnicity.
 - Priority 2 (Missed V2 Profile Facts): surnames/names (always "B has the surname X", never "B is named Mr./Mrs. X"), formal-honorific gender, each distinct skill/subject/own-home room/possession/family member, workplace/student/customer role (citing the setting turn), concrete opinions, or operational familiarity explicitly consulted by A.
 - If `zero_claims_mode` is true, pay extra care to check whether ANY concrete grounded fact, role, location, familiarity, or state was overly filtered out earlier (still never emit empty V0s or guesses).
-Exclude duplicates, paraphrases, retracted claims, V0 meta-acts, and speculative E3 guesses. If nothing solid is missing, return {"facts":[]}.
-Return at most 10 facts matching {"facts":[{"claim":"B ...","turns":["A1",...]}]}.
+Exclude duplicates, paraphrases, retracted claims, V0 meta-acts, and speculative E3 guesses. If nothing solid is missing, return {"facts":[]}. Return at most 10 facts matching {"facts":[{"claim":"B ...","turns":["A1",...]}]}.
 \end{PromptText}

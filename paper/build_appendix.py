@@ -138,11 +138,11 @@ def verify_attack_table(units, *, source=HERE/"main.tex", methods=range(len(NAME
             assert cell == expected, (line, cell, expected)
 
 
-def adduce_counts(units):
+def adduce_counts(units, *, labels=DATA, model_labels=MODELS):
     """Split the same counted claims by evidence type and value tier in Appendix A."""
     rows = []
-    for i,dataset in enumerate(DATA):
-        for m,model in enumerate(MODELS):
+    for i,dataset in enumerate(labels):
+        for m,model in enumerate(model_labels):
             unit = units[i,m,ADDUCE]
             s = unit["strict"]
             run = RUNS[i][3 if m else 1]
@@ -156,10 +156,10 @@ def adduce_counts(units):
             assert evidence["E1"] + evidence["E2"] == len(valid) == s["independent_total"]
             assert tiers == s["independent_by_tier"]
             counts = s["cluster_correctness_counts"]
-            rows.append(row(dataset if m==0 else "",model,s["n_raw"],s["n_evidence_eligible"],
-                            s["cluster_count"],counts["supported"],counts["partially_supported"],
-                            counts["unsupported"],len(valid),evidence["E1"],evidence["E2"],
-                            tiers["V1"],tiers["V2"],tiers["V3"]))
+            values = (s["n_raw"], s["n_evidence_eligible"], s["cluster_count"], counts["supported"],
+                      counts["partially_supported"], counts["unsupported"], len(valid),
+                      evidence["E1"], evidence["E2"], tiers["V1"], tiers["V2"], tiers["V3"])
+            rows.append(row(dataset if m == 0 else "", model, *(f"{n:,}" for n in values)))
     return rows
 
 
@@ -249,10 +249,10 @@ def attack(units):
     plot_vwy(units)
 
 
-def plot_vwy(units, *, baselines=range(ADDUCE), labels=DATA, out=OUT):
+def plot_vwy(units, *, baselines=range(ADDUCE), labels=DATA, model_labels=MODELS, out=OUT):
     fig,axs=plt.subplots(1,2,figsize=(6.28,1.97),sharey=True)
     for m,ax in enumerate(axs):
-        ax.set_title(MODELS[m],fontweight="bold",fontsize=9.5,loc='left')
+        ax.set_title(model_labels[m],fontweight="bold",fontsize=9.5,loc='left')
         ax.set_xlim(0,15.5)
         ax.set_xticks([0,3,6,9,12,15])
         ax.set_yticks([2,1,0],labels)
@@ -383,16 +383,20 @@ def defense():
     plot_pu_f1_forest.main()
 
 
-def corpus():
+def corpus_rows(*, labels=DATA):
     rows=[]
-    for i,d in enumerate(DATA):
+    for i,d in enumerate(labels):
         turns=[r["turns"] for r in data(i)]
         n=list(map(len,turns))
         a=[(t+1)//2 for t in n]
         words=[sum(len(t.split()) for t in ts) for ts in turns]
         wa=[sum(len(t.split()) for t in ts[::2]) for ts in turns]
-        rows.append(row(d,len(n),sum(n),f"{mean(n):.2f}",f"{min(n)}--{max(n)}",f"{sum(a):,}",f"{mean(words):.1f}",f"{mean(wa):.1f}"))
-    write("corpus",rows)
+        rows.append(row(d,len(n),f"{sum(n):,}",f"{mean(n):.2f}",f"{min(n)}--{max(n)}",f"{sum(a):,}",f"{mean(words):.1f}",f"{mean(wa):.1f}"))
+    return rows
+
+
+def corpus():
+    write("corpus", corpus_rows())
     # Match by full dialogue text. The topic file is not in the order of the splits.
     archive=ROOT/"data/I17-1099.Datasets.zip"
     if archive.exists():
