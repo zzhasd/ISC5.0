@@ -240,17 +240,22 @@ def forest(attack, filename, tests):
 
 
 def frontiers(runs):
-    w, h = 222, 166
+    # main.tex prints both panels at .327 * 6.75 in (158.9 PDF points).
+    # The printed ticks are 9.1 pt and the axis titles are 10.4 pt.
+    w, h = 224, 166
     fig, text, _ = canvas(w, h)
     ink = "black"
+    tick_size, label_size = 9.5, 10.9
+    left, stride, width = 28, 49.5, 40.2
+    row_step = 64
     order = [RAW, "zero-shot", "fgaa", "trace-only", OURS]
     for i, (dataset, models, *_) in enumerate(SETS):
-        x = 22 + 50.4*i
-        text(x+21.3, 5, dataset, 7.85, ink, weight="bold")
-        text(x+21.3, 14, models, 7.25, ink)
+        x = left + stride*i
+        text(x+width/2, 5.5, dataset, 9.6, ink, weight="bold", stretch="condensed")
+        text(x+width/2, 16, models, 9.4, ink, stretch="condensed")
         scores = runs[i, "ADDUCE"]
         for j, metric in enumerate(("delta_vwy", "delta_hvy")):
-            ax = fig.add_axes([x/w, 1-(64+66*j)/h, 42.6/w, 43/h])
+            ax = fig.add_axes([x/w, 1-(59+row_step*j)/h, width/w, 36/h])
             points = {k: (100*scores[k][metric], scores[k]["U_comp"]) for k in order}
             front = pareto_frontier(list(points.values()))
             assert points[OURS] in front
@@ -264,19 +269,23 @@ def frontiers(runs):
                               linestyle="none")
                 ax.plot(*points[k], **marker, clip_on=False)
                 handles.append(Line2D([], [], **marker, label="TAPER" if k==OURS else label))
-            ax.set(xlim=(-6,106), ylim=(.58,1.034), xticks=[0,50,100], yticks=[.6,.8,1.])
+            ax.set(xlim=(-11,106), ylim=(.58,1.048), xticks=[0,50,100], yticks=[.6,.8,1.])
             ax.yaxis.set_major_formatter("{x:.1f}")
-            ax.tick_params(labelsize=6.8, colors=ink,
+            ax.tick_params(labelsize=tick_size, colors=ink,
                            pad=1.3, length=1.8, width=.55, labelleft=i==0)
+            for tick in ax.get_xticklabels() + ax.get_yticklabels():
+                tick.set_stretch("condensed")
             ax.spines[["top", "right"]].set_visible(False)
             for border in ("bottom", "left"):
                 ax.spines[border].set(color=ink, linewidth=.6)
-    text(4.2, 75.5, "Composite utility", 7.8, ink, weight="bold", rotation=90)
+    text(6.25, 73, "Composite utility", label_size, ink, weight="bold", rotation=90)
     for j, target in enumerate(("VWY", "HVY")):
-        text(119, 79+66*j, target+" reduction (%)", 7.7, ink, weight="bold")
+        text(left+((len(SETS)-1)*stride+width)/2, 78.5+row_step*j, target+" reduction (%)",
+             label_size, ink, weight="bold")
     fig.legend(handles=[handles[-1], *handles[1:-1], handles[0]], ncol=5, loc="center",
-               bbox_to_anchor=(.5, 6.5/h), frameon=False, handletextpad=.22, fontsize=7.2,
-               handlelength=1, borderpad=0, columnspacing=.69, labelcolor=ink)
+               bbox_to_anchor=(.5, 7/h), frameon=False, handletextpad=.18,
+               prop={"size": 10.5, "weight": "bold", "stretch": "condensed"},
+               handlelength=.55, borderpad=0, columnspacing=.34, labelcolor=ink)
     save(fig, "figures/privacy_utility_adduce.pdf", "ADDUCE | privacy and utility")
 
 

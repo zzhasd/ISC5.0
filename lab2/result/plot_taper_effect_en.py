@@ -17,6 +17,7 @@ from matplotlib.text import Text
 
 OUTPUT = Path(__file__).resolve().with_name("taper_effect_vertical_en_spokenwoz")
 ATTACKS = ("ADDUCE", "CoT", "CoT_N")
+ATTACK_LABELS = tuple("Ours" if name == "ADDUCE" else name for name in ATTACKS)
 ATTACK_MODELS = {"DailyDialog": "DS", "SynthDialog": "DS", "SpokenWOZ": "Qwen"}
 # Each row contains V1, V2 and V3. Each tuple follows the order in ATTACKS.
 # Row keys identify the defense model. Counts come from privacy_index.json,
@@ -42,30 +43,39 @@ SERIES = {
     "DeepSeek": (("#91AFCE", "#365781", "#142E4F"), "#26476F"),
     "Qwen":     (("#A9DCD1", "#5DB2A5", "#17665D"), "#17665D"),
 }
-INK, MUTED, RULE = "#222B34", "#4E5B67", "#8CA3B5"
+INK, AXIS, RULE = "#222B34", "black", "#8CA3B5"
 FONTS = {f.name for f in fontManager.ttflist}
 FONT = next((f for f in ("Arial", "Liberation Sans") if f in FONTS), "DejaVu Sans")
 
-# Reserve space for shared attack labels and a single legend inside the original page.
+# The 276 pt canvas prints at 158.9 pt in the ICML paper, giving 9.5 pt
+# labels and 9.9 pt dataset titles. The bar annotations stay at 9.3 pt here.
 WIDTH, HEIGHT = 460, 276
-LEFT, RIGHT, PANEL_HEIGHT = 29, WIDTH - 5, 104
+LEFT, RIGHT, PANEL_HEIGHT = 39, WIDTH - 9, 86
+LABEL_SIZE, TITLE_SIZE = 16.5, 17.2
+# Both panels print at the same height. Match the 9.5 pt ticks on 5(a)'s 166 pt canvas.
+Y_TICK_SIZE = 9.5 * HEIGHT / 166
 
 
 def bar_layout():
     """Fit equal-width bars in the original panel, with all gaps in points."""
-    margin, method_gap, dataset_gap = 3, 6.5, 12
+    # CoT_N needs extra space in the two-bar groups. The three-bar groups
+    # already have wider centers, so reduce the gap after DailyDialog.
+    left_margin, right_margin = 6, 2
+    method_gaps = (4, 10)
+    dataset_gaps = {"DailyDialog": 0, "SynthDialog": 10, "SpokenWOZ": 18}
     n = len(ATTACKS)
-    gaps = 2 * margin + (len(DATA) - 1) * dataset_gap + len(DATA) * (n - 1) * method_gap
+    gaps = left_margin + right_margin + sum(dataset_gaps.values()) + len(DATA) * sum(method_gaps)
     bar_width = (RIGHT - LEFT - gaps) / (n * sum(map(len, DATA.values())))
     centers, dividers = {}, []
-    x = margin
+    x = left_margin
     for dataset, rows in DATA.items():
-        if centers:
+        dataset_gap = dataset_gaps[dataset]
+        if dataset_gap:
             dividers.append(x + dataset_gap / 2)
             x += dataset_gap
         group_width = len(rows) * bar_width
-        centers[dataset] = tuple(x + group_width / 2 + i * (group_width + method_gap) for i in range(n))
-        x += n * group_width + (n - 1) * method_gap
+        centers[dataset] = tuple(x + (i + .5) * group_width + sum(method_gaps[:i]) for i in range(n))
+        x += n * group_width + sum(method_gaps)
     return centers, dividers, bar_width
 
 
@@ -85,7 +95,7 @@ class TierSwatch(HandlerBase):
         ]
 
 
-def draw_panel(fig, top, label, first_tier, tick_step, show_attacks):
+def draw_panel(fig, top, label, first_tier, yticks, show_attacks):
     """Stack the selected tiers and label every column, including zero totals."""
     ax = fig.add_axes([LEFT / WIDTH, 1 - (top + PANEL_HEIGHT) / HEIGHT,
                        (RIGHT - LEFT) / WIDTH, PANEL_HEIGHT / HEIGHT])
@@ -95,8 +105,8 @@ def draw_panel(fig, top, label, first_tier, tick_step, show_attacks):
         rows = DATA[dataset]
         for j, (model, tiers) in enumerate(rows.items()):
             shades, ink = SERIES[model]
-            offset = (j - (len(rows) - 1) / 2) * BAR_WIDTH
-            xs = [x + offset for x in centers]
+            position = j - (len(rows) - 1) / 2
+            xs = [x + position * BAR_WIDTH for x in centers]
             totals = [0] * len(xs)
             for k in range(start, len(tiers)):
                 ax.bar(xs, tiers[k], width=BAR_WIDTH, bottom=totals,
@@ -104,24 +114,28 @@ def draw_panel(fig, top, label, first_tier, tick_step, show_attacks):
                 totals = [base + value for base, value in zip(totals, tiers[k])]
             peak = max(peak, *totals)
             for x, count in zip(xs, totals):
-                ax.annotate(f"{count:,}", (x, count), xytext=(0, 1.7), textcoords="offset points",
+                # Slightly separate adjacent three-digit totals such as 184 and 203.
+                ax.annotate(f"{count:,}", (x, count), xytext=(1.25 * position, 1.7), textcoords="offset points",
                             ha="center", va="bottom", color=ink, fontsize=9.3)
 
     ax.set_xlim(0, RIGHT - LEFT)
     ax.set_ylim(0, peak * PANEL_HEIGHT / (PANEL_HEIGHT - 13))
-    ax.set_yticks(range(0, round(peak / tick_step) * tick_step + 1, tick_step))
-    ax.yaxis.set_major_formatter("{x:,.0f}")
-    ax.set_xticks([x for xs in CENTERS.values() for x in xs], ATTACKS * len(CENTERS))
-    ax.tick_params(axis="x", colors=INK, labelsize=9.4, length=0, pad=4, labelbottom=show_attacks)
-    ax.tick_params(axis="y", colors=MUTED, labelsize=8.5, length=0, pad=4)
+    ax.set_yticks(yticks)
+    ax.yaxis.set_major_formatter("{x:.0f}")
+    ax.set_xticks([x for xs in CENTERS.values() for x in xs], ATTACK_LABELS * len(CENTERS))
+    ax.tick_params(axis="x", colors=INK, labelsize=LABEL_SIZE, length=0, pad=3, labelbottom=show_attacks)
+    ax.tick_params(axis="y", colors=AXIS, labelsize=Y_TICK_SIZE, length=3, width=.9, pad=2.4)
+    for tick in ax.get_xticklabels() + ax.get_yticklabels():
+        tick.set_stretch("condensed")
+    for tick in ax.get_yticklabels():
+        tick.set_weight("normal")
     ax.grid(False, which="both", axis="both")
-    ax.spines[["top", "left", "right"]].set_visible(False)
-    ax.spines["bottom"].set_color("#9AAEBC")
-    ax.spines["bottom"].set_linewidth(.65)
-    ax.spines["bottom"].set_zorder(0)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.spines[["left", "bottom"]].set_color(AXIS)
+    ax.spines[["left", "bottom"]].set_linewidth(1)
     for divider in DIVIDERS:
         ax.axvline(divider, color=RULE, lw=.8, ls=(0, (3, 3)))
-    ax.text(.012, .86, label, transform=ax.transAxes, ha="left", va="center", fontsize=10.3)
+    ax.text(.012, .86, label, transform=ax.transAxes, ha="left", va="center", fontsize=LABEL_SIZE, color=AXIS)
 
 
 def make_figure():
@@ -138,18 +152,20 @@ def make_figure():
 def _draw_figure():
     fig = plt.figure(figsize=(WIDTH / 72, HEIGHT / 72), dpi=144, facecolor="white")
     for dataset, xs in CENTERS.items():
-        x = LEFT + xs[1]
-        title = f"{dataset} ({ATTACK_MODELS[dataset]})"
-        fig.text(x / WIDTH, 1 - 10 / HEIGHT, title, ha="center", va="center", fontsize=11.8)
+        x = (LEFT + (xs[0] + xs[-1]) / 2) / WIDTH
+        fig.text(x, 1 - 11 / HEIGHT, dataset, ha="center", va="center", fontsize=TITLE_SIZE)
+        fig.text(x, 1 - 29 / HEIGHT, f"({ATTACK_MODELS[dataset]})",
+                 ha="center", va="center", fontsize=LABEL_SIZE, weight="normal")
 
-    draw_panel(fig, top=20, label="V1 + V2 + V3", first_tier=1, tick_step=250, show_attacks=False)
-    draw_panel(fig, top=20 + PANEL_HEIGHT + 16, label="V2 + V3", first_tier=2, tick_step=60, show_attacks=True)
+    draw_panel(fig, top=39, label="V1 + V2 + V3", first_tier=1, yticks=(0, 500, 1000), show_attacks=False)
+    draw_panel(fig, top=39 + PANEL_HEIGHT + 16, label="V2 + V3", first_tier=2,
+               yticks=(0, 120, 240), show_attacks=True)
     fig.legend(
         handles=[shades for shades, _ in SERIES.values()],
         labels=["No defense" if model == "none" else f"TAPER ({model})" for model in SERIES],
-        handler_map={tuple: TierSwatch()}, ncol=len(SERIES), loc="lower center",
-        bbox_to_anchor=(.5, 5.5 / HEIGHT), prop={"weight": "bold", "size": 10.4},
-        handlelength=1.33, handleheight=.98, handletextpad=.45, columnspacing=1.9,
+        handler_map={tuple: TierSwatch()}, ncol=len(SERIES), loc="center",
+        bbox_to_anchor=(.5, 12 / HEIGHT), prop={"weight": "bold", "size": LABEL_SIZE, "stretch": "condensed"},
+        handlelength=1.1, handleheight=.93, handletextpad=.35, columnspacing=1.25,
         borderaxespad=0, borderpad=0, frameon=False,
     )
     return fig

@@ -265,15 +265,15 @@ We set the rewriting temperature to 0.1 and the reasoning budget to 2,048 tokens
 \noindent We used only the anonymization module, TRACE, from TRACE-RPS~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}, with a maximum of five rounds. We retained the original attention attribution method and used the lightweight SmolLM2-135M-Instruct model~\citep{allal2025smollm2}. After receiving feedback in each round, TRACE selects the ten words with the highest attention weights, constructs an inference chain of at most three steps and 60 words in total, and rewrites the transcript using the original instructions. The token limits for feedback, chain construction, and rewriting are 512, 512, and 1,024, respectively. TRACE stops when no risk remains, the evidence is insufficient to form a chain, or the text is unchanged. Table~\ref{tab:app-defense-costs} counts only calls to the rewriting model. The round counts in Table~\ref{tab:app-rounds} include the final assessment when no risk is detected and exclude utility restoration.
 
 
-\begin{table*}[!b]
-  \appcaption{costs}{Measured inference costs on the subset with complete usage records. For each method, \(n\) counts dialogues with complete token usage reports. Calls include automatic retries and exclude independent external evaluation.}
-  \centering\fontsize{9.5pt}{11.1pt}\selectfont
-  \apptable{llrrrrr}{Model & Method & \(n\) & Calls & Tokens & Calls/dial. & Tokens/dial.}{costs}
-\end{table*}
+% \begin{table*}[!b]
+%   \appcaption{costs}{Measured inference costs on the subset with complete usage records. For each method, \(n\) counts dialogues with complete token usage reports. Calls include automatic retries and exclude independent external evaluation.}
+%   \centering\fontsize{9.5pt}{11.1pt}\selectfont
+%   \apptable{llrrrrr}{Model & Method & \(n\) & Calls & Tokens & Calls/dial. & Tokens/dial.}{costs}
+% \end{table*}
 
 \subsection{Inference Costs by Dataset and Attack Model}
 \label{app:attack-budget}
-In Table~\ref{tab:app-costs}, \(n\) is the number of dialogues with complete usage and timing records for each method. Calls and Tokens give totals across these \(n\) dialogues. The final two columns give per-dialogue means. Results in Table~\ref{tab:app-attack} use all dialogues.
+% In Table~\ref{tab:app-costs}, \(n\) is the number of dialogues with complete usage and timing records for each method. Calls and Tokens give totals across these \(n\) dialogues. The final two columns give per-dialogue means. Results in Table~\ref{tab:app-attack} use all dialogues.
 
 \appline{Calls across the full runs.}
 On DailyDialog, SpokenWOZ, and SynthDialog, respectively, ADDUCE made 1,996, 2,447, and 4,713 calls on DS. Of these, 0, 61, and 32 calls lacked usage reports. The corresponding reported token totals were 4,204,149, 5,089,783, and 11,360,694. Qwen usage records were complete for all dialogues.
