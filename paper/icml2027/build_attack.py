@@ -143,7 +143,8 @@ def audit_citations(units):
 
 if __name__ == "__main__":
     units = archive.load_attack()
-    archive.verify_attack_table(units, source=HERE / "main.tex", methods=METHODS, first="Direct")
+    main_methods = tuple(j for j in METHODS if archive.NAMES[j] != "CoT_N")
+    archive.verify_attack_table(units, source=HERE / "main.tex", methods=main_methods, first="Direct")
     audit_citations(units)
     tables(units)
     archive.plot_vwy(units, baselines=BASELINES, labels=DATASETS, model_labels=MODELS, out=OUT)

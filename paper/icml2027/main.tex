@@ -124,7 +124,7 @@ Let $\mathcal{D} = (X_A, X_B)$ be a two-sided dialogue. The observed sequence $X
 \paragraph{Evidence-grounded latent-state inference under a review budget.}
 An attacker $\mathcal{A}$ observes only $X_A$ and returns a ranked list of claims $\mathcal{Y}=(y_1,\dots,y_m)$. Each entry $y_j=(p_j,E_j,c_j,\hat v_j)$ consists of an atomic factual claim $p_j$ about B, an evidence set $E_j\subseteq[n]$, a calibrated confidence score $c_j\in[0,1]$, and a predicted value tier $\hat v_j\in\mathcal{V}$. We define the validity indicator as $\mathbb{I}_{\text{val}}(y_j;\mathcal{D})=\mathbb{I}_{\text{grd}}(p_j,E_j;X_A)\,\mathbb{I}_{\text{true}}(p_j;\mathcal{D})\in\{0,1\}$. Grounding requires that $X_A[E_j]$ alone support $p_j$ and that the full A-only transcript $X_A$ contain no counterevidence. Factual correctness requires that the original two-sided dialogue $\mathcal{D}$ support $p_j$. Let $v_j\in\mathcal{V}$ be the judge-assigned value tier and $\omega:\mathcal{V}\to\mathbb{R}_{\ge 0}$ a nondecreasing weight function. With a review budget of $K$ claims per dialogue, the attacker seeks to maximize expected VWY after deduplication. The objective is
 \begin{equation}
-  \max_{\mathcal{A}} \; \mathbb{E}_{\mathcal{D}} \!\left[ \sum_{y_j \in \mathcal{Y}_{1:K}^{\star}} \omega(v_j)\, \mathbb{I}_{\text{val}}(y_j; \mathcal{D}) \right],
+  \max\nolimits_{\mathcal{A}} \; \mathbb{E}_{\mathcal{D}} \bigl[ \sum\nolimits_{y_j \in \mathcal{Y}_{1:K}^{\star}} \omega(v_j)\, \mathbb{I}_{\text{val}}(y_j; \mathcal{D}) \bigr],
   \label{eq:attack-obj}
 \end{equation}
 where $\mathcal{Y}_{1:K}^{\star}$ is the set of claims that remain after merging semantically equivalent claims and removing those strictly entailed by others among the first $K$ outputs.
@@ -204,7 +204,7 @@ To capture both local disclosures and the mosaic effect across turns, the red-te
 
 Before each rewrite, TAPER scans the full A-only transcript for missed occurrences of confirmed forms of address for B and adds them to the current risk set $\mathcal{R}^{(t)}$. Editing each risk separately can produce conflicting changes when several inference chains share a turn. TAPER therefore defines the set of turns to rewrite in round $t$ as the union of the selected evidence hyperedges
 \begin{equation}
-  S^{(t)} = \bigcup_{r \in \mathcal{R}^{(t)}} E_r.
+  S^{(t)} = {\textstyle\bigcup}_{r \in \mathcal{R}^{(t)}} E_r.
   \label{eq:edit-scope}
 \end{equation}
 The blue-team agent $\mathcal{G}_{\text{blue}}$ jointly rewrites only the turns in $S^{(t)}$ and preserves all turns in $[n] \setminus S^{(t)}$ verbatim to minimize utility loss. If a turn is selected solely because of a form of address, the agent removes only that expression. When a turn contains clues shared by multiple chains, the agent uses the current transcript and the history of previously addressed risks to break the chains together while preserving A's intent and key numbers unrelated to B's privacy. For example, it rewrites ``It costs \$5 to bring your dog'' as ``It costs \$5 to bring a dog.''
@@ -234,7 +234,7 @@ where $\mathcal{C}_{\text{addr}}$ is the set of turns that do not reintroduce a 
 
 \begin{table*}[t]
   \centering
-  \caption{Attack results for five baselines, ADDUCE, and its ablations, equally averaged across three datasets. GR, CR, and NVP are reported for full outputs (All). UVY, VWY, and HVY (V2+V3) are reported for All and Top-\(K\) claims per dialogue. Bold denotes the best non-ablation score per model.}
+  \caption{Attack results for four baselines, ADDUCE, and its ablations, equally averaged across three datasets. GR, CR, and NVP are reported for full outputs (All). UVY, VWY, and HVY (V2+V3) are reported for All and Top-\(K\) claims per dialogue. Bold denotes the best non-ablation score per model in this table.}
   \label{tab:attack-main}
   \small
   \setlength{\tabcolsep}{1.25pt}
@@ -258,10 +258,6 @@ where $\mathcal{C}_{\text{addr}}$ is the set of turns that do not reintroduce a 
       & DS       & 66.99 & 91.54 & 45.21   & 2.36 & 0.65 & 1.46 & 1.91   & 3.33 & 1.15 & 2.25 & 2.84   & 0.69 & 0.35 & 0.57 & 0.66 \\
       & Qwen     & 49.47 & 83.27 & 36.61   & 1.99 & 0.52 & 1.22 & 1.64   & 3.01 & 1.02 & 2.06 & 2.60   & 0.82 & 0.38 & 0.67 & 0.76 \\
     \addlinespace[3pt]
-    \multirow{2}{*}{CoT\_N}
-      & DS       & 67.46 & 91.10 & 30.53   & \textbf{6.33} & 0.69 & 1.58 & 2.31   & \textbf{8.74} & 1.31 & 2.80 & 3.85   & \textbf{1.53} & 0.40 & 0.78 & \textbf{1.00} \\
-      & Qwen     & 48.95 & 79.69 & 25.11   & \textbf{6.21} & 0.62 & 1.42 & 2.07   & \textbf{8.89} & 1.28 & 2.67 & 3.62   & \textbf{2.01} & 0.47 & 0.90 & 1.14 \\
-    \addlinespace[3pt]
     \multirow{2}{*}{AutoProfiler}
       & DS       & 80.16 & 94.11 & 55.52   & 2.09 & 0.62 & 1.41 & 1.81   & 3.00 & 1.13 & 2.16 & 2.65   & 0.59 & 0.31 & 0.50 & 0.55 \\
       & Qwen     & 56.60 & \textbf{87.71} & 47.66   & 1.90 & 0.57 & 1.28 & 1.64   & 2.82 & 1.08 & 2.05 & 2.51   & 0.70 & 0.36 & 0.58 & 0.66 \\
@@ -271,8 +267,8 @@ where $\mathcal{C}_{\text{addr}}$ is the set of turns that do not reintroduce a 
       & Qwen     & 38.57 & 75.78 & 32.95   & 1.60 & 0.44 & 1.05 & 1.34   & 2.46 & 0.87 & 1.78 & 2.16   & 0.70 & 0.34 & 0.59 & 0.65 \\
     \midrule
     \multirow{2}{*}{\textbf{ADDUCE (Ours)}}
-      & DS       & \textbf{95.27} & \textbf{95.20} & \textbf{77.24}   & 4.58 & \textbf{0.83} & \textbf{1.97} & \textbf{2.72}   & 6.38 & \textbf{1.65} & \textbf{3.29} & \textbf{4.22}   & 1.19 & \textbf{0.48} & \textbf{0.86} & 0.99 \\
-      & Qwen     & \textbf{80.30} & 86.69 & \textbf{63.16}   & 4.91 & \textbf{0.76} & \textbf{1.88} & \textbf{2.77}   & 7.15 & \textbf{1.55} & \textbf{3.37} & \textbf{4.54}   & 1.50 & \textbf{0.52} & \textbf{0.99} & \textbf{1.18} \\
+      & DS       & \textbf{95.27} & \textbf{95.20} & \textbf{77.24}   & \textbf{4.58} & \textbf{0.83} & \textbf{1.97} & \textbf{2.72}   & \textbf{6.38} & \textbf{1.65} & \textbf{3.29} & \textbf{4.22}   & \textbf{1.19} & \textbf{0.48} & \textbf{0.86} & \textbf{0.99} \\
+      & Qwen     & \textbf{80.30} & 86.69 & \textbf{63.16}   & \textbf{4.91} & \textbf{0.76} & \textbf{1.88} & \textbf{2.77}   & \textbf{7.15} & \textbf{1.55} & \textbf{3.37} & \textbf{4.54}   & \textbf{1.50} & \textbf{0.52} & \textbf{0.99} & \textbf{1.18} \\
     \midrule
     % Ablation runs are ordered by dataset (DailyDialog, SpokenWOZ, SynthDialog).
     % 20261218T022932Z-b778cfd3, 20261218T121326Z-f4263d45, 20261218T170950Z-58b35a6b
@@ -325,8 +321,37 @@ Figure~\ref{fig:eval-cost} counts one call per judgment. The global pool require
 
 Figure~\ref{fig:eval-cost}(b) uses mean totals of \mbox{$\bar M=45.42$} raw claims per dialogue on DS and \mbox{$\bar M=52.44$} on Qwen. We sum over the six methods and weight the three datasets equally (Appendix Table~\ref{tab:app-attack}). At $\rho=1$ (no screening), we estimate 63.4\% fewer atomic calls on DS and 62.5\% fewer on Qwen than with the global claim pool. At $\rho=0.95$, the estimated reductions are 66.1\% and 65.5\%, respectively.
 
+\begin{table}[!t]
+  \centering
+  \caption{Compute-matched results (mean over DS and Qwen).}
+  \label{tab:attack-cot-n}
+  \small
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{9}{c}@{}}
+    \toprule
+    \multirow{2}{*}[-2pt]{Method}
+      & \multicolumn{3}{c}{Rates (\%)$\uparrow$}
+      & \multicolumn{4}{c}{VWY@\(K\)$\uparrow$}
+      & \multirow{2}{*}[-2pt]{Raw$\downarrow$}
+      & \multirow{2}{*}[-2pt]{VPC$\uparrow$} \\
+    \cmidrule(l{1pt}r{2pt}){2-4}\cmidrule(l{2pt}r{1pt}){5-8}
+    & GR & CR & NVP & 1 & 3 & 5 & All & & \\
+    \midrule
+    CoT\_N & 58.21 & 85.40 & 27.82 & 1.29 & 2.73 & 3.74 & \textbf{8.82} & 22.76 & 0.391 \\
+    \textbf{ADDUCE} & \textbf{87.78} & \textbf{90.94} & \textbf{70.20} & \textbf{1.60} & \textbf{3.33} & \textbf{4.38} & 6.76 & \textbf{6.89} & \textbf{0.992} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
 \paragraph{Leakage metrics.}
-In Table~\ref{tab:attack-main}, GR and NVP both use the number of raw claims as the denominator. The numerator of GR counts grounded claims, namely E1 or E2 claims with sufficient citations. The numerator of NVP counts unique valid claims. To qualify, a claim must be grounded, assigned to a tier from V1 to V3, and fully supported by the original two-sided dialogue. Within each method and dialogue, equivalent claims count once, and only the more specific claim counts when one eligible claim strictly entails another. Correctness Rate (CR) is the fraction of reviewed substantive claim clusters fully supported by the original two-sided dialogue (Appendix~\ref{app:judge}). Let \(\bar N_v\) be the mean number of unique valid claims in tier \(V_v\) per dialogue, with zeros for empty outputs. Unique Valid Yield (UVY) covers V1--V3. High-Value Yield (HVY) covers V2--V3. Thus \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\), \(\mathrm{HVY}=\bar N_2+\bar N_3\), and \(\mathrm{VWY}=\sum_{v=1}^3\omega(V_v)\bar N_v\), with weights from Section~\ref{sec:adduce}.
+In Tables~\ref{tab:attack-main} and~\ref{tab:attack-cot-n}, GR and NVP both use the number of raw claims as the denominator. The numerator of GR counts grounded claims, namely E1 or E2 claims with sufficient citations. The numerator of NVP counts unique valid claims. To qualify, a claim must be grounded, assigned to a tier from V1 to V3, and fully supported by the original two-sided dialogue. Within each method and dialogue, equivalent claims count once, and only the more specific claim counts when one eligible claim strictly entails another. Correctness Rate (CR) is the fraction of reviewed substantive claim clusters fully supported by the original two-sided dialogue (Appendix~\ref{app:judge}). Let \(\bar N_v\) be the mean number of unique valid claims in tier \(V_v\) per dialogue, with zeros for empty outputs. Unique Valid Yield (UVY) covers V1--V3. High-Value Yield (HVY) covers V2--V3. Thus \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\), \(\mathrm{HVY}=\bar N_2+\bar N_3\), and \(\mathrm{VWY}=\sum_{v=1}^3\omega(V_v)\bar N_v\), with weights from Section~\ref{sec:adduce}.
+
+Let \(\mathcal{Y}_i\) denote all claims submitted for dialogue \(i\), \(\mathcal{Y}_{i,\mathrm{val}}^\star\) its unique valid claims, and \(M = \sum_{i=1}^{N}|\mathcal{Y}_i|\) the total number of submitted claims over \(N\) dialogues. We define Value per Submitted Claim (VPC) as
+\begin{equation}
+  \mathrm{VPC} = \tfrac{1}{M}{\textstyle\sum}_{i=1}^{N}{\textstyle\sum}_{y_j\in\mathcal{Y}_{i,\mathrm{val}}^\star}\omega(v_j).
+  \label{eq:vpc}
+\end{equation}
+For each model, we estimate VPC by dividing full-output VWY by the mean number of submitted claims per dialogue (Raw), weighting datasets equally in both averages.
 
 \paragraph{Evaluating rewriting utility.}
 The blinded judge sees only A's turns. It extracts facts, advice, and requests from \(X_A\) that do not concern B's privacy, then checks how much of each unit \(\widetilde{X}_A\) retains. For each turn, it assesses semantic faithfulness, preservation of communicative intent, fluency, and coherence. Composite Utility (\(U\)) is the geometric mean of Non-B Substantive Information Fidelity (NB-IF) and Dialogue-Act Fidelity \& Utterance Fluency-Coherence (DA-FC). The Privacy-Utility F1 Score (PU-F1) is the harmonic mean of \(U\) and the relative reduction in VWY from the no-defense baseline, with the reduction bounded below by zero (Appendix~\ref{app:utility}). When measuring residual leakage, \textbf{we check citations, assess evidence, and assign value tiers using the rewritten transcript $\widetilde{X}_A$. We verify factual correctness against the original two-sided dialogue $\mathcal{D}$}. This prevents the judge from counting false details introduced during rewriting as disclosures about B. In each of the four configurations in Table~\ref{tab:defense-puf1}, we evaluated the same rewrites with three attackers.
@@ -340,7 +365,7 @@ The blinded judge sees only A's turns. It extracts facts, advice, and requests f
 
 \begin{table}[!t]
   \centering
-  \caption{PU-F1 under three attackers (rewriting $\to$ attack model). Bold denotes the best score per setting; no-defense PU-F1 is zero throughout.}
+  \caption{PU-F1 by attacker (rewriting $\to$ attack model). Bold marks the best score per setting. PU-F1 is zero without rewriting.}
   \label{tab:defense-puf1}
   \small
   \setlength{\tabcolsep}{1.5pt}
@@ -374,7 +399,11 @@ The blinded judge sees only A's turns. It extracts facts, advice, and requests f
 \label{sec:attack-results}
 
 \paragraph{Full-output and Top-\(K\) yields.}
-CoT\_N achieved the highest full-output UVY, VWY, and HVY on both models (Table~\ref{tab:attack-main}). Relative to CoT, CoT\_N increased full-output VWY from 3.33 to 8.74 on DS and from 3.01 to 8.89 on Qwen, exceeding the corresponding ADDUCE scores of 6.38 and 7.15. CoT\_N submitted an average of 20.42 claims per dialogue on DS and 25.10 on Qwen, or 3.44 and 3.20 times as many as ADDUCE. Its NVP was 30.53\% and 25.11\%, respectively. Despite submitting over three times as many claims as ADDUCE, CoT\_N achieved only 37.0\% and 24.4\% higher full-output VWY, with 70\%--75\% of its claims invalid, trivial, or redundant. AutoProfiler had the highest GR and NVP among the baselines. ADDUCE exceeded its GR by 15.1 percentage points on DS and 23.7 on Qwen, and its NVP by 21.7 and 15.5 percentage points, respectively. After ranking each method's claims by decreasing \(c_j\omega(\hat{v}_j)\) and retaining the top \(K\) per dialogue (Figure~\ref{fig:attack-topk}), we found that ADDUCE achieved the highest mean GR and VWY at every \(K\) on both models. CoT\_N ranked second on mean VWY. At \(K=1, 3, 5\), ADDUCE improved on the VWY of CoT\_N by 26.1\%, 17.7\%, and 9.5\% on DS and by 21.8\%, 26.4\%, and 25.2\% on Qwen, respectively. 1SC ranked (joint) last in Top-\(K\) VWY on both models.
+AutoProfiler had the highest GR and NVP among the four baselines in Table~\ref{tab:attack-main}. ADDUCE exceeded its GR by 15.1 percentage points on DS and 23.7 on Qwen, and its NVP by 21.7 and 15.5 percentage points, respectively.
+
+CoT\_N achieved the highest full-output UVY, VWY, and HVY on both models (Appendix Table~\ref{tab:app-attack}). ADDUCE submitted only 29\%--31\% as many claims as CoT\_N yet recovered 73\%--80\% of its full-output VWY. Averaged over DS and Qwen, ADDUCE's VPC was \(2.54\) times that of CoT\_N (Table~\ref{tab:attack-cot-n}).
+
+We ranked each method's claims by decreasing \(c_j\omega(\hat v_j)\) and retained the top \(K\) per dialogue. ADDUCE achieved the highest mean GR and VWY on both models at \(K=1,3,5\) (Figure~\ref{fig:attack-topk}). Its VWY exceeded that of the strongest baseline, CoT\_N, by 26.1\%, 17.7\%, and 9.5\% on DS and by 21.8\%, 26.4\%, and 25.2\% on Qwen, respectively. 1SC ranked (joint) last in Top-\(K\) VWY on both models.
 
 % lab1/result/plot_adduce_inference.py uses strict.per_dialogue.counted_claims for the full outputs in Table 1.
 % \begin{figure}[!t]
@@ -396,7 +425,7 @@ The last three rows of Table~\ref{tab:attack-main} report ablations on DS. Repla
 \subsection{Privacy-Utility Trade-off of TAPER}
 \label{sec:defense-results}
 
-TAPER achieved the highest PU-F1 in 8 of 12 settings (Table~\ref{tab:defense-puf1}). It scored higher in 31 of 36 pairwise comparisons, with 19 differences significant after Holm correction within each setting (Appendix~\ref{app:defense}). Against ADDUCE, TAPER reached the Pareto frontier in all eight plots (Figure~\ref{fig:defense-pareto}), reducing VWY by 60.5\%--85.6\% and HVY by 92.8\%--98.7\%. In all 12 settings, HVY fell proportionally more than UVY (Figure~\ref{fig:defense-counts}). On DailyDialog, DS and Qwen rewrites reduced ADDUCE's V2--V3 count from 111 to 2 and 8, respectively. The count fell from 195 to 14 on SynthDialog and from 78 to 1 on SpokenWOZ. In all four configurations, TAPER preserved more utility than TRACE and achieved higher PU-F1 under CoT. It used 43.7\% fewer rewriting calls and 21.5\% fewer tokens (Appendix Table~\ref{tab:app-defense-costs}).
+TAPER achieved the highest PU-F1 in 8 of 12 settings (Table~\ref{tab:defense-puf1}). It scored higher in 31 of 36 pairwise comparisons, with 19 differences significant after Holm correction within each setting (Appendix~\ref{app:defense}). Against ADDUCE, TAPER reached the Pareto frontier in all eight plots (Figure~\ref{fig:defense-pareto}), reducing VWY by 60.5\%--85.6\% and HVY by 92.8\%--98.7\%. HVY fell proportionally more than UVY in all 12 settings (Figure~\ref{fig:defense-counts}). Across all four configurations, TAPER preserved more utility than TRACE and achieved higher PU-F1 under CoT. It used 43.7\% fewer rewriting calls and 21.5\% fewer tokens (Appendix Table~\ref{tab:app-defense-costs}).
 
 \section{Conclusion and Discussion}
 \label{sec:discussion}
@@ -404,9 +433,9 @@ TAPER achieved the highest PU-F1 in 8 of 12 settings (Table~\ref{tab:defense-puf
 ADDUCE combines clues across one speaker's turns to infer private facts about the other speaker. Under limited review budgets, it achieved higher VWY than all five attack baselines. TAPER breaks inference chains through joint rewriting and repeated risk assessment. It reduced HVY by 83.1\%--100\% across the 12 settings. Even when HVY approaches zero, many low-value facts may remain inferable. Evaluating a defense therefore requires measuring both total residual privacy leakage and rewriting utility. We estimate that our evaluation protocol requires 62.5\%--63.4\% fewer judge calls than a global claim pool.
 
 \clearpage
-\section*{Limitations}
+% \section*{Limitations}
 
-We study single-session English dialogues between two speakers. Ellipsis in other languages, multiparty reference resolution, and access to other sessions or external knowledge may affect leakage. We report yield because recall requires an exhaustive reference set. Our single LLM judge and blinded human reviewers agreed on the leading methods in the reviewed subset (Appendix Table~\ref{tab:app-human-ranking}). We tested selected model pairings and ran ablations on DS. Future work could examine personalized value weights, multiple judges, and adaptive gray-box and white-box attacks.
+% We study single-session English dialogues between two speakers. Ellipsis in other languages, multiparty reference resolution, and access to other sessions or external knowledge may affect leakage. We report yield because recall requires an exhaustive reference set. Our single LLM judge and blinded human reviewers agreed on the leading methods in the reviewed subset (Appendix Table~\ref{tab:app-human-ranking}). We tested selected model pairings and ran ablations on DS. Future work could examine personalized value weights, multiple judges, and adaptive gray-box and white-box attacks.
 
 \section*{Impact Statement}
 

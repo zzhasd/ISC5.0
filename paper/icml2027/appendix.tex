@@ -71,7 +71,7 @@
 \section*{Guide to the Appendices}
 \noindent
 \applink{judge} details the evaluation rules and utility calculations used in Section~\ref{sec:experiment}. \applink{cost} describes the baseline implementations and computational costs.
-\applink{attack} breaks down the attack results in Table~\ref{tab:attack-main} and Figure~\ref{fig:attack-topk} by dataset. \applink{defense} expands on Table~\ref{tab:defense-puf1}, reports confidence intervals (CIs) for paired differences in PU-F1, and examines TAPER's components on SpokenWOZ (Table~\ref{tab:app-taper-ablation}).
+\applink{attack} breaks down the attack results in Tables~\ref{tab:attack-main} and~\ref{tab:attack-cot-n} and Figure~\ref{fig:attack-topk} by dataset. \applink{defense} expands on Table~\ref{tab:defense-puf1}, reports confidence intervals (CIs) for paired differences in PU-F1, and examines TAPER's components on SpokenWOZ (Table~\ref{tab:app-taper-ablation}).
 \applink{data} describes the corpora and sample selection. \applink{algorithm} gives implementation details for the methods in Figure~\ref{fig:framework}.
 Appendices~\ref{app:judge-prompts}--\ref{app:baseline-prompts} reproduce the original instructions for the judge and the baselines. Appendices~\ref{app:adduce-prompts}--\ref{app:taper-prompts} give the core instructions for each stage of ADDUCE and TAPER.
 
@@ -307,7 +307,7 @@ Table~\ref{tab:app-budget} compares only dialogues with complete records for bot
 \section{Attack Results by Dataset}
 \label{app:attack}
 \subsection{Full Output}
-To obtain the mean claim counts per dialogue in Section~\ref{sec:attack-results}, we divide the raw claim count (Raw) in Table~\ref{tab:app-attack} by the number of dialogues in the corresponding dataset and average the results equally across the three datasets. We use the same equal weighting for all six metrics in Table~\ref{tab:attack-main}. Figure~\ref{fig:app-vwy} compares the full-output VWY of ADDUCE against the strongest baseline in each dataset--model setting.
+For each model, we divide the raw claim count (Raw) in Table~\ref{tab:app-attack} by the number of dialogues in the corresponding dataset and average the results equally across the three datasets. Table~\ref{tab:attack-cot-n} reports the mean of these counts over DS and Qwen. We use the same dataset weights for all six metrics in Table~\ref{tab:attack-main}. Figure~\ref{fig:app-vwy} compares the full-output VWY of ADDUCE against the strongest baseline in each dataset--model setting.
 
 
 \begin{table*}[!b]
@@ -389,7 +389,7 @@ On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 an
     \bottomrule
   \end{tabular*}
 \end{table}
-\noindent Relative to Table~\ref{tab:attack-main}, Top-5 VWY increased more for CoT\_N than for ADDUCE on both models. CoT\_N overtook ADDUCE by 0.24 on DS and narrowed the gap to less than 0.10 on Qwen.
+\noindent Relative to the model averages in Figure~\ref{fig:attack-topk}, Top-5 VWY increased more for CoT\_N than for ADDUCE on both models. CoT\_N overtook ADDUCE by 0.24 on DS and narrowed the gap to less than 0.10 on Qwen.
 
 Table~\ref{tab:app-full-turn} reports a separate re-evaluation with full-turn citations under the original sufficiency criterion.
 
