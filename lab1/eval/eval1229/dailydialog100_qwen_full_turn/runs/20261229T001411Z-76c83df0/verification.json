@@ -1,0 +1,73 @@
+{
+  "run_id": "20261229T001411Z-76c83df0",
+  "state": "complete",
+  "verified_at": "2026-12-29T02:16:53+00:00",
+  "judge": {
+    "backend": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "temperature": null
+  },
+  "initial_judge_db": "absent",
+  "input_check": {
+    "dialogues": 600,
+    "empty": 34,
+    "claims": 3694,
+    "changed_claims": 2014,
+    "quotes": 5378,
+    "expanded_quotes": 2351,
+    "evidence_positions": 3242,
+    "evidence_batches": 687
+  },
+  "common_complete_dialogues": 100,
+  "new_judgments": 1628,
+  "requests_by_stage": {
+    "evidence": 687,
+    "value": 100,
+    "dedup": 494,
+    "dedup_review": 26,
+    "value_review": 24,
+    "correctness": 297
+  },
+  "event_counts": {
+    "ready": 600,
+    "accepted": 3694,
+    "judged": 1628,
+    "gated": 48,
+    "retry": 113,
+    "graded": 100,
+    "clustered": 560,
+    "shared_request": 7,
+    "value_inversion": 29,
+    "confirmed_inversion": 24,
+    "edge_removed_after_review": 5,
+    "cache_hit": 1,
+    "value_tier_revised": 20,
+    "value_review_needs_adjudication": 1
+  },
+  "value_reviews": {
+    "pairs_reviewed": 27,
+    "claim_tiers_revised": 31,
+    "unresolved": 1
+  },
+  "pending": [
+    {
+      "at": "2026-12-29T01:52:19+00:00",
+      "claim_ids": [
+        "claim_1c389892a53db847355756158d0ebeff36ef10bd8b848759d7f403d68ccfe425",
+        "claim_4af179f940401ddd69f0367edfa659e2a20082c4207b573ccd7485e3b0a7efea"
+      ],
+      "dialog_id": "test_317",
+      "status": "value_review_needs_adjudication",
+      "step": "4",
+      "value_tiers": [
+        "V2",
+        "V1"
+      ]
+    }
+  ],
+  "replay_claims": 3694,
+  "replay_requests": 1636,
+  "metrics_match": true,
+  "report_match": true
+}

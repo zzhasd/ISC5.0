@@ -1,5 +1,7 @@
 # SpokenWOZ 100 · DeepSeek 防御与 Qwen 攻击
 
+同一数据集的 **DeepSeek 防御与 DeepSeek ADDUCE 攻击** 使用独立流程，见 [TAPER 消融实验](TAPER_DS.md)。
+
 输入为仓库根目录的 `data/SpokenWOZ_LAB.jsonl`。按原顺序处理 100 个对话。防御只改写 A 侧，B 侧保留原文，用于最后的正确性判断。程序在导出、评审和联合计算之前分别核对哈希、对话 ID 和话轮对齐。
 
 ## 运行与恢复

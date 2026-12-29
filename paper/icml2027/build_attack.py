@@ -49,10 +49,24 @@ def weighted(units, model, method, setting):
     return mean(u["strict"]["vwy_by_weight"][setting] for u in runs)
 
 
+def highlight_best(values, digits=2):
+    """Compare before rounding and highlight all ties."""
+    best = max(values)
+    cells = [f"{v:.{digits}f}" for v in values]
+    return [r"\textbf{" + cell + "}" if v == best else cell
+            for v, cell in zip(values, cells, strict=True)]
+
+
+def metric_rows(results):
+    """Rank each metric across methods in one dataset and model."""
+    columns = zip(*(archive.metrics(s) for s in results), strict=True)
+    return zip(*(highlight_best(column) for column in columns), strict=True)
+
+
 def tables(units):
     row = archive.row
     detail = {k: [] for k in SLICES}
-    costs, weights = [], []
+    costs, weights, ablations = [], [], []
     for i, dataset in enumerate(DATASETS):
         archive.block(costs, dataset, 7)
         for body in detail.values():
@@ -61,22 +75,32 @@ def tables(units):
             if m:
                 for body in (costs, *detail.values()):
                     body.append(r"\addlinespace[3pt]")
+            labels = []
             for j in METHODS:
                 u = units[i, m, j]
                 name = r"\textbf{ADDUCE}" if j == archive.ADDUCE else archive.NAMES[j].replace("_", r"\_")
                 label = model if j == METHODS[0] else ""
+                labels.append((label, name))
                 costs.append(row(label, name, *cost_cells(u)))
-                for k, body in detail.items():
-                    s = scores(u, k)
-                    body.append(row(label, name, f"{s['n_raw']:,}", *(f"{v:.2f}" for v in archive.metrics(s))))
+            for k, body in detail.items():
+                results = [scores(units[i, m, j], k) for j in METHODS]
+                for label, s, cells in zip(labels, results, metric_rows(results), strict=True):
+                    body.append(row(*label, f"{s['n_raw']:,}", *cells))
+        if i:
+            ablations.append(r"\midrule")
+        variants = ("ADDUCE", "w/o M1", "w/o M2", "w/o M3")
+        results = [units[i, 0, j]["strict"] for j, _ in enumerate(variants, archive.ADDUCE)]
+        for name, cells in zip(variants, metric_rows(results), strict=True):
+            ablations.append(row(dataset if name == "ADDUCE" else "", name, *cells))
     for m, model in enumerate(MODELS):
         if m:
             weights.append(r"\midrule")
         for w in WEIGHTS:
-            weights.append(row(model if w == WEIGHTS[0] else "", w,
-                               *(f"{weighted(units, m, j, w):.3f}" for j in METHODS)))
+            values = [weighted(units, m, j, w) for j in METHODS]
+            weights.append(row(model if w == WEIGHTS[0] else "", w, *highlight_best(values, digits=3)))
     for k, body in detail.items():
         write("attack" if k == "All" else f"top{k}", body)
+    write("ablation", ablations)
     write("costs", costs)
     write("weights", weights)
     write("counts", archive.adduce_counts(units, labels=DATASETS, model_labels=MODELS))

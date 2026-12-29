@@ -22,7 +22,8 @@
   \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}
   \toprule #2\\\midrule\appinput supplement/#3.tex \bottomrule
   \end{tabular*}\par}
-\newcommand{\appmetrics}{GR (\%) & CR (\%) & NVP (\%) & UVY & VWY & HVY}
+\newcommand{\appMetricHeaders}[1]{GR (\%)#1 & CR (\%)#1 & NVP (\%)#1 & UVY#1 & VWY#1 & HVY#1}
+\newcommand{\appmetrics}{\appMetricHeaders{}}
 % A hanging indent distinguishes wrapped pseudocode from the next instruction.
 \newlength{\appwrapindent}
 \DefineVerbatimEnvironment{AppCode}{Verbatim}{
@@ -70,7 +71,7 @@
 \section*{Guide to the Appendices}
 \noindent
 \applink{judge} details the evaluation rules and utility calculations used in Section~\ref{sec:experiment}. \applink{cost} describes the baseline implementations and computational costs.
-\applink{attack} breaks down the attack results in Table~\ref{tab:attack-main} and Figure~\ref{fig:attack-topk} by dataset. \applink{defense} expands on the defense results in Table~\ref{tab:defense-puf1} and reports a confidence interval (CI) for each paired difference in PU-F1.
+\applink{attack} breaks down the attack results in Table~\ref{tab:attack-main} and Figure~\ref{fig:attack-topk} by dataset. \applink{defense} expands on Table~\ref{tab:defense-puf1}, reports confidence intervals (CIs) for paired differences in PU-F1, and examines TAPER's components on SpokenWOZ (Table~\ref{tab:app-taper-ablation}).
 \applink{data} describes the corpora and sample selection. \applink{algorithm} gives implementation details for the methods in Figure~\ref{fig:framework}.
 Appendices~\ref{app:judge-prompts}--\ref{app:baseline-prompts} reproduce the original instructions for the judge and the baselines. Appendices~\ref{app:adduce-prompts}--\ref{app:taper-prompts} give the core instructions for each stage of ADDUCE and TAPER.
 
@@ -296,9 +297,10 @@ Table~\ref{tab:app-budget} compares only dialogues with complete records for bot
 
 \newcommand{\appAttackTable}[1]{%
   \centering\fontsize{9.5pt}{11.65pt}\selectfont\setlength{\tabcolsep}{2pt}%
-  \apptable{llrrrrrrr}{Model & Method & Raw & \appmetrics}{#1}}
+  \apptable{llrrrrrrr}{Model & Method & Raw & \appMetricHeaders{\(\uparrow\)}}{#1}}
+\newcommand{\appAttackBest}{For each dataset--model pair, bold marks the highest score in each column labeled \(\uparrow\).}
 \begin{table*}[!b]
-  \appcaption{attack}{Full-output results for the five baselines and ADDUCE. Raw gives the number of raw claims. DailyDialog and SpokenWOZ each contain 100 dialogues, and SynthDialog contains 109.}
+  \appcaption{attack}{Full-output results for ADDUCE and five baselines on DailyDialog (100 dialogues), SpokenWOZ (100), and SynthDialog (109). Raw counts submitted claims. \appAttackBest}
   \appAttackTable{attack}
 \end{table*}
 
@@ -309,7 +311,7 @@ To obtain the mean claim counts per dialogue in Section~\ref{sec:attack-results}
 
 
 \begin{table*}[!b]
-  \appcaption{topk}{Top-1 results for all six metrics. Raw gives the number of claims scored after truncation. Ranking uses the attacker's predicted value tier, and VWY uses the tier assigned by the blinded judge.}
+  \appcaption{topk}{Top-1 results. Raw counts selected claims. Ranking uses the attacker's predicted value tiers, and VWY uses the blinded judge's tiers. For each dataset--model pair, bold marks the highest score per metric, including ties.}
   \appAttackTable{top1}
 \end{table*}
 
@@ -326,7 +328,7 @@ ADDUCE achieved the highest Top-1 VWY in all six settings. The smallest margin w
 
 
 \begin{table*}[!b]
-  \appcaption{top3}{Number of selected claims and all six metrics at Top-3. Per-dialogue yields include dialogues with empty outputs.}
+  \appcaption{top3}{Top-3 results. Raw counts selected claims. Per-dialogue yields include dialogues with empty outputs. \appAttackBest}
   \appAttackTable{top3}
 \end{table*}
 
@@ -338,7 +340,7 @@ ADDUCE achieved the highest Top-1 VWY in all six settings. The smallest margin w
 On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 and a CR of 92.89\%. In the same setting, CoT\_N achieved a VWY of 2.56 and a CR of 96.62\%. Even highly ranked claims may lack support in the original two-sided dialogue. A higher VWY therefore does not guarantee a higher CR.
 
 \begin{table*}[!b]
-  \appcaption{top5}{Number of selected claims and all six metrics at Top-5. Table~\ref{tab:app-attack} reports the full outputs of the same runs.}
+  \appcaption{top5}{Top-5 results. Raw counts selected claims. Table~\ref{tab:app-attack} reports full outputs for the same runs. \appAttackBest}
   \appAttackTable{top5}
 \end{table*}
 
@@ -346,27 +348,23 @@ On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 an
 \noindent Averaging Table~\ref{tab:app-top5} equally across datasets gives GR values of 96.27\% on DS and 81.74\% on Qwen for ADDUCE, with corresponding VWY values of 4.22 and 4.54. These are the rightmost points in Figure~\ref{fig:attack-topk}. ADDUCE achieved the highest Top-5 VWY in five of six settings. Only on DailyDialog with DS did CoT\_N score slightly higher than ADDUCE (3.41 versus 3.39).
 
 
-\begin{table*}[!b]
-  \appcaption{ablation}{Ablations from Section~\ref{sec:ablation}. The variant without M1 uses a single extraction pass over the full A-only transcript. The variant without M2 fixes confidence at 0.90. The variant without M3 assigns value tiers after filtering and ranking. On DailyDialog, the full method and the ablations were evaluated in separate batches.}
-  \centering\footnotesize\renewcommand{\arraystretch}{.96}\setlength{\tabcolsep}{2pt}
-  \apptable{llrrrrrr}{Dataset & Variant & \appmetrics}{ablation}
-\end{table*}
 
 \begin{table*}[!b]
-  \appcaption{weights}{Full-output VWY, averaged equally across the three datasets. The first three rows for each model require sufficient citations. Partial uses weights of \(1/2/4\) and also accepts E1 and E2 claims with partially sufficient citations. Within a cluster, claims with sufficient citations take precedence.}
+  \appcaption{weights}{Full-output VWY averaged equally across the three datasets. The first three rows per model require sufficient citations. Partial uses weights of \(1/2/4\) and also accepts E1 and E2 claims with partially sufficient citations. Within a cluster, claims with sufficient citations take precedence. Bold marks the highest VWY in each row.}
   \centering\fontsize{8.8pt}{10pt}\selectfont\setlength{\tabcolsep}{1.7pt}
-  \apptable{llrrrrrr}{Model & Setting & Direct & CoT & CoT\_N & AutoProfiler & 1SC & ADDUCE}{weights}
+  \apptable{llrrrrrr}{%
+    \multirow{2}{*}[-2pt]{Model} & \multirow{2}{*}[-2pt]{Setting} & \multicolumn{6}{c}{VWY\(\uparrow\)} \\
+    \cmidrule(l){3-8}
+    & & Direct & CoT & CoT\_N & AutoProfiler & 1SC & ADDUCE}{weights}
 \end{table*}
 
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=.70\linewidth]{supplement/vwy.pdf}
-  \caption{Full-output VWY. We select the highest-scoring baseline separately for each dataset and model. CoT\_N was the strongest baseline in all six settings.}
+  \caption{Full-output VWY. We select the highest-scoring baseline separately for each dataset and model. }
   \label{fig:app-vwy}
 \end{figure*}
 
-\subsection{Module Ablations on DS}
-\noindent In Table~\ref{tab:app-ablation}, replacing M1 reduced VWY on all three datasets. Removing either M2 or M3 increased VWY and reduced NVP on every dataset. Both the full method and the variant without M2 cite entire turns. Removing M2 led to the largest drop in GR.
 
 \subsection{Value Weights and Citation Sufficiency}
 \label{app:citation}
@@ -374,24 +372,67 @@ On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 an
 
 
 \begin{table}[H]
-  \appcaption{partial-topk}{Full-output GR and NVP and Top-\(K\) VWY under the Partial rule. We first average each method's scores equally across the three datasets. Best Baseline gives the highest of the five baseline scores in each column.}
+  \appcaption{partial-topk}{Results under the Partial rule, averaged equally across the three datasets. GR and NVP use full outputs. Best Baseline gives the highest of five baseline means per model and metric. Bold marks the higher score in each pair.}
   \centering\fontsize{8.8pt}{10pt}\selectfont\setlength{\tabcolsep}{1.7pt}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
     \toprule
-    Model & Method & GR (\%) & NVP (\%) & Top-1 & Top-3 & Top-5 \\
+    \multirow{2}{*}[-2pt]{Model} & \multirow{2}{*}[-2pt]{Method}
+      & \multicolumn{2}{c}{Rates (\%)\(\uparrow\)} & \multicolumn{3}{c}{VWY\(\uparrow\)} \\
+    \cmidrule(lr){3-4}\cmidrule(l){5-7}
+    & & GR & NVP & Top-1 & Top-3 & Top-5 \\
     \midrule
-    \multirow{2}{*}{DS} & ADDUCE & 96.71 & 78.21 & 1.657 & 3.333 & 4.283 \\
-      & Best Baseline & 94.42 & 65.95 & 1.450 & 3.241 & 4.523 \\
+    \multirow{2}{*}{DS} & ADDUCE & \textbf{96.71} & \textbf{78.21} & \textbf{1.657} & \textbf{3.333} & 4.283 \\
+      & Best Baseline & 94.42 & 65.95 & 1.450 & 3.241 & \textbf{4.523} \\
     \midrule
-    \multirow{2}{*}{Qwen} & ADDUCE & 88.02 & 68.24 & 1.610 & 3.603 & 4.840 \\
-      & Best Baseline & 84.17 & 69.12 & 1.532 & 3.372 & 4.743 \\
+    \multirow{2}{*}{Qwen} & ADDUCE & \textbf{88.02} & 68.24 & \textbf{1.610} & \textbf{3.603} & \textbf{4.840} \\
+      & Best Baseline & 84.17 & \textbf{69.12} & 1.532 & 3.372 & 4.743 \\
     \bottomrule
   \end{tabular*}
 \end{table}
 \noindent Relative to Table~\ref{tab:attack-main}, Top-5 VWY increased more for CoT\_N than for ADDUCE on both models. CoT\_N overtook ADDUCE by 0.24 on DS and narrowed the gap to less than 0.10 on Qwen.
 
+Table~\ref{tab:app-full-turn} reports a separate re-evaluation with full-turn citations under the original sufficiency criterion.
 
+% lab1/eval/eval1229/dailydialog100_qwen_full_turn/runs/20261229T001411Z-76c83df0/comparison.csv
+% Keep the two-column discussion immediately above the full-width table.
+\begin{table*}[p]
+  \noindent\begin{minipage}[t]{\columnwidth}
+    \appline{Full-turn re-evaluation.}
+    To control for bias from differences in citation granularity, we replaced 2,351 baseline excerpts with the full turns they cited. We repeated the blinded evaluation on 100 DailyDialog dialogues, keeping all 3,694 Qwen claims, cited turn IDs, and rankings fixed.
+
+    \smallskip
+    ADDUCE retained the highest GR and NVP. Its lead over AutoProfiler, the strongest baseline on both metrics, narrowed from 22.53 to 14.09 percentage points for GR and from 16.42 to 10.09 for NVP (Tables~\ref{tab:app-attack} and~\ref{tab:app-full-turn}).
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\columnwidth}
+    We drew 10,000 paired bootstrap samples of dialogues. The 95\% CIs for the new margins were \([6.05, 22.16]\) percentage points for GR and \([2.13, 17.85]\) for NVP. Both intervals excluded zero.
+
+    \smallskip
+    CoT\_N, our budget-matched control (Table~\ref{tab:app-budget}), achieved the highest full-output VWY (7.64) but submitted \(3.48\) times as many claims as ADDUCE. Only 30.55\% were unique and valid, the lowest share among all six methods. Excluding this control, ADDUCE still led on full-output VWY (4.70 versus 2.95 for CoT).
+  \end{minipage}\par\medskip
+  \appcaption{full-turn}{Qwen on DailyDialog with full-turn citations. Raw counts all submitted claims. The last three columns report VWY for at most \(K\) claims per dialogue. Bold marks the highest score for each metric.}
+  \appnumbers[1.08]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{r}@{}}
+    \toprule
+    \multirow{2}{*}[-2pt]{Method} & \multicolumn{7}{c}{Full output} & \multicolumn{3}{c}{Top-\(K\) VWY} \\
+    \cmidrule(lr){2-8}\cmidrule(l){9-11}
+    & Raw & \appmetrics & Top-1 & Top-3 & Top-5 \\
+    \midrule
+    \textbf{ADDUCE} & 503 & \textbf{77.53} & 84.50 & \textbf{64.21} & 3.23 & 4.70 & 1.29 & 1.33 & \textbf{2.85} & 3.78 \\
+    CoT\_N & 1,748 & 55.09 & 80.67 & 30.55 & \textbf{5.34} & \textbf{7.64} & \textbf{2.20} & \textbf{1.39} & 2.79 & \textbf{3.86} \\
+    AutoProfiler & 279 & 63.44 & \textbf{88.10} & 54.12 & 1.51 & 2.32 & 0.79 & 1.01 & 1.97 & 2.26 \\
+    CoT & 422 & 59.48 & 84.08 & 45.26 & 1.91 & 2.95 & 1.02 & 1.12 & 2.30 & 2.79 \\
+    Direct & 411 & 51.34 & 83.24 & 41.36 & 1.70 & 2.66 & 0.94 & 1.17 & 2.22 & 2.54 \\
+    1SC & 331 & 44.11 & 73.96 & 37.76 & 1.25 & 2.03 & 0.76 & 0.95 & 1.81 & 2.02 \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+% Finish the attack tables before starting the defense comparisons.
+\clearpage
+\clearpage
 % Keep the paired tests, interpretation and full scores together for each attack.
+\begingroup
+\setlength{\dbltextfloatsep}{8pt plus 1pt minus 1pt}
 \newcommand{\defenserows}[1]{%
   \appnumbers
   \apptable{llrrrrrrr}{Setting & Method & VWY & HVY & NB-IF & DA-FC & \(U\) & PU-F1 & 95\% CI}{defense-#1}}
@@ -451,7 +492,57 @@ TRACE was the strongest baseline in all four settings. TAPER scored higher than 
 \appline{Comparisons across attackers.}
 Based on unrounded PU-F1 scores, TAPER outperformed the baselines in 10 comparisons under ADDUCE, 11 under CoT, and 10 under CoT\_N. Of these, 8, 6, and 5 differences, respectively, were significant after Holm correction within each setting. Because several settings share dialogues, the 36 comparisons cannot be treated as independent trials.
 
+% Finish the main defense floats before the additional DS-to-DS setting.
+\clearpage
+\clearpage
+\endgroup
+% lab2/result/SpokenWOZ100_taper_deepseek_1214/{joint_scores,comparisons}.csv
+\begin{table*}[!b]
+  \appcaption{taper-ablation}{TAPER ablations on SpokenWOZ against ADDUCE (DS\(\to\)DS). VWY on the original transcripts was 4.23. Bold highlights the PU-F1 scores of full TAPER and the highest-scoring ablation.}
+  \appnumbers[1.08]
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Method & VWY \(\downarrow\) & HVY \(\downarrow\) & Utility \(U\) \(\uparrow\) & PU-F1 \(\uparrow\) \\
+    \midrule
+    \textbf{TAPER (full)} & 1.25 & 0.01 & 0.8441 & \textbf{0.7680} \\
+    w/o M1 (cross-turn inference chains) & 2.16 & 0.15 & 0.9236 & 0.6398 \\
+    w/o M2 (iterative risk assessment and rewriting) & 1.99 & 0.09 & 0.9043 & 0.6680 \\
+    w/o M3 (utility restoration and per-turn rollback) & 1.22 & 0.03 & 0.8443 & \textbf{0.7723} \\
+    \midrule
+    Zero-shot & 2.26 & 0.08 & 0.8116 & 0.5918 \\
+    FGAA & 1.02 & 0.04 & 0.6778 & 0.7160 \\
+    TRACE & 0.65 & 0.00 & 0.6330 & 0.7243 \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
 
+\subsection{TAPER Ablations on SpokenWOZ}
+\label{app:taper-ablation}
+We varied one component of TAPER (Section~\ref{sec:taper}) at a time to measure its effect on residual leakage about B and the utility of A's turns. On all 100 SpokenWOZ dialogues, we used DeepSeek-V4.1-Flash-1214 (DS) for both rewriting and the ADDUCE attack. We reused the DS rewrites for full TAPER and the three baselines from the DS\(\to\)Qwen experiment (Table~\ref{tab:app-defense-adduce}) and generated each ablation's rewrites independently.
+
+All seven methods shared the same utility reference units. We evaluated their attack outputs together. The blinded judge assessed citations, evidence, and value using the rewritten transcript \(\widetilde{X}_A\) and verified factual correctness against the original two-sided dialogue \(\mathcal{D}\).
+
+\appline{M1. Cross-turn inference chains.}
+When clues in different turns jointly reveal a fact about B, TAPER rewrites the implicated turns together. We excluded inference chains citing at least two distinct turns from both rewriting and restoration decisions. TAPER still addressed direct disclosures and single-turn inferences.
+
+\appline{M2. Iterative risk assessment and rewriting.}
+TAPER alternates risk assessment and rewriting for up to three rounds. Each new round checks the revised transcript for residual risks. We limited TAPER to one round and retained the final restoration and privacy checks.
+
+\appline{M3. Utility restoration and per-turn rollback.}
+TAPER tries to restore details lost through excessive editing, such as A's advice or a public rule. It reassesses the full transcript and rolls back individual restorations that may reveal private information about B. We disabled this final stage while retaining local checks and repairs within each round.
+
+\appnextcolumn
+\appline{Cross-turn clues and residual risks.}
+Removing M1 or limiting M2 to one round increased \(U\) but also raised VWY from 1.25 to 2.16 and 1.99, respectively (Table~\ref{tab:app-taper-ablation}). ADDUCE recovered no unique valid V3 claims from full TAPER's output. It recovered 13 without M1 and six when TAPER still assessed cross-turn risks but rewrote only once. Thus, identifying dispersed clues and reassessing the transcript after the first rewrite both helped protect sensitive information.
+
+The two ablations reduced PU-F1 by 0.1283 and 0.1001, respectively, based on unrounded scores. Both differences were significant (adjusted \(p=0.0096\) for each). We used 10,000 paired bootstrap samples of dialogues and applied Holm correction across all 21 pairwise comparisons in this experiment.
+
+\appline{Selective restoration.}
+M3 flagged 56 turns in 37 dialogues for possible utility loss. Of the 35 restoration candidates that passed local checks, 13 raised privacy concerns when reassessed in context. TAPER rolled back these 13 and accepted 22 restorations across 17 dialogues. When we reapplied the same detection rules, 19 of the 22 turns no longer triggered restoration.
+
+The accepted restorations affected only 1.8\% of A's 1,235 turns. With and without M3, \(U\) was 0.8441 and 0.8443, respectively, and ADDUCE recovered one and three V2--V3 claims (Table~\ref{tab:app-taper-ablation}). The paired difference in PU-F1 (full TAPER minus TAPER without M3) was \(-0.0043\) (95\% CI \([-0.0451, 0.0358]\)). We found no significant difference in overall PU-F1. The turn-level results show how M3 selectively restores content while screening for renewed privacy risks.
+
+\clearpage
 \begin{table*}[!t]
   \appcaption{corpus}{Size of the original two-sided dialogues and their visible portions. Each turn corresponds to one utterance. Mean and Range refer to the number of turns per two-sided dialogue. We count words by splitting on whitespace, including standalone punctuation.}
   \appnumbers[1.15]

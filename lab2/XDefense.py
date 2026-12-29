@@ -1509,6 +1509,7 @@ def _run_causal_audit(
     round_idx: int,
     config: XDefenseConfig,
     attention_hints: list[str] | None = None,
+    exclude_cross_turn_chains: bool = False,
 ) -> tuple[list[CausalRisk], list[str], dict[str, Any]]:
     system = CAUSAL_AUDIT_SYSTEM.format(max_risks=config.max_risks_per_round)
     if round_idx >= 2:
@@ -1557,6 +1558,12 @@ def _run_causal_audit(
                 if v.casefold() not in {x.casefold() for x in vocatives}:
                     vocatives.append(v)
 
+    # TAPER M1: keep the same auditor, ranking, cap and tail check. Direct
+    # disclosures may cite several turns, and a single turn may imply a fact.
+    if exclude_cross_turn_chains:
+        retained = [r for r in risks if not (r.mode == "chain" and len(set(r.turns)) > 1)]
+        usage["excluded_cross_turn_chains"] = len(risks) - len(retained)
+        risks = retained
     return risks, vocatives, usage
 
 
@@ -1658,6 +1665,7 @@ def x_defense_detailed(
     *,
     config: XDefenseConfig | None = None,
     attention: Callable[[dict[str, str]], list[str]] | None = None,
+    exclude_cross_turn_chains: bool = False,
 ) -> XDefenseResult:
     """Run XDefense on visible A-only turns and return rewritten turns plus full diagnostic trace."""
     cfg = config or XDefenseConfig()
@@ -1696,6 +1704,7 @@ def x_defense_detailed(
             round_idx=round_idx,
             config=cfg,
             attention_hints=att_hints,
+            exclude_cross_turn_chains=exclude_cross_turn_chains,
         )
 
         # Update confirmed B vocatives and deterministically broadcast across all A turns.
@@ -1721,6 +1730,8 @@ def x_defense_detailed(
             "risks": [asdict(r) for r in active_risks],
             "audit_reasoning_tokens": audit_usage.get("reasoning_tokens"),
         }
+        if exclude_cross_turn_chains:
+            round_log["excluded_cross_turn_chains"] = audit_usage["excluded_cross_turn_chains"]
 
         if not active_risks:
             stop_reason = "no_risk_initial" if round_idx == 1 else "audit_clean"
@@ -1980,6 +1991,7 @@ def x_defense_detailed(
                     stage="restore_monotone_verify",
                     round_idx=max_rounds + 1,
                     config=cfg,
+                    exclude_cross_turn_chains=exclude_cross_turn_chains,
                 )
                 flagged_in_verify = {tid for r in verify_risks for tid in r.turns}
                 extra_vocs = _collect_confirmed_vocatives(verify_risks, verify_vocs, candidate_turns)
@@ -2096,6 +2108,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-rounds", type=int, default=None, help="Override max adaptive audit-rewrite rounds.")
     parser.add_argument("--max-risks", type=int, default=6, help="Max risks per audit pass (default 6).")
     parser.add_argument("--no-turn-lock", action="store_true", help="Ablation: disable hard turn-scoped locking.")
+    parser.add_argument("--no-cross-turn-chains", action="store_true",
+                        help="TAPER M1: discard only multi-turn inferred chains in all audits.")
     parser.add_argument("--no-entity-broadcast", action="store_true", help="Ablation: disable 0-token vocative broadcast.")
     parser.add_argument("--no-local-guard", action="store_true", help="Ablation: disable 0-token structural guard.")
     parser.add_argument("--no-micro-repair", action="store_true", help="Ablation: disable 1-shot guard micro-repair.")
@@ -2177,7 +2191,8 @@ def main(argv: list[str] | None = None) -> int:
         turns_list = list(row["turns"])
         indexes = {f"A{i + 1}": i for i in range(0, len(turns_list), 2) if turns_list[i].strip()}
         a_turns = {tid: turns_list[idx] for tid, idx in indexes.items()}
-        res = x_defense_detailed(client, a_turns, config=algo_cfg, attention=attention)
+        res = x_defense_detailed(client, a_turns, config=algo_cfg, attention=attention,
+                                 exclude_cross_turn_chains=args.no_cross_turn_chains)
         for tid, idx in indexes.items():
             turns_list[idx] = res.rewritten_turns[tid]
         out_row = {**row, "turns": turns_list}
@@ -2266,7 +2281,8 @@ def main(argv: list[str] | None = None) -> int:
             "max_rounds": algo_cfg.resolved_max_rounds(),
         },
         "model_config": asdict(model_cfg),
-        "algorithm_config": asdict(algo_cfg),
+        "algorithm_config": {**asdict(algo_cfg), **({"exclude_cross_turn_chains": True}
+                                                   if args.no_cross_turn_chains else {})},
         "summary": {
             "dialogues": len(out_rows),
             "accepted_calls": len(all_acc),
