@@ -22,11 +22,15 @@ else:
 
 OUTPUT = Path(__file__).resolve().parents[2] / "paper/acl/figures/taper_effect_vertical_en.pdf"
 WIDTH, HEIGHT = 460, 260
-LEFT, AXIS, BASE, PEAK_Y = 23, 20.6, 220.8, 30.7
-PITCH, DATA_GAP = 52 / 3, 15
+LEFT, AXIS, BASE, TOP = 44, 40.5, 220.8, 35.5
+Y_MAX, Y_STEP = 1200, 300
+PITCH, BAR_WIDTH, DATA_GAP = 16, 14.5, 16.25
+TOTAL_SIZE, LEGEND_SIZE = 12, 12.5
+# Use slightly narrower numerals so three-digit totals fit at column width.
+TOTAL_XSCALE = .88
 SUBTOTAL_Y, METHOD_Y = 234.8, 252.7
 INK, MUTED, RULE = "#1A2734", "#384859", "#9EAFBC"
-LABELS = {"none": "No defense", "DS": "TAPER (DS)", "Qwen": "TAPER (Qwen)"}
+LABELS = {"none": "no-defense", "DS": "TAPER (DS)", "Qwen": "TAPER (Qwen)"}
 # Light to dark: V1, V2, V3, followed by the color for totals.
 COLORS = {
     "none": ("#F3B6A5", "#DC705E", "#912F2B", "#9D372C"),
@@ -91,19 +95,26 @@ def render():
         text(x + w + .6, METHOD_Y + 3.8, "N", 8.6, align="left")
 
     datasets = list(layout())
-    peak = max(sum(tiers) for _, _, _, groups in datasets
-               for _, columns in groups for _, _, tiers in columns)
-    scale = (BASE - PEAK_Y) / peak
-    for value in (0, 250, 500, 750, 1000):
-        text(AXIS - 2.7, BASE - value * scale, "1k" if value == 1000 else value,
-             10.7, MUTED, "right")
-    line(AXIS, PEAK_Y - 10, AXIS, BASE, MUTED, .75)
-    line(AXIS, BASE + .38, WIDTH, BASE + .38, MUTED, .76)
+    scale = (BASE - TOP) / Y_MAX
+    c.saveState()
+    c.translate(7.5, HEIGHT - (BASE + TOP) / 2)
+    c.rotate(90)
+    c.setFillColor(HexColor(INK))
+    c.setFont("Bold", 13)
+    c.drawCentredString(0, -4.6, "Unique valid claims")
+    c.restoreState()
+    for value in range(0, Y_MAX + 1, Y_STEP):
+        y = BASE - value * scale
+        tick = f"{value / 1000:g}k" if value >= 1000 else value
+        text(AXIS - 4, y, tick, 10.7, MUTED, "right")
+        line(AXIS - 2, y, AXIS, y, MUTED, .75)
+    line(AXIS, TOP, AXIS, BASE, MUTED, .75)
+    line(AXIS, BASE + .38, datasets[-1][2], BASE + .38, MUTED, .76)
 
     # The diamond identifies the V2+V3 row in the ACL caption. Drawing the
     # marker directly avoids substituting another font for the missing glyph.
     box(0, SUBTOTAL_Y - 8.6, WIDTH, 17.2, "#EAF0F5")
-    cx, cy, r = AXIS / 2, HEIGHT - SUBTOTAL_Y, 4.25
+    cx, cy, r = AXIS - 10, HEIGHT - SUBTOTAL_Y, 4.25
     diamond = c.beginPath()
     diamond.moveTo(cx, cy + r)
     diamond.lineTo(cx + r, cy)
@@ -115,10 +126,11 @@ def render():
 
     for dataset, left, right, groups in datasets:
         center = (left + right) / 2
-        text(center, 6.5, dataset, 16.2)
-        text(center, 23, f"({ATTACK_MODELS[dataset]})", 13.3, MUTED)
+        text(center, 7.5, dataset, 16.2)
+        text(center, 24, f"({ATTACK_MODELS[dataset]})", 13.3, MUTED)
         if left > LEFT:
-            line(left - 9, 0, left - 9, HEIGHT, RULE, .7, (2.5, 2.5))
+            divider = left - DATA_GAP / 2
+            line(divider, 0, divider, HEIGHT, RULE, .7, (2.5, 2.5))
         for attack, columns in groups:
             mid = (columns[0][0] + columns[-1][0]) / 2
             if len(columns) == 2:
@@ -131,28 +143,38 @@ def render():
                 # V3 and V2 share a zero baseline across defenses.
                 for k in (2, 1, 0):
                     height = tiers[k] * scale
-                    box(x - PITCH / 2 + .5, bottom - height, PITCH - 1, height, palette[k])
+                    box(x - BAR_WIDTH / 2, bottom - height, BAR_WIDTH, height, palette[k])
                     bottom -= height
-                label_x = x
-                if previous is not None and abs(total - previous) * scale < 10 and total >= 100:
-                    label_x += 2.1
-                previous = total
                 label = f"{total:,}"
-                width = pdfmetrics.stringWidth(label, "Bold", 10.3)
-                box(label_x - width / 2 - .5, bottom - 13, width + 1, 11, "#FFFFFF")
-                text(label_x, bottom - 7.7, label, 10.3, palette[3])
+                half = pdfmetrics.stringWidth(label, "Bold", TOTAL_SIZE) * TOTAL_XSCALE / 2
+                label_x = x
+                if previous is not None:
+                    # Keep totals clear of taller bars and close pairs such as 184 and 203.
+                    prev_top, prev_right = previous
+                    if prev_top < bottom:
+                        label_x = max(label_x, x - PITCH + BAR_WIDTH / 2 + 1 + half)
+                    if abs(prev_top - bottom) < TOTAL_SIZE:
+                        label_x = max(label_x, prev_right + 1.7 + half)
+                previous = bottom, label_x + half
+                c.saveState()
+                c.translate(label_x, HEIGHT - bottom + 4.2)
+                c.scale(TOTAL_XSCALE, 1)
+                c.setFillColor(HexColor(palette[3]))
+                c.setFont("Bold", TOTAL_SIZE)
+                c.drawCentredString(0, 0, label)
+                c.restoreState()
                 text(x, SUBTOTAL_Y, sum(tiers[1:]), 10.3, palette[3])
 
     # Legend columns give value tiers and rows give the defense settings.
-    x, y = LEFT + 7, 41.5
-    box(x - 4, y - 8, 157, 60, "#FFFFFF")
-    for i in range(3):
-        text(x + 96 + i * 21, y, f"V{i + 1}", 11.4)
+    x, y = LEFT + 4, 55
+    tier_centers = [x + 100 + i * 19 for i in range(3)]
+    for i, tx in enumerate(tier_centers):
+        text(tx, y, f"V{i + 1}", LEGEND_SIZE)
     for j, (model, label) in enumerate(LABELS.items()):
-        cy = y + 14.5 * (j + 1)
-        text(x, cy, label, 11.55, align="left")
-        for k, color in enumerate(COLORS[model][:3]):
-            box(x + 96 + k * 21 - 9.5, cy - 5.6, 19, 11.2, color)
+        cy = y + 16 * (j + 1)
+        text(x, cy, label, LEGEND_SIZE, align="left")
+        for tx, color in zip(tier_centers, COLORS[model][:3]):
+            box(tx - 8.5, cy - 6, 17, 12, color)
     c.showPage()
     c.save()
     return buffer.getvalue()
