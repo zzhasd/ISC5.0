@@ -1,7 +1,7 @@
 """Rebuild the ACL ADDUCE figure from the four joint_scores.csv files.
 
 Run python -B lab2/result/plot_privacy_utility_acl.py from the repository root.
-Requires Matplotlib, ReportLab, pypdf and Arial (regular and bold).
+Requires Matplotlib, ReportLab, pypdf and Segoe UI (regular and bold).
 Use --output FILE.pdf to write a proof without replacing the paper figure.
 """
 import argparse
@@ -28,7 +28,9 @@ else:
 
 OUTPUT = Path(__file__).resolve().parents[2] / "paper/acl/figures/privacy_utility_adduce.pdf"
 WIDTH, HEIGHT = 224, 166
-TITLE, MODELS, TICKS, AXIS, LEGEND = 7.75, 7.85, 8.2, 9.2, 8.55
+# The ACL column is 77 mm (218.27 PDF points), so 8.75 pt prints at 8.53 pt.
+FAMILY = "Segoe UI"
+TITLE, MODELS, TICKS, AXIS, LEGEND = 8.75, 9.2, 9.35, 10.0, 9.2
 # Display order matches Table 3, with rewriter → attacker.
 PANELS = (
     ("DailyDialog", "DS→DS", "dailydialog100_deepseek_1214"),
@@ -38,8 +40,13 @@ PANELS = (
 )
 METRICS = (("delta_vwy", "VWY"), ("delta_hvy", "HVY"))
 ORDER = (pu.REFERENCE, "zero-shot", "fgaa", "trace-only", pu.OURS)
-# Legend text anchors in PDF points. Each marker sits to the left of its name.
-LEGEND_X = (9.190625, 49.00375, 99.9575, 135.59875, 176.505625)
+# Keep all eight panel rectangles fixed. Give the longer right-hand titles
+# enough space by using part of the top-left margin for the first heading.
+TITLE_X = (44.85, 94.55, 145.2, 197.63)
+TITLE_TRACKING = -0.18
+# Marker center and text start, with equal space between adjacent legend items.
+LEGEND_X = ((5.02, 10.39), (44.55, 48.25), (96.36, 100.06),
+            (130.07, 133.77), (169.22, 174.12))
 
 
 def marker(key):
@@ -63,8 +70,8 @@ def layout(utility_dir):
     for col, (dataset, models, prefix) in enumerate(PANELS):
         scores = pu.read_scores(utility_dir / (prefix + "_8_Algorithm_joint_prismv8.1"))
         left = 28 + 49.5*col
-        label(left+20.1, 160.98, dataset, TITLE)
-        label(left+20.1, 150.45, models, MODELS, bold=False)
+        label(TITLE_X[col], 161.48, dataset, TITLE)
+        label((TITLE_X[col] + left + 20.1) / 2, 150.48, models, MODELS, bold=False)
         for row, (field, _) in enumerate(METRICS):
             bottom = 107 - 64*row
             ax = fig.add_axes([left/WIDTH, bottom/HEIGHT, 40.2/WIDTH, 36/HEIGHT])
@@ -78,19 +85,19 @@ def layout(utility_dir):
             ax.spines[["top", "right"]].set_visible(False)
             ax.spines[["left", "bottom"]].set_linewidth(.6)
             ax.tick_params(labelsize=TICKS, length=1.8, width=.55, labelleft=col == 0)
-            ax.tick_params(axis="x", pad=4.94)
+            ax.tick_params(axis="x", pad=5.29)
             ax.tick_params(axis="y", pad=1.6)
             labels.extend(ax.get_xticklabels())
             labels.extend(ax.get_yticklabels())
 
-    label(5.55, 93, "Composite Utility (U)", AXIS, rotation=90)
+    label(5.3, 93, "Composite Utility (U)", AXIS, rotation=90)
     for row, (_, name) in enumerate(METRICS):
-        label(122.35, 88.65-64*row, name+" Reduction (%)", AXIS)
+        label(122.35, 88.15-64*row, name+" Reduction (%)", AXIS)
     keys = (pu.OURS, *ORDER[1:-1], pu.REFERENCE)
-    for i, (key, x) in enumerate(zip(keys, LEGEND_X, strict=True)):
-        fig.add_artist(Line2D([x-4.7775], [7.8234375], transform=IdentityTransform(),
+    for i, (key, (mx, x)) in enumerate(zip(keys, LEGEND_X, strict=True)):
+        fig.add_artist(Line2D([mx], [7.45], transform=IdentityTransform(),
                               zorder=4+2*i, **marker(key)))
-        label(x, 7.823437, "TAPER" if key == pu.OURS else pu.METHODS[key][0], LEGEND, align="left")
+        label(x, 7.45, "TAPER" if key == pu.OURS else pu.METHODS[key][0], LEGEND, align="left")
         labels[-1].set_zorder(5+2*i)
     return fig, labels
 
@@ -114,22 +121,25 @@ def artwork(fig):
 
 
 def typography(labels):
-    """Embed regular-width Arial as searchable text, aligned by cap height."""
-    for name, weight in (("Arial", "normal"), ("ArialBold", "bold")):
-        font = findfont(FontProperties(family="Arial", weight=weight), fallback_to_default=False)
+    """Embed regular-width Segoe UI as searchable text, aligned by cap height."""
+    for name, weight in (("SegoeUI", "normal"), ("SegoeUIBold", "bold")):
+        font = findfont(FontProperties(family=FAMILY, weight=weight), fallback_to_default=False)
         pdfmetrics.registerFont(TTFont(name, font))
     buf = BytesIO()
-    c = Canvas(buf, pagesize=(WIDTH, HEIGHT), invariant=1, initialFontName="Arial")
+    c = Canvas(buf, pagesize=(WIDTH, HEIGHT), invariant=1, initialFontName="SegoeUI")
+    datasets = {dataset for dataset, _, _ in PANELS}
     for t in labels:
         x, y = t.get_transform().transform(t.get_position())
-        font = "ArialBold" if t.get_weight() == "bold" else "Arial"
+        font = "SegoeUIBold" if t.get_weight() == "bold" else "SegoeUI"
         s, size = t.get_text(), t.get_fontsize()
-        width = pdfmetrics.stringWidth(s, font, size)
+        spacing = TITLE_TRACKING if s in datasets else 0
+        width = pdfmetrics.stringWidth(s, font, size) + spacing * (len(s) - 1)
         c.saveState()
         c.translate(x, y)
         c.rotate(t.get_rotation())
         c.setFont(font, size)
-        c.drawString({"left": 0, "center": -width/2, "right": -width}[t.get_ha()], -.356*size, s)
+        c.drawString({"left": 0, "center": -width/2, "right": -width}[t.get_ha()],
+                     -.354*size, s, charSpace=spacing)
         c.restoreState()
     c.showPage()
     c.save()
@@ -137,7 +147,7 @@ def typography(labels):
 
 
 def render(utility_dir):
-    with rc_context({"font.family": "Arial", "axes.grid": False}):
+    with rc_context({"font.family": FAMILY, "axes.grid": False}):
         fig, labels = layout(utility_dir)
         art = artwork(fig)
         writer = PdfWriter()
