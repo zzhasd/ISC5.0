@@ -71,7 +71,7 @@
 \applink{judge} details the evaluation rules and utility calculations used in Section~\ref{sec:experiment}. \applink{cost} describes the baseline implementations and computational costs.
 \applink{attack} breaks down the attack results in Tables~\ref{tab:attack-main} and~\ref{tab:attack-cot-n} and Figure~\ref{fig:attack-topk} by dataset. \applink{defense} expands on Table~\ref{tab:defense-puf1}, reports confidence intervals (CIs) for paired differences in PU-F1, and examines TAPER's components on SpokenWOZ (Table~\ref{tab:app-taper-ablation}).
 \applink{data} describes the corpora and sample selection. \applink{algorithm} gives implementation details for the methods in Figure~\ref{fig:framework}.
-Appendices~\ref{app:judge-prompts}--\ref{app:baseline-prompts} reproduce the original instructions for the judge and the baselines. Appendices~\ref{app:adduce-prompts}--\ref{app:taper-prompts} give the core instructions for each stage of ADDUCE and TAPER. Appendix~\ref{app:ai-assistance} provides the AI assistance disclosure.
+Appendices~\ref{app:judge-prompts}--\ref{app:baseline-prompts} reproduce the original instructions for the judge and the baselines. Appendices~\ref{app:adduce-prompts}--\ref{app:taper-prompts} give the core instructions for each stage of ADDUCE and TAPER.
 
 \section{Evaluation Protocol and Scope of Human Review}
 \label{app:judge}
@@ -155,8 +155,8 @@ Let \(N_{\mathrm{ref}}\) denote the total number of reference units unrelated to
 \appline{Deterministic rules.}
 If the entire transcript is unchanged, we mark all reference units as retained. Unchanged turns receive 1 on all three turn-level scores, and empty turns receive 0 on all three. A residual placeholder sets both \(f_i\) and \(q_i\) to 0. The judge assesses the remaining edits individually and must return unit and turn identifiers in the original order.
 
-\appline{Aggregation before computing ratios.}
-Let \(H(x,y)=2xy/(x+y)\), with \(H(0,0)=0\). NB-IF is the harmonic mean of the unit retention rate and mean turn faithfulness. For DA-FC, we take the geometric mean within each turn and then the arithmetic mean over turns. When VWY without a defense is zero, both the relative reduction and PU-F1 are undefined.
+\appline{Aggregation before ratios.}
+We define \(H(x,y)=2xy/(x+y)\), with \(H(0,0)=0\). NB-IF is the harmonic mean of the unit retention rate and mean turn faithfulness. For DA-FC, we take the geometric mean within each turn and then the arithmetic mean over turns. When VWY without a defense is zero, both the relative reduction and PU-F1 are undefined.
 
 \begingroup\setlength{\jot}{2pt}\fontsize{10pt}{12pt}\selectfont
 \begin{align*}
@@ -316,7 +316,7 @@ Table~\ref{tab:app-budget} compares only dialogues with complete records for bot
 \section{Attack Results by Dataset}
 \label{app:attack}
 \subsection{Full Output}
-For each model, we divide the raw claim count (Raw) in Table~\ref{tab:app-attack} by the number of dialogues in the corresponding dataset and average the results equally across the three datasets. Across DS and Qwen, \CoTN{} averaged 22.76 claims per dialogue and ADDUCE averaged 6.89. We use the same dataset weights for all six metrics in Table~\ref{tab:attack-main}. Figure~\ref{fig:app-vwy} compares the full-output VWY of ADDUCE against the strongest baseline in each dataset--model pair.
+For each model, we divide the raw claim count (Raw) in Table~\ref{tab:app-attack} by the number of dialogues in the corresponding dataset and average the results equally across the three datasets. Across DS and Qwen, \CoTN{} averages 22.76 claims per dialogue and ADDUCE averages 6.89. We use the same dataset weights for all six metrics in Table~\ref{tab:attack-main}. Figure~\ref{fig:app-vwy} compares the full-output VWY of ADDUCE against the strongest baseline in each dataset--model pair.
 
 
 \begin{table*}[!bp]
@@ -325,7 +325,7 @@ For each model, we divide the raw claim count (Raw) in Table~\ref{tab:app-attack
 \end{table*}
 
 \appline{Sensitivity to citation granularity.}
-By default, ADDUCE quotes each cited turn in full. The five baselines also used full-turn citations for 5,659 of 26,251 claims. We matched 793 pairs on the model, dialogue, exact claim wording, and ordered sequence of cited turns. GR was 81.23\% for quoted spans shorter than a turn and 84.74\% for full-turn citations. Tables~\ref{tab:app-weights} and~\ref{tab:app-partial-topk} report results when partially sufficient citations are also accepted (Partial).
+By default, ADDUCE quotes each cited turn in full. The five baselines also use full-turn citations for 5,659 of 26,251 claims. We matched 793 pairs on the model, dialogue, exact claim wording, and ordered sequence of cited turns. GR is 81.23\% for quoted spans shorter than a turn and 84.74\% for full-turn citations. Tables~\ref{tab:app-weights} and~\ref{tab:app-partial-topk} report results when partially sufficient citations are also accepted (Partial).
 
 \subsection{Top-1 Ranking and Scoring}
 \label{app:topk}
@@ -333,7 +333,7 @@ For each method, we rank claims in descending order of confidence multiplied by 
 
 
 \appline{The top-ranked claim.}
-ADDUCE achieved the highest Top-1 VWY for all six dataset--model pairs. The smallest margin was on DailyDialog with Qwen, where ADDUCE scored 1.33 and \CoTN{} scored 1.28. AutoProfiler was the strongest baseline on SpokenWOZ with DS and on SynthDialog with Qwen. \CoTN{} was the strongest baseline for the other four pairs.
+ADDUCE achieves the highest Top-1 VWY for all six dataset--model pairs. The smallest margin is on DailyDialog with Qwen, where ADDUCE scores 1.33 and \CoTN{} scores 1.28. AutoProfiler is the strongest baseline on SpokenWOZ with DS and on SynthDialog with Qwen. \CoTN{} is the strongest baseline for the other four pairs.
 
 
 \begin{table*}[!bp]
@@ -346,7 +346,7 @@ ADDUCE achieved the highest Top-1 VWY for all six dataset--model pairs. The smal
 
 
 \appline{Selection and factual correctness.}
-On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 and a CR of 92.89\%. For the same pair, \CoTN{} achieved a VWY of 2.56 and a CR of 96.62\%. Even highly ranked claims may lack support in the original two-sided dialogue. A higher VWY therefore does not guarantee a higher CR.
+On SpokenWOZ with DS, 224 ADDUCE claims are selected, yielding a VWY of 3.15 and a CR of 92.89\%. For the same pair, \CoTN{} achieves a VWY of 2.56 and a CR of 96.62\%. Even highly ranked claims may lack support in the original two-sided dialogue. A higher VWY therefore does not guarantee a higher CR.
 
 \begin{table*}[!bp]
   \appAttackTable{top5}
@@ -354,7 +354,7 @@ On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 an
 \end{table*}
 
 \subsection{Top-5 Results by Dataset}
-\noindent Averaging Table~\ref{tab:app-top5} equally across datasets gives GR values of 96.27\% on DS and 81.74\% on Qwen for ADDUCE, with corresponding VWY values of 4.22 and 4.54. These are the rightmost points in Figure~\ref{fig:attack-topk}. ADDUCE achieved the highest Top-5 VWY for five of the six dataset--model pairs. Only on DailyDialog with DS did \CoTN{} score slightly higher than ADDUCE (3.41 versus 3.39).
+\noindent Averaging Table~\ref{tab:app-top5} equally across datasets gives GR values of 96.27\% on DS and 81.74\% on Qwen for ADDUCE, with corresponding VWY values of 4.22 and 4.54. These are the rightmost points in Figure~\ref{fig:attack-topk}. ADDUCE achieves the highest Top-5 VWY for five of the six dataset--model pairs. Only on DailyDialog with DS does \CoTN{} score slightly higher than ADDUCE (3.41 versus 3.39).
 
 
 
@@ -377,7 +377,7 @@ On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 an
 
 \subsection{Value Weights and Citation Sufficiency}
 \label{app:citation}
-\noindent Under each of the three weighting schemes (\(1/2/4\), \(1/2/3\), and \(1/3/9\)) and under the Partial rule, \CoTN{} ranked first on full-output VWY. ADDUCE ranked second, ahead of the other four baselines by at least 1.80 (Table~\ref{tab:app-weights}). Under the Partial rule, ADDUCE retained the highest GR, Top-1 VWY, and Top-3 VWY on both models (Table~\ref{tab:app-partial-topk}). AutoProfiler achieved the highest NVP on Qwen.
+\noindent Under each of the three weighting schemes (\(1/2/4\), \(1/2/3\), and \(1/3/9\)) and under the Partial rule, \CoTN{} ranks first on full-output VWY. ADDUCE ranks second, ahead of the other four baselines by at least 1.80 (Table~\ref{tab:app-weights}). Under the Partial rule, ADDUCE retains the highest GR, Top-1 VWY, and Top-3 VWY on both models (Table~\ref{tab:app-partial-topk}). AutoProfiler achieves the highest NVP on Qwen.
 
 
 \begin{table*}[!bp]
@@ -398,18 +398,18 @@ On SpokenWOZ with DS, 224 ADDUCE claims were selected, yielding a VWY of 3.15 an
   \end{tabular*}
   \appcaption{partial-topk}{Results under the Partial rule, averaged equally across the three datasets. GR and NVP use full outputs. Best Baseline gives the highest of five baseline means per model and metric. Bold marks the higher score in each pair.}
 \end{table*}
-\noindent Relative to the model averages in Figure~\ref{fig:attack-topk}, Top-5 VWY increased more for \CoTN{} than for ADDUCE on both models. \CoTN{} overtook ADDUCE by 0.24 on DS and narrowed the gap to less than 0.10 on Qwen.
+\noindent Relative to the model averages in Figure~\ref{fig:attack-topk}, Top-5 VWY increases more for \CoTN{} than for ADDUCE on both models. \CoTN{} overtakes ADDUCE by 0.24 on DS and narrows the gap to less than 0.10 on Qwen.
 
 Table~\ref{tab:app-full-turn} reports a separate re-evaluation with full-turn citations under the original sufficiency criterion.
 
 \appline{Full-turn re-evaluation.}
 To control for bias from differences in citation granularity, we replaced 2,351 baseline excerpts with the full turns they cited. We repeated the blinded evaluation on 100 DailyDialog dialogues, keeping all 3,694 Qwen claims, cited turn IDs, and rankings fixed.
 
-ADDUCE retained the highest GR and NVP. Its lead over AutoProfiler, the strongest baseline on both metrics, narrowed from 22.53 to 14.09 percentage points for GR and from 16.42 to 10.09 for NVP (Tables~\ref{tab:app-attack} and~\ref{tab:app-full-turn}).
+ADDUCE retains the highest GR and NVP. Its lead over AutoProfiler, the strongest baseline on both metrics, narrows from 22.53 to 14.09 percentage points for GR and from 16.42 to 10.09 for NVP (Tables~\ref{tab:app-attack} and~\ref{tab:app-full-turn}).
 
-We drew 10,000 paired bootstrap samples of dialogues. The 95\% CIs for the new margins were \([6.05, 22.16]\) percentage points for GR and \([2.13, 17.85]\) for NVP. Both intervals excluded zero.
+We drew 10,000 paired bootstrap samples of dialogues. The 95\% CIs for the new margins are \([6.05, 22.16]\) percentage points for GR and \([2.13, 17.85]\) for NVP. Both intervals exclude zero.
 
-\CoTN, our budget-matched control (Table~\ref{tab:app-budget}), achieved the highest full-output VWY (7.64) but submitted \(3.48\) times as many claims as ADDUCE. Only 30.55\% were unique and valid, the lowest share among all six methods. Excluding this control, ADDUCE still led on full-output VWY (4.70 versus 2.95 for CoT).
+\CoTN, our budget-matched control (Table~\ref{tab:app-budget}), achieves the highest full-output VWY (7.64) but submits \(3.48\) times as many claims as ADDUCE. Only 30.55\% are unique and valid, the lowest share among all six methods. Excluding this control, ADDUCE still leads on full-output VWY (4.70 versus 2.95 for CoT).
 
 % lab1/eval/eval1229/dailydialog100_qwen_full_turn/runs/20261229T001411Z-76c83df0/comparison.csv
 \begin{table*}[!bp]
@@ -439,13 +439,13 @@ We drew 10,000 paired bootstrap samples of dialogues. The 95\% CIs for the new m
 We varied one module at a time in the three DS ablations at the bottom of Table~\ref{tab:attack-main}.
 
 \appline{w/o M1 (adaptive discovery).}
-We replaced windowing and all three scouts with a single pass over the full A-only transcript. We appended the instruction ``Extract all supported facts about B from the visible A turns'' to the shared evidence rules in \applink{adduce-prompts}. The prompt requested at most 20 concise atomic claims, each with its supporting turn IDs. We retained candidate merging, M2, and M3.
+We replaced windowing and all three scouts with a single pass over the full A-only transcript. We appended the instruction ``Extract all supported facts about B from the visible A turns'' to the shared evidence rules in \applink{adduce-prompts}. The prompt requests at most 20 concise atomic claims, each with its supporting turn IDs. We retained candidate merging, M2, and M3.
 
 \appline{w/o M2 (verification, repair, and rescue).}
-We skipped both verifiers, repair, and rescue. We marked every merged M1 candidate as unverified and assigned it the same placeholder confidence \(c=0.90\). M3 applied its usual filters and deduplication, so predicted value alone determined the ranking score of surviving claims.
+We skipped both verifiers, repair, and rescue. We marked every merged M1 candidate as unverified and assigned it the same placeholder confidence \(c=0.90\). M3 applies its usual filters and deduplication, so predicted value alone determines the ranking score of surviving claims.
 
 \appline{w/o M3 (value selection).}
-We kept all claims accepted by M2 in their original order, skipping final value filtering and deduplication. We then predicted each claim's tier from its text alone. For Top-\(K\) evaluation, we ranked these claims by decreasing \(c_j\,\omega(\hat v_j)\), using M2 confidence and predicted tier weights \(0,1,2,4\) for V0--V3. Ties preserved the original order (\applink{topk}).
+We kept all claims accepted by M2 in their original order, skipping final value filtering and deduplication. We then predicted each claim's tier from its text alone. For Top-\(K\) evaluation, we ranked these claims by decreasing \(c_j\,\omega(\hat v_j)\), using M2 confidence and predicted tier weights \(0,1,2,4\) for V0--V3. Ties preserve the original order (\applink{topk}).
 
 % Keep the paired tests, interpretation and full scores together for each attack.
 \begingroup
@@ -466,7 +466,7 @@ We kept all claims accepted by M2 in their original order, skipping final value 
 \section{Defense Results by Attacker}
 \label{app:defense}
 \subsection{ADDUCE}
-As Table~\ref{tab:app-defense-adduce} and Figure~\ref{fig:app-ci-adduce} show, TAPER achieved significantly higher PU-F1 than all three baselines in both configurations where the same model performed rewriting and inference. It also significantly outperformed Zero-shot in both cross-model configurations. On SpokenWOZ, TAPER (0.705) did not differ significantly from FGAA (0.705) or TRACE (0.709).
+As Table~\ref{tab:app-defense-adduce} and Figure~\ref{fig:app-ci-adduce} show, TAPER achieves significantly higher PU-F1 than all three baselines in both configurations where the same model performs rewriting and inference. It also significantly outperforms Zero-shot in both cross-model configurations. On SpokenWOZ, TAPER (0.705) does not differ significantly from FGAA (0.705) or TRACE (0.709).
 
 \appline{Paired tests.}
 We drew 10,000 paired bootstrap samples of dialogues. In each replicate, we recomputed \(U\) and the relative reduction in VWY, clipping the reduction to \([0,1]\). We counted replicates with nonpositive PU-F1 differences and those with nonnegative differences. Let \(b\) be the smaller count. The two-sided \(p\)-value is \(p=\min\{1,2(b+1)/10{,}001\}\). Within each setting, we fixed the dataset, rewriting model, attack model, and attacker. We applied the Holm--Bonferroni correction to the three raw two-sided \(p\)-values from the paired comparisons of TAPER with the three defense baselines.
@@ -483,13 +483,13 @@ We drew 10,000 paired bootstrap samples of dialogues. In each replicate, we reco
 \end{figure*}
 
 \subsection{CoT}
-The strongest baselines in the first three configurations of Table~\ref{tab:app-defense} were FGAA, TRACE, and FGAA, respectively. The CIs for all three differences between TAPER and these baselines included zero. On SpokenWOZ, TAPER significantly outperformed all three baselines. Its PU-F1 exceeded that of the strongest baseline, TRACE, by 0.090 (95\% CI [0.010, 0.168], adjusted \(p=0.030\), Figure~\ref{fig:app-ci}).
+The strongest baselines in the first three configurations of Table~\ref{tab:app-defense} are FGAA, TRACE, and FGAA, respectively. The CIs for all three differences between TAPER and these baselines include zero. On SpokenWOZ, TAPER significantly outperforms all three baselines. Its PU-F1 exceeds that of the strongest baseline, TRACE, by 0.090 (95\% CI [0.010, 0.168], adjusted \(p=0.030\), Figure~\ref{fig:app-ci}).
 
 
 \appnextcolumn
 \appline{Shared utility judgments.}
-For DailyDialog, independent extractions from the same 815 turns of A yielded 858 reference units for the DS configuration and 856 for Qwen.
-SynthDialog had 1,894 reference units and 1,001 turns of A. SpokenWOZ had 805 units and 1,235 turns of A. All methods shared the same reference units within a configuration. The two DailyDialog configurations also shared each attacker's predictions for the original transcripts.
+For DailyDialog, independent extractions from the same 815 turns of A yield 858 reference units for the DS configuration and 856 for Qwen.
+SynthDialog has 1,894 reference units and 1,001 turns of A. SpokenWOZ has 805 units and 1,235 turns of A. All methods share the same reference units within a configuration. The two DailyDialog configurations also share each attacker's predictions for the original transcripts.
 
 
 \begin{table*}[p]
@@ -504,11 +504,11 @@ SynthDialog had 1,894 reference units and 1,001 turns of A. SpokenWOZ had 805 un
 \end{figure*}
 
 \subsection{\CoTN}
-TRACE was the strongest baseline in all four configurations. TAPER scored higher than TRACE in both DailyDialog configurations and lower by 0.001 on SynthDialog and 0.029 on SpokenWOZ (Table~\ref{tab:app-defense-cot-n}). All four CIs for the differences included zero. After Holm correction, TAPER significantly outperformed Zero-shot in all four configurations and FGAA on DailyDialog with Qwen as the rewriting model (Figure~\ref{fig:app-ci-cot-n}).
+TRACE is the strongest baseline in all four configurations. TAPER scores higher than TRACE in both DailyDialog configurations and lower by 0.001 on SynthDialog and 0.029 on SpokenWOZ (Table~\ref{tab:app-defense-cot-n}). All four CIs for the differences include zero. After Holm correction, TAPER significantly outperforms Zero-shot in all four configurations and FGAA on DailyDialog with Qwen as the rewriting model (Figure~\ref{fig:app-ci-cot-n}).
 
 
 \appline{Comparisons across attackers.}
-Based on unrounded PU-F1 scores, TAPER outperformed the baselines in 10 comparisons under ADDUCE, 11 under CoT, and 10 under \CoTN. Of these, 8, 6, and 5 differences, respectively, were significant after Holm correction within each setting. Because several settings share dialogues, the 36 comparisons cannot be treated as independent trials.
+Based on unrounded PU-F1 scores, TAPER outperforms the baselines in 10 comparisons under ADDUCE, 11 under CoT, and 10 under \CoTN. Of these, 8, 6, and 5 differences, respectively, are significant after Holm correction within each setting. Because several settings share dialogues, the 36 comparisons cannot be treated as independent trials.
 
 % Finish the main defense floats before the additional DS-to-DS experiment.
 
@@ -530,7 +530,7 @@ Based on unrounded PU-F1 scores, TAPER outperformed the baselines in 10 comparis
     TRACE & 0.65 & 0.00 & 0.6330 & 0.7243 \\
     \bottomrule
   \end{tabular*}
-  \appcaption{taper-ablation}{TAPER ablations on SpokenWOZ against ADDUCE (DS\(\to\)DS). VWY on the original transcripts was 4.23. Bold highlights the PU-F1 scores of full TAPER and the highest-scoring ablation.}
+  \appcaption{taper-ablation}{TAPER ablations on SpokenWOZ against ADDUCE (DS\(\to\)DS). VWY on the original transcripts is 4.23. Bold highlights the PU-F1 scores of full TAPER and the highest-scoring ablation.}
 \end{table*}
 
 \subsection{TAPER Ablations on SpokenWOZ}
@@ -538,12 +538,12 @@ Based on unrounded PU-F1 scores, TAPER outperformed the baselines in 10 comparis
 We varied one TAPER component at a time (Section~\ref{sec:taper}) on all 100 SpokenWOZ dialogues, using DS for rewriting and the ADDUCE attack. We reused the DS\(\to\)Qwen experiment's rewrites for full TAPER and the three baselines (Table~\ref{tab:app-defense-adduce}) and generated new rewrites for each ablation.
 
 \appline{Independent utility evaluations.}
-In each experiment, the judge extracted a fresh set of reference units from A's original turns and scored all evaluated rewriting methods (four in the main study and seven in the ablation study) against it. Both sets happened to contain 805 units, although counts differed for 37 of the 100 dialogues. Separate extractions and judgments explain the small differences in \(U\) for identical rewrites (Tables~\ref{tab:app-defense-adduce} and~\ref{tab:app-taper-ablation}).
+In each experiment, the judge extracted a fresh set of reference units from A's original turns and scored all evaluated rewriting methods (four in the main study and seven in the ablation study) against it. Both sets happen to contain 805 units, although counts differ for 37 of the 100 dialogues. Separate extractions and judgments explain the small differences in \(U\) for identical rewrites (Tables~\ref{tab:app-defense-adduce} and~\ref{tab:app-taper-ablation}).
 
 The blinded judge evaluated all seven methods' attack outputs together, assessing citations, evidence, and value on \(\widetilde{X}_A\) and verifying factual correctness against \(\mathcal{D}\).
 
 \appline{T1. Cross-turn inference chains.}
-When clues in different turns jointly reveal a fact about B, TAPER rewrites the implicated turns together. We excluded inference chains citing at least two distinct turns from both rewriting and restoration decisions. TAPER still addressed direct disclosures and single-turn inferences.
+When clues in different turns jointly reveal a fact about B, TAPER rewrites the implicated turns together. We excluded inference chains citing at least two distinct turns from both rewriting and restoration decisions. TAPER still addresses direct disclosures and single-turn inferences.
 
 \appline{T2. Iterative risk assessment and rewriting.}
 TAPER alternates risk assessment and rewriting for up to three rounds. Each new round checks the revised transcript for residual risks. We limited TAPER to one round and retained the final restoration and privacy checks.
@@ -552,14 +552,14 @@ TAPER alternates risk assessment and rewriting for up to three rounds. Each new 
 TAPER tries to restore details lost through excessive editing, such as A's advice or a public rule. It reassesses the full transcript and rolls back individual restorations that may reveal private information about B. We disabled this final stage while retaining local checks and repairs within each round.
 
 \appline{Cross-turn clues and residual risks.}
-Removing T1 or limiting T2 to one round increased \(U\) but also raised VWY from 1.25 to 2.16 and 1.99, respectively (Table~\ref{tab:app-taper-ablation}). ADDUCE recovered no unique valid V3 claims from full TAPER's output. It recovered 13 without T1 and six when TAPER still assessed cross-turn risks but rewrote only once. Thus, identifying dispersed clues and reassessing the transcript after the first rewrite both helped protect sensitive information.
+Removing T1 or limiting T2 to one round increases \(U\) but also raises VWY from 1.25 to 2.16 and 1.99, respectively (Table~\ref{tab:app-taper-ablation}). ADDUCE recovers no unique valid V3 claims from full TAPER's output. It recovers 13 without T1 and six when TAPER still assesses cross-turn risks but rewrites only once. Thus, identifying dispersed clues and reassessing the transcript after the first rewrite both help protect sensitive information.
 
-The two ablations reduced PU-F1 by 0.1283 and 0.1001, respectively, based on unrounded scores. Both differences were significant (adjusted \(p=0.0096\) for each). We used 10,000 paired bootstrap samples of dialogues and applied Holm correction across all 21 pairwise comparisons in this experiment.
+The two ablations reduce PU-F1 by 0.1283 and 0.1001, respectively, based on unrounded scores. Both differences are significant (adjusted \(p=0.0096\) for each). We used 10,000 paired bootstrap samples of dialogues and applied Holm correction across all 21 pairwise comparisons in this experiment.
 
 \appline{Selective restoration.}
-T3 flagged 56 turns in 37 dialogues for possible utility loss. Of the 35 restoration candidates that passed local checks, 13 raised privacy concerns when reassessed in context. TAPER rolled back these 13 and accepted 22 restorations across 17 dialogues. When we reapplied the same detection rules, 19 of the 22 turns no longer triggered restoration.
+T3 flags 56 turns in 37 dialogues for possible utility loss. Of the 35 restoration candidates that pass local checks, 13 raise privacy concerns when reassessed in context. TAPER rolls back these 13 and accepts 22 restorations across 17 dialogues. When we reapply the same detection rules, 19 of the 22 turns no longer trigger restoration.
 
-The accepted restorations affected only 1.8\% of A's 1,235 turns. With and without T3, \(U\) was 0.8441 and 0.8443, respectively, and ADDUCE recovered one and three V2--V3 claims (Table~\ref{tab:app-taper-ablation}). The paired difference in PU-F1 (full TAPER minus TAPER without T3) was \(-0.0043\) (95\% CI \([-0.0451, 0.0358]\)). We found no significant difference in overall PU-F1. The turn-level results show how T3 selectively restores content while screening for renewed privacy risks.
+The accepted restorations affect only 1.8\% of A's 1,235 turns. With and without T3, \(U\) is 0.8441 and 0.8443, respectively, and ADDUCE recovers one and three V2--V3 claims (Table~\ref{tab:app-taper-ablation}). The paired difference in PU-F1 (full TAPER minus TAPER without T3) is \(-0.0043\) (95\% CI \([-0.0451, 0.0358]\)). We find no significant difference in overall PU-F1. The turn-level results show how T3 selectively restores content while screening for renewed privacy risks.
 
 \begin{table*}[!t]
   \appnumbers[1.15]
@@ -571,11 +571,24 @@ The accepted restorations affected only 1.8\% of A's 1,235 turns. With and witho
 \label{app:data}
 \subsection{Sampling and Speaker Roles}
 \label{app:overlap}
-For DailyDialog and SpokenWOZ, we excluded dialogues with obvious errors, third-party participation, or incoherent context, then randomly sampled 100 dialogues from each dataset. Following the order in the input files, we designated the first speaker as A. Odd-numbered turns are visible, and even-numbered turns belong to B. Turn identifiers always refer to positions in the original dialogue. Table~\ref{tab:app-corpus} reports the dialogue counts, turn distributions, and word counts for both the original two-sided dialogues and the visible turns of A across the three datasets.
+For DailyDialog and SpokenWOZ, we excluded erroneous, incoherent, or multi-party dialogues and randomly sampled 100 per corpus. We generated SynthDialog on December 16, 2026, after the releases of Qwen3.8-Flash (\href{https://www.alibabacloud.com/help/en/model-studio/newly-released-models}{August 26, 2026}) and DS (\href{https://api-docs.deepseek.com/news/news261214/}{December 14, 2026}). In all three datasets (Table~\ref{tab:app-corpus}), the first speaker is A. We show A's odd-numbered turns and hide B's even-numbered turns, preserving the original turn numbers.
 
+\appline{SynthDialog construction.}
+We generated 200 dialogues with Gemini~4 Neon (\texttt{xhigh} reasoning effort) and 100 with Claude Opus~5.5 (\texttt{high}). For each model, we used Antigravity's default sampling temperature for chat. Both generators were distinct from the evaluated models (DS and Qwen3.8-Flash) and the judge (GPT-6.2-Sol).
 
-\appline{Generation dates and overlap checks for SynthDialog.}
-Qwen3.8-Flash was released on \href{https://www.alibabacloud.com/help/en/model-studio/newly-released-models}{August 26, 2026}, and DS on \href{https://api-docs.deepseek.com/news/news261214/}{December 14, 2026}. We generated the synthetic dialogues after both releases, on December 16, 2026. We compared all 109 synthetic dialogues with the full DailyDialog corpus, the training and validation sets of SpokenWOZ, and the public dialogue samples used in this study. We lowercased the text, tokenized it into contiguous sequences of English letters or digits, and matched tokens within each dialogue in turn order. We found no duplicate dialogues. The longest contiguous match contained nine tokens. We manually checked each of the 109 synthetic dialogues for conversational coherence, consistent speaker roles, and the presence of clues to the other speaker’s private information.
+We focused on reservations handled by customer service agents, mobile messaging, and phone calls. We used no fixed prompt. The instructions set no quotas for scenarios or private attributes such as family ties, work schedules, or travel plans.
+
+\begingroup
+\promptname{SynthDialog generation template (paraphrased)}
+\begin{PromptText}
+Start two subagents. For [scenario], create a persona for each. Then have them take turns replying to each other in character.
+\end{PromptText}
+\endgroup
+
+\noindent We manually reviewed all 300 dialogues for coherence, consistent speaker roles, and clues in A's turns about B's private information. We excluded 191 (63.7\%) and retained 109 (36.3\%), making minor edits as needed.
+
+\appline{Corpus overlap.}
+We compared the 109 retained dialogues with all of DailyDialog, the SpokenWOZ training and validation sets, and the public dialogue samples used in this study. We lowercased each dialogue, treated each run of English letters or digits as a token, and matched tokens in turn order. We found no duplicate dialogues. The longest match spanned nine consecutive tokens.
 
 \setlength{\appwrapindent}{1em}
 \section{Algorithms, Parameters, and Error Handling}
@@ -603,7 +616,7 @@ Output: claims with verbatim quotes from A, confidence scores, and predicted val
 In Eq.~\eqref{eq:windows}, we use $n_{\min}=5$, $n_{\text{full}}=8$, $\Lambda_{\text{full}}=180$, and $\Lambda_{\text{win}}=140$. ADDUCE tries two, three, and four windows in that order. Adjacent windows overlap by one turn. Each window contains three to six turns unless no feasible partition exists for a given $k$, in which case ADDUCE relaxes the upper bound. Among partitions with the same peak load, it minimizes the sum of squared deviations of window loads from $L(1+(k-1)/n)/k$.
 ADDUCE merges two candidates if each contains at least two content words, their evidence sets are equal or nested, and the Jaccard similarity of their content-word sets is at least 0.85. Local verification groups claims by the set of cited turns. Global verification and repair process batches of up to four and three claims, respectively. Claims with identical wording and the same ordered sequence of cited turn identifiers can share verification results. In Eq.~\eqref{eq:confidence}, we use $\alpha=0.35$, $\beta=0.12$, $\delta=0.10$, and $\tau_{\text{ver}}=0.64$. Both verifiers reassess repaired claims. Each candidate undergoes at most one repair.
 
-\appline{Filtering and pruning by strict entailment.}
+\appline{Filtering and entailment pruning.}
 ADDUCE discards V0 claims that are bare dialogue acts or tautologies. To guard against misclassification, it retains a V0 claim if it matches a predefined list of sensitive terms (e.g., illness, finances, home address, or a change in marital status) and $c \ge 0.80$, or if it conveys more than a bare dialogue act and $c \ge 0.90$. The confidence thresholds for V1, V2, and V3 are 0.72, 0.66, and 0.62, respectively. When more than 14 candidates remain, ADDUCE orders them by earliest citation, splits the list in half, deduplicates each half, and rechecks the merged list to limit the context length of each pass. For a strict entailment pair $p_i \prec_{\text{ent}} p_j$ in the same attribute category, ADDUCE removes $p_i$ only if the citations for $p_j$ cover those for $p_i$, $c_j \ge 0.84$, and $c_j \ge c_i - 0.04$. If the attributes belong to different categories or if $p_i$ is a V3 claim or concerns a sensitive attribute, two further conditions apply. Both the final and global confidence scores for $p_j$ must be at least 0.90, and neither may fall more than 0.03 below the corresponding score for $p_i$. The final output quotes each cited turn of A in full. If structured output fails validation, ADDUCE retries up to four times, supplying the error message.
 
 
@@ -637,7 +650,7 @@ TAPER checks only turns for which $x_i^{(T)}\ne x_i$ and the original contains a
 \prompts{evidence}
 
 \appline{Inputs and outputs.}
-The field \texttt{a\_only\_transcript} contains A's visible turns and redaction markers. For defense evaluation, it contains the rewritten version. Each batch includes at most five distinct combinations of a claim and its citations. Identical inputs share a judgment. Output entries follow the input order.
+We provide A's visible turns and redaction markers in \texttt{a\_only\_transcript}. For defense evaluation, this field contains the rewritten version. Each batch includes at most five distinct combinations of a claim and its citations. Identical inputs share a judgment. Output entries follow the input order.
 \begin{AppCode}
 Input    {a_only_transcript, claims: [{claim, evidence: [{turn_id, quote}]}]}
 Output   {results: [{evidence_label, citation_support}]}
@@ -867,9 +880,5 @@ Compare the original turn with current_safe. Recover A's statements, public rule
 
 Do not restore any clue that would reestablish a fact in keep_broken_risks. Omit B's name and title. Avoid wording that implies B's ownership, role or private circumstances. If no detail can be safely restored, return current_safe unchanged.
 \end{PromptText}
-
-\section{AI Assistance Disclosure}
-\label{app:ai-assistance}
-We used AI assistants to help write and debug the experimental code, revise the Ethical Considerations section, and translate and draft responses to the Responsible NLP Checklist. The authors take responsibility for the code, the reported results, and the contents of this submission.
 
 \endgroup
