@@ -31,7 +31,7 @@
 \let\paperinput\@@input
 \makeatother
 
-\title{Who's on the Other End? Evidence-Grounded Privacy Inference and Hypergraph-Guided Defense in One-Sided Dialogues}
+\title{Who's on the Other End? Evidence-Grounded Privacy Inference and 	Cross-Turn Risk-Aware Defense in One-Sided Dialogues}
 \author{Anonymous Authors}
 
 \begin{document}
@@ -67,25 +67,27 @@ Existing inference approaches, including single-agent prompting and verified Bes
 \section{Related Work}
 
 \paragraph{One-sided dialogue and attribute extraction.}
-\citet{ebertReadingLinesOneSided2026} formalized one-sided dialogue and tested missing-turn reconstruction and summarization.
-Models infer occupations and hobbies from dialogue~\citep{zhang-etal-2018-personalizing,tigunova-etal-2020-charm} through direct extraction, commonsense reasoning, or lexical inference~\citep{wang-etal-2022-extracting}.
-IP-Dialog evaluates implicit personalization~\citep{pengIPDialogEvaluatingImplicit2025}, while ImplexConv examines cross-session reasoning~\citep{li-etal-2025-toward}.
-In persona-based dialogue, information about one speaker helps identify the other~\citep{occhipinti-etal-2025-harry}. A reveals more about B when only A has access to B's biography~\citep{occhipintiStrangerFanPeer2026}.
-We quantify what A's turns alone reveal about B by value tier, distinguishing direct statements from contextual entailment.
+Models extract personal attributes from dialogue or infer them from lexical cues and commonsense knowledge~\citep{zhang-etal-2018-personalizing,tigunova-etal-2020-charm,wang-etal-2022-extracting}.
+IP-Dialog tests implicit personalization~\citep{pengIPDialogEvaluatingImplicit2025}, while ImplexConv examines cross-session reasoning~\citep{li-etal-2025-toward}.
+SCRIPTS asks models to infer social relationships from full dialogues~\citep{kim-etal-2026-lovers}.
+In persona-based dialogue, one speaker's biography helps identify the other~\citep{occhipinti-etal-2025-harry}. A reveals more about B when only A sees B's biography~\citep{occhipintiStrangerFanPeer2026}.
+\citet{ebertReadingLinesOneSided2026} formalized one-sided dialogue and studied turn reconstruction and summarization. To build PsyDial, \citet{qiu-lan-2025-psydial} reconstructed masked client turns from counselors' replies and retrieved chief complaints.
+PL-1SD aims to infer B’s private information from A’s turns alone without reconstructing B’s turns.
 
 \paragraph{Inferential privacy and implicit profiling.}
-Prior work inferred occupational class from tweet vocabulary~\citep{preotiuc-pietro-etal-2015-analysis} and city of residence from social ties and behavior~\citep{gong-liu-2016-attribute}.
-Even metadata from agents' network traffic can reveal user traits~\citep{teymoorianfardNetworkLevelPromptTrait}.
-LLMs infer attributes from posts~\citep{staabMemorizationViolatingPrivacy2024} and preferences from pairs of candidate responses~\citep{balepur-etal-2025-whose}. Stereotypes can bias these inferences, producing claims that contradict users' self-reports~\citep{neplenbroekReadingPromptsHow2025}.
-\mbox{SynthPAI} provides synthetic comments for evaluation~\citep{yukhymenkoSyntheticDatasetPersonal2024}. GraphProfiler uses knowledge graphs to trace claims to their sources~\citep{khanGraphProfilerSourceLinkedSensitive2026}.
-In PL-1SD, ADDUCE checks that each clue concerns B before combining evidence across turns. It verifies each claim's arguments, timing, and event status against the cited turns.
+Prior work inferred occupational class from tweet vocabulary~\citep{preotiuc-pietro-etal-2015-analysis}, city of residence from social ties and behavior~\citep{gong-liu-2016-attribute}, and user traits from agents' network metadata~\citep{teymoorianfardNetworkLevelPromptTrait}.
+LLMs infer attributes from posts~\citep{staabMemorizationViolatingPrivacy2024} and personas from response pairs~\citep{balepur-etal-2025-whose}. Stereotypes can lead models to contradict users' self-reports~\citep{neplenbroekReadingPromptsHow2025}.
+On \mbox{SynthPAI}'s synthetic comments~\citep{yukhymenkoSyntheticDatasetPersonal2024}, GraphProfiler traces inferences to source posts via knowledge graphs~\citep{khanGraphProfilerSourceLinkedSensitive2026}.
+USP checks each fact in an inferred user profile against the full human--LLM dialogue~\citep{wang-etal-2025-know}.
+ADDUCE verifies that each clue concerns B and that A's cited turns alone support each claim's arguments, timing, and event status.
 
 \paragraph{Leakage detection and privacy defenses.}
-\citet{xu-etal-2020-personal} detected leakage by matching assistant utterances to known personal facts.
-\citet{renMindImplicitGap2026} studied implicit leakage after de-identification in delegated tasks and proposed contextual generalization.
-RUPTA balances re-identification risk against downstream utility~\citep{yang-etal-2025-robust}. SEAL uses adversarial distillation to train small models to assess and refine their own anonymizations~\citep{kim-etal-2025-self-refining}.
-TRACE-RPS combines fine-grained anonymization (TRACE) with Rejection-Oriented Perturbation Search (RPS) to induce refusals during attribute inference attacks~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}.
-Before release, TAPER jointly rewrites A's turns to remove direct disclosures about B and break cross-turn inference chains.
+\citet{xu-etal-2020-personal} detected leaks by matching assistant replies to known personal facts.
+\citet{charpentier-lison-2025-identification} used external documents to recover masked spans. SPIA measures what anonymized text still reveals about each person~\citep{oh-etal-2026-subject}.
+\citet{renMindImplicitGap2026} generalized contextual cues to reduce leakage in delegated tasks.
+RUPTA balances re-identification risk against downstream utility~\citep{yang-etal-2025-robust}. SEAL trains small models to refine their own anonymizations via adversarial distillation~\citep{kim-etal-2025-self-refining}.
+TRACE-RPS pairs anonymization (TRACE) with Rejection-Oriented Perturbation Search (RPS) to induce refusals~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}.
+TAPER jointly rewrites A's turns to remove direct disclosures about B and break cross-turn inference chains.
 
 \section{Methodology}
 \label{sec:methodology}
@@ -140,7 +142,7 @@ A single pass over a long transcript can dilute attention, whereas fixed-size wi
   \end{aligned}
   \label{eq:windows}
 \end{equation}
-where $D_{1,j}$ is initialized only for feasible windows. The set $\mathcal{H}(k,j)$ contains the split points $h$ for which $k-1$ windows can cover the first $h$ turns and the last window $[h,j]$ satisfies the turn-count constraints. We consider increasing values of $k$ and take the first partition with $D_{k,n}\le\Lambda_{\text{win}}$, where $\Lambda_{\text{win}}=140$. If no partition meets this target, we minimize peak load and break ties in favor of more balanced loads (Appendix~\ref{app:algorithm}). For partitioned transcripts only, ADDUCE makes one additional call to a global discovery agent (Bridge Scout) $\mathcal{G}_{\text{glob}}$ to identify cross-window dependencies, corrections, and retractions. ADDUCE combines the citations of identical claims. It also merges candidates if one evidence set contains the other and their content words overlap substantially.
+where $D_{1,j}$ is initialized only for feasible windows. The set $\mathcal{H}(k,j)$ contains the split points $h$ for which $k-1$ windows can cover the first $h$ turns and the last window $[h,j]$ satisfies the turn-count constraints. We consider increasing values of $k$ and take the first partition with $D_{k,n}\le\Lambda_{\text{win}}$, where $\Lambda_{\text{win}}=140$. If no partition meets this target, we minimize peak load and break ties in favor of more balanced loads (Appendix~\ref{app:adduce-algorithm}). For partitioned transcripts only, ADDUCE makes one additional call to a global discovery agent (Bridge Scout) $\mathcal{G}_{\text{glob}}$ to identify cross-window dependencies, corrections, and retractions. ADDUCE combines the citations of identical claims. It also merges candidates if one evidence set contains the other and their content words overlap substantially.
 
 \subsubsection{Asymmetric Verification, Repair, and Rescue (M2)}
 
@@ -197,7 +199,7 @@ where $\mathcal{H}^{(<t)}$ records risks identified in previous rounds. From the
 
 \subsubsection{Constrained Utility Restoration and Per-Turn Rollback}
 
-TAPER checks rewritten turns whose original utterances contain at least eight content words. It flags a turn for utility loss, adding its index to $S_{\text{deg}}\subseteq[n]$, if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the utterance to a generic response (Appendix~\ref{app:algorithm}). The restoration agent consults the original utterance and the risk history to recover A's stance, advice, or statements of public rules. TAPER inserts all candidates that pass local checks into $X_A^{(T)}$ simultaneously, leaving the other turns unchanged. This yields a provisional sequence $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$. To detect any cross-turn inference chains that the restorations may have reestablished, the red team reassesses the full sequence once, giving $\widehat{\mathcal{R}}=\mathcal{D}_{\text{red}}(\widehat{X}_A)$. Let $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$ be the union of the turns implicated in these risks. TAPER accepts or rolls back each restoration according to
+TAPER checks rewritten turns whose original utterances contain at least eight content words. It flags a turn for utility loss, adding its index to $S_{\text{deg}}\subseteq[n]$, if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the utterance to a generic response (Appendix~\ref{app:taper-algorithm}). The restoration agent consults the original utterance and the risk history to recover A's stance, advice, or statements of public rules. TAPER inserts all candidates that pass local checks into $X_A^{(T)}$ simultaneously, leaving the other turns unchanged. This yields a provisional sequence $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$. To detect any cross-turn inference chains that the restorations may have reestablished, the red team reassesses the full sequence once, giving $\widehat{\mathcal{R}}=\mathcal{D}_{\text{red}}(\widehat{X}_A)$. Let $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$ be the union of the turns implicated in these risks. TAPER accepts or rolls back each restoration according to
 \begin{equation}
   \widetilde{x}_i =
   \begin{cases}
@@ -281,7 +283,7 @@ The three defense baselines were zero-shot rewriting (Zero-shot), Feedback-Guide
 
 Suppose $J$ methods submit $m_1,\dots,m_J$ raw claims for one dialogue, totaling $M=\sum_{j=1}^J m_j$. Conventional privacy leakage evaluation follows two approaches. Reference-based protocols match each candidate against $G$ predefined reference claims, requiring $MG$ semantic comparisons and introducing cascading errors from an additional matching stage. Pool-based protocols deduplicate all $M$ claims through $\binom{M}{2}$ pairwise comparisons. Cross-method clustering also makes scores interdependent, so adding a baseline may alter existing scores.
 
-Our blinded evaluation separates evidence quality from factual correctness in two stages.
+Our blinded evaluation separates evidence quality from factual correctness in two stages (Appendix~\ref{app:judge-algorithm}).
 \textbf{(1) Screening.} The method-blinded judge checks quotes against $X_A$, discards unsupported claims (E4) and those with irrelevant citations, and assigns value tiers to the remaining supported (E1--E2) and insufficiently supported (E3) claims. Each method retains $\tilde{m}_j=\rho_j m_j$ substantive claims (V1--V3).
 \textbf{(2) Deduplication and verification.} Within each method, the judge clusters equivalent claims, identifies strict entailment, and verifies each cluster against the full dialogue $\mathcal{D}=(X_A,X_B)$.
 
@@ -382,7 +384,7 @@ Among the four baselines in Table~\ref{tab:attack-main}, AutoProfiler achieves t
 \end{figure}
 
 \paragraph{ADDUCE Ablations.}
-In DS ablations (Table~\ref{tab:attack-main}, Appendix~\ref{app:adduce-ablation}), replacing M1 improves NVP but reduces overall yield. Removing M2 or M3 increases full-output VWY but lowers Top-$K$ scores, especially without M2. Full ADDUCE achieves the highest UVY, VWY, and HVY at \(K=1,3,5\), suggesting complementary benefits under limited review budgets.
+On DS (Table~\ref{tab:attack-main}, Appendix~\ref{app:adduce-ablation}), replacing M1 improves NVP but reduces overall yield. Removing M2 or M3 increases full-output VWY but lowers Top-$K$ scores, especially without M2. Full ADDUCE leads in UVY, VWY, and HVY at \(K=1,3,5\), suggesting complementary benefits under limited review budgets.
 
 \subsection{Defense Performance}
 \label{sec:defense-results}
@@ -390,7 +392,7 @@ In DS ablations (Table~\ref{tab:attack-main}, Appendix~\ref{app:adduce-ablation}
 TAPER achieves the highest PU-F1 in 8 of 12 configuration settings (Table~\ref{tab:defense-puf1}). It scores higher in 31 of 36 pairwise comparisons, with 19 differences significant after Holm correction within each setting (Appendix~\ref{app:defense}). Against ADDUCE, TAPER reaches the Pareto frontier in all eight plots (Figure~\ref{fig:defense-pareto}), reducing VWY by 60.5\%--85.6\% and HVY by 92.8\%--98.7\%. HVY falls proportionally more than UVY in all 12 settings (Figure~\ref{fig:defense-counts}). Across four dataset--model configurations, TAPER preserves more utility than TRACE and achieves higher PU-F1 under CoT. In total, it uses 43.7\% fewer rewriting calls and 21.5\% fewer reported tokens.
 
 \paragraph{TAPER Ablations.}
-On SpokenWOZ (DS$\to$DS against ADDUCE), removing cross-turn inference chains (T1) or limiting iterative rewriting (T2) to one round improves utility but increases leakage, significantly reducing PU-F1 by 0.128 and 0.100, respectively ($p<0.01$, Holm-corrected). The utility restoration and per-turn rollback mechanism (T3) restores details in 22 turns (1.8\% of A's turns) and reverses 13 risky edits.
+On SpokenWOZ (DS$\to$DS against ADDUCE), removing cross-turn inference chains (T1) or limiting iterative risk assessment and rewriting (T2) to one round improves utility but increases leakage, significantly reducing PU-F1 by 0.128 and 0.100, respectively ($p<0.01$, Holm-corrected). T3 (utility restoration and per-turn rollback) restores details in 22 turns (1.8\% of A's turns) and reverses 13 risky edits.
 
 \section{Conclusion}
 \label{sec:discussion}
