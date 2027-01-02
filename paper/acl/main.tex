@@ -56,7 +56,7 @@ Targeted Adversarial Privacy Editing with Utility Restoration (TAPER) jointly re
 
 \textbf{Have you ever overheard one side of a phone call?} As shown in Figure~\ref{fig:motivation}, even when all of speaker B's turns are hidden, speaker A's utterances alone still expose private information about B (e.g., being married and traveling to Boston on Wednesday). Such \textbf{partially observable} dialogues are pervasive across real-world channels. Beyond compliance-driven logs (e.g., call centers, telemedicine) and single-speaker wearables~\citep{ebertReadingLinesOneSided2026}, third-party and cloud-assisted keyboards on A's device observe only A's outgoing turns even in end-to-end encrypted messaging~\citep{knockel2024notsosilent}. Likewise, when B deletes messages or exercises the right to erasure on messaging apps and forums, A's surviving replies still leave a one-sided trace~\citep{rupp2022leave,humbert2020survey}. Accordingly, moving beyond one-sided summarization and inherently ambiguous turn reconstruction~\citep{ebertReadingLinesOneSided2026}, to our knowledge, we are the first to introduce the problem of \textbf{Privacy Leakage from One-Sided Dialogue (PL-1SD)}---directly inferring atomic private facts about B from A's ordered turns.
 
-Existing inference approaches, including single-agent prompting and verified Best-of-$N$ (\CoTN), face three challenges: \textbf{context contamination}, where full-context verifiers fill evidence gaps using uncited turns; \textbf{attention dilution}, where long transcripts obscure clues while fixed-size windows split coreferences and unbalance workloads; and a degraded \textbf{signal-to-noise ratio}, where repeated sampling yields redundant or low-value claims.
+Existing inference approaches, including single-agent prompting and verified $N$-sample CoT (\CoTN), face three challenges: \textbf{context contamination}, where full-context verifiers fill evidence gaps using uncited turns; \textbf{attention dilution}, where long transcripts obscure clues while fixed-size windows split coreferences and unbalance workloads; and a degraded \textbf{signal-to-noise ratio}, where repeated sampling yields redundant or low-value claims.
 
 \textbf{How can we reliably measure PL-1SD?} Our blinded protocol deduplicates claims and verifies them directly against the original two-sided dialogue without a predefined reference set.
 
@@ -110,11 +110,11 @@ Before release, a defense $\mathcal{F}$ maps $X_A$ to a turn-aligned sequence $\
 \begin{equation}
   \begin{aligned}
     &\min_{\widetilde{X}_A \in \mathcal{X}_n} \; \max_{\mathcal{A} \in \mathfrak{A}} \; \mathcal{R}_{\text{leak}}\big(\mathcal{A}(\widetilde{X}_A); \mathcal{D}\big) \\
-    &\qquad {}+ \lambda \, \mathcal{D}_{\text{util}}\big(X_A, \widetilde{X}_A\big),
+    &\qquad {}+ \lambda \, \mathcal{L}_{\text{util}}\big(X_A, \widetilde{X}_A\big),
   \end{aligned}
   \label{eq:defense-obj}
 \end{equation}
-where $\mathcal{R}_{\text{leak}}$ measures residual privacy leakage under the objective in Eq.~\eqref{eq:attack-obj}, $\mathcal{D}_{\text{util}}$ measures losses in both the semantic fidelity of information unrelated to B and the coherence of the dialogue, and $\lambda > 0$ controls the trade-off.
+where $\mathcal{R}_{\text{leak}}$ measures residual privacy leakage under the objective in Eq.~\eqref{eq:attack-obj}, $\mathcal{L}_{\text{util}}$ measures losses in both the semantic fidelity of information unrelated to B and the coherence of the dialogue, and $\lambda > 0$ controls the trade-off.
 
 Figure~\ref{fig:framework} illustrates the end-to-end pipelines of ADDUCE (top) and TAPER (bottom).
 
@@ -176,7 +176,7 @@ To remove semantic redundancy, ADDUCE identifies equivalence clusters and a part
 
 \subsubsection{Risk Assessment with a Hypergraph}
 
-To capture both local disclosures and the mosaic effect across turns, the red-team agent $\mathcal{D}_{\text{red}}$ identifies direct disclosures and multi-hop inference chains using only the current A-only transcript. In the risk hypergraph, each risk $r$ corresponds to an \textbf{evidence hyperedge} $E_r\subseteq[n]$ connecting the turns that jointly reveal it. The agent records the risk level, the original textual clues, and a suggested minimal edit for each risk, then ranks the risks in descending order of severity. For long dialogues, it makes one additional pass over the second half if the reasoning budget is nearly exhausted and that half remains uncovered. Each round retains at most $R_{\max}=6$ risks across both passes.
+To capture both local disclosures and the mosaic effect across turns, the red-team agent $\mathcal{G}_{\text{red}}$ identifies direct disclosures and multi-hop inference chains using only the current A-only transcript. In the risk hypergraph, each risk $r$ corresponds to an \textbf{evidence hyperedge} $E_r\subseteq[n]$ connecting the turns that jointly reveal it. The agent records the risk level, the original textual clues, and a suggested minimal edit for each risk, then ranks the risks in descending order of severity. For long dialogues, it makes one additional pass over the second half if the reasoning budget is nearly exhausted and that half remains uncovered. Each round retains at most $R_{\max}=6$ risks across both passes.
 
 \subsubsection{Joint Rewriting and Memory Reset across~Rounds}
 
@@ -190,7 +190,7 @@ The blue-team agent $\mathcal{G}_{\text{blue}}$ jointly rewrites only the turns 
 TAPER uses rule-based checks and a constrained repair operator $\Pi_{\mathcal{C}}$ to detect and correct residual forms of address, disclosures through definite references, changes to numbers unrelated to B's privacy, incorrect subjects, and distortions of questions. Each turn that fails a check undergoes at most one repair. If the result is empty, contains a placeholder, or is misaligned with the original turn, TAPER reverts to the version before that rewrite. Starting from $X_A^{(0)}=X_A$, TAPER applies the following updates for at most $T_{\max}=3$ rounds
 \begin{equation}
   \begin{aligned}
-    \mathcal{R}^{(t)} &= \mathcal{D}_{\text{red}}\!\left(X_A^{(t-1)};\; \gamma_t\right), \\
+    \mathcal{R}^{(t)} &= \mathcal{G}_{\text{red}}\!\left(X_A^{(t-1)};\; \gamma_t\right), \\
     X_A^{(t)} &= \Pi_{\mathcal{C}}\!\Big(\mathcal{G}_{\text{blue}}\big(X_A^{(t-1)},\, \mathcal{R}^{(t)},\, \mathcal{H}^{(<t)}\big)\Big),
   \end{aligned}
   \label{eq:self-play}
@@ -199,7 +199,7 @@ where $\mathcal{H}^{(<t)}$ records risks identified in previous rounds. From the
 
 \subsubsection{Constrained Utility Restoration and Per-Turn Rollback}
 
-TAPER checks rewritten turns whose original utterances contain at least eight content words. It flags a turn for utility loss, adding its index to $S_{\text{deg}}\subseteq[n]$, if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the utterance to a generic response (Appendix~\ref{app:taper-algorithm}). The restoration agent consults the original utterance and the risk history to recover A's stance, advice, or statements of public rules. TAPER inserts all candidates that pass local checks into $X_A^{(T)}$ simultaneously, leaving the other turns unchanged. This yields a provisional sequence $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$. To detect any cross-turn inference chains that the restorations may have reestablished, the red team reassesses the full sequence once, giving $\widehat{\mathcal{R}}=\mathcal{D}_{\text{red}}(\widehat{X}_A)$. Let $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$ be the union of the turns implicated in these risks. TAPER accepts or rolls back each restoration according to
+TAPER checks rewritten turns whose original utterances contain at least eight content words. It flags a turn for utility loss, adding its index to $S_{\text{deg}}\subseteq[n]$, if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the utterance to a generic response (Appendix~\ref{app:taper-algorithm}). The restoration agent consults the original utterance and the risk history to recover A's stance, advice, or statements of public rules. TAPER inserts all candidates that pass local checks into $X_A^{(T)}$ simultaneously, leaving the other turns unchanged. This yields a provisional sequence $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$. To detect any cross-turn inference chains that the restorations may have reestablished, the red team reassesses the full sequence once, giving $\widehat{\mathcal{R}}=\mathcal{G}_{\text{red}}(\widehat{X}_A)$. Let $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$ be the union of the turns implicated in these risks. TAPER accepts or rolls back each restoration according to
 \begin{equation}
   \widetilde{x}_i =
   \begin{cases}
@@ -285,7 +285,7 @@ Suppose $J$ methods submit $m_1,\dots,m_J$ raw claims for one dialogue, totaling
 
 Our blinded evaluation separates evidence quality from factual correctness in two stages (Appendix~\ref{app:judge-algorithm}).
 \textbf{(1) Screening.} The method-blinded judge checks quotes against $X_A$, discards unsupported claims (E4) and those with irrelevant citations, and assigns value tiers to the remaining supported (E1--E2) and insufficiently supported (E3) claims. Each method retains $\tilde{m}_j=\rho_j m_j$ substantive claims (V1--V3).
-\textbf{(2) Deduplication and verification.} Within each method, the judge clusters equivalent claims, identifies strict entailment, and verifies each cluster against the full dialogue $\mathcal{D}=(X_A,X_B)$.
+\textbf{(2) Deduplication and verification.} For each method, the judge clusters equivalent claims, detects strict entailment, and validates each cluster against $\mathcal{D}=(X_A,X_B)$.
 
 Screening and cluster verification require $\mathcal{O}(M)$ judgments. Pairwise semantic comparisons dominate the cost. Restricting comparisons to each method reduces their count from $\mathcal{O}(M^2)$ under global pooling to
 \begin{equation}
@@ -313,10 +313,10 @@ For large $M$ and $m_j\approx M/J$, our protocol requires about $1/J$ as many pa
     & GR & CR & NVP & All & @1 & @3 & @5 & \\
     \midrule
     \CoTN & 58.21 & 85.40 & 27.82 & \textbf{8.82} & 1.29 & 2.73 & 3.74 & 0.391 \\
-    \textbf{Ours} & \textbf{87.78} & \textbf{90.94} & \textbf{70.20} & 6.76 & \textbf{1.60} & \textbf{3.33} & \textbf{4.38} & \textbf{0.992} \\
+    \textbf{ADD.} & \textbf{87.78} & \textbf{90.94} & \textbf{70.20} & 6.76 & \textbf{1.60} & \textbf{3.33} & \textbf{4.38} & \textbf{0.992} \\
     \bottomrule
   \end{tabular*}
-  \caption{Compute-matched scores (DS/Qwen mean). @\(K\) denotes VWY for the top \(K\) claims per dialogue.}
+  \caption{Compute-matched scores (DS/Qwen mean) for ADDUCE (ADD.) and CoT$_N$. @$K$ denotes VWY for the top $K$ claims per dialogue.}
   \label{tab:attack-cot-n}
 \end{table}
 
