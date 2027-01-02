@@ -1,4 +1,4 @@
-"""Re-embed this paper's Identity-H figure fonts as searchable Type 1C subsets.
+"""Re-embed this paper's figure fonts as searchable Type 1C subsets.
 
 Run after regenerating plots. Regular LaTeX builds use the checked-in figures
 directly. Tested with fontTools 4.47, pypdf 6.9 and Poppler on Windows.
@@ -28,7 +28,7 @@ from pypdf.generic import (
 # Only the graphics included in the current manuscript.
 HERE = Path(__file__).resolve().parent
 FIGURES = (
-    "figures/motivation-v2.pdf", "figures/frameworkV5.pdf",
+    "figures/motivation-v6.pdf", "figures/frameworkV5.pdf",
     "figures/eval_judge_calls_decoupled.pdf", "figures/topk_tradeoff.pdf",
     "figures/privacy_utility_adduce.pdf", "figures/taper_effect_vertical_en.pdf",
     "supplement/vwy.pdf", "supplement/intervals-adduce.pdf",
@@ -43,7 +43,7 @@ def stream(data):
 
 
 def unicode_map(name, chars):
-    pairs = [f"<{code:02X}> <{u:04X}>" for code, u in sorted(chars.items())]
+    pairs = [f"<{code:02X}> <{chr(u).encode('utf-16-be').hex().upper()}>" for code, u in sorted(chars.items())]
     lines = ["/CIDInit /ProcSet findresource begin", "12 dict begin", "begincmap",
              "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def",
              f"/CMapName /{name}-UCS def", "/CMapType 2 def",
@@ -75,7 +75,51 @@ def make_cff(name, ttf, glyphs):
     return result
 
 
+
+def convert_simple_font(font):
+    """Keep all original one-byte codes and geometry; embed the same outlines as CFF."""
+    _, cmap = get_encoding(font)
+    desc = font["/FontDescriptor"]
+    data = desc["/FontFile2"].get_data()
+    ttf = TTFont(BytesIO(data))
+    digest = sha256(data + font['/ToUnicode'].get_data()).digest()
+    tag = ''.join(chr(65 + n % 26) for n in digest[:6])
+    name = tag + "+" + str(font['/BaseFont']).split("+")[-1].lstrip("/")
+    glyphs = {'.notdef': (0, 0)}
+    diffs = ArrayObject()
+    if font.get("/Encoding") == "/WinAnsiEncoding":
+        encoding = ttf.getBestCmap()
+        lookup = lambda code, u: encoding[u]
+    elif "/Encoding" not in font:
+        # ReportLab subsets use their own one-byte mapping in cmap (1,0).
+        encoding = ttf["cmap"].getcmap(1, 0).cmap
+        lookup = lambda code, u: encoding[code]
+    else:
+        raise ValueError(f"Unexpected encoding {font.get('/Encoding')}")
+    for char in sorted(k for k in cmap if isinstance(k, str)):
+        code, u = ord(char), ord(cmap[char])
+        if not u or (u == code == 127 and code not in encoding):
+            continue
+        gid = ttf.getGlyphID(lookup(code, u))
+        width = font["/Widths"][code-font["/FirstChar"]]
+        label = agl.UV2AGL.get(u, f'uni{u:04X}' if u < 65536 else f'u{u:X}')
+        if label in glyphs or not gid:
+            raise ValueError(f"Unexpected glyph {label}")
+        glyphs[label] = (gid, width)
+        diffs.extend([Num(code), Name('/' + label)])
+    del desc['/FontFile2']
+    desc[Name('/FontName')] = Name('/' + name)
+    desc[Name('/FontFile3')] = make_cff(name, ttf, glyphs)
+    desc[Name('/Flags')] = Num((desc['/Flags'] & ~4) | 32)
+    font[Name('/Subtype')] = Name('/Type1')
+    font[Name('/BaseFont')] = desc['/FontName']
+    font[Name('/Encoding')] = DictionaryObject({Name('/Type'): Name('/Encoding'), Name('/Differences'): diffs})
+    return None
+
+
 def convert_font(font):
+    if font["/Subtype"] == "/TrueType":
+        return convert_simple_font(font)
     encoding, cmap = get_encoding(font)
     if encoding != 'utf-16-be' or font.get('/Encoding') != '/Identity-H':
         raise ValueError('Expected an Identity-H font, got ' + str(font.get('/Encoding')))
@@ -111,9 +155,9 @@ def convert_font(font):
         code = u if 32 <= u <= 126 else next(other, None)
         if code is None:
             raise ValueError(f"Too many characters for a simple font: {name}")
-        label = agl.UV2AGL.get(u, f'uni{u:04X}')
+        label = agl.UV2AGL.get(u, f'uni{u:04X}' if u < 65536 else f'u{u:X}')
         gid = cid if table is None else int.from_bytes(table[2*cid:2*cid+2], 'big')
-        if not gid or gid >= len(ttf.getGlyphOrder()) or label in glyphs or u > 65535:
+        if not gid or gid >= len(ttf.getGlyphOrder()) or label in glyphs:
             raise ValueError(f'Unsupported mapping in {name}: CID {cid}, U+{u:04X}')
         advances[code] = widths.get(cid, child.get("/DW", Num(1000)))
         glyphs[label] = (gid, advances[code])
@@ -150,7 +194,7 @@ def convert(data):
     for args, op in ops:
         if op == b'Tf':
             active = codes[args[0]]
-        elif op in (b'Tj', b'TJ'):
+        elif active and op in (b'Tj', b'TJ'):
             strings = args[0] if op == b'TJ' else args
             for i, item in enumerate(strings):
                 if isinstance(item, (ByteStringObject, TextStringObject)):
@@ -160,7 +204,8 @@ def convert(data):
             raise ValueError('Unexpected text operator')
     contents.operations = ops
     # The writer clones the page tree, not pypdf's flattened view of the page.
-    page.indirect_reference.get_object()[Name('/Contents')] = stream(contents.get_data())
+    if any(codes.values()):
+        page.indirect_reference.get_object()[Name('/Contents')] = stream(contents.get_data())
     out = BytesIO()
     PdfWriter(clone_from=reader).write(out)
     return out.getvalue()

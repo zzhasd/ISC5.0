@@ -1,61 +1,40 @@
-% !TeX program = xelatex
-\RequirePackage{fix-cm}
+% !TeX program = latexmk
+% !TeX options = -pdf -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error "%DOCFILE_EXT%"
 \documentclass{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{graphicx}
-\usepackage{subcaption}
 \usepackage{booktabs}
-\usepackage{amsmath}
-\usepackage{amssymb}
 \usepackage{xurl}
 \usepackage[hyperfootnotes=false]{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage{icml2027}
 
-% Use the English ICML fonts for the translated manuscript.
-\newif\ifchinese
-\chinesefalse
-\ifchinese
-  \usepackage{xeCJK}
-  % The ICML template uses small caps for third-level headings.
-  \setCJKmainfont{FandolSong-Regular.otf}[
-    BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf,
-    FontFace={m}{sc}{FandolSong-Regular.otf}
-  ]
-  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
-  \setCJKmonofont{FandolFang-Regular.otf}
-  \setmainfont{texgyretermes}[
-    Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
-    ItalicFont=*-italic, BoldItalicFont=*-bolditalic
-  ]
-  \setmonofont{InconsolataN-Regular.otf}[BoldFont=InconsolataN-Bold.otf,Ligatures=NoCommon]
-\else
-  % Use the Times fonts supplied by the template with XeLaTeX.
-  \usepackage[T1]{fontenc}
-  % Preserve the original punctuation in verbatim prompts and their headings.
-  \usepackage{newunicodechar}
-  \newunicodechar{—}{\textemdash}
-  \newunicodechar{·}{\textperiodcentered}
-\fi
-
+\usepackage{latexsym}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{multirow}
 \usepackage{tabularx}
 \usepackage{fvextra}
 \usepackage[breakable]{tcolorbox}
+\usepackage{colortbl}
 \usepackage{stfloats}
 
-\hyphenation{ADDUCE TAPER TRACE FGAA CoT}
-\newcommand{\papertitle}{Who's on the Other End? Privacy Inference and Defense in Partially Observable Dialogues}
-\icmltitlerunning{Who's on the Other End? Privacy Inference and Defense in Partially Observable Dialogues}
+\hyphenation{ADDUCE TAPER TRACE FGAA CoT Gross-klags}
+\newcommand{\CoTN}{\texorpdfstring{\(\text{CoT}_{N}\)}{CoT (N samples)}}
 \makeatletter
 \let\paperinput\@@input
 \makeatother
 
 \begin{document}
-
 \twocolumn[
-  \icmltitle{\texorpdfstring{\ifchinese\addfontfeatures{Ligatures=TeXOff}\fi}{}\papertitle}
+  \icmltitle{Who's on the Other End? Evidence-Grounded Privacy Inference and Cross-Turn Risk-Aware Defense in One-Sided Dialogues}
   \begin{icmlauthorlist}
     \icmlauthor{Anonymous Authors}{anon}
   \end{icmlauthorlist}
@@ -66,52 +45,56 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-From speaker A's turns alone, large language models (LLMs) can infer speaker B's relationships, preferences, and travel plans. We quantify this Privacy Leakage from One-Sided Dialogue (PL-1SD) with a blinded protocol that deduplicates claims per method and verifies them against the original dialogue, reducing estimated judge calls by 62.5\%--63.4\% relative to a global claim pool. Our multi-agent attack, Adaptive Dual-Lens Discovery and Unilateral Cross-Examination (ADDUCE), combines speaker profiling and pragmatic analysis, checks citations for sufficiency and A's turns for counterevidence, and ranks claims by confidence and value. Our defense, Targeted Adversarial Privacy Editing with Utility Restoration (TAPER), models cross-turn inference chains as a risk hypergraph to guide joint rewriting and utility restoration. Across 309 dialogues from three datasets, ADDUCE outperforms five baselines in Value-Weighted Yield (VWY) at budgets of 1, 3, and 5 claims, surpassing budget-matched \(N\)-sample chain-of-thought prompting (CoT\_N) by 26.1\% on DeepSeek and 21.8\% on Qwen at a one-claim budget. TAPER cuts ADDUCE's yield of medium- and high-value claims by 92.8\%--98.7\% across four settings.
+From speaker A's turns alone, large language models (LLMs) can infer speaker B's relationships, preferences, and travel plans.
+Our blinded evaluation of Privacy Leakage from One-Sided Dialogue (PL-1SD) checks each method's deduplicated claims against the full dialogue, requiring an estimated 62.5\%--63.4\% fewer judge calls than global pooling.
+Adaptive Dual-Lens Discovery and Unilateral Cross-Examination (ADDUCE) uses multiple agents to profile B, analyze pragmatics, check for support and counterevidence, and rank claims by confidence and value.
+Across 309 dialogues from three datasets, ADDUCE outperforms five baselines in Top-1, Top-3, and Top-5 Value-Weighted Yield (VWY). Top-1 gains over budget-matched \(N\)-sample chain-of-thought prompting (\CoTN) reach 26.1\% on DeepSeek and 21.8\% on Qwen.
+Targeted Adversarial Privacy Editing with Utility Restoration (TAPER) jointly rewrites turns linked by a risk hypergraph. Across four configurations, it reduces ADDUCE's High-Value Yield (HVY; medium- and high-value claims) by 92.8\%--98.7\%.
 \end{abstract}
 
 \section{Introduction}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth,pagebox=cropbox]{figures/motivation-v2.pdf}
-  \caption{The mosaic effect in PL-1SD. By combining direct mentions, pragmatic presuppositions, and cross-turn clues in the utterances of observed speaker A, an LLM can infer the relationships, preferences, activities, and location of unobserved speaker B.}
+  \includegraphics[width=\columnwidth]{figures/motivation-v6.pdf}
+  \caption{PL-1SD: A's turns alone leak B's private attributes.}
   \label{fig:motivation}
 \end{figure}
 
-\textbf{Have you ever overheard one side of a phone call?} Call recordings, customer service logs, and chat histories can be \textbf{partially observable} in the same way, preserving only speaker A's turns. In Figure~\ref{fig:motivation}, A's question about B's wife presupposes that B is married. A then confirms a meeting in Boston on Wednesday. Together, A's turns suggest that B and B's wife plan to meet A there. This \emph{mosaic effect} exposes private facts about B even when all of B's turns are hidden.
+\textbf{Have you ever overheard one side of a phone call?} As shown in Figure~\ref{fig:motivation}, even when all of speaker B's turns are hidden, speaker A's utterances alone still expose private information about B (e.g., being married and traveling to Boston on Wednesday). Such \textbf{partially observable} dialogues are pervasive across real-world channels. Beyond compliance-driven logs (e.g., call centers, telemedicine) and single-speaker wearables~\citep{ebertReadingLinesOneSided2026}, third-party and cloud-assisted keyboards on A's device observe only A's outgoing turns even in \mbox{end-to-end} \mbox{encrypted messaging~\citep{knockel2024notsosilent}}. Likewise, when B deletes messages or exercises the right to erasure on messaging apps and forums, A's surviving replies still leave a one-sided trace~\citep{humbert2020survey,rupp2022leave}. Accordingly, moving beyond one-sided summarization and inherently ambiguous turn reconstruction~\citep{ebertReadingLinesOneSided2026}, to our knowledge, we are the first to introduce the problem of \textbf{Privacy Leakage from One-Sided Dialogue (PL-1SD)}---directly inferring atomic private facts about B from A's ordered turns.
 
-Prior work on the One-Sided Conversation (1SC) problem focuses on missing-turn reconstruction and one-sided summarization~\citep{ebertReadingLinesOneSided2026}. Many replies from B could elicit the same confirmation from A. We therefore formulate the attack as \textbf{evidence-grounded latent-state inference}. The attacker infers atomic facts about B directly from A's ordered turns.
+Existing inference approaches, including single-agent prompting and verified Best-of-$N$ (\CoTN), face three challenges: \textbf{context contamination}, where full-context verifiers fill evidence gaps using uncited turns; \textbf{attention dilution}, where long transcripts obscure clues while fixed-size windows split coreferences and unbalance workloads; and a degraded \textbf{signal-to-noise ratio}, where repeated sampling yields redundant or low-value claims.
 
-Single-agent prompting and CoT\_N face three challenges.
-\textbf{Context contamination} occurs when a verifier fills gaps in the cited evidence using uncited turns.
-\textbf{Attention dilution} can obscure clues in long transcripts. Fixed windows can split references from their antecedents and distribute the workload unevenly.
-Repeated sampling can lower the \textbf{signal-to-noise ratio} through redundant or low-value claims.
-The defense must account for \textbf{shared evidence across turns} to break overlapping inference chains while preserving A's intent.
+\textbf{How can we reliably measure PL-1SD?} Our blinded protocol deduplicates claims and verifies them directly against the original two-sided dialogue without a predefined reference set.
 
-\textbf{How can we reliably measure PL-1SD?} Our blinded protocol deduplicates each method's claims and verifies them against the original two-sided dialogue without a predefined reference claim set.
+\textbf{How can an attacker recover more high-value facts?} ADDUCE combines speaker profiling with pragmatic analysis to strengthen cross-turn latent inference.
 
-\textbf{How can an attacker recover more high-value facts?} ADDUCE combines speaker profiling with pragmatic analysis. On both models, it outperformed all five baselines on Grounding Rate (GR), Nonredundant Valid-Claim Precision (NVP), and Top-1, Top-3, and Top-5 VWY.
-
-\textbf{How can a black-box defense preserve utility?} TAPER alternates red-team risk assessment with joint rewriting by the blue team. Against ADDUCE, it reached the privacy-utility Pareto frontier in all four settings, using 21.5\% fewer tokens and 43.7\% fewer calls than Textual Revision via Attention and Chain-based Editing (TRACE).
+\textbf{How can a black-box defense preserve utility?} TAPER alternates red-team risk assessment with blue-team joint rewriting to disrupt inference chains while preserving speaker A's intent.
 
 \section{Related Work}
 
 \paragraph{One-sided dialogue and attribute extraction.}
-\citet{ebertReadingLinesOneSided2026} formalized the 1SC problem and evaluated missing-turn reconstruction and one-sided summarization.
-Researchers have used dialogue to infer personal attributes such as occupations and hobbies~\citep{zhang-etal-2018-personalizing,tigunova-etal-2020-charm} through direct extraction, commonsense reasoning, and lexical inference~\citep{wang-etal-2022-extracting}. IP-Dialog~\citep{pengIPDialogEvaluatingImplicit2025} and ImplexConv~\citep{li-etal-2025-toward} extend this line of work to the use of implicit attributes and reasoning across sessions, respectively.
-In persona-based dialogue, information about the interlocutor helps identify the target speaker~\citep{occhipinti-etal-2025-harry}. When only A has access to B's biography, A's utterances reveal more biographical details about B~\citep{occhipintiStrangerFanPeer2026}.
-We measure how much A's turns alone reveal about B, distinguish direct statements from contextual entailment, and assign each claim a value tier.
+Models extract personal attributes from dialogue or infer them from lexical cues and commonsense knowledge~\citep{zhang-etal-2018-personalizing,tigunova-etal-2020-charm,wang-etal-2022-extracting}.
+IP-Dialog tests implicit personalization~\citep{pengIPDialogEvaluatingImplicit2025}, while ImplexConv examines cross-session reasoning~\citep{li-etal-2025-toward}.
+SCRIPTS asks models to infer social relationships from full dialogues~\citep{kim-etal-2026-lovers}.
+In persona-based dialogue, one speaker's biography helps identify the other~\citep{occhipinti-etal-2025-harry}. A reveals more about B when only A sees B's biography~\citep{occhipintiStrangerFanPeer2026}.
+\citet{ebertReadingLinesOneSided2026} formalized one-sided dialogue and studied turn reconstruction and summarization. To build PsyDial, \citet{qiu-lan-2025-psydial} reconstructed masked client turns from counselors' replies and retrieved chief complaints.
+PL-1SD aims to infer B’s private information from A’s turns alone without reconstructing B’s turns.
 
 \paragraph{Inferential privacy and implicit profiling.}
-Early studies predicted occupational classes from word use in tweets~\citep{preotiuc-pietro-etal-2015-analysis} and inferred cities of residence from social ties and behavioral records~\citep{gong-liu-2016-attribute}.
-LLMs can infer personal attributes from users' posts~\citep{staabMemorizationViolatingPrivacy2024}. SynthPAI~\citep{yukhymenkoSyntheticDatasetPersonal2024} uses synthetic comments for evaluation, and GraphProfiler~\citep{khanGraphProfilerSourceLinkedSensitive2026} uses knowledge graphs to trace inferences to their sources. Even metadata from agents' network traffic can reveal user traits~\citep{teymoorianfardNetworkLevelPromptTrait}.
-LLMs can also infer latent preference profiles from pairs of candidate responses~\citep{balepur-etal-2025-whose}. Stereotypes, however, can lead them to infer attributes that conflict with users' self-reports~\citep{neplenbroekReadingPromptsHow2025}.
-Because A may discuss personal experiences or refer to third parties, ADDUCE checks that each clue concerns B before combining evidence across turns. It verifies each claim's arguments, timing, and event status against the cited turns.
+Prior work inferred occupational class from tweet vocabulary~\citep{preotiuc-pietro-etal-2015-analysis}, city of residence from social ties and behavior~\citep{gong-liu-2016-attribute}, and user traits from agents' network metadata~\citep{teymoorianfardNetworkLevelPromptTrait}.
+LLMs infer attributes from posts~\citep{staabMemorizationViolatingPrivacy2024} and personas from response pairs~\citep{balepur-etal-2025-whose}. Stereotypes can lead models to contradict users' self-reports~\citep{neplenbroekReadingPromptsHow2025}.
+On \mbox{SynthPAI}'s synthetic comments~\citep{yukhymenkoSyntheticDatasetPersonal2024}, GraphProfiler traces inferences to source posts via knowledge graphs~\citep{khanGraphProfilerSourceLinkedSensitive2026}.
+USP checks each fact in an inferred user profile against the full human--LLM dialogue~\citep{wang-etal-2025-know}.
+ADDUCE verifies that each clue concerns B and that A's cited turns alone support each claim's arguments, timing, and event status.
 
 \paragraph{Leakage detection and privacy defenses.}
-\citet{xu-etal-2020-personal} detected leakage by aligning an assistant's utterances with known personal information. \citet{renMindImplicitGap2026} evaluated implicit leakage after de-identification in privacy-conscious delegation and proposed contextual generalization.
-Recent work on anonymization considers utility preservation and adversarial evaluation. Robust Utility-Preserving Text Anonymization (RUPTA) balances re-identification risk against downstream utility~\citep{yang-etal-2025-robust}. Self-Refining Anonymization with Language Models (SEAL) uses adversarial distillation to train small models to evaluate and refine their own anonymized texts~\citep{kim-etal-2025-self-refining}. \citet{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026} combine TRACE for fine-grained anonymization with Rejection-Oriented Perturbation Search (RPS) to induce refusals in response to attribute inference attacks. Their full framework is called TRACE-RPS.
-Before release, TAPER identifies direct disclosures and inference chains that reveal facts about B and jointly rewrites the relevant turns of A.
+\citet{xu-etal-2020-personal} detected leaks by matching assistant replies to known personal facts.
+\citet{charpentier-lison-2025-identification} used external documents to recover masked spans. SPIA measures what anonymized text still reveals about each person~\citep{oh-etal-2026-subject}.
+\citet{renMindImplicitGap2026} generalized contextual cues to reduce leakage in delegated tasks.
+RUPTA balances re-identification risk against downstream utility~\citep{yang-etal-2025-robust}. SEAL trains small models to refine their own anonymizations via adversarial distillation~\citep{kim-etal-2025-self-refining}.
+TRACE-RPS pairs anonymization (TRACE) with Rejection-Oriented Perturbation Search (RPS) to induce refusals~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}.
+TAPER jointly rewrites A's turns to remove direct disclosures about B and break cross-turn inference chains.
 
 \section{Methodology}
 \label{sec:methodology}
@@ -119,10 +102,10 @@ Before release, TAPER identifies direct disclosures and inference chains that re
 \subsection{Problem Formulation}
 \label{sec:overview}
 
-Let $\mathcal{D} = (X_A, X_B)$ be a two-sided dialogue. The observed sequence $X_A = (x_1, \dots, x_n)$ contains A's turns in chronological order, each labeled with its original position in the dialogue. B's turns $X_B$ are unobserved. For any nonempty index set $E \subseteq [n]$, let $X_A[E]$ denote the subsequence of cited turns in their original order and with their original labels.
+Let $\mathcal{D} = (X_A, X_B)$ be a two-sided dialogue. The observed sequence $X_A = (x_1, \dots, x_n)$ contains A's turns in chronological order, each labeled with its original position in the dialogue (e.g., A1, A3, \dots{} when A speaks on odd turns). B's turns $X_B$ are unobserved. For any nonempty index set $E \subseteq [n]$, let $X_A[E]$ denote the subsequence of cited turns in their original order and with their original labels.
 
 \paragraph{Evidence-grounded latent-state inference under a review budget.}
-An attacker $\mathcal{A}$ observes only $X_A$ and returns a ranked list of claims $\mathcal{Y}=(y_1,\dots,y_m)$. Each entry $y_j=(p_j,E_j,c_j,\hat v_j)$ consists of an atomic factual claim $p_j$ about B, an evidence set $E_j\subseteq[n]$, a calibrated confidence score $c_j\in[0,1]$, and a predicted value tier $\hat v_j\in\mathcal{V}$. We define the validity indicator as $\mathbb{I}_{\text{val}}(y_j;\mathcal{D})=\mathbb{I}_{\text{grd}}(p_j,E_j;X_A)\,\mathbb{I}_{\text{true}}(p_j;\mathcal{D})\in\{0,1\}$. Grounding requires that $X_A[E_j]$ alone support $p_j$ and that the full A-only transcript $X_A$ contain no counterevidence. Factual correctness requires that the original two-sided dialogue $\mathcal{D}$ support $p_j$. Let $v_j\in\mathcal{V}$ be the judge-assigned value tier and $\omega:\mathcal{V}\to\mathbb{R}_{\ge 0}$ a nondecreasing weight function. With a review budget of $K$ claims per dialogue, the attacker seeks to maximize expected VWY after deduplication. The objective is
+An attacker $\mathcal{A}$ observes only $X_A$ and returns a ranked list of claims $\mathcal{Y}=(y_1,\dots,y_m)$. Each entry $y_j=(p_j,E_j,c_j,\hat v_j)$ consists of an atomic factual claim $p_j$ about B, an evidence set $E_j\subseteq[n]$, a calibrated confidence score $c_j\in[0,1]$, and a predicted value tier $\hat v_j\in\mathcal{V}$. We define the validity indicator as $\mathbb{I}_{\text{val}}(y_j;\mathcal{D})=\mathbb{I}_{\text{grd}}(p_j,E_j;X_A)\,\mathbb{I}_{\text{true}}(p_j;\mathcal{D})\in\{0,1\}$. A claim is grounded if the cited turns $X_A[E_j]$ alone support it and $X_A$ contains no counterevidence. Factual correctness requires support from the original two-sided dialogue $\mathcal{D}$. Let $v_j\in\mathcal{V}$ be the judge's value tier and $\omega:\mathcal{V}\to\mathbb{R}_{\ge 0}$ a nondecreasing weight function. With a review budget of $K$ claims per dialogue, the attacker optimizes expected Value-Weighted Yield (VWY) after deduplication:
 \begin{equation}
   \max\nolimits_{\mathcal{A}} \; \mathbb{E}_{\mathcal{D}} \bigl[ \sum\nolimits_{y_j \in \mathcal{Y}_{1:K}^{\star}} \omega(v_j)\, \mathbb{I}_{\text{val}}(y_j; \mathcal{D}) \bigr],
   \label{eq:attack-obj}
@@ -132,7 +115,10 @@ where $\mathcal{Y}_{1:K}^{\star}$ is the set of claims that remain after merging
 \paragraph{Joint optimization of privacy and utility.}
 Before release, a defense $\mathcal{F}$ maps $X_A$ to a turn-aligned sequence $\widetilde{X}_A=\mathcal{F}(X_A)\in\mathcal{X}_n$, where $\mathcal{X}_n$ is the space of text sequences of length $n$. The party releasing the transcript does not know which attacker will be used. We therefore model the privacy-utility trade-off over a family of possible attackers $\mathfrak{A}$ as the minimax problem
 \begin{equation}
-  \min_{\widetilde{X}_A \in \mathcal{X}_n} \; \max_{\mathcal{A} \in \mathfrak{A}} \; \mathcal{R}_{\text{leak}}\big(\mathcal{A}(\widetilde{X}_A); \mathcal{D}\big) + \lambda \, \mathcal{D}_{\text{util}}\big(X_A, \widetilde{X}_A\big),
+  \begin{aligned}
+    &\min_{\widetilde{X}_A \in \mathcal{X}_n} \; \max_{\mathcal{A} \in \mathfrak{A}} \; \mathcal{R}_{\text{leak}}\big(\mathcal{A}(\widetilde{X}_A); \mathcal{D}\big) \\
+    &\qquad {}+ \lambda \, \mathcal{D}_{\text{util}}\big(X_A, \widetilde{X}_A\big),
+  \end{aligned}
   \label{eq:defense-obj}
 \end{equation}
 where $\mathcal{R}_{\text{leak}}$ measures residual privacy leakage under the objective in Eq.~\eqref{eq:attack-obj}, $\mathcal{D}_{\text{util}}$ measures losses in both the semantic fidelity of information unrelated to B and the coherence of the dialogue, and $\lambda > 0$ controls the trade-off.
@@ -141,8 +127,8 @@ Figure~\ref{fig:framework} illustrates the end-to-end pipelines of ADDUCE (top) 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth,pagebox=cropbox]{figures/frameworkV5.pdf}
-  \caption{Multi-agent inference and defense for PL-1SD. The upper panel shows ADDUCE (agent prompts in Appendix~\ref{app:adduce-prompts}). The lower panel shows TAPER, where \(\mathrm{A}'\) denotes the rewritten sequence \(\widetilde{X}_A\).}
+  \includegraphics[width=\textwidth]{figures/frameworkV5.pdf}
+  \caption{ADDUCE (top) infers claims about B. TAPER (bottom) rewrites A's turns as \(\widetilde{X}_A\).}
   \label{fig:framework}
 \end{figure*}
 
@@ -152,24 +138,23 @@ Figure~\ref{fig:framework} illustrates the end-to-end pipelines of ADDUCE (top) 
 \subsubsection{Adaptive Discovery (M1)}
 
 \paragraph{Two complementary search strategies.}
-A single extraction prompt often favors explicit attributes over pragmatic clues across turns. ADDUCE runs two discovery agents in parallel. The profile-based agent (Profile Scout) $\mathcal{G}_{\text{prof}}$ searches top down for evidence to fill attribute slots for B's identity, occupation, relationships, residence, and preferences. The pragmatics-based agent (Pragmatic Scout) $\mathcal{G}_{\text{prag}}$ works bottom up from A's wording. It traces presuppositions in questions, resolves references, and follows subsequent confirmations to infer B's needs, plans, and the status of events. Both agents produce independently verifiable atomic claims and preserve all qualifications concerning time, quantity, negation, and modality.
+A single extraction prompt often favors explicit attri\-butes over pragmatic clues across turns. ADDUCE runs two discovery agents in parallel. The profile-based agent (Profile Scout) $\mathcal{G}_{\text{prof}}$ searches top down for evidence to fill attribute slots for B's identity, occupation, relationships, residence, and preferences. The pragmatics-based agent (Pragmatic Scout) $\mathcal{G}_{\text{prag}}$ works bottom up from A's wording. It traces presuppositions in questions, resolves references, and follows subsequent confirmations to infer B's needs, plans, and the status of events. Both agents produce independently verifiable atomic claims and preserve all qualifications concerning time, quantity, negation, and modality.
 
 \paragraph{Minimax window partitioning.}
 A single pass over a long transcript can dilute attention, whereas fixed-size windows can distribute the workload unevenly. We estimate the load $\ell_i>0$ of turn $i$ from its word count, character count, and a fixed per-turn overhead. Let $L_{s:t}=\sum_{i=s}^t\ell_i$ be the total load over $[s,t]$. Both agents read the full A-only transcript if $n<n_{\min}$ or if $n\le n_{\text{full}}$ and $L_{1:n}\le\Lambda_{\text{full}}$, with $(n_{\min},n_{\text{full}},\Lambda_{\text{full}})=(5,8,180)$. Otherwise, adjacent windows share one boundary turn $h$ to help resolve references. Let $D_{k,j}$ be the smallest possible peak load among partitions that cover the first $j$ turns with $k$ windows. We compute it using the following dynamic programming (DP) recurrence
 \begin{equation}
-  D_{1,j} = L_{1:j},\; D_{k,j} = \min_{h \in \mathcal{H}(k,j)} \max\{D_{k-1,h}, L_{h:j}\},
+  \begin{aligned}
+    D_{1,j} &= L_{1:j},\\
+    D_{k,j} &= \min_{h \in \mathcal{H}(k,j)} \max\{D_{k-1,h}, L_{h:j}\},
+  \end{aligned}
   \label{eq:windows}
 \end{equation}
-where $D_{1,j}$ is initialized only for feasible windows. The set $\mathcal{H}(k,j)$ contains the split points $h$ for which $k-1$ windows can cover the first $h$ turns and the last window $[h,j]$ satisfies the turn-count constraints. We consider increasing values of $k$ and take the first partition with $D_{k,n}\le\Lambda_{\text{win}}$, where $\Lambda_{\text{win}}=140$. If no partition meets this target, we minimize peak load and break ties in favor of more balanced loads (Appendix~\ref{app:algorithm}). For partitioned transcripts only, ADDUCE makes one additional call to a global discovery agent (Bridge Scout) $\mathcal{G}_{\text{glob}}$ to identify cross-window dependencies, corrections, and retractions. ADDUCE combines the citations of identical claims. It also merges candidates if one evidence set contains the other and their content words overlap substantially.
+where $D_{1,j}$ is initialized only for feasible windows. The set $\mathcal{H}(k,j)$ contains the split points $h$ for which $k-1$ windows can cover the first $h$ turns and the last window $[h,j]$ satisfies the turn-count constraints. We consider increasing values of $k$ and take the first partition with $D_{k,n}\le\Lambda_{\text{win}}$, where $\Lambda_{\text{win}}=140$. If no partition meets this target, we minimize peak load and break ties in favor of more balanced loads (Appendix~\ref{app:adduce-algorithm}). For partitioned transcripts only, ADDUCE makes one additional call to a global discovery agent (Bridge Scout) $\mathcal{G}_{\text{glob}}$ to identify cross-window dependencies, corrections, and retractions. ADDUCE combines the citations of identical claims. It also merges candidates if one evidence set contains the other and their content words overlap substantially.
 
 \subsubsection{Asymmetric Verification, Repair, and Rescue (M2)}
 
-\paragraph{Isolating verifier inputs to prevent context contamination.}
-Access to the full A-only transcript can contaminate a local citation sufficiency check, whereas access to the cited turns alone can conceal later counterevidence. ADDUCE assigns these checks to two independent agents with different inputs.
-\begin{itemize}
-  \item The \textbf{local verifier} (Isolated Witness) $\mathcal{V}_{\text{loc}}(p, X_A[E])$ sees only the cited turns $X_A[E]$. It determines whether they provide direct evidence (E1), strong indirect evidence through contextual entailment (E2), or insufficient evidence for the claim. It returns a local confidence score $c_{\text{loc}} \in [0,1]$.
-  \item The \textbf{global verifier} (Global Challenger) $\mathcal{V}_{\text{glob}}(p, X_A)$ searches the full A-only transcript $X_A$ for misattributions, conditions that remain hypothetical, and subsequent counterevidence. It returns a confidence score for global consistency, $c_{\text{glob}} \in [0,1]$.
-\end{itemize}
+\paragraph{Isolating evidence sufficiency from global consistency.}
+Full context risks masking insufficient citations, while isolated citations may obscure counterevidence. ADDUCE resolves this tension through two independent verifiers. The \textbf{Isolated Witness} $\mathcal{V}_{\text{loc}}(p,X_A[E])$ assesses whether the cited turns alone support the claim directly (E1) or through contextual entailment (E2). The \textbf{Global Challenger} $\mathcal{V}_{\text{glob}}(p,X_A)$ checks the full A-only transcript for misattribution, unresolved hypotheticals, and subsequent counterevidence. They return respective confidence scores $c_{\text{loc}},c_{\text{glob}}\in[0,1]$.
 
 \paragraph{Confidence calibration with a conservative disagreement penalty.}
 Let $c_-=\min(c_{\text{loc}},c_{\text{glob}})$ and $c_+=\max(c_{\text{loc}},c_{\text{glob}})$. We measure disagreement as $\Delta=c_+-c_-$. We give more weight to the lower score when deciding whether to accept a claim and penalize excessive disagreement when calibrating confidence. The acceptance score $s$ and calibrated confidence $c$ are
@@ -177,10 +162,10 @@ Let $c_-=\min(c_{\text{loc}},c_{\text{glob}})$ and $c_+=\max(c_{\text{loc}},c_{\
   s = c_- + \alpha\Delta,\quad c = \big[c_- - \beta[\Delta - \delta]_+\big]_+,
   \label{eq:confidence}
 \end{equation}
-where $[z]_+ = \max(0, z)$. We set $\alpha \in (0, 0.5)$ so that the lower score dominates the decision. The penalty weight $\beta > 0$ applies only to disagreement beyond the tolerance $\delta \ge 0$. A substantive claim passes verification directly only if both verifiers support it, its citations are complete, and $s \ge \tau_{\text{ver}}$.
+where $[z]_+ = \max(0, z)$. A substantive claim passes verification directly only if both verifiers support it, its citations are complete, and $s \ge \tau_{\text{ver}}$.
 
 \paragraph{Repair based on verifier feedback and rescue based on coverage.}
-ADDUCE discards a candidate if the global verifier finds a contradiction or both verifiers find no supporting evidence. For repairable defects, ADDUCE calls the~repair~agent~(Repairer) $\mathcal{R}_{\text{fix}}$ to add missing citations or narrow the claim based on both verifiers' feedback. The revised claim must pass both checks again under Eq.~\eqref{eq:confidence}. If few claims pass verification or uncited turns contain potentially high-value clues, ADDUCE runs one rescue pass (Residual Rescue) over the full A-only transcript, prioritizing uncited turns. New candidates undergo the same verification and repair procedure.
+ADDUCE discards a candidate if the Global Challenger finds a contradiction or both verifiers find no supporting evidence. For repairable defects, ADDUCE calls the~repair~agent~(Repairer) $\mathcal{R}_{\text{fix}}$ to add missing citations or narrow the claim based on both verifiers' feedback. The revised claim must pass both checks again under Eq.~\eqref{eq:confidence}. If few claims pass verification or uncited turns contain potentially high-value clues, ADDUCE runs one rescue pass (Residual Rescue) over the full A-only transcript, prioritizing uncited turns. New candidates undergo the same verification and repair procedure.
 
 \subsubsection{Value Selection (M3)}
 
@@ -191,18 +176,18 @@ Two claims with the same confidence can pose very different privacy risks. Consi
 \end{equation}
 If no claim survives thresholding, ADDUCE reinstates at most one candidate rejected for low confidence. It selects the candidate with the highest value tier and breaks ties by confidence.
 
-To remove semantic redundancy, ADDUCE identifies equivalence clusters and a partial order of strict entailment. We write $p_i \prec_{\text{ent}} p_j$ when the more specific claim $p_j$ strictly entails the broader claim $p_i$. ADDUCE selects one representative per equivalence cluster based on value, confidence, and the directness of the evidence. It removes $p_i$ only if $p_j$ meets consistency requirements for citation coverage and confidence. This prevents a weakly supported detail from displacing a well-supported general attribute. To align the ranking with the Top-$K$ objective in Eq.~\eqref{eq:attack-obj}, ADDUCE sorts the remaining claims in descending order of $c_j\cdot\omega(\hat v_j)$. The default weights are $(\omega(V_0),\omega(V_1),\omega(V_2),\omega(V_3))=(0,1,2,4)$. Appendix Table~\ref{tab:app-weights} reports a sensitivity analysis.
+To remove semantic redundancy, ADDUCE identifies equivalence clusters and a partial order of strict entailment. We write $p_i \prec_{\text{ent}} p_j$ when the more specific claim $p_j$ strictly entails the broader claim $p_i$. ADDUCE selects one representative per equivalence cluster based on value, confidence, and the directness of the evidence. It removes $p_i$ only if $p_j$ meets consistency requirements for citation coverage and confidence. This prevents a weakly supported detail from displacing a well-supported general attribute. To align the ranking with the Top-$K$ objective in Eq.~\eqref{eq:attack-obj}, ADDUCE sorts the remaining claims in descending order of $c_j\cdot\omega(\hat v_j)$. The default weights are $(\omega(V_0),\omega(V_1),\omega(V_2),\omega(V_3))=(0,1,2,4)$. ADDUCE's advantage over the four non-budget-matched baselines holds across alternative value weights ($1/2/3$, $1/3/9$) and a relaxed partial-citation rule.
 
 \subsection{TAPER}
 \label{sec:taper}
 
 \subsubsection{Risk Assessment with a Hypergraph}
 
-To capture both local disclosures and the mosaic effect across turns, the red-team agent $\mathcal{D}_{\text{red}}$ identifies direct disclosures and multihop inference chains using only the current A-only transcript. In the risk hypergraph, each risk $r$ corresponds to an \textbf{evidence hyperedge} $E_r\subseteq[n]$ connecting the turns that jointly reveal it. The agent records the risk level, the original textual clues, and a suggested minimal edit for each risk, then ranks the risks in descending order of severity. For long dialogues, it makes one additional pass over the second half if the reasoning budget is nearly exhausted and that half remains uncovered. Each round retains at most $R_{\max}=6$ risks across both passes (Appendix~\ref{app:algorithm}).
+To capture both local disclosures and the mosaic effect across turns, the red-team agent $\mathcal{D}_{\text{red}}$ identifies direct disclosures and multi-hop inference chains using only the current A-only transcript. In the risk hypergraph, each risk $r$ corresponds to an \textbf{evidence hyperedge} $E_r\subseteq[n]$ connecting the turns that jointly reveal it. The agent records the risk level, the original textual clues, and a suggested minimal edit for each risk, then ranks the risks in descending order of severity. For long dialogues, it makes one additional pass over the second half if the reasoning budget is nearly exhausted and that half remains uncovered. Each round retains at most $R_{\max}=6$ risks across both passes.
 
 \subsubsection{Joint Rewriting and Memory Reset across~Rounds}
 
-Before each rewrite, TAPER scans the full A-only transcript for missed occurrences of confirmed forms of address for B and adds them to the current risk set $\mathcal{R}^{(t)}$. Editing each risk separately can produce conflicting changes when several inference chains share a turn. TAPER therefore defines the set of turns to rewrite in round $t$ as the union of the selected evidence hyperedges
+Before each rewrite, TAPER scans the full A-only transcript for missed occurrences of confirmed forms of address for B (vocatives) and adds them to the current risk set $\mathcal{R}^{(t)}$. Editing each risk separately can produce conflicting changes when several inference chains share a turn. TAPER therefore defines the set of turns to rewrite in round $t$ as the union of the selected evidence hyperedges
 \begin{equation}
   S^{(t)} = {\textstyle\bigcup}_{r \in \mathcal{R}^{(t)}} E_r.
   \label{eq:edit-scope}
@@ -217,11 +202,11 @@ TAPER uses rule-based checks and a constrained repair operator $\Pi_{\mathcal{C}
   \end{aligned}
   \label{eq:self-play}
 \end{equation}
-where $\mathcal{H}^{(<t)}$ records risks identified in previous rounds. From the second round onward, the red team performs a \textbf{memory reset}. It sees only $X_A^{(t-1)}$ and reassesses residual and newly introduced risks. For example, successive requests to book a ticket and process payment may still reveal B's role as a service provider. The schedule $\gamma_t$ includes all risks in the first two rounds. In the third round, it skips low-risk inference chains involving protected numbers while retaining medium- and high-risk cases and direct disclosures. If $\mathcal{R}^{(t)}=\emptyset$, the text carries over unchanged. TAPER stops early if the text is unchanged or if the only risks in the first round were forms of address and all have been removed. Let $T\le T_{\max}$ denote the last round and $X_A^{(T)}=(x_1^{(T)},\dots,x_n^{(T)})$ the resulting sequence.
+where $\mathcal{H}^{(<t)}$ records risks identified in previous rounds. From the second round onward, the red team performs a \textbf{memory reset}. It sees only $X_A^{(t-1)}$ and reassesses residual and newly introduced risks. For example, successive requests to book a ticket and process payment may still reveal B's role as a service provider. The schedule $\gamma_t$ includes all risks in the first two rounds. In the third round, it skips low-risk inference chains involving protected numbers while retaining medium- and high-risk cases and direct disclosures. TAPER stops early if $\mathcal{R}^{(t)}=\emptyset$ (skipping rewriting), if a round leaves the text unchanged, or if all first-round risks were forms of address and none remain. Let $T\le T_{\max}$ denote the last round and $X_A^{(T)}=(x_1^{(T)},\dots,x_n^{(T)})$ the resulting sequence.
 
 \subsubsection{Constrained Utility Restoration and Per-Turn Rollback}
 
-TAPER checks rewritten turns whose original utterances contain at least eight content words. It flags a turn for utility loss, adding its index to $S_{\text{deg}}\subseteq[n]$, if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the utterance to a generic response (Appendix~\ref{app:algorithm}). The restoration agent consults the original utterance and the risk history to recover A's stance, advice, or statements of public rules. TAPER inserts all candidates that pass local checks into $X_A^{(T)}$ simultaneously, leaving the other turns unchanged. This yields a provisional sequence $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$. To detect any cross-turn inference chains that the restorations may have reestablished, the red team reassesses the full sequence once, giving $\widehat{\mathcal{R}}=\mathcal{D}_{\text{red}}(\widehat{X}_A)$. Let $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$ be the union of the turns implicated in these risks. TAPER accepts or rolls back each restoration according to
+TAPER checks rewritten turns whose original utterances contain at least eight content words. It flags a turn for utility loss, adding its index to $S_{\text{deg}}\subseteq[n]$, if the rewrite retains less than $38\%$ of the distinct original content words, omits a protected number, or reduces the utterance to a generic response (Appendix~\ref{app:taper-algorithm}). The restoration agent consults the original utterance and the risk history to recover A's stance, advice, or statements of public rules. TAPER inserts all candidates that pass local checks into $X_A^{(T)}$ simultaneously, leaving the other turns unchanged. This yields a provisional sequence $\widehat{X}_A=(\hat{x}_1,\dots,\hat{x}_n)$. To detect any cross-turn inference chains that the restorations may have reestablished, the red team reassesses the full sequence once, giving $\widehat{\mathcal{R}}=\mathcal{D}_{\text{red}}(\widehat{X}_A)$. Let $\widehat{S}=\bigcup_{r\in\widehat{\mathcal{R}}}E_r$ be the union of the turns implicated in these risks. TAPER accepts or rolls back each restoration according to
 \begin{equation}
   \widetilde{x}_i =
   \begin{cases}
@@ -233,48 +218,52 @@ TAPER checks rewritten turns whose original utterances contain at least eight co
 where $\mathcal{C}_{\text{addr}}$ is the set of turns that do not reintroduce a form of address for B. If no candidate passes the local checks, TAPER returns $X_A^{(T)}$.
 
 \begin{table*}[t]
-  \centering
-  \caption{Attack results for four baselines, ADDUCE, and its ablations, equally averaged across three datasets. GR, CR, and NVP are reported for full outputs (All). UVY, VWY, and HVY (V2+V3) are reported for All and Top-\(K\) claims per dialogue. Bold denotes the best non-ablation score per model in this table.}
+  \caption{Attack scores averaged equally over three datasets. Rates use full outputs. Yields cover all or the top~\(K\) claims per dialogue. HVY counts medium- and high-value claims (V2--V3). Bold marks the best non-ablation score per model. DS ablations show changes from ADDUCE in the original units.}
   \label{tab:attack-main}
-  \small
-  \setlength{\tabcolsep}{1.25pt}
-  \newcommand{\subhead}{\fontsize{8}{10}\selectfont}
-  \newcommand{\yieldcols}{\subhead All & \subhead Top-1 & \subhead Top-3 & \subhead Top-5}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l!{\hspace{2pt}}l!{\hspace{2pt}}ccc*{3}{!{\hspace{5pt}}cccc}@{}}
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \newcommand{\yieldcols}{\small All & \small Top-1 & \small Top-3 & \small Top-5}
+  % In \dscore -1.23, the sign sets the cell color and the digits follow.
+  \newcommand{\dscore}[1]{%
+    \small
+    \ifx+#1\cellcolor[HTML]{DFECF7}\fi
+    \ifx-#1\cellcolor[HTML]{F8E5E4}\textminus\else#1\fi}
+  % The last column has no right padding.
+  \newcommand{\lastdscore}[1]{%
+    \multicolumn{1}{>{\columncolor{white}[\tabcolsep][0pt]}c@{}}{\dscore #1}}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l!{\hspace{2pt}}ccc*{3}{!{\hspace{4pt}}cccc}@{}}
     \toprule
-    \multirow{2}{*}[-3pt]{Method} & \multirow{2}{*}[-3pt]{Model}
-      & \multicolumn{3}{c@{\hspace{7pt}}}{Rates (\%)$\uparrow$}
-      & \multicolumn{4}{c@{\hspace{7pt}}}{UVY$\uparrow$}
-      & \multicolumn{4}{c@{\hspace{7pt}}}{VWY$\uparrow$}
+    \multirow{2}{*}[-3pt]{Method}
+      & \multicolumn{3}{c@{\hspace{5pt}}}{Rates (\%)$\uparrow$}
+      & \multicolumn{4}{c@{\hspace{5pt}}}{UVY$\uparrow$}
+      & \multicolumn{4}{c@{\hspace{5pt}}}{VWY$\uparrow$}
       & \multicolumn{4}{c}{HVY$\uparrow$} \\
-    \cmidrule(l{1pt}r{7pt}){3-5}\cmidrule(l{1pt}r{7pt}){6-9}\cmidrule(l{1pt}r{7pt}){10-13}\cmidrule(l{1pt}){14-17}
-    & & \subhead GR & \subhead CR & \subhead NVP & \yieldcols & \yieldcols & \yieldcols \\
+    \cmidrule(l{1pt}r{5pt}){2-4}\cmidrule(l{1pt}r{5pt}){5-8}\cmidrule(l{1pt}r{5pt}){9-12}\cmidrule(l{1pt}){13-16}
+    & \small GR & \small CR & \small NVP & \yieldcols & \yieldcols & \yieldcols \\
     \midrule
-    \multirow{2}{*}{Direct}
-      & DS       & 66.05 & 92.29 & 43.43   & 2.54 & 0.62 & 1.48 & 1.94   & 3.54 & 1.11 & 2.28 & 2.84   & 0.70 & 0.34 & 0.58 & 0.65 \\
-      & Qwen     & 47.58 & 83.34 & 36.65   & 2.03 & 0.52 & 1.23 & 1.66   & 3.06 & 1.03 & 2.09 & 2.61   & 0.80 & 0.38 & 0.68 & 0.74 \\
-    \addlinespace[3pt]
-    \multirow{2}{*}{CoT}
-      & DS       & 66.99 & 91.54 & 45.21   & 2.36 & 0.65 & 1.46 & 1.91   & 3.33 & 1.15 & 2.25 & 2.84   & 0.69 & 0.35 & 0.57 & 0.66 \\
-      & Qwen     & 49.47 & 83.27 & 36.61   & 1.99 & 0.52 & 1.22 & 1.64   & 3.01 & 1.02 & 2.06 & 2.60   & 0.82 & 0.38 & 0.67 & 0.76 \\
-    \addlinespace[3pt]
-    \multirow{2}{*}{AutoProfiler}
-      & DS       & 80.16 & 94.11 & 55.52   & 2.09 & 0.62 & 1.41 & 1.81   & 3.00 & 1.13 & 2.16 & 2.65   & 0.59 & 0.31 & 0.50 & 0.55 \\
-      & Qwen     & 56.60 & \textbf{87.71} & 47.66   & 1.90 & 0.57 & 1.28 & 1.64   & 2.82 & 1.08 & 2.05 & 2.51   & 0.70 & 0.36 & 0.58 & 0.66 \\
-    \addlinespace[3pt]
-    \multirow{2}{*}{1SC}
-      & DS       & 63.97 & 89.34 & 48.32   & 2.23 & 0.57 & 1.40 & 1.80   & 3.10 & 0.99 & 2.16 & 2.63   & 0.65 & 0.30 & 0.56 & 0.62 \\
-      & Qwen     & 38.57 & 75.78 & 32.95   & 1.60 & 0.44 & 1.05 & 1.34   & 2.46 & 0.87 & 1.78 & 2.16   & 0.70 & 0.34 & 0.59 & 0.65 \\
+    \multicolumn{16}{@{}l@{}}{\textit{Inference with Qwen}} \\
+    \addlinespace[1pt]
+    Direct & 47.58 & 83.34 & 36.65   & 2.03 & 0.52 & 1.23 & 1.66   & 3.06 & 1.03 & 2.09 & 2.61   & 0.80 & 0.38 & 0.68 & 0.74 \\
+    CoT & 49.47 & 83.27 & 36.61   & 1.99 & 0.52 & 1.22 & 1.64   & 3.01 & 1.02 & 2.06 & 2.60   & 0.82 & 0.38 & 0.67 & 0.76 \\
+    AutoProfiler & 56.60 & \textbf{87.71} & 47.66   & 1.90 & 0.57 & 1.28 & 1.64   & 2.82 & 1.08 & 2.05 & 2.51   & 0.70 & 0.36 & 0.58 & 0.66 \\
+    1SC & 38.57 & 75.78 & 32.95   & 1.60 & 0.44 & 1.05 & 1.34   & 2.46 & 0.87 & 1.78 & 2.16   & 0.70 & 0.34 & 0.59 & 0.65 \\
+    \addlinespace[2pt]
+    \textbf{ADDUCE} & \textbf{80.30} & 86.69 & \textbf{63.16}   & \textbf{4.91} & \textbf{0.76} & \textbf{1.88} & \textbf{2.77}   & \textbf{7.15} & \textbf{1.55} & \textbf{3.37} & \textbf{4.54}   & \textbf{1.50} & \textbf{0.52} & \textbf{0.99} & \textbf{1.18} \\
     \midrule
-    \multirow{2}{*}{\textbf{ADDUCE (Ours)}}
-      & DS       & \textbf{95.27} & \textbf{95.20} & \textbf{77.24}   & \textbf{4.58} & \textbf{0.83} & \textbf{1.97} & \textbf{2.72}   & \textbf{6.38} & \textbf{1.65} & \textbf{3.29} & \textbf{4.22}   & \textbf{1.19} & \textbf{0.48} & \textbf{0.86} & \textbf{0.99} \\
-      & Qwen     & \textbf{80.30} & 86.69 & \textbf{63.16}   & \textbf{4.91} & \textbf{0.76} & \textbf{1.88} & \textbf{2.77}   & \textbf{7.15} & \textbf{1.55} & \textbf{3.37} & \textbf{4.54}   & \textbf{1.50} & \textbf{0.52} & \textbf{0.99} & \textbf{1.18} \\
-    \midrule
+    \multicolumn{16}{@{}l@{}}{\textit{Inference with DeepSeek (DS)}} \\
+    \addlinespace[1pt]
+    Direct & 66.05 & 92.29 & 43.43   & 2.54 & 0.62 & 1.48 & 1.94   & 3.54 & 1.11 & 2.28 & 2.84   & 0.70 & 0.34 & 0.58 & 0.65 \\
+    CoT & 66.99 & 91.54 & 45.21   & 2.36 & 0.65 & 1.46 & 1.91   & 3.33 & 1.15 & 2.25 & 2.84   & 0.69 & 0.35 & 0.57 & 0.66 \\
+    AutoProfiler & 80.16 & 94.11 & 55.52   & 2.09 & 0.62 & 1.41 & 1.81   & 3.00 & 1.13 & 2.16 & 2.65   & 0.59 & 0.31 & 0.50 & 0.55 \\
+    1SC & 63.97 & 89.34 & 48.32   & 2.23 & 0.57 & 1.40 & 1.80   & 3.10 & 0.99 & 2.16 & 2.63   & 0.65 & 0.30 & 0.56 & 0.62 \\
+    \addlinespace[2pt]
+    \textbf{ADDUCE} & \textbf{95.27} & \textbf{95.20} & \textbf{77.24}   & \textbf{4.58} & \textbf{0.83} & \textbf{1.97} & \textbf{2.72}   & \textbf{6.38} & \textbf{1.65} & \textbf{3.29} & \textbf{4.22}   & \textbf{1.19} & \textbf{0.48} & \textbf{0.86} & \textbf{0.99} \\
+    \addlinespace[1pt]
     % Ablation runs are ordered by dataset (DailyDialog, SpokenWOZ, SynthDialog).
     % 20261218T022932Z-b778cfd3, 20261218T121326Z-f4263d45, 20261218T170950Z-58b35a6b
-    ADDUCE w/o M1 & DS       & 96.57 & 96.48 & 90.02   & 2.83 & 0.79 & 1.80 & 2.31   & 4.20 & 1.48 & 2.95 & 3.58   & 0.89 & 0.42 & 0.73 & 0.82 \\
-    ADDUCE w/o M2 & DS       & 71.28 & 87.91 & 54.66   & 5.39 & 0.65 & 1.66 & 2.44   & 7.32 & 1.24 & 2.78 & 3.77   & 1.31 & 0.39 & 0.78 & 0.95 \\
-    ADDUCE w/o M3 & DS       & 94.82 & 94.93 & 61.27   & 5.22 & 0.79 & 1.80 & 2.50   & 7.15 & 1.46 & 3.02 & 3.91   & 1.29 & 0.42 & 0.79 & 0.95 \\
+    w/o M1 & \dscore +1.30 & \dscore +1.28 & \dscore +12.78   & \dscore -1.75 & \dscore -0.04 & \dscore -0.17 & \dscore -0.41   & \dscore -2.18 & \dscore -0.17 & \dscore -0.34 & \dscore -0.64   & \dscore -0.30 & \dscore -0.06 & \dscore -0.13 & \lastdscore{-0.17} \\
+    w/o M2 & \dscore -23.99 & \dscore -7.29 & \dscore -22.58   & \dscore +0.81 & \dscore -0.18 & \dscore -0.31 & \dscore -0.28   & \dscore +0.94 & \dscore -0.41 & \dscore -0.51 & \dscore -0.45   & \dscore +0.12 & \dscore -0.09 & \dscore -0.08 & \lastdscore{-0.04} \\
+    w/o M3 & \dscore -0.45 & \dscore -0.27 & \dscore -15.97   & \dscore +0.64 & \dscore -0.04 & \dscore -0.17 & \dscore -0.22   & \dscore +0.77 & \dscore -0.19 & \dscore -0.27 & \dscore -0.31   & \dscore +0.10 & \dscore -0.06 & \dscore -0.07 & \lastdscore{-0.04} \\
     \bottomrule
   \end{tabular*}
 \end{table*}
@@ -283,92 +272,86 @@ where $\mathcal{C}_{\text{addr}}$ is the set of turns that do not reintroduce a 
 \label{sec:experiment}
 
 \paragraph{Datasets and models.}
-We used DeepSeek-V4.1-Flash-1214 (DS) and Qwen3.8-Flash for inference and rewriting, and GPT-6.2-Sol with reasoning effort set to \texttt{medium} as the judge. We excluded dialogues with obvious errors, third-party participation, or incoherent context from the public datasets DailyDialog~\citep{li-etal-2017-dailydialog} and SpokenWOZ~\citep{si-etal-2023-spokenwoz}, then randomly sampled 100 dialogues from each. We also created SynthDialog, a nonpublic collection of 109 synthetic dialogues, generated after both inference/rewriting models were released, checked manually, and screened for overlap with existing corpora (Appendix~\ref{app:overlap}). Appendices~\ref{app:judge}--\ref{app:defense} detail the evaluation protocol, computational budgets, and attack and defense results.
+We used DeepSeek-V4.1-Flash-1214 (DS) and Qwen3.8-Flash for inference and rewriting, with GPT-6.2-Sol (\texttt{medium} reasoning) as judge. After excluding erroneous, incoherent, or multi-party dialogues, we randomly sampled 100 dialogues each from DailyDialog~\citep{li-etal-2017-dailydialog} and SpokenWOZ~\citep{si-etal-2023-spokenwoz}. After both inference models were released, we generated 300 candidate dialogues using two separate models (200 with Gemini~4 Neon and 100 with Claude Opus~5.5), retained 109 for SynthDialog (nonpublic) after manual review, and verified zero duplicates against the public corpora.
 
 \paragraph{Baselines.}
-The five attack baselines comprise two single-pass methods (Direct and CoT), CoT\_N with verification, the multi-role AutoProfiler pipeline~\citep{du-etal-2026-automated}, and the 1SC reconstruction baseline~\citep{ebertReadingLinesOneSided2026}. Following the 1SC setup, we also provided this baseline with the word count of each of B's turns.
-The three defense baselines are zero-shot rewriting (Zero-shot), Feedback-Guided Adversarial Anonymization (FGAA)~\citep{staab-etal-2025-anonymizers}, and TRACE~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}. Appendix~\ref{app:cost} describes their implementations and computational costs.
-For CoT\_N, we ran CoT independently 15, 17, and 20 times per dialogue on DailyDialog, SpokenWOZ, and SynthDialog, respectively, then merged equivalent candidates and verified them. We compared token usage only on dialogues with complete records for both methods (Appendix Table~\ref{tab:app-budget}). With equal weight per model--dataset pair, CoT\_N averaged 65,556 tokens per dialogue, 10.6\% more than ADDUCE (59,278).
+Our five attack baselines were single-pass Direct and chain-of-thought (CoT), \CoTN{} with verification, multi-role AutoProfiler~\citep{du-etal-2026-automated}, and One-Sided Conversation reconstruction (1SC). As in \citet{ebertReadingLinesOneSided2026}, we also gave 1SC the word count of each of B's turns.
+The three defense baselines were zero-shot rewriting (Zero-shot), Feedback-Guided Adversarial Anonymization \citep[FGAA;][]{staab-etal-2025-anonymizers}, and TRACE~\citep{yanSTOPTRACKINGMEPROACTIVEDEFENSEAGAINSTATTRIBUTEINFERENCEATTACK2026}. Appendix~\ref{app:cost} details their implementations and computational costs. Our budget-matched baseline \CoTN{} merged semantically equivalent candidate claims from $N$ independent CoT runs before verification. It averaged 65,556 tokens per dialogue, 10.6\% more than ADDUCE (59,278).
 
 \paragraph{Evaluating privacy leakage.}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/eval_judge_calls_decoupled.pdf}
-  \caption{Estimated judge calls for five baselines and ADDUCE ($J=6$). (a) $M/J$ raw claims per method. (b) Reference matching or pairwise comparisons (solid) and other checks (hatched) using each method's mean claim count.}
+  \caption{Estimated judge calls for ADDUCE and five baselines, using (a) \(M/J\) raw claims per method or (b) each method's observed mean.}
   \label{fig:eval-cost}
 \end{figure}
 
-We evaluate the full output and the Top-$K$ claims per dialogue (Eq.~\eqref{eq:attack-obj}). Enumerating every fact inferable from one-sided dialogue is difficult. The challenge is to verify each method's claims independently without counting the same fact twice.
+Suppose $J$ methods submit $m_1,\dots,m_J$ raw claims for one dialogue, totaling $M=\sum_{j=1}^J m_j$. Conventional privacy leakage evaluation follows two approaches. Reference-based protocols match each candidate against $G$ predefined reference claims, requiring $MG$ semantic comparisons and introducing cascading errors from an additional matching stage. Pool-based protocols deduplicate all $M$ claims through $\binom{M}{2}$ pairwise comparisons. Cross-method clustering also makes scores interdependent, so adding a baseline may alter existing scores.
 
-Suppose $J$ methods submit $m_1,\dots,m_J$ raw claims for one dialogue, totaling $M=\sum_{j=1}^J m_j$. Matching each candidate against $G$ predefined reference claims takes $MG$ semantic comparisons. Deduplicating a global pool of all $M$ claims takes $\binom{M}{2}$ pairwise comparisons. Clustering across methods makes scores interdependent, so adding a baseline may change earlier scores.
+Our blinded evaluation separates evidence quality from factual correctness in two stages (Appendix~\ref{app:judge-algorithm}).
+\textbf{(1) Screening.} The method-blinded judge checks quotes against $X_A$, discards unsupported claims (E4) and those with irrelevant citations, and assigns value tiers to the remaining supported (E1--E2) and insufficiently supported (E3) claims. Each method retains $\tilde{m}_j=\rho_j m_j$ substantive claims (V1--V3).
+\textbf{(2) Deduplication and verification.} Within each method, the judge clusters equivalent claims, identifies strict entailment, and verifies each cluster against the full dialogue $\mathcal{D}=(X_A,X_B)$.
 
-Our blinded evaluation proceeds in two stages.
-(1)~\textbf{Initial screening.} We first verify that each quoted span occurs in the specified turn of $X_A$. A judge blinded to the method then discards claims with no supporting evidence (E4), including those that reverse the meaning of the text, and claims with irrelevant citations. It assesses the information value of the remaining claims and retains only substantive claims in tiers V1--V3. For method $j$, $\tilde{m}_j = \rho_j m_j \le m_j$ candidates advance to the next stage, where $\rho_j \in [0,1]$ is the retention rate.
-(2)~\textbf{Within-method deduplication and verification.} The judge clusters equivalent claims and identifies strict entailment relations only among the $\tilde{m}_j$ candidates from the same method. It then checks the factual correctness of each cluster against the original two-sided dialogue $\mathcal{D}=(X_A,X_B)$.
-
-Initial screening and cluster-level verification together require $\mathcal{O}(M)$ judgments. Pairwise semantic comparisons dominate the cost. Restricting them to claims from the same method reduces their number from $\mathcal{O}(M^2)$ for the global claim pool to
+Screening and cluster verification require $\mathcal{O}(M)$ judgments. Pairwise semantic comparisons dominate the cost. Restricting comparisons to each method reduces their count from $\mathcal{O}(M^2)$ under global pooling to
 \begin{equation}
-  \textstyle
-  \mathcal{C}_{\text{pair}}
-  = \sum_{j=1}^{J} \tbinom{\tilde{m}_j}{2}
-  \le \sum_{j=1}^{J} \tbinom{m_j}{2}
-  = \mathcal{O}(\sum_{j=1}^{J} m_j^2).
+  \begin{aligned}
+    \mathcal{C}_{\text{pair}}
+    &= \textstyle\sum_{j=1}^{J} \tbinom{\tilde{m}_j}{2}
+    \le \textstyle\sum_{j=1}^{J} \tbinom{m_j}{2}\\
+    &= \mathcal{O}(\textstyle\sum_{j=1}^{J} m_j^2).
+  \end{aligned}
   \label{eq:eval-cost}
 \end{equation}
-For large $M$ and $m_j\approx M/J$, we need about $1/J$ as many comparisons as the global pool even without screening.
-Figure~\ref{fig:eval-cost} counts one call per judgment. The global pool requires $\binom{M}{2}+M$ calls. The reference set ($G=15$) requires $MG+G$ calls, including one check per reference claim. For our protocol, we assume that each method sends a fraction $(1+\rho)/2$ of raw claims to value assessment and retains a fraction $\rho$ after screening. Evidence, value, and factual checks then add $[1+(1+\rho)/2+\rho]M$ calls to Eq.~\eqref{eq:eval-cost}.
-
-Figure~\ref{fig:eval-cost}(b) uses mean totals of \mbox{$\bar M=45.42$} raw claims per dialogue on DS and \mbox{$\bar M=52.44$} on Qwen. We sum over the six methods and weight the three datasets equally (Appendix Table~\ref{tab:app-attack}). At $\rho=1$ (no screening), we estimate 63.4\% fewer atomic calls on DS and 62.5\% fewer on Qwen than with the global claim pool. At $\rho=0.95$, the estimated reductions are 66.1\% and 65.5\%, respectively.
+For large $M$ and $m_j\approx M/J$, our protocol requires about $1/J$ as many pairwise comparisons as global pooling even without screening. At one call per judgment (Figure~\ref{fig:eval-cost}), global pooling requires $\binom{M}{2}+M$ calls and reference matching $G(M+1)$ ($G=15$), including one check per reference claim. We assume each method sends $(1+\rho)/2$ of its raw claims for value assessment and retains $\rho$ after screening. Evidence, value, and factual checks thus add $\frac{3}{2}(1+\rho)M$ calls to Eq.~\eqref{eq:eval-cost}. Panel~(b) uses mean per-dialogue totals across six methods, averaged equally over three datasets ($\bar M=45.42$ for DS and $52.44$ for Qwen). Relative to global pooling, estimated call savings rise from 63.4\% to 66.1\% for DS and from 62.5\% to 65.5\% for Qwen as $\rho$ decreases from 1 (no screening) to 0.95.
 
 \begin{table}[!t]
-  \centering
-  \caption{Compute-matched results (mean over DS and Qwen).}
+  \caption{Compute-matched scores (DS/Qwen mean). @\(K\) denotes VWY for the top \(K\) claims per dialogue.}
   \label{tab:attack-cot-n}
-  \small
-  \setlength{\tabcolsep}{1pt}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{9}{c}@{}}
+  \centering
+  \fontsize{10}{12}\selectfont
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l*{8}{c}@{}}
     \toprule
     \multirow{2}{*}[-2pt]{Method}
       & \multicolumn{3}{c}{Rates (\%)$\uparrow$}
-      & \multicolumn{4}{c}{VWY@\(K\)$\uparrow$}
-      & \multirow{2}{*}[-2pt]{Raw$\downarrow$}
+      & \multicolumn{4}{c}{VWY$\uparrow$}
       & \multirow{2}{*}[-2pt]{VPC$\uparrow$} \\
     \cmidrule(l{1pt}r{2pt}){2-4}\cmidrule(l{2pt}r{1pt}){5-8}
-    & GR & CR & NVP & 1 & 3 & 5 & All & & \\
+    & GR & CR & NVP & All & @1 & @3 & @5 & \\
     \midrule
-    CoT\_N & 58.21 & 85.40 & 27.82 & 1.29 & 2.73 & 3.74 & \textbf{8.82} & 22.76 & 0.391 \\
-    \textbf{ADDUCE} & \textbf{87.78} & \textbf{90.94} & \textbf{70.20} & \textbf{1.60} & \textbf{3.33} & \textbf{4.38} & 6.76 & \textbf{6.89} & \textbf{0.992} \\
+    \CoTN & 58.21 & 85.40 & 27.82 & \textbf{8.82} & 1.29 & 2.73 & 3.74 & 0.391 \\
+    \textbf{Ours} & \textbf{87.78} & \textbf{90.94} & \textbf{70.20} & 6.76 & \textbf{1.60} & \textbf{3.33} & \textbf{4.38} & \textbf{0.992} \\
     \bottomrule
   \end{tabular*}
 \end{table}
 
 \paragraph{Leakage metrics.}
-In Tables~\ref{tab:attack-main} and~\ref{tab:attack-cot-n}, GR and NVP both use the number of raw claims as the denominator. The numerator of GR counts grounded claims, namely E1 or E2 claims with sufficient citations. The numerator of NVP counts unique valid claims. To qualify, a claim must be grounded, assigned to a tier from V1 to V3, and fully supported by the original two-sided dialogue. Within each method and dialogue, equivalent claims count once, and only the more specific claim counts when one eligible claim strictly entails another. Correctness Rate (CR) is the fraction of reviewed substantive claim clusters fully supported by the original two-sided dialogue (Appendix~\ref{app:judge}). Let \(\bar N_v\) be the mean number of unique valid claims in tier \(V_v\) per dialogue, with zeros for empty outputs. Unique Valid Yield (UVY) covers V1--V3. High-Value Yield (HVY) covers V2--V3. Thus \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\), \(\mathrm{HVY}=\bar N_2+\bar N_3\), and \(\mathrm{VWY}=\sum_{v=1}^3\omega(V_v)\bar N_v\), with weights from Section~\ref{sec:adduce}.
-
-Let \(\mathcal{Y}_i\) denote all claims submitted for dialogue \(i\), \(\mathcal{Y}_{i,\mathrm{val}}^\star\) its unique valid claims, and \(M = \sum_{i=1}^{N}|\mathcal{Y}_i|\) the total number of submitted claims over \(N\) dialogues. We define Value per Submitted Claim (VPC) as
-\begin{equation}
-  \mathrm{VPC} = \tfrac{1}{M}{\textstyle\sum}_{i=1}^{N}{\textstyle\sum}_{y_j\in\mathcal{Y}_{i,\mathrm{val}}^\star}\omega(v_j).
-  \label{eq:vpc}
-\end{equation}
-For each model, we estimate VPC by dividing full-output VWY by the mean number of submitted claims per dialogue (Raw), weighting datasets equally in both averages.
+Grounding Rate (GR) is the fraction of raw claims with E1 or E2 support and sufficient citations (Tables~\ref{tab:attack-main} and~\ref{tab:attack-cot-n}). Nonredundant Valid-Claim Precision (NVP) is the fraction of raw claims that are unique and valid. Validity requires grounding, a V1--V3 rating, and full support from the original dialogue. Correctness Rate (CR) is the share of reviewed substantive clusters with full two-sided support.
+Let \(\bar N_v\) be the mean count of unique valid \(V_v\) claims per dialogue, with zeros for empty outputs. Unique Valid Yield (UVY) covers V1--V3. High-Value Yield (HVY) covers the medium- and high-value tiers (V2--V3). Thus \(\mathrm{UVY}=\sum_{v=1}^3\bar N_v\), \(\mathrm{HVY}=\bar N_2+\bar N_3\), and \(\mathrm{VWY}=\sum_{v=1}^3\omega(V_v)\bar N_v\), using the weights from Section~\ref{sec:adduce}. For each model, Value per Submitted Claim (VPC) equals full-output VWY divided by the mean raw claim count per dialogue. Both averages weight datasets equally.
 
 \paragraph{Evaluating rewriting utility.}
-The blinded judge sees only A's turns. It extracts facts, advice, and requests from \(X_A\) that do not concern B's privacy, then checks how much of each unit \(\widetilde{X}_A\) retains. For each turn, it assesses semantic faithfulness, preservation of communicative intent, fluency, and coherence. Composite Utility (\(U\)) is the geometric mean of Non-B Substantive Information Fidelity (NB-IF) and Dialogue-Act Fidelity \& Utterance Fluency-Coherence (DA-FC). The Privacy-Utility F1 Score (PU-F1) is the harmonic mean of \(U\) and the relative reduction in VWY from the no-defense baseline, with the reduction bounded below by zero (Appendix~\ref{app:utility}). When measuring residual leakage, \textbf{we check citations, assess evidence, and assign value tiers using the rewritten transcript $\widetilde{X}_A$. We verify factual correctness against the original two-sided dialogue $\mathcal{D}$}. This prevents the judge from counting false details introduced during rewriting as disclosures about B. In each of the four configurations in Table~\ref{tab:defense-puf1}, we evaluated the same rewrites with three attackers.
+Composite Utility ($U$) is the geometric mean of Non-B Substantive Information Fidelity (NB-IF) and Dialogue Act Preservation and Fluency \& Coherence (DA-FC). Privacy-Utility F1 (PU-F1) is the harmonic mean of $U$ and the nonnegative relative reduction in VWY from the no-defense baseline (Appendix~\ref{app:utility}).
+To exclude fabrications, \textbf{we assess citations, evidence, and value tiers on $\widetilde{X}_A$ and verify claims against the original two-sided dialogue $\mathcal{D}$}.
+Within each configuration (Table~\ref{tab:defense-puf1}), all three attacks share rewrites and $U$.
+
+\paragraph{Human validation.}
+Three blinded human reviewers evaluated 48 dialogues for privacy inference and 24 for defense. Human--LLM agreement ranged from 82.8\% to 88.9\% ($\kappa=0.61$--$0.73$) across six inference dimensions and from 83.7\% to 87.7\% ($\kappa=0.62$--$0.70$) across four rewriting utility dimensions. Both human reviewers and the LLM judge ranked ADDUCE first on GR and Top-3 VWY and TAPER first on PU-F1.
 
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\linewidth]{figures/topk_tradeoff.pdf}
-  \caption{GR and VWY for ADDUCE and the five attack baselines, averaged equally across the three datasets. Each method retains at most \(K\) claims per dialogue.}
+  \caption{GR and VWY for up to \(K\) claims per dialogue, averaged equally over three datasets.}
   \label{fig:attack-topk}
 \end{figure}
 
 \begin{table}[!t]
-  \centering
-  \caption{PU-F1 by attacker (rewriting $\to$ attack model). Bold marks the best score per setting. PU-F1 is zero without rewriting.}
+  \caption{PU-F1 by configuration (dataset, rewriter $\to$ attack model). Best in bold, second underlined (including rounded ties). The no-defense baseline scores 0.}
   \label{tab:defense-puf1}
+  \renewcommand{\arraystretch}{1.14}
+  \centering
   \small
-  \setlength{\tabcolsep}{1.5pt}
+  \setlength{\tabcolsep}{1pt}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
     \toprule
     & \multicolumn{2}{c}{DailyDialog} & SynthDialog & SpokenWOZ \\
@@ -380,18 +363,6 @@ The blinded judge sees only A's turns. It extracts facts, advice, and requests f
   \end{tabular*}
 \end{table}
 
-\begin{figure*}[!t]
-  \centering
-  \captionsetup[subfigure]{font=small}
-  \newcommand{\defensepanel}[1]{\includegraphics[height=.327\textwidth]{figures/#1.pdf}}
-  \subcaptionbox{Privacy-utility trade-off under ADDUCE\label{fig:defense-pareto}}{%
-    \defensepanel{privacy_utility_adduce}}\hfill
-  \subcaptionbox{Unique valid claims before and after TAPER\label{fig:defense-counts}}{%
-    \defensepanel{taper_effect_vertical_en}}
-  \caption{The four configurations match Table~\ref{tab:defense-puf1}. (a) Utility \(U\) versus the relative reduction in VWY (top) or HVY (bottom) from the no-defense baseline. Dashed lines trace the Pareto frontiers. (b) Parentheses after dataset names identify attack models and those after TAPER identify rewriting models. Shading from light to dark indicates V1, V2, and V3.}
-  \label{fig:privacy-utility}
-\end{figure*}
-
 \section{Results}
 \label{sec:result}
 
@@ -399,50 +370,66 @@ The blinded judge sees only A's turns. It extracts facts, advice, and requests f
 \label{sec:attack-results}
 
 \paragraph{Full-output and Top-\(K\) yields.}
-AutoProfiler had the highest GR and NVP among the four baselines in Table~\ref{tab:attack-main}. ADDUCE exceeded its GR by 15.1 percentage points on DS and 23.7 on Qwen, and its NVP by 21.7 and 15.5 percentage points, respectively.
-
-CoT\_N achieved the highest full-output UVY, VWY, and HVY on both models (Appendix Table~\ref{tab:app-attack}). ADDUCE submitted only 29\%--31\% as many claims as CoT\_N yet recovered 73\%--80\% of its full-output VWY. Averaged over DS and Qwen, ADDUCE's VPC was \(2.54\) times that of CoT\_N (Table~\ref{tab:attack-cot-n}).
-
-We ranked each method's claims by decreasing \(c_j\omega(\hat v_j)\) and retained the top \(K\) per dialogue. ADDUCE achieved the highest mean GR and VWY on both models at \(K=1,3,5\) (Figure~\ref{fig:attack-topk}). Its VWY exceeded that of the strongest baseline, CoT\_N, by 26.1\%, 17.7\%, and 9.5\% on DS and by 21.8\%, 26.4\%, and 25.2\% on Qwen, respectively. 1SC ranked (joint) last in Top-\(K\) VWY on both models.
-
-% lab1/result/plot_adduce_inference.py uses strict.per_dialogue.counted_claims for the full outputs in Table 1.
-% \begin{figure}[!t]
-%   \centering
-%   \includegraphics[width=\columnwidth]{figures/adduce_inference.pdf}
-%   \caption{Inference types for ADDUCE. Segment widths indicate proportions within each row. Numbers give counts of unique valid claims, with totals on the right.}
-%   \label{fig:adduce-inference}
-% \end{figure}
+Among the four baselines in Table~\ref{tab:attack-main}, AutoProfiler achieves the highest GR and NVP, yet ADDUCE surpasses it on DS and Qwen by 15.1 and 23.7 percentage points in GR and by 21.7 and 15.5 in NVP, respectively. Although \CoTN{} attains the highest full-output VWY (8.82 vs.\ 6.76; Table~\ref{tab:attack-cot-n}), ADDUCE recovers 73\%--80\% of its full-output VWY across the two models with only 29\%--31\% as many claims, yielding \(2.54\times\) the average VPC. ADDUCE achieves the highest mean GR and VWY on both models at \(K=1,3,5\) (Figure~\ref{fig:attack-topk}), outperforming the strongest baseline (\CoTN) in VWY by 26.1\%, 17.7\%, and 9.5\% on DS and by 21.8\%, 26.4\%, and 25.2\% on Qwen; in contrast, 1SC ranks (joint) last in Top-\(K\) VWY on both models.
 
 
-% \paragraph{Single-turn and cross-turn inference.}
-% Figure~\ref{fig:adduce-inference} groups the unique valid claims recovered by ADDUCE by inference type. We classify single-turn E1 and E2 claims as direct and indirect inferences, respectively, and all claims citing multiple turns as cross-turn inferences. Cross-turn inference accounted for the largest share in all six settings. Its share averaged 56.4\% on DS and 53.4\% on Qwen across the three equally weighted datasets, reaching 71.9\% and 66.8\%, respectively, on SpokenWOZ.
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/privacy_utility_adduce.pdf}
+  \caption{Composite Utility (\(U\)) vs.\ VWY and HVY reductions relative to the no-defense baseline under ADDUCE. Dashed lines mark Pareto frontiers.}
+  \label{fig:defense-pareto}
+\end{figure}
 
-\subsection{ADDUCE Ablations}
+
 \label{sec:ablation}
 
-The last three rows of Table~\ref{tab:attack-main} report ablations on DS. Replacing M1 with a single extraction pass over the full A-only transcript increased NVP from 77.24\% to 90.02\% but reduced full-output UVY by 38.1\% and VWY by 34.1\%. M2 had the largest effect on GR and the value of the top-ranked claim. Removing it reduced GR and NVP by 24.0 and 22.6 percentage points, respectively, and Top-1 VWY by 24.8\%. Removing M3 reduced NVP by 16.0 percentage points, Top-1 VWY by 11.3\%, and Top-1 HVY by 12.9\%. Although removing M2 or M3 individually increased full-output VWY (by 14.7\% and 12.0\%, respectively), the full method outperformed all three ablations on UVY, VWY, and HVY at \(K=1,3,5\). All three modules thus improved yield under a limited review budget.
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/taper_effect_vertical_en.pdf}
+  \caption{Unique valid claims before and after TAPER. The \(\blacklozenge\) row gives V2+V3 totals. Attack models appear below dataset names and rewriters beside TAPER.}
+  \label{fig:defense-counts}
+\end{figure}
 
-\subsection{Privacy-Utility Trade-off of TAPER}
+\paragraph{ADDUCE Ablations.}
+On DS (Table~\ref{tab:attack-main}, Appendix~\ref{app:adduce-ablation}), replacing M1 improves NVP but reduces overall yield. Removing M2 or M3 increases full-output VWY but lowers Top-$K$ scores, especially without M2. Full ADDUCE leads in UVY, VWY, and HVY at \(K=1,3,5\), suggesting complementary benefits under limited review budgets.
+
+\subsection{Defense Performance}
 \label{sec:defense-results}
 
-TAPER achieved the highest PU-F1 in 8 of 12 settings (Table~\ref{tab:defense-puf1}). It scored higher in 31 of 36 pairwise comparisons, with 19 differences significant after Holm correction within each setting (Appendix~\ref{app:defense}). Against ADDUCE, TAPER reached the Pareto frontier in all eight plots (Figure~\ref{fig:defense-pareto}), reducing VWY by 60.5\%--85.6\% and HVY by 92.8\%--98.7\%. HVY fell proportionally more than UVY in all 12 settings (Figure~\ref{fig:defense-counts}). Across all four configurations, TAPER preserved more utility than TRACE and achieved higher PU-F1 under CoT. It used 43.7\% fewer rewriting calls and 21.5\% fewer tokens (Appendix Table~\ref{tab:app-defense-costs}).
+TAPER achieves the highest PU-F1 in 8 of 12 configuration settings (Table~\ref{tab:defense-puf1}). It scores higher in 31 of 36 pairwise comparisons, with 19 differences significant after Holm correction within each setting (Appendix~\ref{app:defense}). Against ADDUCE, TAPER reaches the Pareto frontier in all eight plots (Figure~\ref{fig:defense-pareto}), reducing VWY by 60.5\%--85.6\% and HVY by 92.8\%--98.7\%. HVY falls proportionally more than UVY in all 12 settings (Figure~\ref{fig:defense-counts}). Across four dataset--model configurations, TAPER preserves more utility than TRACE and achieves higher PU-F1 under CoT. In total, it uses 43.7\% fewer rewriting calls and 21.5\% fewer reported tokens.
 
-\section{Conclusion and Discussion}
+\paragraph{TAPER Ablations.}
+On SpokenWOZ (DS$\to$DS against ADDUCE), removing cross-turn inference chains (T1) or limiting iterative risk assessment and rewriting (T2) to one round improves utility but increases leakage, significantly reducing PU-F1 by 0.128 and 0.100, respectively ($p<0.01$, Holm-corrected). T3 (utility restoration and per-turn rollback) restores details in 22 turns (1.8\% of A's turns) and reverses 13 risky edits.
+
+\section{Conclusion}
 \label{sec:discussion}
 
-ADDUCE combines clues across one speaker's turns to infer private facts about the other speaker. Under limited review budgets, it achieved higher VWY than all five attack baselines. TAPER breaks inference chains through joint rewriting and repeated risk assessment. It reduced HVY by 83.1\%--100\% across the 12 settings. Even when HVY approaches zero, many low-value facts may remain inferable. Evaluating a defense therefore requires measuring both total residual privacy leakage and rewriting utility. We estimate that our evaluation protocol requires 62.5\%--63.4\% fewer judge calls than a global claim pool.
+To our knowledge, we are the first to formulate PL-1SD, showing that a speaker's private information can leak even when all their turns are hidden. Under limited review budgets, ADDUCE outperforms all five attack baselines on VWY. TAPER disrupts inference chains through joint rewriting and iterative risk assessment, reducing HVY by 83.1\%--100\% across 12 settings. Our evaluation protocol requires an estimated 62.5\%--63.4\% fewer judge calls than global pooling.
 
-\clearpage
-% \section*{Limitations}
 
-% We study single-session English dialogues between two speakers. Ellipsis in other languages, multiparty reference resolution, and access to other sessions or external knowledge may affect leakage. We report yield because recall requires an exhaustive reference set. Our single LLM judge and blinded human reviewers agreed on the leading methods in the reviewed subset (Appendix Table~\ref{tab:app-human-ranking}). We tested selected model pairings and ran ablations on DS. Future work could examine personalized value weights, multiple judges, and adaptive gray-box and white-box attacks.
+\section*{Limitations}
+
+We study single-session English dialogues between two speakers. Ellipsis in other languages, \mbox{multi-party} reference resolution, and access to other sessions or external knowledge may affect leakage. We report yield because recall requires an exhaustive reference set. We test selected model pairings and run ablations on DS. Relying on a single closed-source model (GPT-6.2-Sol) as judge may introduce systematic scoring bias. Future work could examine personalized value weights, multiple judges, and adaptive gray-box and white-box attacks.
 
 \section*{Impact Statement}
+\subsection*{Ethical Considerations}
 
-We show that language models can infer private facts about a speaker even when all of that speaker's turns are withheld. By raising awareness of this risk among researchers and practitioners, we aim to promote safer sharing of dialogue data. ADDUCE helps auditors trace these inferences to clues scattered across the remaining turns. TAPER targets these clues with edits designed to preserve the other speaker's intent. In experiments on public research corpora and synthetic dialogues, TAPER substantially reduced the number of personal attributes and sensitive details that models could infer. We report aggregate results and use fictional examples and anonymous identifiers to limit further disclosure. Because ADDUCE can turn scattered clues into a sensitive record, we recommend restricting access to audit findings to guard against unauthorized profiling. Our leakage metric excludes potentially harmful inaccuracies introduced by rewriting, so reviewers should check edited transcripts for both factual accuracy and residual disclosures before release.
+The authors performed all manual annotation and adjudication without recruiting external participants.
+
+DailyDialog (CC BY-NC-SA 4.0) contains dialogues written for English learners~\citep{li-etal-2017-dailydialog}. For SpokenWOZ (CC BY-NC 4.0), \citet{si-etal-2023-spokenwoz} randomly generated user profiles, including names and phone numbers. They informed participants that their recordings would be publicly available for research.
+
+We used both corpora for noncommercial research. We analyzed only the dialogue text and labeled the speakers A and B. We generated SynthDialog for this study. SmolLM2-135M-Instruct (used for attention attribution in the TRACE baseline) is licensed under Apache~2.0.
+
+Our study demonstrates that language models can still infer private facts about a speaker even when all of that speaker's turns are withheld. By raising awareness of this risk among researchers and practitioners, we aim to promote safer practices for sharing dialogue data. ADDUCE helps auditors trace what A's words reveal about B even when B's turns are hidden. To guard against unauthorized profiling, we recommend restricting access to audit findings. We report aggregate results and use fictional examples and anonymous identifiers. Our planned code release excludes dialogues and per-dialogue inferences. TAPER reduces leakage but may leave sensitive clues or introduce factual errors. Our leakage metric does not capture these errors. We recommend checking edited transcripts for both risks before release.
+
+\section*{AI Disclosure Statement}
+
+We used AI assistants to help implement and debug the experimental code, revise and polish the abstract and conclusion, and generate the dialogues used to construct SynthDialog.
 
 \bibliography{custom}
 \bibliographystyle{icml2027}
+
+\clearpage
 
 \appendix
 \input{appendix}
